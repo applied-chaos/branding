@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Entropy Brand</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family:"Red Hat Display"; src:url("fonts/RedHatDisplay[wght].ttf") format("truetype"); font-weight:300 900; font-display:swap; }
+  @font-face { font-family:"Red Hat Text"; src:url("fonts/RedHatText[wght].ttf") format("truetype"); font-weight:300 700; font-display:swap; }
+  @font-face { font-family:"Red Hat Mono"; src:url("fonts/RedHatMono[wght].ttf") format("truetype"); font-weight:300 700; font-display:swap; }
+
+  :root {
+    --ink:#0B0D17; --slate:#1F2937; --neutral:#6B7280; --surface:#E5E7EB; --canvas:#F8FAFC;
+    --bg:var(--canvas); --fg:var(--ink); --muted:#4B5563; --line:var(--surface); --panel:#FFFFFF;
+    --accent:#06B6D4; --accent-fg:var(--ink); --link:#0E7490; --focus:#0891B2;
+    --spectrum:linear-gradient(90deg,#A21CFF,#FF2D6F 16%,#FF8A00 32%,#FFE000 46%,#2EE05A 60%,#00C8FF 76%,#3D5AFE 90%,#8E2DE2);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:var(--ink); --fg:var(--canvas); --muted:#9CA3AF; --line:#1F2937; --panel:#111420;
+    --accent:#22D3EE; --link:#67E8F9; --focus:#22D3EE; color-scheme:dark; } }
+  :root[data-theme="dark"] {
+    --bg:var(--ink); --fg:var(--canvas); --muted:#9CA3AF; --line:#1F2937; --panel:#111420;
+    --accent:#22D3EE; --link:#67E8F9; --focus:#22D3EE; color-scheme:dark; }
+
+  * { box-sizing:border-box; margin:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--bg); color:var(--fg); font:17px/1.6 "Red Hat Text", system-ui, sans-serif; }
+  ::selection { background:var(--accent); color:var(--ink); }
+  a { color:var(--link); font-weight:600; text-underline-offset:4px; text-decoration-thickness:2px; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+  img { display:block; max-width:100%; height:auto; }
+
+  .wrap { max-width:1240px; margin:0 auto; padding:0 16px; }
+  @media (min-width:720px) { .wrap { padding:0 40px; } }
+
+  header.hero { padding:72px 0 64px; display:grid; gap:48px; align-items:end; }
+  @media (min-width:900px) { header.hero { grid-template-columns:1.2fr 1fr; padding:120px 0 96px; } }
+  .hero-mark { width:min(100%,560px); }
+  .hero-mark img { width:100%; }
+  .theme-dark-only { display:none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-light-only { display:none; } :root:not([data-theme="light"]) .theme-dark-only { display:block; } }
+  :root[data-theme="dark"] .theme-light-only { display:none; } :root[data-theme="dark"] .theme-dark-only { display:block; }
+  .hero h1 { font:800 clamp(40px,6vw,76px)/.95 "Red Hat Display"; letter-spacing:-.03em; text-wrap:balance; }
+  .hero p { color:var(--muted); margin-top:20px; max-width:44ch; font-size:19px; text-wrap:pretty; }
+  .spectrum-bar { height:14px; border-radius:7px; background:var(--spectrum); margin-top:32px; max-width:420px; }
+  .theme-toggle { margin-top:28px; font:600 15px "Red Hat Text"; background:transparent; color:var(--fg); border:2px solid var(--line); border-radius:10px; padding:8px 16px; cursor:pointer; }
+  .theme-toggle:hover { border-color:var(--fg); }
+
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h2 { font:800 clamp(30px,4vw,44px)/1.05 "Red Hat Display"; letter-spacing:-.025em; margin-bottom:12px; text-wrap:balance; }
+  .intro { color:var(--muted); max-width:62ch; margin-bottom:40px; text-wrap:pretty; }
+  figcaption { margin-top:12px; font-size:15px; color:var(--muted); }
+  figcaption b { color:var(--fg); font-weight:600; }
+
+  .lockups { display:grid; gap:24px; }
+  @media (min-width:820px) { .lockups { grid-template-columns:1fr 1fr; } }
+  .tile { border-radius:16px; padding:clamp(24px,5vw,56px); display:flex; align-items:center; justify-content:center; min-height:220px; }
+  .t-light { background:#FFFFFF; border:1px solid var(--line); }
+  .t-canvas { background:var(--canvas); border:1px solid var(--line); }
+  .t-ink { background:var(--ink); border:1px solid #1F2937; }
+  .t-slate { background:var(--slate); }
+  .tile img { max-height:150px; width:auto; max-width:100%; }
+  header.hero > *, .lockups > *, .uses > *, .type > * > * { min-width:0; }
+  .sizes-tile { background:#FFFFFF; border:1px solid var(--line); border-radius:16px; padding:clamp(20px,4vw,40px); display:flex; flex-wrap:wrap; align-items:flex-end; gap:clamp(20px,4vw,48px); }
+  .sizes-tile figcaption { color:#4B5563; } .sizes-tile figcaption b { color:#0B0D17; }
+  .wide { grid-column:1 / -1; }
+
+  .sizes { display:flex; flex-wrap:wrap; align-items:flex-end; gap:clamp(20px,4vw,48px); }
+  .sizes figure { text-align:center; }
+  .sizes img { margin:0 auto; }
+
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; }
+  .sw { border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+  .sw i { display:block; height:96px; }
+  .sw div { padding:12px 14px 14px; font-size:14px; line-height:1.4; }
+  .sw b { display:block; font-size:16px; }
+  .sw code { font:500 13px "Red Hat Mono", monospace; color:var(--muted); }
+  .spectrum-big { height:96px; border-radius:16px; background:var(--spectrum); margin:8px 0 12px; }
+  .stops { display:flex; flex-wrap:wrap; gap:8px 16px; font:500 13px "Red Hat Mono", monospace; color:var(--muted); margin-bottom:48px; }
+  .rules { display:grid; gap:20px; margin-top:40px; max-width:900px; }
+  @media (min-width:720px) { .rules { grid-template-columns:1fr 1fr; } }
+  .rules p { color:var(--muted); }
+  .rules h3 { font:800 20px "Red Hat Display"; margin-bottom:6px; color:var(--fg); }
+
+  .cta-demo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:8px; }
+  .btn { font:700 16px "Red Hat Text"; padding:12px 22px; border-radius:10px; border:2px solid transparent; cursor:pointer; text-decoration:none; }
+  .btn-primary { background:var(--accent); color:var(--accent-fg); }
+  .btn-primary:hover { filter:brightness(1.08); }
+  .btn-ghost { background:transparent; color:var(--fg); border-color:var(--line); }
+  .btn-ghost:hover { border-color:var(--fg); }
+
+  .type { display:grid; gap:32px; }
+  .specimen { border-bottom:1px solid var(--line); padding-bottom:32px; display:grid; gap:12px; }
+  @media (min-width:820px) { .specimen { grid-template-columns:220px 1fr; align-items:baseline; } }
+  .specimen .name b { display:block; font:800 20px "Red Hat Display"; }
+  .specimen .name span { color:var(--muted); font-size:15px; }
+  .s-display { font:800 clamp(44px,7vw,88px)/.95 "Red Hat Display"; letter-spacing:-.03em; }
+  .s-text { font:400 19px/1.6 "Red Hat Text"; max-width:60ch; }
+  .s-mono { font:500 16px/1.6 "Red Hat Mono", monospace; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; white-space:pre; }
+
+  .uses { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); align-items:start; }
+  .uses .wide-use { grid-column:1 / -1; }
+  .round { border-radius:50%; }
+
+  .dl { columns:2 220px; gap:32px; padding:0; list-style:none; }
+  .dl li { break-inside:avoid; padding:6px 0; }
+  .dl code { font:500 14px "Red Hat Mono", monospace; }
+
+  footer { padding:48px 0 72px; border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-mark">
+      <img class="theme-light-only" src="assets/lockup-stacked-light.svg" alt="Applied Entropy logo: a heavy-outlined flask of rainbow liquid beside the stacked words Applied Entropy" width="560">
+      <img class="theme-dark-only" src="assets/lockup-stacked-dark.svg" alt="Applied Entropy logo, dark version" width="560">
+    </div>
+    <div>
+      <h1>Inventive software for a messier universe.</h1>
+      <p>Applied Entropy is Jessica Smith's software studio, covering open source, commercial and hardware-adjacent work. This page is the source of truth for the mark, colour and type.</p>
+      <div class="spectrum-bar" role="presentation"></div>
+      <button class="theme-toggle" type="button" id="theme">Switch to dark</button>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Lockups</h2>
+    <p class="intro">Use the stacked lockup where there's room to breathe, and the horizontal lockup for nav bars, headers and anywhere height is tight. Use mono versions for one-colour print, embroidery and engraving.</p>
+    <div class="lockups">
+      <figure><div class="tile t-light"><img src="assets/lockup-stacked-light.svg" alt="Stacked lockup on light" width="420" height="150"></div><figcaption><b>Stacked</b> on light · <a href="assets/lockup-stacked-light.svg" download>SVG</a></figcaption></figure>
+      <figure><div class="tile t-ink"><img src="assets/lockup-stacked-dark.svg" alt="Stacked lockup on dark" width="420" height="150"></div><figcaption><b>Stacked</b> on dark · <a href="assets/lockup-stacked-dark.svg" download>SVG</a></figcaption></figure>
+      <figure class="wide"><div class="tile t-light"><img src="assets/lockup-horizontal-light.svg" alt="Horizontal lockup on light" width="640" height="90" style="max-height:90px"></div><figcaption><b>Horizontal</b> on light · <a href="assets/lockup-horizontal-light.svg" download>SVG</a></figcaption></figure>
+      <figure class="wide"><div class="tile t-ink"><img src="assets/lockup-horizontal-dark.svg" alt="Horizontal lockup on dark" width="640" height="90" style="max-height:90px"></div><figcaption><b>Horizontal</b> on dark · <a href="assets/lockup-horizontal-dark.svg" download>SVG</a></figcaption></figure>
+      <figure><div class="tile t-light"><img src="assets/lockup-stacked-mono-ink.svg" alt="One-colour ink lockup" width="420" height="150"></div><figcaption><b>Mono ink</b>, one-colour print · <a href="assets/lockup-stacked-mono-ink.svg" download>SVG</a></figcaption></figure>
+      <figure><div class="tile t-slate"><img src="assets/lockup-stacked-mono-white.svg" alt="One-colour white lockup" width="420" height="150"></div><figcaption><b>Mono white</b>, knockout · <a href="assets/lockup-stacked-mono-white.svg" download>SVG</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The flask</h2>
+    <p class="intro">Below 48px, switch to the small mark. It has a heavier outline, a single wave and no layering, so it stays crisp at 16 and 32px. The favicon switches its outline to white in dark mode.</p>
+    <div class="sizes">
+      <div class="sizes-tile">
+        <figure><img src="assets/mark.svg" alt="Full-colour flask mark" width="160" height="192"><figcaption><b>Full</b> · 48px+</figcaption></figure>
+        <figure><img src="assets/mark-small.svg" alt="Small flask mark" width="48" height="58"><figcaption><b>Small</b> · 48px</figcaption></figure>
+        <figure><img src="assets/mark-small.svg" alt="" width="32" height="38"><figcaption>32px</figcaption></figure>
+        <figure><img src="assets/mark-small.svg" alt="" width="16" height="19"><figcaption>16px</figcaption></figure>
+        <figure><img src="assets/mark-mono-ink.svg" alt="Mono ink flask" width="96" height="115"><figcaption><b>Mono</b></figcaption></figure>
+      </div>
+      <figure><div class="tile t-ink" style="min-height:0;padding:28px"><img src="assets/mark-reversed.svg" alt="Reversed flask on dark" width="96" height="115"></div><figcaption><b>Reversed</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Colour</h2>
+    <p class="intro">The spectrum is the brand. It lives in the flask, in accents and highlights, and never sits behind text. Neutrals carry everything else, and cyan is the one colour that means "do this".</p>
+    <div class="spectrum-big" role="presentation"></div>
+    <div class="stops"><span>#A21CFF</span><span>#FF2D6F</span><span>#FF8A00</span><span>#FFE000</span><span>#2EE05A</span><span>#00C8FF</span><span>#3D5AFE</span><span>#8E2DE2</span></div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0B0D17"></i><div><b>Ink</b><code>#0B0D17</code></div></div>
+      <div class="sw"><i style="background:#1F2937"></i><div><b>Slate</b><code>#1F2937</code></div></div>
+      <div class="sw"><i style="background:#6B7280"></i><div><b>Neutral</b><code>#6B7280</code></div></div>
+      <div class="sw"><i style="background:#E5E7EB"></i><div><b>Surface</b><code>#E5E7EB</code></div></div>
+      <div class="sw"><i style="background:#F8FAFC"></i><div><b>Canvas</b><code>#F8FAFC</code></div></div>
+      <div class="sw"><i style="background:#06B6D4"></i><div><b>Cyan</b><code>#06B6D4</code><br>CTA on light</div></div>
+      <div class="sw"><i style="background:#22D3EE"></i><div><b>Cyan bright</b><code>#22D3EE</code><br>CTA on dark</div></div>
+      <div class="sw"><i style="background:#0E7490"></i><div><b>Cyan deep</b><code>#0E7490</code><br>Links on light</div></div>
+    </div>
+    <div class="rules">
+      <div><h3>Buttons use ink text</h3><p>White on cyan fails contrast, so CTA buttons always use Ink (#0B0D17) text in both themes.</p></div>
+      <div><h3>Links use their own cyan</h3><p>Cyan deep (#0E7490) on light passes AA for body text. On dark, use #67E8F9.</p></div>
+    </div>
+    <div class="cta-demo" style="margin-top:32px">
+      <a class="btn btn-primary" href="https://github.com/mintopia">View projects</a>
+      <a class="btn btn-ghost" href="https://mintopia.net">mintopia.net</a>
+      <span>Flagship: <a href="https://lancache.net">lancache</a></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Type</h2>
+    <p class="intro">One open-source superfamily, Red Hat (SIL Open Font License), self-hosted from <code>fonts/</code>. Display carries the voice, Text carries reading, and Mono is only for code and terminals.</p>
+    <div class="type">
+      <div class="specimen"><div class="name"><b>Red Hat Display</b><span>ExtraBold 800, tracking −0.02em. Wordmark and headlines.</span></div><div class="s-display">Applied Entropy</div></div>
+      <div class="specimen"><div class="name"><b>Red Hat Text</b><span>Regular 400 and Semibold 600. Body, UI and captions.</span></div><p class="s-text">We build things, break things, and sometimes talk about it. Caching servers for LAN parties, libraries for broadcast switchers, train boards on tiny OLEDs.</p></div>
+      <div class="specimen"><div class="name"><b>Red Hat Mono</b><span>Medium 500. Code, CLI output, READMEs.</span></div><div class="s-mono">$ docker run lancachenet/monolithic:latest</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>In use</h2>
+    <p class="intro">Ready-made assets for the places the brand appears most.</p>
+    <div class="uses">
+      <figure><img src="assets/app-icon.svg" alt="App icon: reversed flask on a dark rounded square" width="260" height="260"><figcaption><b>App icon</b> · 1024 · <a href="assets/app-icon.svg" download>SVG</a></figcaption></figure>
+      <figure><img class="round" src="assets/avatar.svg" alt="GitHub avatar: flask on canvas, circle-safe" width="260" height="260"><figcaption><b>Avatar</b>, circle-safe · <a href="assets/avatar.svg" download>SVG</a></figcaption></figure>
+      <figure><img src="assets/sticker.svg" alt="Die-cut sticker with flask over stacked wordmark" width="260"><figcaption><b>Die-cut sticker</b>, grey cut line · <a href="assets/sticker.svg" download>SVG</a></figcaption></figure>
+      <figure class="wide-use"><img src="assets/readme-header-light.svg" alt="README header, light" width="1280" height="320" style="border:1px solid var(--line);border-radius:12px"><figcaption><b>README header</b>, light · <a href="assets/readme-header-light.svg" download>SVG</a></figcaption></figure>
+      <figure class="wide-use"><img src="assets/readme-header-dark.svg" alt="README header, dark" width="1280" height="320" style="border-radius:12px"><figcaption><b>README header</b>, dark · <a href="assets/readme-header-dark.svg" download>SVG</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>For READMEs</h2>
+    <p class="intro">GitHub can switch the header to match the reader's theme:</p>
+    <div class="s-mono">&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="readme-header-dark.svg"&gt;
+  &lt;img alt="Applied Entropy" src="readme-header-light.svg"&gt;
+&lt;/picture&gt;</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Applied Entropy · <a href="https://mintopia.net">mintopia.net</a> · <a href="https://github.com/mintopia">github.com/mintopia</a>. Regenerate assets with <code>tools/build_assets.py</code>.</div>
+</footer>
+
+<script>
+  const btn = document.getElementById("theme"), root = document.documentElement;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const label = () => { btn.textContent = isDark() ? "Switch to light" : "Switch to dark"; };
+  try { const t = localStorage.getItem("ae-theme"); if (t) root.dataset.theme = t; } catch {}
+  label();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("ae-theme", root.dataset.theme); } catch {}
+    label();
+  });
+</script>
+</body>
+</html>
