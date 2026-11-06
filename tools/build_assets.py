@@ -1,4 +1,5 @@
 """Generate all brand SVGs from assets/mark.svg + Red Hat Display. Needs: fonttools (pens), uharfbuzz."""
+import math
 import re
 from pathlib import Path
 import uharfbuzz as hb
@@ -50,6 +51,7 @@ DISPLAY = Face(ROOT / "fonts/RedHatDisplay[wght].ttf", 800)
 # Light-on-dark reads heavier; white wordmarks drop to 740 to match ink at 800.
 DISPLAY_REV = Face(ROOT / "fonts/RedHatDisplay[wght].ttf", 740)
 TEXT = Face(ROOT / "fonts/RedHatText[wght].ttf", 500)
+TEXT_BOLD = Face(ROOT / "fonts/RedHatText[wght].ttf", 700)
 
 src = (OUT / "mark.svg").read_text()
 MARK_DEFS = re.search(r"<defs>(.*?)</defs>", src, re.S).group(1)
@@ -190,5 +192,182 @@ write("sticker.svg", svg(W, H,
       f'<g fill="#D1D5DB" stroke="#D1D5DB" stroke-width="68" stroke-linejoin="round">{silhouette}</g>'
       f'<g fill="{WHITE}" stroke="{WHITE}" stroke-width="66" stroke-linejoin="round">{silhouette}</g>'
       + place(mark(), mx, 80, mh) + f'<path fill="{INK}" d="{d1} {d2}"/>'))
+
+# ---------- Spectrum artwork (hero waves, business cards) ----------
+STOPS = re.search(r'<linearGradient id="ae-s0"[^>]*>(.*?)</linearGradient>', MARK_DEFS, re.S).group(1)
+DEEP_STOPS = re.search(r'<linearGradient id="ae-d0"[^>]*>(.*?)</linearGradient>', MARK_DEFS, re.S).group(1)
+
+
+def grad(gid, x1, y1, x2, y2, stops=STOPS):
+    return f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}">{stops}</linearGradient>'
+
+
+def smooth(pts, closed=False):
+    """Catmull-Rom spline through pts, as SVG cubic Béziers."""
+    n, f = len(pts), lambda v: f"{v:.0f}"
+    d = f"M{f(pts[0][0])} {f(pts[0][1])}"
+    for i in range(n if closed else n - 1):
+        p0 = pts[(i - 1) % n] if closed else pts[max(i - 1, 0)]
+        p1, p2 = pts[i], pts[(i + 1) % n]
+        p3 = pts[(i + 2) % n] if closed else pts[min(i + 2, n - 1)]
+        d += (f" C{f(p1[0] + (p2[0] - p0[0]) / 6)} {f(p1[1] + (p2[1] - p0[1]) / 6)}"
+              f" {f(p2[0] - (p3[0] - p1[0]) / 6)} {f(p2[1] - (p3[1] - p1[1]) / 6)} {f(p2[0])} {f(p2[1])}")
+    return d + (" Z" if closed else "")
+
+
+def wave_y(t, base, rise, amp, phase, freq):
+    """Centre line: rises left to right with two travelling swells."""
+    return (base - rise * math.copysign(abs(t) ** 1.4, t) + amp * math.sin(2 * math.pi * freq * t + phase)
+            + 0.4 * amp * math.sin(2 * math.pi * 2.3 * freq * t + 1.7 * phase))
+
+
+def mix(c, other, u):
+    return "#" + "".join(f"{round(int(c[i:i + 2], 16) * (1 - u) + int(other[i:i + 2], 16) * u):02X}" for i in (1, 3, 5))
+
+
+# Settings pasted from tools/hero-tuner.html ("Copy settings").
+HERO = {"cx":1550,"cy":365,"y0":586,"left":532,"roll":0.7,"drop":110,"ex":900,"exlen":500,"c2":1,"c2gap":820,"c2y":500,"t2y":550,"t2pos":0.5,"c2hue":0,"n":3,"gap0":38,"gap1":17,"th":38,"th_k":1,"wob":5,"per":350,"phase":0,"hue":4,"hue_k":0.95,"cycles":0.8,"col_x":-570,"col_y":-355,"hv":-2.55,"hr":0.57,"rx":490,"ry":0,"rr":1600,"haze":0,"blend":0,"glow_op":0.44,"glow_k":1.95,"glow_sd":23,"mid_op":0.39,"mid_sd":0,"core_op":0.37,"core_sd":8.5,"lines":0,"line_op":0.7,"line_w":0.3,"line_wob":3,"bg_n":4,"bg_amp":0.95,"bg_dy":30,"bg_dx":180,"bg_gap":36,"bg_th":220,"bg_op":0.07,"bg_blur":8,"bg_dark":0.39,"bg_hue":3.05,"bg_blue":0.39,"bg_tint":1,"bg_wob":64,"shade":0,"shade_d":0,"fade_top":-150,"fade_len":10,"grain":0}
+SPEC = ["#00C8FF", "#3D5AFE", "#C21CF0", "#FF2D8A", "#FF5A2D", "#FF9A00", "#FFE000", "#3EE05A", "#00C8FF"]
+
+
+def spec(t):
+    t = (t % 1) * (len(SPEC) - 1)
+    i = min(int(t), len(SPEC) - 2)
+    return mix(SPEC[i], SPEC[i + 1], t - i)
+
+
+def hermite(pts):
+    xs, ys = zip(*pts)
+    n = len(xs)
+    sl = [(ys[min(i + 1, n - 1)] - ys[max(i - 1, 0)]) / (xs[min(i + 1, n - 1)] - xs[max(i - 1, 0)]) for i in range(n)]
+    def f(x):
+        for i in range(n - 1):
+            if x <= xs[i + 1] or i == n - 2:
+                h = xs[i + 1] - xs[i]
+                u = min(max((x - xs[i]) / h, 0), 1)
+                return ((2 * u**3 - 3 * u**2 + 1) * ys[i] + (u**3 - 2 * u**2 + u) * h * sl[i]
+                        + (-2 * u**3 + 3 * u**2) * ys[i + 1] + (u**3 - u**2) * h * sl[i + 1])
+    return f
+
+
+def hero_waves(W=1600, H=600, p=HERO):
+    """Port of tools/hero-tuner.html build() for the features HERO uses."""
+    assert p["c2"] and not any(p[k] for k in ("blend", "haze", "lines", "shade", "grain")), "tuner feature not ported"
+    sm = lambda u: u * u * (3 - 2 * u)
+    cl = lambda v: min(max(v, 0), 1)
+    cx, cy, n, roll = p["cx"], p["cy"], p["n"], p["roll"]
+    # centre line: exits bottom-left, small crest, trough, main crest, rolls over at the right
+    x2 = cx - p["c2gap"]
+    xt = x2 + p["c2gap"] * p["t2pos"]
+    pts = [(-300, p["left"])] + ([(x2 / 2, (p["left"] + p["c2y"]) / 2 + 10)] if x2 > 0 else [])
+    pts += [(x2, p["c2y"]), (xt, p["t2y"])] + [(xt + (cx - xt) * u, p["t2y"] + (cy - p["t2y"]) * sm(u)) for u in (.33, .66)] + [(cx, cy)]
+    if cx < 1500:
+        pts += [(cx + (1700 - cx) * .5, cy + roll * (12 + (1700 - cx) * .05)), (1700, cy + roll * (22 + (1700 - cx) * .1))]
+    else:
+        pts += [(max(cx + 90, 1700) if cx + 90 > 1650 else cx + 90, cy + roll * 14)]
+    out = []
+    for q in pts:
+        if not out or q[0] > out[-1][0] + 20:
+            out.append(q)
+    if out[-1][0] < 1700:
+        out.append((1700, out[-1][1] + 8 * roll))
+    h = hermite(out)
+    wave = lambda x: h(x) + p["drop"] * sm(cl((p["ex"] - x) / p["exlen"]))
+
+    cidx = lambda x: 1 + 4.2 * sm(cl((x - 250) / max(cx - 250, 1))) + p["c2hue"] * (1 - sm(cl((x - cx + p["c2gap"]) / p["c2gap"])))
+    didx = lambda x: (.3 + sm(cl((x - 400) / 1000))) * p["cycles"] * 4 / max(n - 1, 1)
+    hue_at = lambda x, y, k: ((1 - p["hr"]) * cidx(x) + p["hr"] * (9 - 8 * math.hypot(x - p["rx"], y - p["ry"]) / p["rr"])
+                              + p["hv"] * (y - 450) / 100 + k * didx(x))
+    xs = range(-60, 1661, 43)
+    ribbon = lambda f, th: f"{smooth([(x, f(x) - th(x)) for x in xs])} L{smooth([(x, f(x) + th(x)) for x in reversed(xs)])[1:]} Z"
+    blur = lambda i, sd: f'<filter id="{i}" filterUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="1100"><feGaussianBlur stdDeviation="{sd}"/></filter>'
+    stops = lambda colour: "".join(f'<stop offset="{(x + 60) / 1720:.3f}" stop-color="{colour(x)}"/>' for x in range(-60, 1661, 50))
+    lin = lambda i, colour: f'<linearGradient id="{i}" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="1660" y2="0">{stops(colour)}</linearGradient>'
+    filt = lambda i, sd: f' filter="url(#{i})"' if sd else ""
+    defs = blur("ae-bb", p["bg_blur"]) + blur("ae-bg", p["glow_sd"]) + (p["mid_sd"] and blur("ae-bm", p["mid_sd"]) or "") + blur("ae-bc", p["core_sd"])
+    body = ""
+    # faint, darker, bluer ribbons behind
+    for i in range(p["bg_n"]):
+        k, ph = i - (p["bg_n"] - 1) / 2, i * 1.7 + 2 + p["phase"]
+        f = lambda x, k=k, ph=ph: 560 + (wave(x - p["bg_dx"]) - 560) * p["bg_amp"] + p["bg_dy"] + k * p["bg_gap"] + p["bg_wob"] * math.sin(x / 420 + ph)
+        defs += lin(f"ae-bgg{i}", lambda x, f=f, k=k: mix(mix(spec((p["hue"] + p["bg_hue"] + hue_at(x, f(x), k * .5) * p["hue_k"]) / 8), spec(p["bg_tint"] / 8), p["bg_blue"]), INK, p["bg_dark"]))
+        body += f'<path d="{ribbon(f, lambda x, i=i: p["bg_th"] * (.7 + .3 * math.sin(x / 500 + i * 2.3)))}" fill="url(#ae-bgg{i})" opacity="{p["bg_op"]}" filter="url(#ae-bb)"/>'
+    # main ribbons: wide glow, sharp mid, soft core
+    spread = lambda x: p["gap0"] + p["gap1"] * sm(cl((x - 500) / max(cx - 500, 1)))
+    for i in range(n):
+        k, ph = i - (n - 1) / 2, i * .9 + p["phase"]
+        f = lambda x, k=k, ph=ph: (wave(x) + k * spread(x) + p["wob"] * math.sin(x / p["per"] + ph) * (.35 + .65 * sm(cl(x / 900)))
+                                   + .5 * p["wob"] * math.sin(x / 700 + ph * .7 + 1))
+        defs += lin(f"ae-g{i}", lambda x, f=f, k=k: spec((p["hue"] + hue_at(x - p["col_x"], f(x) - p["col_y"], k) * p["hue_k"]) / 8))
+        tt = lambda x, i=i: max(2, (p["th"] + 12 * math.sin(x / 350 + i * 2)) * p["th_k"] * (.75 + .5 * sm(cl((x - 400) / 900))))
+        core = ribbon(f, tt)
+        body += f'<path d="{ribbon(f, lambda x, tt=tt: tt(x) * p["glow_k"])}" fill="url(#ae-g{i})" opacity="{p["glow_op"]}" filter="url(#ae-bg)"/>'
+        body += f'<path d="{core}" fill="url(#ae-g{i})" opacity="{p["mid_op"]}"{filt("ae-bm", p["mid_sd"])}/>'
+        body += f'<path d="{core}" fill="url(#ae-g{i})" opacity="{p["core_op"]}"{filt("ae-bc", p["core_sd"])}/>'
+    return W, H, defs, f'<rect width="{W}" height="{H}" fill="{INK}"/>{body}'
+
+
+def liquid_band(W, H):
+    """Flask-style layered liquid rising into the bottom-right corner."""
+    layers = []
+    for k, (lift, rise, amp, ph) in enumerate([(-6, 150, 9, 0.6), (-16, 112, 7, 2.2), (-26, 78, 5, 3.9)]):
+        pts = [(W * i / 40, wave_y(i / 40, H - lift, rise, amp, ph, 1.1)) for i in range(-1, 42)]
+        layers.append(smooth(pts) + f" V{H + 10} H{-W / 40:.1f} Z")
+    defs = [grad(f"ae-c{k}", 0, H, W, H - 160) for k in range(3)]
+    defs += [grad(f"ae-cd{k}", 0, H, W, H - 160, DEEP_STOPS) for k in range(3)]
+    defs += [f'<clipPath id="ae-cl{k}"><path d="{d}"/></clipPath>' for k, d in enumerate(layers)]
+    defs.append('<filter id="ae-csoft" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>')
+    body = ""
+    for k, d in enumerate(layers):
+        if k:
+            body += (f'<g clip-path="url(#ae-cl{k - 1})"><path fill="url(#ae-cd{k})" fill-opacity=".85" '
+                     f'filter="url(#ae-csoft)" transform="translate(0 -3)" d="{d}"/></g>')
+        body += f'<path fill="url(#ae-c{k})" d="{d}"/><path fill="url(#ae-gloss)" d="{d}"/>'
+    return "".join(defs), body
+
+
+def contours(cx, cy, rings=19):
+    """Topographic rings around (cx, cy); wobble drifts slowly per ring so lines never cross."""
+    paths = []
+    for i in range(rings):
+        r = 34 + 27 * i
+        pts = []
+        for j in range(120):
+            a = 2 * math.pi * j / 120
+            w = (0.4 + i / 12) * (16 * math.sin(3 * a + 0.22 * i) + 9 * math.sin(5 * a - 0.17 * i + 1) + 6 * math.sin(2 * a + 0.1 * i + 2))
+            pts.append((cx + (r + w) * math.cos(a), cy + (r + w) * 0.82 * math.sin(a)))
+        paths.append(f'<path d="{smooth(pts, True)}" stroke-opacity="{max(0.3, 1 - i * 0.04):.2f}"/>')
+    return "".join(paths)
+
+
+# Website hero artwork (CSS background for .ae-hero)
+W, H, defs, inner = hero_waves()
+write("web-hero.svg", svg(W, H, inner, defs, label="Spectrum waves"))
+
+# Business cards: 85 x 55 mm, 1 unit = 0.1 mm
+CW, CH = 850, 550
+card = lambda inner, defs, label: svg(CW, CH, inner, defs, label).replace(f'width="{CW}" height="{CH}"', 'width="85mm" height="55mm"', 1)
+lw, lh, lockup = horizontal(INK, mark())
+k = 560 / lw
+lx, ly = (CW - 560) / 2, 150
+tx = (CAP * 1.55 * FW / FH + 0.26 * S) * k  # wordmark x within lockup, as in horizontal()
+tag, _ = TEXT.text("SOFTWARE STUDIO", 21, lx + tx, ly + lh * k + 44, track=0.32)
+band_defs, band = liquid_band(CW, CH)
+gloss = re.search(r'<linearGradient id="ae-gloss".*?</linearGradient>', MARK_DEFS, re.S).group(0)
+write("business-card-front.svg", card(
+    f'<rect width="{CW}" height="{CH}" fill="{WHITE}"/><g transform="translate({lx:.1f} {ly}) scale({k:.4f})">{lockup}</g>'
+    f'<path fill="{NEUTRAL}" d="{tag}"/>{band}', MARK_DEFS + band_defs, "Applied Entropy business card, front"))
+
+lines = [(TEXT_BOLD, "Jessica Smith", 32, CANVAS), (TEXT, "jess@mintopia.net", 23, "#9CA3AF"),
+         (TEXT, "mintopia.net", 23, "#9CA3AF"), (TEXT, "github.com/mintopia", 23, "#9CA3AF")]
+y, text = 386, ""
+for face, s_, size, col in lines:
+    d, _ = face.text(s_, size, 64, y, track=0)
+    text += f'<path fill="{col}" d="{d}"/>'
+    y += 40 if face is TEXT_BOLD else 34
+write("business-card-back.svg", card(
+    f'<rect width="{CW}" height="{CH}" fill="{INK}"/>'
+    f'<g fill="none" stroke="url(#ae-topo)" stroke-width="2.4">{contours(800, 40)}</g>{text}',
+    grad("ae-topo", 330, 520, 860, 0), "Applied Entropy business card, back"))
 
 print("wrote", sorted(p.name for p in OUT.glob("*.svg")))

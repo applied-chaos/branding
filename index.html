@@ -103,9 +103,25 @@
   .uses { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); align-items:start; }
   .uses .wide-use { grid-column:1 / -1; }
   .round { border-radius:50%; }
+  .browser { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#E5E7EB; }
+  .browser-bar { display:flex; gap:8px; padding:12px 14px; }
+  .browser-bar i { width:12px; height:12px; border-radius:50%; background:#FF5F57; } .browser-bar i+i { background:#FEBC2E; } .browser-bar i+i+i { background:#28C840; }
+  .site { --accent:#22D3EE; color:var(--canvas); background:var(--ink) url("assets/web-hero.svg") 70% bottom / max(100%,900px) auto no-repeat; padding:18px clamp(20px,4vw,44px) clamp(230px,20vw,250px); }
+  .site-nav { display:flex; align-items:center; gap:24px; font-size:15px; font-weight:500; }
+  .site-nav img { height:26px; width:auto; }
+  .site-nav .btn { margin-left:auto; font-size:14px; padding:8px 14px; }
+  @media (max-width:640px) { .site-nav span:not(.btn) { display:none; } }
+  .site b { display:block; font:740 clamp(30px,4.6vw,58px)/1 "Red Hat Display"; letter-spacing:-.03em; margin-top:clamp(32px,6vw,72px); max-width:15ch; text-wrap:balance; }
+  .site p { color:#9CA3AF; margin-top:16px; }
+  .cards { display:grid; place-items:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px); overflow:hidden; }
+  .cards > div { display:grid; width:min(100%,640px); }
+  .cards img { grid-area:1/1; width:80%; border-radius:12px; box-shadow:0 22px 44px -18px rgb(11 13 23 / .45); }
+  .cards .card-back { justify-self:end; transform:translateY(-16%) rotate(-8deg); }
+  .cards .card-front { justify-self:start; transform:translateY(14%) rotate(-5deg); outline:1px solid var(--line); }
 
   .dl { columns:2 220px; gap:32px; padding:0; list-style:none; }
   .dl li { break-inside:avoid; padding:6px 0; }
+  figcaption code { font:500 14px "Red Hat Mono", monospace; }
   .dl code { font:500 14px "Red Hat Mono", monospace; }
 
   footer { padding:48px 0 72px; border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
@@ -208,6 +224,18 @@
       <figure><img src="assets/app-icon.svg" alt="App icon: reversed flask on a dark rounded square" width="260" height="260"><figcaption><b>App icon</b> · 1024 · <a href="assets/app-icon.svg" download>SVG</a></figcaption></figure>
       <figure><img class="round" src="assets/avatar.svg" alt="GitHub avatar: flask on canvas, circle-safe" width="260" height="260"><figcaption><b>Avatar</b>, circle-safe · <a href="assets/avatar.svg" download>SVG</a></figcaption></figure>
       <figure><img src="assets/sticker.svg" alt="Die-cut sticker with flask over stacked wordmark" width="260"><figcaption><b>Die-cut sticker</b>, grey cut line · <a href="assets/sticker.svg" download>SVG</a></figcaption></figure>
+      <figure class="wide-use"><div class="browser" role="img" aria-label="Website header: dark hero with nav, headline and spectrum waves along the bottom">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="site" aria-hidden="true">
+          <div class="site-nav"><img src="assets/lockup-horizontal-dark.svg" alt=""><span>Projects</span><span>Docs</span><span>Blog</span><span class="btn btn-primary">Get started</span></div>
+          <b>Inventive software for a messier universe.</b>
+          <p>Indie software studio. Open source and commercial.</p>
+        </div>
+      </div><figcaption><b>Website header</b>, live as <code>.ae-hero</code> in the <a href="styleguide.html#hero">style guide</a> · <a href="assets/web-hero.svg" download>Wave artwork SVG</a></figcaption></figure>
+      <figure class="wide-use"><div class="cards"><div>
+        <img class="card-back" src="assets/business-card-back.svg" alt="Business card back: contact details beside spectrum contour lines on Ink" width="850" height="550">
+        <img class="card-front" src="assets/business-card-front.svg" alt="Business card front: horizontal lockup over Software Studio, spectrum liquid rising along the bottom edge" width="850" height="550">
+      </div></div><figcaption><b>Business card</b>, 85 × 55 mm · <a href="assets/business-card-front.svg" download>Front SVG</a> · <a href="assets/business-card-back.svg" download>Back SVG</a></figcaption></figure>
       <figure class="wide-use"><img src="assets/readme-header-light.svg" alt="README header, light" width="1280" height="320" style="border:1px solid var(--line);border-radius:12px"><figcaption><b>README header</b>, light · <a href="assets/readme-header-light.svg" download>SVG</a></figcaption></figure>
       <figure class="wide-use"><img src="assets/readme-header-dark.svg" alt="README header, dark" width="1280" height="320" style="border-radius:12px"><figcaption><b>README header</b>, dark · <a href="assets/readme-header-dark.svg" download>SVG</a></figcaption></figure>
     </div>

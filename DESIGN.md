@@ -166,7 +166,7 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 - **Muted Text** (`muted-text` on light, `muted-text-dark` on dark): secondary prose and captions.
 
 ### Named Rules
-**The Spectrum Is Never Behind Text Rule.** The gradient appears in the flask, accent bars and swatches only. Never use it as a text background, and never as gradient text.
+**The Spectrum Is Never Behind Text Rule.** The gradient appears in the flask, accent bars, swatches and the generated artwork (hero waves, business-card liquid and contours) only. Never use it as a text background, and never as gradient text.
 
 **The Ink-On-Cyan Rule.** Cyan buttons always carry Ink text. White on cyan fails contrast in both themes.
 
@@ -203,7 +203,7 @@ The page is a single centred column, max 1240px, with a 16px gutter on mobile an
 The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px borders, not shadows. The only shadows in the system live inside the flask: soft blurred fold shadows between liquid layers, drawn in a deeper, still-saturated copy of the spectrum (never black, which turns yellow to olive) and clipped to the layer behind, plus white gloss gradients on each crest.
 
 ### Named Rules
-**The Depth Lives In The Liquid Rule.** Shadows and gloss belong to the flask artwork. UI surfaces stay flat.
+**The Depth Lives In The Liquid Rule.** Shadows, glow and gloss belong to the flask and the spectrum artwork. UI surfaces stay flat.
 
 ## Shapes
 
@@ -227,6 +227,9 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 - **Background:** white (light), Ink (dark) or Slate (knockout), each with a 1px border matching its context.
 - **Internal Padding:** clamp(24px, 5vw, 56px).
 - **Role:** the stage for a logo or asset. Never nest tiles.
+
+### Hero
+- **`.ae-hero`:** always dark, regardless of theme. Ink with `web-hero.svg` (three glowing spectrum ribbons that rise from the bottom-left over a small crest to a main crest at the right edge, with faint navy ribbons behind; tune it in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`) anchored to the bottom. Copy sits above the waves, never on them. Reversed lockup in the nav, bright-cyan primary button.
 
 ### Forms
 - **Inputs:** 2px Border Strong outline, 10px radius, 44px minimum height. Focus adds a 3px cyan-family outline. Invalid fields switch the border to Danger and show a bold Danger message beneath.

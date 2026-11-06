@@ -266,6 +266,20 @@ td { font-variant-numeric: tabular-nums; }
 .ae-spectrum-bar { height: 14px; border-radius: var(--ae-radius-pill); background: var(--ae-spectrum); }
 .ae-spectrum-rule { height: 4px; border: 0; margin: 0; background: var(--ae-spectrum); }
 
+/* Hero: always dark, spectrum waves (assets/web-hero.svg) sit below the text, never behind it */
+.ae-hero {
+  --ae-fg: var(--ae-canvas); --ae-muted: #9CA3AF; --ae-border-strong: #374151; --ae-panel-sunken: var(--ae-slate);
+  --ae-accent: var(--ae-cyan-bright); --ae-accent-hover: #4FE0F5; --ae-link: var(--ae-cyan-light); --ae-focus: var(--ae-cyan-bright);
+  --ae-weight-display: 740;
+  color-scheme: dark;
+  color: var(--ae-fg);
+  background: var(--ae-ink) url("../assets/web-hero.svg") 70% bottom / max(100%, 1100px) auto no-repeat;
+  padding-bottom: clamp(270px, 24vw, 340px);
+}
+.ae-hero__body { padding-top: clamp(48px, 8vw, 104px); }
+.ae-hero h1 { max-width: 15ch; }
+.ae-hero__body > p { font-size: 19px; color: var(--ae-muted); max-width: 44ch; margin: var(--ae-space-5) 0 0; }
+
 /* Logo that follows the theme: pair .ae-logo--light and .ae-logo--dark images */
 .ae-logo--dark { display: none; }
 @media (prefers-color-scheme: dark) {
