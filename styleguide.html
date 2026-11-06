@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Entropy Style Guide</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/applied-entropy.css">
+<style>
+  .sg-swatches { display: grid; gap: var(--ae-space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sg-swatch { border: 1px solid var(--ae-border); border-radius: 14px; overflow: hidden; background: var(--ae-panel); font-size: var(--ae-text-small); }
+  .sg-swatch i { display: block; height: 80px; border-bottom: 1px solid var(--ae-border); }
+  .sg-swatch div { padding: 10px 12px 12px; line-height: 1.4; }
+  .sg-swatch b { display: block; font-size: 15px; }
+  .sg-swatch code { background: none; border: 0; padding: 0; color: var(--ae-muted); font-size: var(--ae-text-small); }
+  .sg-type-row { display: grid; gap: var(--ae-space-2); padding-block: var(--ae-space-5); border-bottom: 1px solid var(--ae-border); }
+  @media (min-width: 820px) { .sg-type-row { grid-template-columns: 240px 1fr; align-items: baseline; } }
+  .sg-type-row > span { color: var(--ae-muted); font-size: var(--ae-text-small); }
+  .sg-type-row code { font-size: var(--ae-text-small); }
+  .sg-demo { display: grid; gap: var(--ae-space-5); }
+  .sg-spaces { display: grid; gap: var(--ae-space-2); }
+  .sg-space { display: flex; align-items: center; gap: var(--ae-space-4); font-size: var(--ae-text-small); }
+  .sg-space i { display: block; height: 14px; background: var(--ae-accent); border-radius: var(--ae-radius-sm); }
+  .sg-space code { width: 120px; }
+  .sg-header { display: grid; gap: var(--ae-space-6); padding-block: var(--ae-space-8) var(--ae-space-7); }
+</style>
+</head>
+<body>
+
+<div class="ae-container">
+  <nav class="ae-nav" aria-label="Main">
+    <a class="ae-nav__brand" href="index.html">
+      <img class="ae-logo--light" src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+      <img class="ae-logo--dark" src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+    </a>
+    <ul class="ae-nav__links">
+      <li><a href="index.html">Brand board</a></li>
+      <li><a href="guidelines.html">Guidelines</a></li>
+      <li><a href="styleguide.html" aria-current="page">Style guide</a></li>
+    </ul>
+    <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" id="theme">Dark theme</button>
+  </nav>
+</div>
+<hr class="ae-spectrum-rule">
+
+<main class="ae-container">
+  <header class="sg-header">
+    <h1>Style guide</h1>
+    <p class="ae-lead">Every token and component in <code>css/applied-entropy.css</code>, rendered live. Link the stylesheet, use the <code>--ae-*</code> tokens, and build with the <code>ae-</code> classes.</p>
+    <pre>&lt;link rel="stylesheet" href="css/applied-entropy.css"&gt;</pre>
+  </header>
+
+  <section class="ae-section" aria-labelledby="colour">
+    <h2 id="colour">Colour tokens</h2>
+    <p>Semantic tokens switch with the theme, so use them in components. Use primitives only when you need a fixed brand colour.</p>
+    <h3>Semantic</h3>
+    <div class="sg-swatches" data-swatches="bg fg muted border border-strong panel panel-sunken accent accent-fg link focus success warning danger info"></div>
+    <h3>Primitives</h3>
+    <div class="sg-swatches" data-swatches="ink slate neutral surface canvas cyan cyan-bright cyan-deep cyan-light"></div>
+    <h3>Spectrum</h3>
+    <div class="ae-spectrum-bar" role="presentation"></div>
+    <p class="ae-small ae-muted" style="margin-top:var(--ae-space-3)">For the flask, accent bars and the <code>.ae-spectrum-rule</code> under the nav only. Never behind text.</p>
+    <div class="sg-swatches" data-swatches="spectrum-violet spectrum-pink spectrum-red spectrum-orange spectrum-yellow spectrum-green spectrum-sky spectrum-blue spectrum-purple"></div>
+  </section>
+
+  <section class="ae-section" aria-labelledby="type">
+    <h2 id="type">Typography</h2>
+    <div class="sg-type-row"><span>Display · <code>h1</code><br>Red Hat Display 800, <code>--ae-text-display</code></span><h1 style="margin:0">Applied Entropy</h1></div>
+    <div class="sg-type-row"><span>Headline · <code>h2</code><br><code>--ae-text-headline</code></span><h2 style="margin:0">Inventive software for a messier universe</h2></div>
+    <div class="sg-type-row"><span>Title · <code>h3</code><br><code>--ae-text-title</code></span><h3 style="margin:0">Caching game downloads for LAN parties</h3></div>
+    <div class="sg-type-row"><span>Lead · <code>.ae-lead</code></span><p class="ae-lead" style="margin:0">We build things, break things, and sometimes talk about it.</p></div>
+    <div class="sg-type-row"><span>Body · <code>p</code><br>Red Hat Text 400, 17/1.6</span><p style="margin:0">lancache sits on your LAN and caches game downloads from Steam, Epic and friends, so the second person to download a 90GB game gets it at local network speed. Read the <a href="https://lancache.net">lancache docs</a> to set one up.</p></div>
+    <div class="sg-type-row"><span>Label · <code>.ae-label</code></span><span class="ae-label" style="color:var(--ae-fg)">Cache directory</span></div>
+    <div class="sg-type-row"><span>Small · <code>small</code></span><small>Last updated 6 November 2026</small></div>
+    <div class="sg-type-row"><span>Code · <code>code</code>, <code>kbd</code></span><p style="margin:0">Run <code>docker compose up -d</code>, then press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop following logs.</p></div>
+  </section>
+
+  <section class="ae-section" aria-labelledby="buttons">
+    <h2 id="buttons">Buttons</h2>
+    <p>One primary per view. Cyan buttons always use Ink text.</p>
+    <div class="sg-demo">
+      <div class="ae-cluster">
+        <button class="ae-btn ae-btn--primary" type="button">View projects</button>
+        <button class="ae-btn ae-btn--ghost" type="button">Read the docs</button>
+        <button class="ae-btn ae-btn--quiet" type="button">Skip for now</button>
+        <button class="ae-btn ae-btn--danger" type="button">Delete cache</button>
+      </div>
+      <div class="ae-cluster">
+        <button class="ae-btn ae-btn--primary ae-btn--sm" type="button">Small</button>
+        <button class="ae-btn ae-btn--primary" type="button">Default</button>
+        <button class="ae-btn ae-btn--primary ae-btn--lg" type="button">Large</button>
+      </div>
+      <div class="ae-cluster">
+        <button class="ae-btn ae-btn--primary" type="button" disabled>Disabled</button>
+        <button class="ae-btn ae-btn--primary" type="button" aria-busy="true">Saving</button>
+        <a class="ae-btn ae-btn--ghost" href="https://github.com/mintopia">Link styled as button</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ae-section" aria-labelledby="forms">
+    <h2 id="forms">Forms</h2>
+    <form class="sg-demo" onsubmit="return false">
+      <div class="ae-field">
+        <label class="ae-label" for="f-name">Project name</label>
+        <input class="ae-input" id="f-name" placeholder="e.g. trainboard" aria-describedby="f-name-help">
+        <span class="ae-help" id="f-name-help">Lowercase letters, numbers and dashes.</span>
+      </div>
+      <div class="ae-field">
+        <label class="ae-label" for="f-url">Repository URL</label>
+        <input class="ae-input" id="f-url" value="github.com/mintopia/" aria-invalid="true" aria-describedby="f-url-err">
+        <span class="ae-error" id="f-url-err">Add the repository name after the last slash.</span>
+      </div>
+      <div class="ae-field">
+        <label class="ae-label" for="f-lang">Language</label>
+        <select class="ae-select" id="f-lang"><option>Go</option><option>PHP</option><option>TypeScript</option><option>Python</option></select>
+      </div>
+      <div class="ae-field">
+        <label class="ae-label" for="f-notes">Notes</label>
+        <textarea class="ae-textarea" id="f-notes" placeholder="What does it do, and what broke?"></textarea>
+      </div>
+      <label class="ae-check"><input type="checkbox" checked> Open source</label>
+      <div class="ae-field">
+        <label class="ae-label" for="f-dis">Licence</label>
+        <input class="ae-input" id="f-dis" value="MIT" disabled>
+      </div>
+    </form>
+  </section>
+
+  <section class="ae-section" aria-labelledby="feedback">
+    <h2 id="feedback">Badges and alerts</h2>
+    <div class="sg-demo">
+      <div class="ae-cluster">
+        <span class="ae-badge">Go</span>
+        <span class="ae-badge ae-badge--accent">New</span>
+        <span class="ae-badge ae-badge--success">Stable</span>
+      </div>
+      <div class="ae-alert ae-alert--info"><strong>Heads up</strong><p>Make sure the cache disk has room for every game on the event list.</p></div>
+      <div class="ae-alert ae-alert--success"><strong>Cache is warm</strong><p>Downloads will now be served at local network speed.</p></div>
+      <div class="ae-alert ae-alert--warning"><strong>Disk 91% full</strong><p>Old entries will be evicted first. Add space before the next event.</p></div>
+      <div class="ae-alert ae-alert--danger"><strong>Upstream DNS unreachable</strong><p>Check that the resolver at 10.0.0.1 is running, then restart the container.</p></div>
+    </div>
+  </section>
+
+  <section class="ae-section" aria-labelledby="containers">
+    <h2 id="containers">Tiles and tables</h2>
+    <p>The tile is the only container. Never nest one inside another.</p>
+    <div class="ae-grid">
+      <div class="ae-tile ae-stack"><h3 style="margin:0">lancache</h3><p class="ae-muted" style="margin:0">LAN game-download caching.</p><span class="ae-badge ae-badge--success">Stable</span></div>
+      <div class="ae-tile ae-tile--ink ae-stack"><img src="assets/lockup-stacked-dark.svg" alt="Applied Entropy" width="240" height="82"></div>
+      <div class="ae-tile ae-tile--sunken ae-stack"><h3 style="margin:0">trainboard</h3><p class="ae-muted" style="margin:0">UK departure board on a Pi Zero and an OLED.</p></div>
+    </div>
+    <div style="overflow-x:auto;margin-top:var(--ae-space-6)">
+      <table>
+        <caption class="ae-visually-hidden">Selected projects</caption>
+        <thead><tr><th scope="col">Project</th><th scope="col">Language</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/lancachenet/monolithic">lancache</a></td><td>Docker</td><td><span class="ae-badge ae-badge--success">Stable</span></td></tr>
+          <tr><td><a href="https://github.com/mintopia/atemlib">atemlib</a></td><td>C#</td><td><span class="ae-badge">Maintained</span></td></tr>
+          <tr><td><a href="https://github.com/mintopia/trainboard">trainboard</a></td><td>Go</td><td><span class="ae-badge ae-badge--accent">New</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ae-section" aria-labelledby="space">
+    <h2 id="space">Space, radius and motion</h2>
+    <div class="sg-spaces" id="spaces"></div>
+    <table style="margin-top:var(--ae-space-6)">
+      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--ae-radius-control</code></td><td>10px</td><td>Buttons, inputs</td></tr>
+        <tr><td><code>--ae-radius-tile</code></td><td>16px</td><td>Tiles</td></tr>
+        <tr><td><code>--ae-radius-pill</code></td><td>999px</td><td>Badges only</td></tr>
+        <tr><td><code>--ae-ease</code></td><td>cubic-bezier(0.22, 1, 0.36, 1)</td><td>All transitions</td></tr>
+        <tr><td><code>--ae-duration</code></td><td>200ms</td><td>Colour and border changes</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="ae-container ae-section">
+  <p class="ae-small ae-muted">Applied Entropy · <a href="index.html">Brand board</a> · <a href="https://github.com/mintopia">github.com/mintopia</a></p>
+</footer>
+
+<script>
+  const root = document.documentElement, css = getComputedStyle(root);
+  const read = n => css.getPropertyValue("--ae-" + n).trim();
+  const paint = () => {
+    const live = getComputedStyle(root);
+    document.querySelectorAll("[data-swatches]").forEach(box => {
+      box.innerHTML = "";
+      for (const n of box.dataset.swatches.split(" ")) {
+        const v = live.getPropertyValue("--ae-" + n).trim();
+        const el = document.createElement("div");
+        el.className = "sg-swatch";
+        el.innerHTML = `<i style="background:var(--ae-${n})"></i><div><b>${n}</b><code>--ae-${n}</code><br><code>${v}</code></div>`;
+        box.appendChild(el);
+      }
+    });
+  };
+  const spaces = document.getElementById("spaces");
+  for (let i = 1; i <= 9; i++) {
+    const v = read("space-" + i);
+    spaces.insertAdjacentHTML("beforeend", `<div class="sg-space"><code>--ae-space-${i}</code><i style="width:${v}"></i><span>${v}</span></div>`);
+  }
+  const btn = document.getElementById("theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const label = () => { btn.textContent = isDark() ? "Light theme" : "Dark theme"; };
+  try { const t = localStorage.getItem("ae-theme"); if (t) root.dataset.theme = t; } catch {}
+  label(); paint();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("ae-theme", root.dataset.theme); } catch {}
+    label(); paint();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { label(); paint(); });
+</script>
+</body>
+</html>

@@ -62,7 +62,7 @@
       "kind": "custom",
       "description": "The only non-flask use of the spectrum: a thin accent bar.",
       "html": "<div class=\"ds-spectrum\"></div>",
-      "css": ".ds-spectrum { height:14px; max-width:420px; border-radius:7px; background:linear-gradient(90deg,#A21CFF,#FF2D6F 16%,#FF8A00 32%,#FFE000 46%,#2EE05A 60%,#00C8FF 76%,#3D5AFE 90%,#8E2DE2); }"
+      "css": ".ds-spectrum { height:14px; max-width:420px; border-radius:7px; background:linear-gradient(90deg,#C21CF0,#FF2D8A 14%,#FF5A2D 28%,#FF9A00 40%,#FFE000 50%,#3EE05A 62%,#00C8FF 76%,#3D5AFE 90%,#8E2DE2); }"
     },
     {
       "name": "Code Block",

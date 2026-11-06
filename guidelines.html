@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Entropy Guidelines</title>
+<meta name="description" content="Brand guidelines for Applied Entropy: logo, colour, typography, voice and applications.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/applied-entropy.css">
+<style>
+  .gl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ae-space-7); padding-block: var(--ae-space-7) var(--ae-space-9); }
+  @media (min-width: 1000px) { .gl { grid-template-columns: 220px minmax(0, 1fr); } }
+  .gl-toc { font-size: var(--ae-text-label); }
+  @media (min-width: 1000px) { .gl-toc { position: sticky; top: var(--ae-space-5); align-self: start; } }
+  .gl-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .gl-toc li + li { margin: 0; }
+  .gl-toc a { display: block; color: var(--ae-muted); font-weight: 500; text-decoration: none; padding: 6px 10px; border-radius: var(--ae-radius-sm); }
+  .gl-toc a:hover { color: var(--ae-fg); background: var(--ae-panel-sunken); }
+  .gl-toc p { font-weight: 600; margin: 0 0 var(--ae-space-2) 10px; }
+  .gl section { scroll-margin-top: var(--ae-space-5); }
+  .gl section + section { margin-top: var(--ae-space-8); padding-top: var(--ae-space-8); border-top: 1px solid var(--ae-border); }
+  .gl h2 { margin-top: 0; }
+  .gl h3 { margin-top: var(--ae-space-7); }
+  .gl-hero { padding-block: var(--ae-space-8) var(--ae-space-6); display: grid; gap: var(--ae-space-6); }
+  .gl-hero img { width: min(100%, 520px); }
+
+  .gl-stage { border-radius: var(--ae-radius-tile); display: flex; align-items: center; justify-content: center; padding: clamp(24px, 5vw, 56px); border: 1px solid var(--ae-border); }
+  .gl-stage--white { background: #FFFFFF; }
+  .gl-stage--canvas { background: var(--ae-canvas); }
+  .gl-stage--ink { background: var(--ae-ink); border-color: var(--ae-slate); }
+  .gl-stage--slate { background: var(--ae-slate); border-color: var(--ae-slate); }
+  .gl-pair { display: grid; gap: var(--ae-space-4); }
+  @media (min-width: 720px) { .gl-pair { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; }
+  figcaption { margin-top: var(--ae-space-2); font-size: var(--ae-text-small); color: var(--ae-muted); }
+  figcaption b { color: var(--ae-fg); font-weight: 600; }
+
+  .gl-anatomy { display: grid; gap: var(--ae-space-6); align-items: center; }
+  @media (min-width: 820px) { .gl-anatomy { grid-template-columns: 280px 1fr; } }
+
+  .gl-clear { display: block; width: min(100%, 560px); container-type: inline-size; }
+  .gl-clear-in { display: block; padding: 5.4cqi; outline: 2px dashed var(--ae-cyan-deep); background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(14,116,144,.1) 8px 16px); }
+  .gl-clear img { display: block; width: 100%; height: auto; background: #FFFFFF; }
+
+  .gl-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(20px, 4vw, 48px); }
+  .gl-sizes figure { text-align: center; }
+  .gl-sizes img { margin-inline: auto; }
+
+  .gl-donts { display: grid; gap: var(--ae-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .gl-dont .gl-stage { min-height: 170px; position: relative; overflow: hidden; }
+  .gl-dont .gl-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--ae-danger) calc(50% - 1.5px), var(--ae-danger) calc(50% + 1.5px), transparent calc(50% + 1.5px)); opacity: .7; pointer-events: none; }
+  .gl-dont img { height: 110px; width: auto; }
+  .gl-dont figcaption { color: var(--ae-fg); }
+
+  .gl-swatches { display: grid; gap: var(--ae-space-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .gl-sw { border: 1px solid var(--ae-border); border-radius: 14px; overflow: hidden; background: var(--ae-panel); font-size: var(--ae-text-small); line-height: 1.4; }
+  .gl-sw i { display: block; height: 84px; border-bottom: 1px solid var(--ae-border); }
+  .gl-sw div { padding: 10px 12px 12px; }
+  .gl-sw b { display: block; font-size: 15px; }
+  .gl-sw code { background: none; border: 0; padding: 0; color: var(--ae-muted); font-size: var(--ae-text-small); }
+
+  .gl-spec { display: grid; gap: var(--ae-space-2); padding-block: var(--ae-space-5); border-bottom: 1px solid var(--ae-border); }
+  @media (min-width: 820px) { .gl-spec { grid-template-columns: 240px 1fr; align-items: baseline; } }
+  .gl-spec span { color: var(--ae-muted); font-size: var(--ae-text-small); }
+
+  .gl-voice td:first-child { color: var(--ae-success); }
+  .gl-voice td:last-child { color: var(--ae-danger); }
+  .gl-voice td { font-size: var(--ae-text-body); }
+
+  .gl-apps { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; }
+  .gl-apps img { margin-inline: auto; }
+  .gl-table-wrap { overflow-x: auto; margin-bottom: var(--ae-space-4); }
+  .gl-tagline { font: var(--ae-weight-display) clamp(26px, 3.4vw, 38px)/1.1 var(--ae-font-display); letter-spacing: -0.02em; margin: var(--ae-space-4) 0 var(--ae-space-5); max-width: 22ch; }
+</style>
+</head>
+<body>
+
+<div class="ae-container">
+  <nav class="ae-nav" aria-label="Main">
+    <a class="ae-nav__brand" href="index.html">
+      <img class="ae-logo--light" src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+      <img class="ae-logo--dark" src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+    </a>
+    <ul class="ae-nav__links">
+      <li><a href="index.html">Brand board</a></li>
+      <li><a href="guidelines.html" aria-current="page">Guidelines</a></li>
+      <li><a href="styleguide.html">Style guide</a></li>
+    </ul>
+  </nav>
+</div>
+<hr class="ae-spectrum-rule">
+
+<div class="ae-container">
+  <header class="gl-hero">
+    <h1>Brand guidelines</h1>
+    <p class="ae-lead">How to use the Applied Entropy logo, colour, type and voice, so that varied work still looks like it came from the same hands.</p>
+  </header>
+
+  <div class="gl">
+    <nav class="gl-toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#logo">The logo</a></li>
+        <li><a href="#usage">Logo usage</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#voice">Voice and tone</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#assets">Assets and resources</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="introduction" aria-labelledby="h-intro">
+        <h2 id="h-intro">Introduction</h2>
+        <p>Applied Entropy is Jessica Smith's software studio: one name over open-source, commercial and hardware-adjacent projects, from lancache to atemlib to Raspberry Pi train boards. These guidelines keep that varied work recognisably from the same hands.</p>
+        <p>The name means harnessing chaos in a playful way: taking messy real-world problems and tinkering until they work. The identity puts that idea into one picture, a flask of unruly rainbow liquid held by calm, heavy outlines. The design idea is <strong>Controlled Chaos</strong>: quiet neutrals everywhere, and the flask as the brightest thing in view.</p>
+        <p>The brand speaks to developers on GitHub, users of the apps and tools, and people weighing up the studio for collaboration. It should feel made by a person, closer to Pimoroni, Adafruit or Panic than to a corporate SaaS logo.</p>
+      </section>
+
+      <section id="logo" aria-labelledby="h-logo">
+        <h2 id="h-logo">The logo</h2>
+        <p>The logo is a flask mark beside the wordmark "Applied Entropy". Both parts are fixed artwork: never redraw, retype or recolour them.</p>
+
+        <div class="gl-pair">
+          <figure><div class="gl-stage gl-stage--white"><img src="assets/lockup-stacked-light.svg" alt="Stacked lockup on white" style="height:150px;width:auto"></div><figcaption><b>Stacked</b> on light</figcaption></figure>
+          <figure><div class="gl-stage gl-stage--ink"><img src="assets/lockup-stacked-dark.svg" alt="Stacked lockup on Ink" style="height:150px;width:auto"></div><figcaption><b>Stacked</b> on dark</figcaption></figure>
+        </div>
+
+        <h3>The flask mark</h3>
+        <div class="gl-anatomy">
+          <div class="gl-stage gl-stage--white"><img src="assets/mark.svg" alt="The flask mark" width="200" height="240"></div>
+          <ol>
+            <li><strong>Outline:</strong> a heavy, rounded Erlenmeyer flask in Ink, 14 units thick on a 200 × 240 grid.</li>
+            <li><strong>Rim:</strong> a separate pill-shaped lip above the neck, 12 units thick.</li>
+            <li><strong>Liquid:</strong> three overlapping layers of the full spectrum. The surface has a small bump on the left and rises to a rounded crest right of centre. Each layer has a soft fold shadow beneath and a gloss highlight along its crest. A clear gap always separates the liquid from the glass.</li>
+          </ol>
+        </div>
+
+        <h3>The wordmark</h3>
+        <p>The wordmark is Red Hat Display ExtraBold (800) with −0.02em tracking, converted to outlines. On dark backgrounds it is set at 740 so it looks the same weight (see <a href="#usage">Logo usage</a>).</p>
+
+        <h3>Lockups</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Lockup</th><th scope="col">Use it for</th><th scope="col">Files</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Stacked</strong></td><td>Hero areas, stickers, title slides, anywhere with room</td><td><code>lockup-stacked-light.svg</code>, <code>-dark.svg</code></td></tr>
+              <tr><td><strong>Horizontal</strong></td><td>Nav bars, headers, email signatures, tight vertical space</td><td><code>lockup-horizontal-light.svg</code>, <code>-dark.svg</code></td></tr>
+              <tr><td><strong>Mark only</strong></td><td>Favicons, avatars, app icons, social images</td><td><code>mark.svg</code>, <code>mark-reversed.svg</code>, <code>mark-small.svg</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gl-pair">
+          <figure><div class="gl-stage gl-stage--canvas"><img src="assets/lockup-horizontal-light.svg" alt="Horizontal lockup on light" style="height:56px;width:auto"></div><figcaption><b>Horizontal</b> on light</figcaption></figure>
+          <figure><div class="gl-stage gl-stage--slate"><img src="assets/lockup-horizontal-dark.svg" alt="Horizontal lockup on Slate" style="height:56px;width:auto"></div><figcaption><b>Horizontal</b> on dark</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="usage" aria-labelledby="h-usage">
+        <h2 id="h-usage">Logo usage</h2>
+        <p>Give the logo room, pick the version that matches the background, and switch to the small mark below 48px.</p>
+
+        <h3>Clear space</h3>
+        <p>Keep a margin equal to the width of the flask's neck on every side of any lockup. Nothing (text, edges, other logos) goes inside it.</p>
+        <figure><div class="gl-stage gl-stage--canvas"><span class="gl-clear"><span class="gl-clear-in"><img src="assets/lockup-stacked-light.svg" alt="Stacked lockup surrounded by its clear-space margin"></span></span></div><figcaption>The hatched margin equals the width of the flask's neck.</figcaption></figure>
+
+        <h3>Minimum sizes</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Version</th><th scope="col">Screen</th><th scope="col">Print</th></tr></thead>
+            <tbody>
+              <tr><td>Full flask mark</td><td>48px tall</td><td>12mm tall</td></tr>
+              <tr><td>Small mark (<code>mark-small.svg</code>)</td><td>16px tall</td><td>5mm tall</td></tr>
+              <tr><td>Horizontal lockup</td><td>120px wide</td><td>30mm wide</td></tr>
+              <tr><td>Stacked lockup</td><td>80px tall</td><td>20mm tall</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gl-stage gl-stage--white">
+          <div class="gl-sizes">
+            <figure><img src="assets/mark.svg" alt="Full mark" height="160" width="133"><figcaption><b>Full</b> · 48px+</figcaption></figure>
+            <figure><img src="assets/mark-small.svg" alt="Small mark at 48px" height="48" width="40"><figcaption><b>Small</b> · 48px</figcaption></figure>
+            <figure><img src="assets/mark-small.svg" alt="Small mark at 32px" height="32" width="27"><figcaption>32px</figcaption></figure>
+            <figure><img src="assets/mark-small.svg" alt="Small mark at 16px" height="16" width="13"><figcaption>16px</figcaption></figure>
+          </div>
+        </div>
+
+        <h3>Choosing a version</h3>
+        <ul>
+          <li><strong>Light backgrounds</strong> (Canvas, white, light photos) → the standard ink version.</li>
+          <li><strong>Dark backgrounds</strong> (Ink, Slate, dark photos) → the dark version, with a white outline and white wordmark.</li>
+          <li><strong>One-colour print</strong>, embroidery, engraving, laser-cutting → the mono ink or mono white version.</li>
+          <li><strong>Below 48px</strong> (favicons, tab icons, list icons) → the small mark. It has a heavier outline and a single wave so it stays crisp.</li>
+        </ul>
+        <div class="gl-pair">
+          <figure><div class="gl-stage gl-stage--white"><img src="assets/lockup-stacked-mono-ink.svg" alt="One-colour ink lockup" style="height:110px;width:auto"></div><figcaption><b>Mono ink</b></figcaption></figure>
+          <figure><div class="gl-stage gl-stage--slate"><img src="assets/lockup-stacked-mono-white.svg" alt="One-colour white lockup" style="height:110px;width:auto"></div><figcaption><b>Mono white</b></figcaption></figure>
+        </div>
+
+        <h3>Optical weight</h3>
+        <p>Light strokes on dark backgrounds look heavier than dark strokes on light ones. White outlines are therefore 12 units instead of 14, and white wordmarks are weight 740 instead of 800. The dark-version files already include this, so always use them rather than recolouring the light files.</p>
+
+        <h3>Don't</h3>
+        <div class="gl-donts">
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/mark.svg" alt="" style="transform:scaleX(1.5)"></div><figcaption>Stretch, skew or rotate it.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/mark.svg" alt="" style="filter:hue-rotate(140deg) saturate(.6)"></div><figcaption>Recolour the outline or the liquid.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/mark.svg" alt="" style="filter:drop-shadow(8px 10px 6px rgba(0,0,0,.45))"></div><figcaption>Add drop shadows or glows.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage" style="background:var(--ae-neutral)"><img src="assets/mark.svg" alt=""></div><figcaption>Place it on mid-tone backgrounds.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--ink"><img src="assets/mark.svg" alt=""></div><figcaption>Use the light version on dark.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><span style="font:700 34px/1 Georgia,serif;color:var(--ae-ink)">Applied Entropy</span></div><figcaption>Retype the wordmark in another font.</figcaption></figure>
+        </div>
+        <p style="margin-top:var(--ae-space-5)">Also don't add bubbles, sparkles or other decoration to the flask, swap the spectrum for a single colour (except the mono versions), or change the spacing between the flask and the wordmark.</p>
+      </section>
+
+      <section id="colour" aria-labelledby="h-colour">
+        <h2 id="h-colour">Colour</h2>
+        <p>The full spectrum is the brand colour, neutrals carry every surface, and cyan is the only colour that means "do this".</p>
+
+        <h3>Full spectrum</h3>
+        <p>Always a left-to-right sweep, violet first.</p>
+        <div class="ae-spectrum-bar" role="presentation" style="height:56px;border-radius:var(--ae-radius-tile);margin-bottom:var(--ae-space-4)"></div>
+        <div class="gl-swatches">
+          <div class="gl-sw"><i style="background:#C21CF0"></i><div><b>Violet</b><code>#C21CF0</code></div></div>
+          <div class="gl-sw"><i style="background:#FF2D8A"></i><div><b>Pink</b><code>#FF2D8A</code></div></div>
+          <div class="gl-sw"><i style="background:#FF5A2D"></i><div><b>Red-orange</b><code>#FF5A2D</code></div></div>
+          <div class="gl-sw"><i style="background:#FF9A00"></i><div><b>Orange</b><code>#FF9A00</code></div></div>
+          <div class="gl-sw"><i style="background:#FFE000"></i><div><b>Yellow</b><code>#FFE000</code></div></div>
+          <div class="gl-sw"><i style="background:#3EE05A"></i><div><b>Green</b><code>#3EE05A</code></div></div>
+          <div class="gl-sw"><i style="background:#00C8FF"></i><div><b>Sky</b><code>#00C8FF</code></div></div>
+          <div class="gl-sw"><i style="background:#3D5AFE"></i><div><b>Blue</b><code>#3D5AFE</code></div></div>
+          <div class="gl-sw"><i style="background:#8E2DE2"></i><div><b>Purple</b><code>#8E2DE2</code></div></div>
+        </div>
+
+        <h3>Neutrals and cyan</h3>
+        <div class="gl-swatches">
+          <div class="gl-sw"><i style="background:#0B0D17"></i><div><b>Ink</b><code>#0B0D17</code><br>Text on light, dark background, outline</div></div>
+          <div class="gl-sw"><i style="background:#1F2937"></i><div><b>Slate</b><code>#1F2937</code><br>Secondary dark surface</div></div>
+          <div class="gl-sw"><i style="background:#6B7280"></i><div><b>Neutral</b><code>#6B7280</code><br>Non-text UI greys</div></div>
+          <div class="gl-sw"><i style="background:#4B5563"></i><div><b>Muted text</b><code>#4B5563</code> / <code>#9CA3AF</code><br>Captions, light / dark</div></div>
+          <div class="gl-sw"><i style="background:#E5E7EB"></i><div><b>Surface</b><code>#E5E7EB</code><br>Borders on light</div></div>
+          <div class="gl-sw"><i style="background:#F8FAFC"></i><div><b>Canvas</b><code>#F8FAFC</code><br>Light background</div></div>
+          <div class="gl-sw"><i style="background:#06B6D4"></i><div><b>Cyan</b><code>#06B6D4</code><br>Buttons on light</div></div>
+          <div class="gl-sw"><i style="background:#22D3EE"></i><div><b>Cyan bright</b><code>#22D3EE</code><br>Buttons on dark</div></div>
+          <div class="gl-sw"><i style="background:#0E7490"></i><div><b>Cyan deep</b><code>#0E7490</code><br>Links on light</div></div>
+          <div class="gl-sw"><i style="background:#67E8F9"></i><div><b>Cyan light</b><code>#67E8F9</code><br>Links on dark</div></div>
+        </div>
+
+        <h3>Contrast (WCAG 2.1)</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Pairing</th><th scope="col">Ratio</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>Ink on Canvas</td><td>18.5:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>Ink on Cyan (button)</td><td>8.0:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>White on Cyan</td><td>2.4:1</td><td><span class="ae-badge" style="color:var(--ae-danger)">Fail: never use</span></td></tr>
+              <tr><td>Cyan deep on Canvas (link)</td><td>5.1:1</td><td><span class="ae-badge ae-badge--success">Pass AA</span></td></tr>
+              <tr><td>Cyan light on Ink (link)</td><td>13.4:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>Muted text on Canvas</td><td>7.2:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>Muted text on Ink</td><td>7.6:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rules</h3>
+        <ul>
+          <li>The spectrum lives in the flask, thin accent bars and swatches only. Never put it behind text or use it as gradient text.</li>
+          <li>Cyan is the only interactive colour. Spectrum hues never colour buttons or links.</li>
+          <li>Cyan buttons always carry Ink text, in both light and dark themes.</li>
+        </ul>
+        <div class="ae-cluster">
+          <a class="ae-btn ae-btn--primary" href="https://github.com/mintopia">View projects</a>
+          <a class="ae-btn ae-btn--ghost" href="https://mintopia.net">mintopia.net</a>
+        </div>
+      </section>
+
+      <section id="typography" aria-labelledby="h-type">
+        <h2 id="h-type">Typography</h2>
+        <p>One open-source superfamily, Red Hat, covers everything: Display carries the voice, Text carries reading, and Mono is only for code.</p>
+        <div class="gl-spec"><span>Red Hat Display · 800 (740 white on dark)<br>Wordmark, headlines, section titles</span><div style="font:var(--ae-weight-display) clamp(40px,6vw,72px)/.95 var(--ae-font-display);letter-spacing:-.03em">Applied Entropy</div></div>
+        <div class="gl-spec"><span>Red Hat Text · 400, 600, 700<br>Body copy, UI, buttons, captions</span><p style="margin:0">We build things, break things, and sometimes talk about it. Caching servers for LAN parties, libraries for broadcast switchers, train boards on tiny OLEDs.</p></div>
+        <div class="gl-spec"><span>Red Hat Mono · 500<br>Code, terminal output, hex values</span><pre style="margin:0">$ docker run lancachenet/monolithic:latest</pre></div>
+
+        <h3>Scale</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Role</th><th scope="col">Font</th><th scope="col">Size</th><th scope="col">Line height</th><th scope="col">Tracking</th></tr></thead>
+            <tbody>
+              <tr><td>Display</td><td>Display 800</td><td>40–76px (fluid)</td><td>0.95</td><td>−0.03em</td></tr>
+              <tr><td>Headline</td><td>Display 800</td><td>30–44px (fluid)</td><td>1.05</td><td>−0.025em</td></tr>
+              <tr><td>Title</td><td>Display 800</td><td>20px</td><td>1.3</td><td>0</td></tr>
+              <tr><td>Lead</td><td>Text 400</td><td>19px</td><td>1.5</td><td>0</td></tr>
+              <tr><td>Body</td><td>Text 400</td><td>17px</td><td>1.6</td><td>0</td></tr>
+              <tr><td>Label</td><td>Text 600</td><td>15px</td><td>1.4</td><td>0</td></tr>
+              <tr><td>Code</td><td>Mono 500</td><td>15–16px</td><td>1.6</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rules</h3>
+        <ul>
+          <li>Keep body text to 60–75 characters per line.</li>
+          <li>Headlines are sentence case. Never use all-caps tracked labels above headings.</li>
+          <li>Use Mono only where the content really is code, commands or hex values, never to make something look "technical".</li>
+          <li>When Red Hat isn't available (for example, in a third-party tool), fall back to the system sans-serif rather than another display face.</li>
+        </ul>
+        <p><strong>Licensing:</strong> all three families are under the SIL Open Font License 1.1. They're free for commercial use, can be embedded and self-hosted, and ship in <code>fonts/</code> with <code>OFL.txt</code>.</p>
+      </section>
+
+      <section id="voice" aria-labelledby="h-voice">
+        <h2 id="h-voice">Voice and tone</h2>
+        <p>Write like a person who builds things for fun and is honest about what broke: casual, playful, a little self-deprecating, and precise about the technical bits.</p>
+        <p class="gl-tagline">Inventive software for a messier universe.</p>
+        <div class="gl-table-wrap">
+          <table class="gl-voice">
+            <thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead>
+            <tbody>
+              <tr><td>"We build things, break things, and sometimes talk about it."</td><td>"We deliver innovative, best-in-class solutions."</td></tr>
+              <tr><td>"Caches your game downloads so the LAN party starts on time."</td><td>"A revolutionary content-delivery platform."</td></tr>
+              <tr><td>"This bit is held together with hope. PRs welcome."</td><td>"Enterprise-grade reliability guaranteed."</td></tr>
+              <tr><td>Name the real project, number or hardware.</td><td>Make claims without evidence: no invented users, stars or testimonials.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Use first person ("I" or "we"). It's a personal studio, not a faceless company.</li>
+          <li>Write in British English: colour, organise, licence (noun).</li>
+          <li>Use sentence case everywhere, including buttons and headings.</li>
+          <li>Jokes are welcome when they don't get in the way of the instruction. A README's install steps stay plain.</li>
+        </ul>
+      </section>
+
+      <section id="applications" aria-labelledby="h-apps">
+        <h2 id="h-apps">Applications</h2>
+        <p>Ready-made files cover the places the brand appears most. Use them as they are instead of rebuilding from the logo.</p>
+        <div class="gl-stage gl-stage--canvas" style="margin-bottom:var(--ae-space-5)">
+          <div class="gl-apps">
+            <figure><img src="assets/app-icon.svg" alt="App icon" width="180" height="180"><figcaption><b>App icon</b></figcaption></figure>
+            <figure><img src="assets/avatar.svg" alt="GitHub avatar" width="180" height="180" style="border-radius:50%"><figcaption><b>Avatar</b></figcaption></figure>
+            <figure><img src="assets/sticker.svg" alt="Die-cut sticker" style="height:240px;width:auto"><figcaption><b>Sticker</b></figcaption></figure>
+          </div>
+        </div>
+        <div class="gl-pair" style="margin-bottom:var(--ae-space-5)">
+          <figure><img src="assets/readme-header-light.svg" alt="README header, light" width="1280" height="320" style="border:1px solid var(--ae-border);border-radius:12px"><figcaption><b>README header</b>, light</figcaption></figure>
+          <figure><img src="assets/readme-header-dark.svg" alt="README header, dark" width="1280" height="320" style="border-radius:12px"><figcaption><b>README header</b>, dark</figcaption></figure>
+        </div>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Application</th><th scope="col">File</th><th scope="col">Spec</th></tr></thead>
+            <tbody>
+              <tr><td>App icon</td><td><code>app-icon.svg</code></td><td>1024 × 1024, Slate-to-Ink gradient, 228px corner radius, reversed flask centred</td></tr>
+              <tr><td>GitHub / social avatar</td><td><code>avatar.svg</code></td><td>512 × 512, Canvas background, safe inside a circular crop</td></tr>
+              <tr><td>README header</td><td><code>readme-header-light.svg</code>, <code>-dark.svg</code></td><td>1280 × 320, horizontal lockup plus tagline</td></tr>
+              <tr><td>Favicon</td><td><code>favicon.svg</code></td><td>Small mark, outline switches to white in dark mode</td></tr>
+              <tr><td>Die-cut sticker</td><td><code>sticker.svg</code></td><td>Flask over stacked wordmark, white border, grey cut line</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>README headers</h3>
+        <p>Use both versions so GitHub matches the reader's theme:</p>
+        <pre>&lt;picture&gt;
+  &lt;source media="(prefers-color-scheme: dark)" srcset="readme-header-dark.svg"&gt;
+  &lt;img alt="Applied Entropy" src="readme-header-light.svg"&gt;
+&lt;/picture&gt;</pre>
+
+        <h3>Printing merch</h3>
+        <ul>
+          <li><strong>Stickers:</strong> send <code>sticker.svg</code> and ask the printer to cut on the grey line (<code>#D1D5DB</code>), then remove it from the print layer. Vinyl with a gloss finish suits the spectrum best.</li>
+          <li><strong>One-colour items</strong> (screen-printed shirts, engraving, embroidery): use the mono ink or mono white lockups.</li>
+          <li><strong>Full-colour print:</strong> the spectrum is designed in RGB. Ask for a printed proof, because the fluorescent-bright stops (pink, yellow, sky) will dull in CMYK.</li>
+          <li><strong>Business cards:</strong> Ink or Canvas background, horizontal lockup, spectrum only as a thin accent bar.</li>
+        </ul>
+      </section>
+
+      <section id="assets" aria-labelledby="h-assets">
+        <h2 id="h-assets">Assets and resources</h2>
+        <p>Everything lives in the <code>applied-entropy/branding</code> repository. The SVGs are generated, so change the source and rebuild rather than editing an output file.</p>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead>
+            <tbody>
+              <tr><td><code>assets/</code></td><td>Every logo, lockup, icon, header and sticker as SVG</td></tr>
+              <tr><td><code>assets/mark.svg</code></td><td>The master flask; all variants are generated from it</td></tr>
+              <tr><td><a href="css/applied-entropy.css"><code>css/applied-entropy.css</code></a></td><td>Web stylesheet with design tokens, light/dark themes and base components</td></tr>
+              <tr><td><a href="styleguide.html"><code>styleguide.html</code></a></td><td>Live examples of every token and component in the stylesheet</td></tr>
+              <tr><td><a href="index.html"><code>index.html</code></a></td><td>Brand board with downloads for every asset</td></tr>
+              <tr><td><code>fonts/</code></td><td>Red Hat Display, Text and Mono (OFL)</td></tr>
+              <tr><td><code>tools/build_assets.py</code></td><td>Rebuilds every SVG from <code>mark.svg</code> and the fonts</td></tr>
+              <tr><td><code>DESIGN.md</code></td><td>The design system in machine-readable form, for AI coding agents</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Rebuilding assets:</strong> install <code>fonttools</code> and <code>uharfbuzz</code> for Python, then run <code>python tools/build_assets.py</code> from the repo root.</p>
+        <p><strong>Questions or new uses:</strong> ask Jessica via <a href="https://mintopia.net">mintopia.net</a> or <a href="https://github.com/mintopia">github.com/mintopia</a>.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
