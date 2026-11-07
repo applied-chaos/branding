@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.svg">
-  <img alt="Applied Entropy — Turning chaos into something useful." src="assets/readme-header-light.svg" width="100%">
+  <img alt="Applied Entropy — Making something useful out of chaos." src="assets/readme-header-light.svg" width="100%">
 </picture>
 
 Brand assets, web stylesheet and guidelines for **Applied Entropy**, the software studio behind [mintopia](https://github.com/mintopia)'s open source and commercial work.
@@ -30,6 +30,21 @@ Use stacked where there's room, horizontal for navs and headers, and mono for on
 | 48px and up | Under 48px | One-colour | On Ink / Slate | Under 48px on dark |
 
 Also in `assets/`: `favicon.svg` (flips to a white outline in dark mode), `app-icon.svg`, `avatar.svg`, `sticker.svg`, `web-hero.svg` and the business card front and back.
+
+### PNG exports
+
+For tools that don't take SVG. All in `assets/png/`, named `{layout}-{variant}.png`.
+
+| | Flask | Lockup | Lockup + tagline |
+|---|---|---|---|
+| `dark` (transparent) | <img src="assets/png/flask-dark.png" alt="" height="48"> | <img src="assets/png/lockup-dark.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-dark.png" alt="" height="48"> |
+| `light` (transparent) | <img src="assets/png/flask-light.png" alt="" height="48"> | <img src="assets/png/lockup-light.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-light.png" alt="" height="48"> |
+| `dark-on-white` | <img src="assets/png/flask-dark-on-white.png" alt="" height="48"> | <img src="assets/png/lockup-dark-on-white.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-dark-on-white.png" alt="" height="48"> |
+| `light-on-black` | <img src="assets/png/flask-light-on-black.png" alt="" height="48"> | <img src="assets/png/lockup-light-on-black.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-light-on-black.png" alt="" height="48"> |
+| `dark-outlined` (white outline) | <img src="assets/png/flask-dark-outlined.png" alt="" height="48"> | <img src="assets/png/lockup-dark-outlined.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-dark-outlined.png" alt="" height="48"> |
+| `light-outlined` (black outline) | <img src="assets/png/flask-light-outlined.png" alt="" height="48"> | <img src="assets/png/lockup-light-outlined.png" alt="" height="36"> | <img src="assets/png/lockup-tagline-light-outlined.png" alt="" height="48"> |
+
+Flask PNGs are 1024px tall; lockups are 2400px wide. The transparent `light` files are white on nothing, so they vanish against GitHub's light theme.
 
 ## Colour
 
@@ -105,7 +120,7 @@ Always dark, with `web-hero.svg` waves along the bottom. Keep the headline short
       <a class="ae-btn ae-btn--primary ae-btn--sm" href="/start">Get started</a>
     </nav>
     <div class="ae-hero__body">
-      <h1>Turning chaos into something useful.</h1>
+      <h1>Making something useful out of chaos.</h1>
       <p>Indie software studio. Open source and commercial.</p>
     </div>
   </div>
@@ -163,8 +178,10 @@ For project READMEs, so GitHub follows the reader's theme:
 
 Every variant is generated from `assets/mark.svg` and the Red Hat fonts. Don't hand-edit the outputs.
 
+Needs `rsvg-convert` for the PNGs (`brew install librsvg`).
+
 ```sh
-uv run --with fonttools --with uharfbuzz python tools/build_assets.py
+uv run --with fonttools --with uharfbuzz --with shapely python tools/build_assets.py
 ```
 
 Tune the hero waves in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`.

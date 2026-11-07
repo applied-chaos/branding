@@ -1,14 +1,20 @@
-"""Generate all brand SVGs from assets/mark.svg + Red Hat Display. Needs: fonttools (pens), uharfbuzz."""
+"""Generate all brand SVGs from assets/mark.svg + Red Hat Display. Needs: fonttools (pens), uharfbuzz, shapely; rsvg-convert for PNGs."""
 import math
 import re
+import subprocess
 from pathlib import Path
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from shapely import affinity
+from shapely.geometry import LinearRing, Polygon, box
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 INK, SLATE, CANVAS, WHITE, NEUTRAL = "#0B0D17", "#1F2937", "#F8FAFC", "#FFFFFF", "#6B7280"
+BLACK = "#000000"  # for third-party sites that want true black, PNG exports only
+TAGLINE = "Making something useful out of chaos."
 
 # Visible flask bounds inside the 200x240 mark viewBox.
 FX0, FY0, FX1, FY1 = 23, 14, 177, 221
@@ -126,13 +132,13 @@ def stacked(text_color, mark_body):
     return w, h, place(mark_body, 0, 0, mh) + f'<path fill="{text_color}" d="{d1} {d2}"/>'
 
 
-def horizontal(text_color, mark_body, size=S):
+def horizontal(text_color, mark_body, size=S, face=None):
     cap = DISPLAY.cap * size / DISPLAY.upm
     mh = cap * 1.55
     top = cap - mh + 0.06 * size
     mw = mh * FW / FH
     tx = mw + 0.26 * size
-    face = DISPLAY if text_color == INK else DISPLAY_REV
+    face = face or (DISPLAY if text_color == INK else DISPLAY_REV)
     d, tw = face.text("Applied Entropy", size, tx, cap - top)
     h = max(mh, cap - top + DESC * size / S)
     return tx + tw, h, place(mark_body, 0, 0, mh) + f'<path fill="{text_color}" d="{d}"/>'
@@ -170,13 +176,108 @@ write("avatar.svg", svg(512, 512, f'<rect width="512" height="512" fill="{CANVAS
 for name, bg, tc, sub, mb in [("light", CANVAS, INK, NEUTRAL, mark()), ("dark", INK, CANVAS, "#9CA3AF", mark(WHITE))]:
     lw, lh, inner = horizontal(tc, mb, 104)
     x, y = 96, 70
-    tag, _ = TEXT.text("Turning chaos into something useful.", 36, x + 4, y + lh + 52, track=0)
+    tag, _ = TEXT.text(TAGLINE, 36, x + 4, y + lh + 52, track=0)
     write(f"readme-header-{name}.svg", svg(1280, 320, f'<rect width="1280" height="320" fill="{bg}"/><g transform="translate({x} {y})">{inner}</g><path fill="{sub}" d="{tag}"/>'))
 
 # Spectrum bar, matches --ae-spectrum
 spectrum = [(0, "#C21CF0"), (14, "#FF2D8A"), (28, "#FF5A2D"), (40, "#FF9A00"), (50, "#FFE000"), (62, "#3EE05A"), (76, "#00C8FF"), (90, "#3D5AFE"), (100, "#8E2DE2")]
 grad = '<linearGradient id="ae-spectrum">' + "".join(f'<stop offset="{o}%" stop-color="{c}"/>' for o, c in spectrum) + '</linearGradient>'
 write("spectrum.svg", svg(1280, 48, '<rect width="1280" height="48" rx="24" fill="url(#ae-spectrum)"/>', defs=grad, label="Applied Entropy spectrum"))
+
+# PNG exports: flask, lockup, lockup + tagline in six treatments. Needs rsvg-convert (brew install librsvg).
+MH = CAP * 1.55  # flask height inside the horizontal lockup, so all three layouts share a scale
+B = 0.08 * S     # outline width
+C = 0.03 * S     # outline gaps narrower than 2C are filled
+
+
+def logo(layout, colour, mark_body, face):
+    if layout == "flask":
+        return MH * FW / FH, MH, place(mark_body, 0, 0, MH)
+    w, h, inner = horizontal(colour, mark_body, face=face)
+    if layout == "lockup":
+        return w, h, inner
+    ts = 0.36 * S
+    base = h + 0.5 * S
+    d, tw = face.text(TAGLINE, ts, 0, base)
+    return max(w, tw), base + DESC * ts / S, inner + f'<path fill="{colour}" d="{d}"/>'
+
+
+def flatten(d, steps=12):
+    """Absolute M/L/H/V/Q/C/Z path data to point rings."""
+    rings, ring, cmd, pt = [], [], None, (0.0, 0.0)
+    toks = re.findall(r"[MLHVQCZ]|-?\d*\.?\d+", d)
+    i = 0
+    take = lambda n: [float(t) for t in toks[i:i + n]]
+    while i < len(toks):
+        if toks[i] in "MLHVQCZ":
+            cmd = toks[i]; i += 1
+            if cmd == "Z":
+                rings.append(ring); ring = []
+                continue
+        if cmd == "M":
+            if ring: rings.append(ring)
+            pt = tuple(take(2)); ring = [pt]; i += 2; cmd = "L"
+        elif cmd in "LHV":
+            n = 1 if cmd in "HV" else 2
+            v = take(n); i += n
+            pt = (v[0], pt[1]) if cmd == "H" else (pt[0], v[0]) if cmd == "V" else tuple(v)
+            ring.append(pt)
+        else:
+            n = 4 if cmd == "Q" else 6
+            v = take(n); i += n
+            ctrl = [pt] + [tuple(v[j:j + 2]) for j in range(0, n, 2)]
+            for k in range(1, steps + 1):
+                t = k / steps
+                pts = ctrl
+                while len(pts) > 1:  # de Casteljau
+                    pts = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(pts, pts[1:])]
+                ring.append(pts[0])
+            pt = ring[-1]
+    if ring: rings.append(ring)
+    return [r for r in rings if len(r) > 2]
+
+
+def filled(d):
+    """Nonzero fill of glyph outlines: union of outer-wound contours minus counters."""
+    rings = [LinearRing(r) for r in flatten(d)]
+    outer = max(rings, key=lambda r: Polygon(r).area).is_ccw
+    pos = unary_union([Polygon(r).buffer(0) for r in rings if r.is_ccw == outer])
+    neg = unary_union([Polygon(r).buffer(0) for r in rings if r.is_ccw != outer])
+    return pos.difference(neg)
+
+
+def halo(layout, face):
+    """Outline shape: logo silhouette grown by B, gaps under 2C closed, enclosed pockets filled."""
+    _, _, inner = logo(layout, INK, "", face)
+    tx, ty, k = map(float, re.search(r"translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)", inner).groups())
+    flask = unary_union([Polygon(flatten(FLASK_D + " Z")[0]).buffer(7), box(70, 20, 130, 38).buffer(7)])
+    texts = [filled(d) for d in re.findall(r' d="([^"]+)"', inner)]
+    # close each line separately so the wordmark and tagline halos don't bridge
+    lines = [unary_union([affinity.affine_transform(flask, [k, 0, 0, k, tx, ty])] + texts[:1])] + texts[1:]
+    shape = unary_union([ln.buffer(B + C).buffer(-C) for ln in lines])
+    ring_d = lambda r: "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in r.coords) + " Z"
+    return " ".join(ring_d(p.exterior) for p in getattr(shape, "geoms", [shape]))
+
+
+PNG = OUT / "png"
+PNG.mkdir(exist_ok=True)
+for vname, colour, mb, bg, outline in [
+        ("light", CANVAS, mark(WHITE), None, None),
+        ("dark", INK, mark(), None, None),
+        ("dark-on-white", INK, mark(), WHITE, None),
+        ("light-on-black", CANVAS, mark(WHITE), BLACK, None),
+        ("dark-outlined", INK, mark(), None, WHITE),
+        ("light-outlined", CANVAS, mark(WHITE), None, BLACK)]:
+    face = DISPLAY if colour == INK else DISPLAY_REV
+    for layout, size in [("flask", ("-h", "1024")), ("lockup", ("-w", "2400")), ("lockup-tagline", ("-w", "2400"))]:
+        w, h, inner = logo(layout, colour, mb, face)
+        pad = 0.25 * S
+        under = ""
+        if outline:
+            under = f'<path fill="{outline}" d="{halo(layout, face)}"/>'
+        fill = f'<rect width="100%" height="100%" fill="{bg}"/>' if bg else ""
+        doc = svg(w + 2 * pad, h + 2 * pad, f'{fill}<g transform="translate({pad} {pad})">{under}{inner}</g>')
+        subprocess.run(["rsvg-convert", *size, "-o", PNG / f"{layout}-{vname}.png"], input=doc.encode(), check=True)
 
 # Die-cut sticker
 ms, mh = 150, 420

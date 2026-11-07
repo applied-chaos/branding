@@ -49,7 +49,7 @@ The brand must work in:
 
 - The mark must stay legible at favicon size (16–32px) and in single-colour reproduction.
 - The only fixed brand elements are those listed under Brand Commitments. Everything else is open.
-- Tagline: "Turning chaos into something useful." (chosen 2026-11-06; replaced "Inventive software for a messier universe.")
+- Tagline: "Making something useful out of chaos." (chosen 2026-11-07; replaced "Turning chaos into something useful.", which replaced "Inventive software for a messier universe.")
 
 ## Brand Commitments
 

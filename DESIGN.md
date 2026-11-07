@@ -1,6 +1,6 @@
 ---
 name: Applied Entropy
-description: Turning chaos into something useful.
+description: Making something useful out of chaos.
 colors:
   ink: "#0B0D17"
   slate: "#1F2937"
@@ -234,7 +234,7 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 ### Footers
 - **Compact (`.ae-footer` + `.ae-footer__row`):** project sites and docs. Small mark at 24px (`mark-small.svg`, or `mark-small-reversed.svg` on dark) with "An Applied Entropy project" in Red Hat Text, then the project's links and "© 2026 · licence". All 14px muted, 1px top border, 32px vertical padding. Never carries the tagline.
 - **Studio (`.ae-footer__main` + `.ae-footer__brand`):** studio-owned pages only. Horizontal lockup at 32px (28px under 720px) with the optional tagline (`.ae-footer__tagline`: Display 800/740, 20px, foreground colour, ≤22ch, 16px below the lockup). The main links sit on the right; a bottom row below a 1px divider holds the copyright. `.ae-footer--ink` forces it dark; use the dark logo files there.
-- **Tagline:** "Turning chaos into something useful." exactly, once per page, live text beside the full lockup only. Leave it out of the footer when the hero or headline already uses it.
+- **Tagline:** "Making something useful out of chaos." exactly, once per page, beside the full lockup only. Live text on the web; elsewhere use the generated `assets/png/lockup-tagline-*.png`. Leave it out of the footer when the hero or headline already uses it.
 - **Never:** a footer logo larger than the nav logo, the stacked lockup, a spectrum bar or wave art, or the name typed in Display 800 to imitate the wordmark.
 
 ### Forms
@@ -259,6 +259,7 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 - **Do** switch to the small mark below 48px.
 - **Do** keep the liquid separated from the glass by a visible white gap.
 - **Do** use the mono lockups for one-colour print, embroidery and engraving.
+- **Do** use the PNGs in `assets/png/` (flask, lockup, lockup + tagline; light, dark, on white, on black, and outlined in white or black) where SVG isn't accepted.
 - **Do** use `<picture>` with both README headers so GitHub follows the reader's theme.
 
 ### Don't:
