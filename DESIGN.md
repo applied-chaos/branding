@@ -1,6 +1,6 @@
 ---
 name: Applied Entropy
-description: Inventive software for a messier universe.
+description: Turning chaos into something useful.
 colors:
   ink: "#0B0D17"
   slate: "#1F2937"

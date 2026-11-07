@@ -49,7 +49,7 @@ The brand must work in:
 
 - The mark must stay legible at favicon size (16–32px) and in single-colour reproduction.
 - The only fixed brand elements are those listed under Brand Commitments. Everything else is open.
-- Tagline: "Inventive software for a messier universe." came from an earlier AI-generated concept and is **not binding**. It may be kept, revised or dropped.
+- Tagline: "Turning chaos into something useful." (chosen 2026-11-06; replaced "Inventive software for a messier universe.")
 
 ## Brand Commitments
 

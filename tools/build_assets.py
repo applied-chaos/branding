@@ -168,7 +168,7 @@ write("avatar.svg", svg(512, 512, f'<rect width="512" height="512" fill="{CANVAS
 for name, bg, tc, sub, mb in [("light", CANVAS, INK, NEUTRAL, mark()), ("dark", INK, CANVAS, "#9CA3AF", mark(WHITE))]:
     lw, lh, inner = horizontal(tc, mb, 104)
     x, y = 96, 70
-    tag, _ = TEXT.text("Inventive software for a messier universe.", 36, x + 4, y + lh + 52, track=0)
+    tag, _ = TEXT.text("Turning chaos into something useful.", 36, x + 4, y + lh + 52, track=0)
     write(f"readme-header-{name}.svg", svg(1280, 320, f'<rect width="1280" height="320" fill="{bg}"/><g transform="translate({x} {y})">{inner}</g><path fill="{sub}" d="{tag}"/>'))
 
 # Die-cut sticker
