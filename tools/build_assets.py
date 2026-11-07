@@ -143,6 +143,8 @@ write("mark-reversed.svg", svg(200, 240, mark(WHITE)))
 write("mark-mono-ink.svg", svg(200, 240, mark_mono(INK), defs=f'<clipPath id="ae-liquid"><path d="{LIQUID_CLIP}"/></clipPath>'))
 write("mark-mono-white.svg", svg(200, 240, mark_mono(WHITE), defs=f'<clipPath id="ae-liquid"><path d="{LIQUID_CLIP}"/></clipPath>'))
 write("mark-small.svg", svg(200, 240, mark_small(), defs=SMALL_DEFS))
+write("mark-small-reversed.svg", svg(200, 240, mark_small(WHITE).replace('stroke-width="22"', 'stroke-width="19"')
+      .replace('stroke-width="20"', 'stroke-width="17"'), defs=SMALL_DEFS))
 fav_style = '<style>@media (prefers-color-scheme: dark){.o{stroke:#FFFFFF}}</style>'
 write("favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 13 208 208" width="32" height="32">{fav_style}<defs>{SMALL_DEFS}</defs>'
       + mark_small(INK).replace(f'stroke="{INK}"', f'class="o" stroke="{INK}"') + "</svg>\n")

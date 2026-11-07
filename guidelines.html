@@ -71,6 +71,16 @@
   .gl-apps img { margin-inline: auto; }
   .gl-table-wrap { overflow-x: auto; margin-bottom: var(--ae-space-4); }
   .gl-tagline { font: var(--ae-weight-display) clamp(26px, 3.4vw, 38px)/1.1 var(--ae-font-display); letter-spacing: -0.02em; margin: var(--ae-space-4) 0 var(--ae-space-5); max-width: 22ch; }
+
+  .gl-light { --ae-bg: #F8FAFC; --ae-fg: #0B0D17; --ae-muted: #4B5563; --ae-border: #E5E7EB; --ae-link: #0E7490; --ae-weight-display: 800; color-scheme: light; }
+  .gl-frame { border: 1px solid var(--ae-border); border-radius: var(--ae-radius-tile); overflow: hidden; }
+  .gl-frame .ae-footer { border-top: 0; }
+  .gl-frame .ae-container { padding-inline: var(--ae-space-5); }
+  .gl-frames { display: grid; gap: var(--ae-space-5); }
+  .gl-phones { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 375px)); }
+  .gl-phone .ae-footer__row { flex-direction: column; align-items: flex-start; }
+  .gl-phone .ae-footer__brand img { height: 28px; }
+  .gl-fdont .gl-stage { flex-direction: column; align-items: flex-start; gap: 2px; }
 </style>
 </head>
 <body>
@@ -103,6 +113,7 @@
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#logo">The logo</a></li>
         <li><a href="#usage">Logo usage</a></li>
+        <li><a href="#footers">Footers</a></li>
         <li><a href="#colour">Colour</a></li>
         <li><a href="#typography">Typography</a></li>
         <li><a href="#voice">Voice and tone</a></li>
@@ -148,7 +159,7 @@
             <tbody>
               <tr><td><strong>Stacked</strong></td><td>Hero areas, stickers, title slides, anywhere with room</td><td><code>lockup-stacked-light.svg</code>, <code>-dark.svg</code></td></tr>
               <tr><td><strong>Horizontal</strong></td><td>Nav bars, headers, email signatures, tight vertical space</td><td><code>lockup-horizontal-light.svg</code>, <code>-dark.svg</code></td></tr>
-              <tr><td><strong>Mark only</strong></td><td>Favicons, avatars, app icons, social images</td><td><code>mark.svg</code>, <code>mark-reversed.svg</code>, <code>mark-small.svg</code></td></tr>
+              <tr><td><strong>Mark only</strong></td><td>Favicons, avatars, app icons, social images</td><td><code>mark.svg</code>, <code>mark-reversed.svg</code>, <code>mark-small.svg</code>, <code>mark-small-reversed.svg</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -212,6 +223,209 @@
           <figure class="gl-dont"><div class="gl-stage gl-stage--white"><span style="font:700 34px/1 Georgia,serif;color:var(--ae-ink)">Applied Entropy</span></div><figcaption>Retype the wordmark in another font.</figcaption></figure>
         </div>
         <p style="margin-top:var(--ae-space-5)">Also don't add bubbles, sparkles or other decoration to the flask, swap the spectrum for a single colour (except the mono versions), or change the spacing between the flask and the wordmark.</p>
+      </section>
+
+      <section id="footers" aria-labelledby="h-footers">
+        <h2 id="h-footers">Footers</h2>
+        <p>There are two footers. Use the <strong>compact footer</strong> on project sites: it credits the studio and gets out of the way. Use the <strong>studio footer</strong> on Applied Entropy's own pages. That's the only place the logo and the tagline appear together. Both use <code>.ae-footer</code> in <code>css/applied-entropy.css</code>.</p>
+
+        <h3>Choosing a footer</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Where</th><th scope="col">Footer</th><th scope="col">Tagline</th></tr></thead>
+            <tbody>
+              <tr><td>Project sites, documentation, an app's about screen</td><td>Compact</td><td>No</td></tr>
+              <tr><td>Studio home page, about page, project index</td><td>Studio</td><td>Yes</td></tr>
+              <tr><td>A studio page whose hero or headline already uses the tagline</td><td>Studio</td><td>No</td></tr>
+              <tr><td>Someone else's project you contributed to</td><td>Compact, only if the owner wants credit</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Compact footer (no tagline)</h3>
+        <p>The small mark, the line "An Applied Entropy project", the project's links, then the copyright and licence. Everything is muted, so the project stays in front.</p>
+        <div class="gl-frames">
+          <figure>
+            <div class="gl-frame">
+              <footer class="ae-footer gl-light"><div class="ae-container ae-footer__row">
+                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
+                <span>© 2026 · MIT licence</span>
+              </div></footer>
+            </div>
+            <figcaption><b>Compact</b>, light: <code>mark-small.svg</code></figcaption>
+          </figure>
+          <figure>
+            <div class="gl-frame" style="border-color:var(--ae-slate)">
+              <footer class="ae-footer ae-footer--ink"><div class="ae-container ae-footer__row">
+                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
+                <span>© 2026 · MIT licence</span>
+              </div></footer>
+            </div>
+            <figcaption><b>Compact</b>, dark: <code>mark-small-reversed.svg</code></figcaption>
+          </figure>
+        </div>
+
+        <h3>Studio footer (with tagline)</h3>
+        <p>The horizontal lockup with the tagline beneath it on the left and the main links on the right. Copyright and secondary links sit in a row below a divider.</p>
+        <div class="gl-frames">
+          <figure>
+            <div class="gl-frame">
+              <footer class="ae-footer gl-light"><div class="ae-container">
+                <div class="ae-footer__main">
+                  <div class="ae-footer__brand">
+                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a>
+                    <p class="ae-footer__tagline">Turning chaos into something useful.</p>
+                  </div>
+                  <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
+                </div>
+                <div class="ae-footer__row"><span class="ae-footer__credit">© 2026 Applied Entropy</span><ul class="ae-footer__links"><li><a href="https://github.com/mintopia">GitHub</a></li><li><a href="#footers">Licences</a></li></ul></div>
+              </div></footer>
+            </div>
+            <figcaption><b>Studio</b>, light, with tagline</figcaption>
+          </figure>
+          <figure>
+            <div class="gl-frame" style="border-color:var(--ae-slate)">
+              <footer class="ae-footer ae-footer--ink"><div class="ae-container">
+                <div class="ae-footer__main">
+                  <div class="ae-footer__brand">
+                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"></a>
+                    <p class="ae-footer__tagline">Turning chaos into something useful.</p>
+                  </div>
+                  <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
+                </div>
+                <div class="ae-footer__row"><span class="ae-footer__credit">© 2026 Applied Entropy</span><ul class="ae-footer__links"><li><a href="https://github.com/mintopia">GitHub</a></li><li><a href="#footers">Licences</a></li></ul></div>
+              </div></footer>
+            </div>
+            <figcaption><b>Studio</b>, on Ink (<code>.ae-footer--ink</code>), with tagline. The tagline drops to weight 740 automatically.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Studio footer (without tagline)</h3>
+        <p>Same layout, with the tagline left out. Use it when the tagline already appears higher on the page.</p>
+        <figure>
+          <div class="gl-frame">
+            <footer class="ae-footer gl-light"><div class="ae-container">
+              <div class="ae-footer__main">
+                <div class="ae-footer__brand"><a href="https://mintopia.net"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a></div>
+                <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
+              </div>
+              <div class="ae-footer__row"><span class="ae-footer__credit">© 2026 Applied Entropy</span><ul class="ae-footer__links"><li><a href="https://github.com/mintopia">GitHub</a></li><li><a href="#footers">Licences</a></li></ul></div>
+            </div></footer>
+          </div>
+          <figcaption><b>Studio</b>, light, no tagline</figcaption>
+        </figure>
+
+        <h3>On small screens</h3>
+        <p>Under 720px both footers stack, aligned left, and the lockup drops to 28px tall (190px wide, still above the 120px minimum). The tagline wraps at 22 characters, never mid-phrase if you can help it.</p>
+        <div class="gl-phones">
+          <figure class="gl-phone">
+            <div class="gl-frame">
+              <footer class="ae-footer gl-light"><div class="ae-container ae-footer__row">
+                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
+                <span>© 2026 · MIT licence</span>
+              </div></footer>
+            </div>
+            <figcaption><b>Compact</b>, 375px</figcaption>
+          </figure>
+          <figure class="gl-phone">
+            <div class="gl-frame" style="border-color:var(--ae-slate)">
+              <footer class="ae-footer ae-footer--ink"><div class="ae-container">
+                <div class="ae-footer__main">
+                  <div class="ae-footer__brand">
+                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="190" height="28"></a>
+                    <p class="ae-footer__tagline">Turning chaos into something useful.</p>
+                  </div>
+                  <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
+                </div>
+                <div class="ae-footer__row"><span class="ae-footer__credit">© 2026 Applied Entropy</span><ul class="ae-footer__links"><li><a href="https://github.com/mintopia">GitHub</a></li><li><a href="#footers">Licences</a></li></ul></div>
+              </div></footer>
+            </div>
+            <figcaption><b>Studio</b> with tagline, 375px</figcaption>
+          </figure>
+        </div>
+
+        <h3>Specification</h3>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Element</th><th scope="col">Compact</th><th scope="col">Studio</th></tr></thead>
+            <tbody>
+              <tr><td>Logo</td><td>Small mark, 24px tall (20px minimum)</td><td>Horizontal lockup, 32px tall; 28px under 720px</td></tr>
+              <tr><td>Files</td><td><code>mark-small.svg</code>; <code>mark-small-reversed.svg</code> on dark</td><td><code>lockup-horizontal-light.svg</code>; <code>-dark.svg</code> on dark</td></tr>
+              <tr><td>Name</td><td>"An Applied Entropy project", Red Hat Text 500, 14px, muted, 8px after the mark</td><td>The lockup carries it</td></tr>
+              <tr><td>Tagline</td><td>Never</td><td>Optional. Red Hat Display 800 (740 on dark), 20px, line height 1.3, foreground colour, at most 22ch wide, 16px below the lockup, left edge aligned with the flask</td></tr>
+              <tr><td>Links</td><td colspan="2">Red Hat Text 500, 14px, muted. On hover they take the foreground colour and an underline. 16px apart</td></tr>
+              <tr><td>Padding</td><td>32px top and bottom</td><td>48px above, 32px below the main block, 24px around the bottom row</td></tr>
+              <tr><td>Dividers</td><td>1px border on top only</td><td>1px border on top, and 1px above the bottom row</td></tr>
+              <tr><td>Background</td><td colspan="2">The page background (Canvas or Ink). The studio footer may switch to Ink on a light page with <code>.ae-footer--ink</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Using the tagline</h3>
+        <ul>
+          <li><strong>Exact words:</strong> "Turning chaos into something useful." Keep the full stop and sentence case. No quotation marks, no italics, no all-caps, and don't rephrase it.</li>
+          <li><strong>Only with the full lockup:</strong> it's the studio's line, so it goes beside the horizontal lockup and nowhere in a project footer. Next to a project's links it would read as that project's slogan.</li>
+          <li><strong>Separate from the logo:</strong> keep at least 16px between the lockup and the tagline. It's live text, never part of the logo artwork, and never scaled to the width of the wordmark.</li>
+          <li><strong>Once per page:</strong> if the hero, headline or README header already shows it, use the footer without it.</li>
+          <li><strong>Plain colour:</strong> the foreground colour (Ink on light, Canvas on dark). Never the spectrum, gradient text, cyan or the muted grey.</li>
+          <li><strong>Body text, not a heading:</strong> mark it up as a <code>&lt;p&gt;</code>, so it doesn't appear in the page outline.</li>
+        </ul>
+
+        <h3>Using the logo in a footer</h3>
+        <ul>
+          <li><strong>Never bigger than the nav logo.</strong> The nav lockup is 32px, so the footer lockup is 32px or smaller. The footer signs off; it doesn't introduce.</li>
+          <li><strong>Horizontal lockup or small mark only.</strong> The stacked lockup is too tall for a footer, and the full flask mark is below its 48px minimum at footer sizes.</li>
+          <li><strong>Match the background.</strong> On footers that follow the theme, pair <code>.ae-logo--light</code> and <code>.ae-logo--dark</code> images. On <code>.ae-footer--ink</code>, use the dark files alone.</li>
+          <li><strong>The name is a sentence, not a wordmark.</strong> In the compact footer, "An Applied Entropy project" is set in Red Hat Text like the links. Never set it in Display 800 to look like the logo.</li>
+          <li><strong>No spectrum in footers.</strong> The spectrum rule belongs under the nav, and the flask is already the colourful thing at the bottom of the page. Footers use plain 1px borders.</li>
+          <li><strong>Link it to the studio.</strong> The lockup or credit links to <a href="https://mintopia.net">mintopia.net</a>. Give the lockup <code>alt="Applied Entropy"</code>. Give the small mark <code>alt=""</code>, because the words next to it already say the name.</li>
+          <li><strong>Accessible by default:</strong> muted text passes AAA on both Canvas (7.2:1) and Ink (7.6:1). Use a <code>&lt;footer&gt;</code> element so it's announced as the page footer.</li>
+        </ul>
+
+        <h3>Don't</h3>
+        <div class="gl-donts gl-fdont">
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/lockup-horizontal-light.svg" alt="" style="height:30px"><span style="font:800 10px/1.2 var(--ae-font-display);color:var(--ae-ink);letter-spacing:.02em">TURNING CHAOS INTO SOMETHING USEFUL</span></div><figcaption>Lock the tagline under the wordmark as if it were part of the logo, or set it in capitals.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/lockup-horizontal-light.svg" alt="" style="height:30px;margin-bottom:14px"><span style="font:800 16px/1.3 var(--ae-font-display);max-width:16ch;background:var(--ae-spectrum);-webkit-background-clip:text;background-clip:text;color:transparent">Turning chaos into something useful.</span></div><figcaption>Colour the tagline with the spectrum or a gradient.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white" style="font-size:14px;color:#4B5563"><span style="display:flex;gap:8px;align-items:center;white-space:nowrap"><img src="assets/mark-small.svg" alt="" style="height:24px">An Applied Entropy project</span><span style="font:800 16px/1.3 var(--ae-font-display);color:var(--ae-ink);margin-top:8px">Turning chaos into something useful.</span></div><figcaption>Add the tagline to a compact project footer.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><img src="assets/lockup-stacked-light.svg" alt="" style="height:110px"></div><figcaption>Use the stacked lockup in a footer.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white"><span style="display:flex;gap:8px;align-items:center;font:800 22px/1 var(--ae-font-display);color:var(--ae-ink);white-space:nowrap"><img src="assets/mark-small.svg" alt="" style="height:28px">Applied Entropy</span></div><figcaption>Fake the lockup by typing the name beside the small mark.</figcaption></figure>
+          <figure class="gl-dont"><div class="gl-stage gl-stage--white" style="padding:0;display:block"><div class="ae-spectrum-bar" style="border-radius:0;height:6px"></div><div style="padding:28px 24px"><img src="assets/lockup-horizontal-light.svg" alt="" style="height:30px"></div></div><figcaption>Add a spectrum bar or wave artwork to the footer.</figcaption></figure>
+        </div>
+
+        <h3>Markup</h3>
+        <p>Compact footer, following the page theme:</p>
+        <pre>&lt;footer class="ae-footer"&gt;
+  &lt;div class="ae-container ae-footer__row"&gt;
+    &lt;a class="ae-footer__credit" href="https://mintopia.net"&gt;
+      &lt;img class="ae-logo--light" src="mark-small.svg" alt="" width="20" height="24"&gt;
+      &lt;img class="ae-logo--dark" src="mark-small-reversed.svg" alt="" width="20" height="24"&gt;
+      An Applied Entropy project
+    &lt;/a&gt;
+    &lt;ul class="ae-footer__links"&gt;
+      &lt;li&gt;&lt;a href="…"&gt;Docs&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="…"&gt;Source&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="…"&gt;Issues&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;span&gt;© 2026 · MIT licence&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</pre>
+        <p>Studio footer on Ink. Delete the <code>&lt;p&gt;</code> for the version without the tagline:</p>
+        <pre>&lt;footer class="ae-footer ae-footer--ink"&gt;
+  &lt;div class="ae-container"&gt;
+    &lt;div class="ae-footer__main"&gt;
+      &lt;div class="ae-footer__brand"&gt;
+        &lt;a href="https://mintopia.net"&gt;&lt;img src="lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"&gt;&lt;/a&gt;
+        &lt;p class="ae-footer__tagline"&gt;Turning chaos into something useful.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;ul class="ae-footer__links"&gt;…&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="ae-footer__row"&gt;
+      &lt;span class="ae-footer__credit"&gt;© 2026 Applied Entropy&lt;/span&gt;
+      &lt;ul class="ae-footer__links"&gt;…&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</pre>
       </section>
 
       <section id="colour" aria-labelledby="h-colour">

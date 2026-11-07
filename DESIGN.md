@@ -231,6 +231,12 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 ### Hero
 - **`.ae-hero`:** always dark, regardless of theme. Ink with `web-hero.svg` (three glowing spectrum ribbons that rise from the bottom-left over a small crest to a main crest at the right edge, with faint navy ribbons behind; tune it in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`) anchored to the bottom. Copy sits above the waves, never on them. Reversed lockup in the nav, bright-cyan primary button.
 
+### Footers
+- **Compact (`.ae-footer` + `.ae-footer__row`):** project sites and docs. Small mark at 24px (`mark-small.svg`, or `mark-small-reversed.svg` on dark) with "An Applied Entropy project" in Red Hat Text, then the project's links and "© 2026 · licence". All 14px muted, 1px top border, 32px vertical padding. Never carries the tagline.
+- **Studio (`.ae-footer__main` + `.ae-footer__brand`):** studio-owned pages only. Horizontal lockup at 32px (28px under 720px) with the optional tagline (`.ae-footer__tagline`: Display 800/740, 20px, foreground colour, ≤22ch, 16px below the lockup). The main links sit on the right; a bottom row below a 1px divider holds the copyright. `.ae-footer--ink` forces it dark; use the dark logo files there.
+- **Tagline:** "Turning chaos into something useful." exactly, once per page, live text beside the full lockup only. Leave it out of the footer when the hero or headline already uses it.
+- **Never:** a footer logo larger than the nav logo, the stacked lockup, a spectrum bar or wave art, or the name typed in Display 800 to imitate the wordmark.
+
 ### Forms
 - **Inputs:** 2px Border Strong outline, 10px radius, 44px minimum height. Focus adds a 3px cyan-family outline. Invalid fields switch the border to Danger and show a bold Danger message beneath.
 
