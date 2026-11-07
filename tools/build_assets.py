@@ -173,6 +173,11 @@ for name, bg, tc, sub, mb in [("light", CANVAS, INK, NEUTRAL, mark()), ("dark", 
     tag, _ = TEXT.text("Turning chaos into something useful.", 36, x + 4, y + lh + 52, track=0)
     write(f"readme-header-{name}.svg", svg(1280, 320, f'<rect width="1280" height="320" fill="{bg}"/><g transform="translate({x} {y})">{inner}</g><path fill="{sub}" d="{tag}"/>'))
 
+# Spectrum bar, matches --ae-spectrum
+spectrum = [(0, "#C21CF0"), (14, "#FF2D8A"), (28, "#FF5A2D"), (40, "#FF9A00"), (50, "#FFE000"), (62, "#3EE05A"), (76, "#00C8FF"), (90, "#3D5AFE"), (100, "#8E2DE2")]
+grad = '<linearGradient id="ae-spectrum">' + "".join(f'<stop offset="{o}%" stop-color="{c}"/>' for o, c in spectrum) + '</linearGradient>'
+write("spectrum.svg", svg(1280, 48, '<rect width="1280" height="48" rx="24" fill="url(#ae-spectrum)"/>', defs=grad, label="Applied Entropy spectrum"))
+
 # Die-cut sticker
 ms, mh = 150, 420
 mw = mh * FW / FH

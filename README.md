@@ -1,0 +1,170 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.svg">
+  <img alt="Applied Entropy — Turning chaos into something useful." src="assets/readme-header-light.svg" width="100%">
+</picture>
+
+Brand assets, web stylesheet and guidelines for **Applied Entropy**, the software studio behind [mintopia](https://github.com/mintopia)'s open source and commercial work.
+
+- [`index.html`](index.html): brand board (lockups, flask, colour, type, uses)
+- [`guidelines.html`](guidelines.html): usage rules
+- [`styleguide.html`](styleguide.html): every web component, live
+- [`DESIGN.md`](DESIGN.md): the design system as tokens and prose
+
+Open any of the HTML files straight from disk. There's no build step.
+
+## Lockups
+
+| | Light | Dark |
+|---|---|---|
+| Stacked | <img src="assets/lockup-stacked-light.svg" alt="Stacked lockup, light" height="90"> | <img src="assets/lockup-stacked-dark.svg" alt="Stacked lockup, dark" height="90"> |
+| Horizontal | <img src="assets/lockup-horizontal-light.svg" alt="Horizontal lockup, light" height="40"> | <img src="assets/lockup-horizontal-dark.svg" alt="Horizontal lockup, dark" height="40"> |
+| Mono | <img src="assets/lockup-stacked-mono-ink.svg" alt="Mono ink lockup" height="90"> | <img src="assets/lockup-stacked-mono-white.svg" alt="Mono white lockup" height="90"> |
+
+Use stacked where there's room, horizontal for navs and headers, and mono for one-colour print, embroidery and engraving.
+
+## The flask
+
+| Full | Small | Mono | Reversed | Small reversed |
+|---|---|---|---|---|
+| <img src="assets/mark.svg" alt="Full flask mark" height="96"> | <img src="assets/mark-small.svg" alt="Small flask mark" height="48"> | <img src="assets/mark-mono-ink.svg" alt="Mono flask mark" height="96"> | <img src="assets/mark-reversed.svg" alt="Reversed flask mark" height="96"> | <img src="assets/mark-small-reversed.svg" alt="Small reversed flask mark" height="48"> |
+| 48px and up | Under 48px | One-colour | On Ink / Slate | Under 48px on dark |
+
+Also in `assets/`: `favicon.svg` (flips to a white outline in dark mode), `app-icon.svg`, `avatar.svg`, `sticker.svg`, `web-hero.svg` and the business card front and back.
+
+## Colour
+
+The spectrum is the brand. It lives in the flask and thin accents, never behind text. Cyan is the only interactive colour, and cyan buttons always take Ink text.
+
+| Token | Hex | Use |
+|---|---|---|
+| Ink | `#0B0D17` | Text on light, dark background |
+| Slate | `#1F2937` | Secondary dark surface |
+| Neutral | `#6B7280` | Non-text UI greys |
+| Surface | `#E5E7EB` | Borders on light |
+| Canvas | `#F8FAFC` | Page background on light |
+| Cyan | `#06B6D4` | Primary buttons on light |
+| Cyan bright | `#22D3EE` | Primary buttons on dark |
+| Cyan deep | `#0E7490` | Links on light |
+| Cyan light | `#67E8F9` | Links on dark |
+
+Spectrum, violet to purple, always a horizontal sweep:
+
+<img src="assets/spectrum.svg" alt="The Applied Entropy spectrum, violet through pink, red, orange, yellow, green, sky and blue to purple" width="100%">
+
+`#C21CF0` `#FF2D8A` `#FF5A2D` `#FF9A00` `#FFE000` `#3EE05A` `#00C8FF` `#3D5AFE` `#8E2DE2`
+
+## Type
+
+One superfamily, self-hosted from `fonts/` (OFL):
+
+- **Red Hat Display** 800, tight tracking: headings and the wordmark
+- **Red Hat Text** 400–700: body and UI
+- **Red Hat Mono** 500: code, commands and hex values only
+
+The wordmark is always outlined artwork from `assets/`. Never retype it.
+
+## Web snippets
+
+Link the stylesheet. It brings the fonts, `--ae-*` tokens, light and dark themes, and `ae-*` components. It follows the OS theme; set `data-theme="light"` or `"dark"` on `<html>` to force one.
+
+```html
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/applied-entropy.css">
+```
+
+### Nav
+
+Pair `.ae-logo--light` and `.ae-logo--dark` images so the logo follows the theme.
+
+```html
+<div class="ae-container">
+  <nav class="ae-nav" aria-label="Main">
+    <a class="ae-nav__brand" href="/">
+      <img class="ae-logo--light" src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+      <img class="ae-logo--dark" src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+    </a>
+    <ul class="ae-nav__links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/docs">Docs</a></li>
+    </ul>
+  </nav>
+</div>
+<hr class="ae-spectrum-rule">
+```
+
+### Hero
+
+Always dark, with `web-hero.svg` waves along the bottom. Keep the headline short so copy stays above the waves.
+
+```html
+<header class="ae-hero">
+  <div class="ae-container">
+    <nav class="ae-nav" aria-label="Main">
+      <a class="ae-nav__brand" href="/"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32"></a>
+      <ul class="ae-nav__links"><li><a href="/projects">Projects</a></li></ul>
+      <a class="ae-btn ae-btn--primary ae-btn--sm" href="/start">Get started</a>
+    </nav>
+    <div class="ae-hero__body">
+      <h1>Turning chaos into something useful.</h1>
+      <p>Indie software studio. Open source and commercial.</p>
+    </div>
+  </div>
+</header>
+```
+
+### Buttons, badges and alerts
+
+```html
+<button class="ae-btn ae-btn--primary" type="button">View projects</button>
+<button class="ae-btn ae-btn--ghost" type="button">Read the docs</button>
+<button class="ae-btn ae-btn--danger" type="button">Delete cache</button>
+
+<span class="ae-badge ae-badge--success">Stable</span>
+
+<div class="ae-alert ae-alert--warning">
+  <strong>Disk 91% full</strong>
+  <p>Old entries will be evicted first.</p>
+</div>
+```
+
+Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Forms, tiles and layout helpers are in [`styleguide.html`](styleguide.html).
+
+### Footer
+
+Compact, for project sites and docs:
+
+```html
+<footer class="ae-footer">
+  <div class="ae-container ae-footer__row">
+    <a class="ae-footer__credit" href="https://mintopia.net">
+      <img class="ae-logo--light" src="assets/mark-small.svg" alt="" width="20" height="24">
+      <img class="ae-logo--dark" src="assets/mark-small-reversed.svg" alt="" width="20" height="24">
+      An Applied Entropy project
+    </a>
+    <ul class="ae-footer__links"><li><a href="/docs">Docs</a></li><li><a href="/source">Source</a></li></ul>
+  </div>
+</footer>
+```
+
+Studio pages use the larger `.ae-footer__main` variant with the tagline; see the style guide.
+
+### README header
+
+For project READMEs, so GitHub follows the reader's theme:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.svg">
+  <img alt="Applied Entropy" src="assets/readme-header-light.svg">
+</picture>
+```
+
+## Regenerating assets
+
+Every variant is generated from `assets/mark.svg` and the Red Hat fonts. Don't hand-edit the outputs.
+
+```sh
+uv run --with fonttools --with uharfbuzz python tools/build_assets.py
+```
+
+Tune the hero waves in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`.
