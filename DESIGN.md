@@ -185,7 +185,7 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 - **Headline** (800, clamp 30–44px, 1.05, −0.025em): section heads.
 - **Title** (800, 20px): sub-heads and specimen names.
 - **Lead** (400, 19px, 1.5, Muted Text): the intro paragraph under a page title.
-- **Body** (400, 17px, 1.6): prose, held to 60–75ch.
+- **Body** (400, 17px, 1.6): prose. Fills its container; no character-width cap.
 - **Label** (600, 15px): captions and figure labels, sentence case.
 - **Code** (Mono 500, 16px): commands, CLI output and README snippets only.
 

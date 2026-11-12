@@ -13,7 +13,7 @@
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero statements and the outlined wordmark." },
       "headline": { "displayName": "Headline", "purpose": "Section heads." },
-      "body": { "displayName": "Body", "purpose": "Prose, 60–75ch." },
+      "body": { "displayName": "Body", "purpose": "Prose. Fills its container; no character-width cap." },
       "code": { "displayName": "Code", "purpose": "Commands, CLI output, hex values only." }
     },
     "shadows": [
