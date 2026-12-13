@@ -1022,22 +1022,28 @@
       m.textContent = raw.slice(i, i + q.length);
       msg.replaceChildren(raw.slice(0, i), m, raw.slice(i + q.length));
     };
-    const apply = () => {
-      const q = (search?.value || "").trim().toLowerCase();
-      let shown = 0;
-      $$(".ae-log__line", body).forEach(line => {
-        const msg = $(".ae-log__msg", line);
-        if (!msg) return;
-        const raw = (msg.dataset.raw ??= msg.textContent);
-        const hit = (allLevels || levels.has(line.dataset.level)) && (!q || `${raw} ${$(".ae-log__src", line)?.textContent || ""}`.toLowerCase().includes(q));
-        line.hidden = !hit;
-        shown += hit;
-        highlight(msg, hit ? q : "");
-      });
+    const query = () => (search?.value || "").trim().toLowerCase();
+    const filterLine = (line, q) => {
+      const msg = $(".ae-log__msg", line);
+      if (!msg) return false;
+      const raw = (msg.dataset.raw ??= msg.textContent);
+      const hit = (allLevels || levels.has(line.dataset.level)) && (!q || `${raw} ${$(".ae-log__src", line)?.textContent || ""}`.toLowerCase().includes(q));
+      line.hidden = !hit;
+      // Rewriting the text on every line destroys and rebuilds its node; only do it when a highlight exists or is wanted.
+      if ((hit && q) || msg.firstElementChild) highlight(msg, hit ? q : "");
+      return hit;
+    };
+    const syncEmpty = () => {
+      const shown = !!body.querySelector(".ae-log__line:not([hidden])");
       if (!shown && !empty) {
         empty = Object.assign(document.createElement("div"), { className: "ae-log__empty", textContent: "No lines match the current filters." });
         body.append(empty);
       } else if (shown && empty) { empty.remove(); empty = null; }
+    };
+    const apply = () => {
+      const q = query();
+      $$(".ae-log__line", body).forEach(line => filterLine(line, q));
+      syncEmpty();
       if (follow) toEnd();
     };
 
@@ -1067,8 +1073,10 @@
       empty?.remove(); empty = null;
       body.append(line);
       while (body.children.length > 500) body.firstElementChild.remove();
-      apply();
-      if (!follow && pill && !line.hidden) pill.hidden = false;
+      const hit = filterLine(line, query());
+      syncEmpty();
+      if (follow) toEnd();
+      if (!follow && pill && hit) pill.hidden = false;
     };
     const feed = $("template[data-ae-log-feed]", log);
     const every = +log.dataset.aeLogLive;

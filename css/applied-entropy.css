@@ -3,6 +3,10 @@
 @font-face { font-family: "Red Hat Display"; src: url("../fonts/RedHatDisplay[wght].woff2") format("woff2"), url("../fonts/RedHatDisplay[wght].ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("../fonts/RedHatText[wght].woff2") format("woff2"), url("../fonts/RedHatText[wght].ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Red Hat Mono"; src: url("../fonts/RedHatMono[wght].woff2") format("woff2"), url("../fonts/RedHatMono[wght].ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+/* Width-matched local fallbacks so the swap to Red Hat does not reflow text. */
+@font-face { font-family: "Red Hat Display Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 97.3%; ascent-override: 104.6%; descent-override: 31.3%; line-gap-override: 0%; }
+@font-face { font-family: "Red Hat Text Fallback"; src: local("Arial"), local("Liberation Sans"); ascent-override: 101.8%; descent-override: 30.5%; line-gap-override: 0%; }
+@font-face { font-family: "Red Hat Mono Fallback"; src: local("Menlo"), local("Courier New"); size-adjust: 99.7%; ascent-override: 102.1%; descent-override: 30.6%; line-gap-override: 0%; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -70,9 +74,9 @@
   --ae-cat-5: var(--ae-spectrum-pink); --ae-cat-6: var(--ae-spectrum-green); --ae-cat-7: var(--ae-spectrum-yellow); --ae-cat-8: var(--ae-spectrum-red);
 
   /* Type */
-  --ae-font-display: "Red Hat Display", system-ui, sans-serif;
-  --ae-font-text: "Red Hat Text", system-ui, sans-serif;
-  --ae-font-mono: "Red Hat Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ae-font-display: "Red Hat Display", "Red Hat Display Fallback", system-ui, sans-serif;
+  --ae-font-text: "Red Hat Text", "Red Hat Text Fallback", system-ui, sans-serif;
+  --ae-font-mono: "Red Hat Mono", "Red Hat Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
   --ae-weight-display: 800;
   --ae-text-display: clamp(40px, 6vw, 76px);
   --ae-text-headline: clamp(30px, 4vw, 44px);
@@ -2933,6 +2937,8 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 
 /* ---------- Wizard ---------- */
 .ae-wizard { --ae-wizard-pad: var(--ae-space-5); display: flex; flex-direction: column; min-width: 0; background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); }
+/* The first panel ships hidden; show it before init so the footer does not jump when ae.js reveals it. */
+[data-ae-wizard]:not([data-ae-init]) [data-ae-wizard-step="0"][hidden] { display: block; }
 .ae-wizard__rail { display: flex; margin: 0; padding: var(--ae-space-4) var(--ae-wizard-pad); list-style: none; border-bottom: 1px solid var(--ae-border); }
 .ae-wizard__step { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin: 0; }
 .ae-wizard__step:last-child { flex: 0 0 auto; }

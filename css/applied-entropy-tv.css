@@ -43,6 +43,8 @@
   background: var(--ae-ink); color: var(--ae-tv-text);
   font: 400 24px/1.6 var(--ae-font-text); -webkit-font-smoothing: antialiased; outline: 0;
 }
+/* Hidden until ae-tv.js has scaled and centred it, so first paint is not an unscaled 1920px stage. */
+.ae-tv-stage[data-ae-tv-fit]:not([data-ae-init]) { visibility: hidden; }
 .ae-tv-stage *, .ae-tv-stage *::before, .ae-tv-stage *::after { box-sizing: border-box; }
 :where(.ae-tv-stage) :is(h1, h2, h3, p) { margin: 0; text-wrap: initial; }
 .ae-tv-stage .ae-i { vertical-align: middle; }
