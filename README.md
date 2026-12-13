@@ -7,7 +7,7 @@ Brand assets, web stylesheet and guidelines for **Applied Entropy**, the softwar
 
 - [`index.html`](index.html): brand board (lockups, flask, colour, type, uses)
 - [`guidelines.html`](guidelines.html): usage rules
-- [`styleguide.html`](styleguide.html): every web component, live
+- [`styleguide.html`](styleguide.html): foundations, and the index of the component library in [`components/`](components/) (navigation, menus, overlays, buttons, forms, data, layout, plus full-page examples)
 - [`DESIGN.md`](DESIGN.md): the design system as tokens and prose
 
 Open any of the HTML files straight from disk. There's no build step.
@@ -142,7 +142,7 @@ Always dark, with `web-hero.svg` waves along the bottom. Keep the headline short
 </div>
 ```
 
-Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Forms, tiles and layout helpers are in [`styleguide.html`](styleguide.html).
+Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Every other component, with live examples and copyable markup, is in [`styleguide.html`](styleguide.html) and [`components/`](components/). Icons need `css/applied-entropy-icons.css`; keyboard support and the `data-ae-*` hooks need `js/ae.js`.
 
 ### Footer
 
