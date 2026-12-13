@@ -306,7 +306,7 @@ td { font-variant-numeric: tabular-nums; }
 }
 .ae-hero__body { padding-top: clamp(48px, 8vw, 104px); }
 .ae-hero h1 { max-width: 15ch; }
-.ae-hero__body > p { font-size: 19px; color: var(--ae-muted); max-width: 44ch; margin: var(--ae-space-5) 0 0; }
+.ae-hero__body > p { font-size: 19px; color: var(--ae-muted); margin: var(--ae-space-5) 0 0; }
 
 /* Footer: compact (project) or studio (lockup, optional tagline). Rules: guidelines.html#footers */
 .ae-footer { background: var(--ae-bg); color: var(--ae-muted); border-top: var(--ae-border-width) solid var(--ae-border); font-size: var(--ae-text-small); line-height: 1.5; }
@@ -1940,7 +1940,7 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-page-header__main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ae-space-4) var(--ae-space-5); }
 .ae-page-header__heading { flex: 1 1 20rem; min-width: 0; }
 .ae-page-header__title { margin: 0; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
-.ae-page-header__desc { margin: var(--ae-space-2) 0 0; max-width: 65ch; color: var(--ae-muted); font-size: 15px; }
+.ae-page-header__desc { margin: var(--ae-space-2) 0 0; color: var(--ae-muted); font-size: 15px; }
 .ae-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-1) var(--ae-space-3); margin-top: 6px; font-size: 13.5px; color: var(--ae-muted); }
 .ae-page-header__meta .ae-status { color: var(--ae-success); font-weight: 600; }
 .ae-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-2); }
@@ -2845,7 +2845,7 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 .ae-reaction:focus-visible { outline-offset: 2px; }
 
 /* ---------- Quote ---------- */
-.ae-quote { display: grid; gap: var(--ae-space-3); max-width: 62ch; margin: 0; padding: var(--ae-space-5); background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); }
+.ae-quote { display: grid; gap: var(--ae-space-3); margin: 0; padding: var(--ae-space-5); background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); }
 .ae-quote__text { margin: 0; padding: 0; border: 0; color: var(--ae-fg); font: 500 19px/1.5 var(--ae-font-text); text-wrap: pretty; }
 .ae-quote__cite { display: flex; align-items: center; gap: var(--ae-space-3); margin: 0; font-style: normal; font-size: var(--ae-text-small); color: var(--ae-muted); }
 .ae-quote__cite b { display: block; color: var(--ae-fg); font-size: var(--ae-text-ui); }

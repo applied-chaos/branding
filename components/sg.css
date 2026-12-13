@@ -20,11 +20,9 @@
 @media (max-width: 999px) { .sg-side { border-bottom: 1px solid var(--ae-border); } .sg-side .sg-toc { display: none; } .sg-side > ul { display: flex; flex-wrap: wrap; gap: 4px; } }
 .sg-main { min-width: 0; padding-block: var(--ae-space-6) var(--ae-space-9); }
 .sg-intro { padding-bottom: var(--ae-space-6); }
-.sg-intro .ae-lead { max-width: 70ch; }
 .sg-section { padding-block: var(--ae-space-7); border-top: 1px solid var(--ae-border); scroll-margin-top: 72px; }
 .sg-section > h2 { font-size: 30px; margin-top: 0; }
 .sg-section > h3 { scroll-margin-top: 72px; }
-.sg-section > p { max-width: 75ch; }
 .sg-example { border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card) var(--ae-radius-card) 0 0; background: var(--ae-bg); padding: var(--ae-space-6); margin-top: var(--ae-space-4); display: flex; flex-wrap: wrap; gap: var(--ae-space-4); align-items: flex-start; }
 .sg-example--stack { display: grid; }
 .sg-example--flush { padding: 0; display: block; overflow: hidden; }
