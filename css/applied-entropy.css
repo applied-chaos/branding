@@ -2023,7 +2023,7 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-page-header__title { margin: 0; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .ae-page-header__desc { margin: var(--ae-space-2) 0 0; color: var(--ae-muted); font-size: 15px; }
 .ae-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-1) var(--ae-space-3); margin-top: 6px; font-size: 13.5px; color: var(--ae-muted); }
-.ae-page-header__meta .ae-status { color: var(--ae-success); font-weight: 600; }
+.ae-page-header__meta .ae-status { color: var(--ae-status, var(--ae-muted)); font-weight: 600; }
 .ae-page-header__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-2); }
 .ae-page-header__tabs { margin-top: var(--ae-space-3); }
 @media (max-width: 719px) {

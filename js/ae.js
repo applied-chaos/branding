@@ -293,8 +293,12 @@
       const d = document.querySelector(`dialog[data-ae-hotkey="${CSS.escape(e.key.toLowerCase())}"]`);
       if (d) { e.preventDefault(); d.open ? d.close() : d.showModal(); }
     }
-    // Command palette: arrow keys move between the search box and visible results.
+    // Command palette: arrow keys move between the search box and visible results; Enter in the box runs the first.
     const palette = e.target.closest(".ae-command");
+    if (palette && e.key === "Enter" && e.target.matches(".ae-command__input")) {
+      const first = palette.querySelector(".ae-command__item:not([hidden])");
+      if (first) { e.preventDefault(); first.click(); }
+    }
     if (palette && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       const els = [palette.querySelector(".ae-command__input"), ...$$(".ae-command__item:not([hidden])", palette)];
       const i = els.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
