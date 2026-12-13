@@ -4,6 +4,13 @@
   const root = document.documentElement;
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const flip = (el, attr) => el.setAttribute(attr, String(el.getAttribute(attr) !== "true"));
+  // A bare lang="en" (or none) formats as British English; set a regional lang to override.
+  const lang = () => (!root.lang || root.lang === "en" ? "en-GB" : root.lang);
+  const nf = n => n.toLocaleString(lang());
+  const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  // Run an init once per element, so AE.init() is safe to call again after content is added.
+  const once = (el, key) => { if (el.dataset[key]) return false; el.dataset[key] = "1"; return true; };
+  const registry = [];
 
   // Theme: <button data-ae-theme-toggle>; persists to localStorage("ae-theme").
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -40,6 +47,9 @@
     });
   };
 
+  // Popovers added after load are wired on first use, before the click toggles them.
+  document.addEventListener("click", e => { const i = e.target.closest?.("[popovertarget]"); if (i) wire(i); }, true);
+
   // Menus: arrow keys, Home/End and type-ahead inside [role=menu].
   const menuKeys = e => {
     const menu = e.target.closest('[role="menu"]');
@@ -60,6 +70,7 @@
   // Tabs: [role=tablist] > [role=tab][aria-controls]; automatic activation.
   const selectTab = tab => {
     const list = tab.closest('[role="tablist"]');
+    if (!list) return;
     $$('[role="tab"]', list).forEach(t => {
       const on = t === tab;
       t.setAttribute("aria-selected", String(on));
@@ -86,7 +97,7 @@
   };
 
   // Toasts: AE.toast({ title, message, tone: "success"|"warning"|"danger"|"info", timeout }).
-  const toast = ({ title, message = "", tone = "info", timeout = 5000 } = {}) => {
+  const toast = ({ title = "", message = "", tone = "info", timeout = 5000 } = {}) => {
     let region = document.querySelector(".ae-toasts");
     if (!region) {
       region = Object.assign(document.createElement("div"), { className: "ae-toasts" });
@@ -97,7 +108,11 @@
     }
     // Re-show to rise above any open modal in the top layer.
     if (region.popover) { if (region.matches(":popover-open")) region.hidePopover(); region.showPopover(); }
-    const icon = { success: "circle-check", warning: "alert-triangle", danger: "alert-circle", info: "info-circle" }[tone];
+    const icons = { success: "circle-check", warning: "alert-triangle", danger: "alert-circle", info: "info-circle" };
+    if (!(tone in icons)) tone = "info";
+    const icon = icons[tone];
+    // Cap the stack so a burst of toasts cannot cover the page.
+    while (region.children.length >= 4) region.firstElementChild.remove();
     const el = document.createElement("div");
     el.className = `ae-toast ae-toast--${tone}`;
     el.innerHTML = `<i class="ae-i ae-i-${icon}" aria-hidden="true"></i><div class="ae-toast__body"><strong></strong><p></p></div>` +
@@ -111,13 +126,21 @@
     };
     el.querySelector("button").addEventListener("click", close);
     region.append(el);
-    if (timeout) setTimeout(close, timeout);
+    // The timer pauses while the pointer or keyboard focus is on the toast, so it can be read and acted on.
+    let timer;
+    const arm = () => { clearTimeout(timer); if (timeout) timer = setTimeout(close, timeout); };
+    el.addEventListener("pointerenter", () => clearTimeout(timer));
+    el.addEventListener("focusin", () => clearTimeout(timer));
+    el.addEventListener("pointerleave", arm);
+    el.addEventListener("focusout", arm);
+    arm();
     return close;
   };
 
   // Filter: <input data-ae-filter="list-id"> hides [data-ae-filter-item] children that don't match.
   const filter = input => {
     const list = document.getElementById(input.dataset.aeFilter);
+    if (!list) return;
     const q = input.value.trim().toLowerCase();
     let shown = 0;
     $$("[data-ae-filter-item]", list).forEach(item => {
@@ -131,33 +154,40 @@
 
   // Counter: <textarea data-ae-counter="out-id" data-max="280">.
   const count = el => {
-    const out = document.getElementById(el.dataset.aeCounter), max = +el.dataset.max, n = el.value.length, over = n > max;
-    out.textContent = over ? `${n - max} over` : `${n} / ${max}`;
-    out.toggleAttribute("data-over", over);
+    const out = document.getElementById(el.dataset.aeCounter), max = +el.dataset.max, n = [...el.value].length, over = max > 0 && n > max;
+    if (out) {
+      out.textContent = !(max > 0) ? nf(n) : over ? `${nf(n - max)} over` : `${nf(n)} / ${nf(max)}`;
+      out.toggleAttribute("data-over", over);
+    }
     el.setAttribute("aria-invalid", String(over));
   };
   // Range: paints the fill and updates <output for="id">.
   const range = r => {
-    r.style.setProperty("--ae-range-pos", `${((r.value - r.min) / (r.max - r.min)) * 100}%`);
+    const span = (r.max || 100) - (r.min || 0);
+    r.style.setProperty("--ae-range-pos", `${span > 0 ? ((r.value - (r.min || 0)) / span) * 100 : 0}%`);
     const out = document.querySelector(`output[for="${r.id}"]`);
     if (out) out.textContent = `${r.value} ${r.dataset.unit ?? ""}`.trim();
   };
   // Check all: <input type=checkbox data-ae-check-all="group-id">; indeterminate when some are checked.
   const syncAll = all => {
-    const kids = $$("input[type=checkbox]:not([data-ae-check-all])", document.getElementById(all.dataset.aeCheckAll));
+    const group = document.getElementById(all.dataset.aeCheckAll);
+    const kids = group ? $$("input[type=checkbox]:not([data-ae-check-all])", group) : [];
     const on = kids.filter(k => k.checked).length;
-    all.checked = on === kids.length;
+    all.checked = kids.length > 0 && on === kids.length;
     all.indeterminate = on > 0 && on < kids.length;
   };
   // Bulk table: <table data-ae-bulk="bar-id"> with a header checkbox and one per row; bar shows [data-count].
   const syncBulk = table => {
     const bar = document.getElementById(table.dataset.aeBulk), all = table.querySelector("thead input[type=checkbox]");
     const rows = $$("tbody input[type=checkbox]", table), n = rows.filter(r => r.checked).length;
-    all.checked = n === rows.length;
-    all.indeterminate = n > 0 && n < rows.length;
+    if (all) {
+      all.checked = rows.length > 0 && n === rows.length;
+      all.indeterminate = n > 0 && n < rows.length;
+    }
+    if (!bar) return;
     bar.hidden = n === 0;
     const label = bar.querySelector("[data-count]");
-    if (label) label.textContent = `${n} selected`;
+    if (label) label.textContent = `${nf(n)} selected`;
   };
   // Sort: <table data-ae-sortable>, th[aria-sort] > button.ae-table__sort; cells may carry data-sort.
   const sort = th => {
@@ -169,11 +199,14 @@
     });
     th.setAttribute("aria-sort", dir);
     const icon = th.querySelector(".ae-i"); if (icon) icon.className = `ae-i ae-i--sm ae-i-sort-${dir}`;
-    const value = row => { const c = row.cells[col]; return c.dataset.sort ?? c.textContent.trim(); };
+    const value = row => { const c = row.cells[col]; return c ? c.dataset.sort ?? c.textContent.trim() : ""; };
+    // Whole-cell numbers only (thousands separators allowed): "192.168.1.10" or "12 GB" sort as text, not as 192.168 or 12.
+    const num = v => (/^[-+]?[\d,]*\.?\d+$/.test(v) ? Number(v.replace(/,/g, "")) : NaN);
     const body = table.tBodies[0];
+    if (!body) return;
     body.append(...[...body.rows].sort((a, b) => {
-      const x = value(a), y = value(b), n = parseFloat(x), m = parseFloat(y);
-      const order = isNaN(n) || isNaN(m) ? x.localeCompare(y, undefined, { numeric: true }) : n - m;
+      const x = value(a), y = value(b), n = num(x), m = num(y);
+      const order = isNaN(n) || isNaN(m) ? x.localeCompare(y, lang(), { numeric: true }) : n - m;
       return dir === "ascending" ? order : -order;
     }));
   };
@@ -210,10 +243,12 @@
     // Reveal: <button data-ae-reveal="input-id" aria-pressed="false"> shows or hides a password.
     const reveal = t.closest("[data-ae-reveal]");
     if (reveal) {
-      const input = document.getElementById(reveal.dataset.aeReveal), show = input.type === "password";
-      input.type = show ? "text" : "password";
-      reveal.setAttribute("aria-pressed", String(show));
-      reveal.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      const input = document.getElementById(reveal.dataset.aeReveal), show = input?.type === "password";
+      if (input) {
+        input.type = show ? "text" : "password";
+        reveal.setAttribute("aria-pressed", String(show));
+        reveal.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      }
     }
     // Dismiss: <button data-ae-dismiss=".ae-alert"> hides its nearest matching ancestor.
     const dis = t.closest("[data-ae-dismiss]");
@@ -221,12 +256,14 @@
     const copy = t.closest("[data-ae-copy]");
     if (copy) {
       const src = document.getElementById(copy.dataset.aeCopy);
+      // Clipboard access can be denied (insecure context, no permission); the button then stays unchanged.
       navigator.clipboard?.writeText(src ? src.textContent : copy.dataset.aeCopy).then(() => {
+        if (copy.dataset.copied !== undefined) return;
         const label = copy.getAttribute("aria-label");
         copy.setAttribute("aria-label", "Copied");
         copy.dataset.copied = "";
         setTimeout(() => { copy.setAttribute("aria-label", label ?? "Copy"); delete copy.dataset.copied; }, 1500);
-      });
+      }, () => {});
     }
     const sorter = t.closest("table[data-ae-sortable] th[aria-sort] .ae-table__sort");
     if (sorter) sort(sorter.closest("th"));
@@ -240,13 +277,14 @@
       if (c === "show-modal") d?.showModal(); else if (c === "close") d?.close(); else if (c === "request-close") d?.requestClose?.() ?? d?.close();
     }
     const tm = t.closest("[data-ae-toast]");
-    if (tm) toast(JSON.parse(tm.dataset.aeToast));
+    if (tm) { try { toast(JSON.parse(tm.dataset.aeToast)); } catch { toast({ title: tm.dataset.aeToast }); } }
     // Menu items close their popover when chosen; checkable ones stay open.
     const item = t.closest('[role="menuitem"]');
     if (item && item.getAttribute("aria-disabled") !== "true") item.closest("[popover]")?.hidePopover();
   });
 
   document.addEventListener("keydown", e => {
+    if (!e.key) return; // autofill dispatches keydown without a key
     menuKeys(e);
     tabKeys(e);
     // Escape closes whatever a data-ae-toggle opened, and returns focus to the toggle.
@@ -256,7 +294,7 @@
     }
     // Hotkey: <dialog data-ae-hotkey="k"> opens with Cmd/Ctrl + that key.
     if ((e.metaKey || e.ctrlKey) && !e.altKey) {
-      const d = document.querySelector(`dialog[data-ae-hotkey="${e.key.toLowerCase()}"]`);
+      const d = document.querySelector(`dialog[data-ae-hotkey="${CSS.escape(e.key.toLowerCase())}"]`);
       if (d) { e.preventDefault(); d.open ? d.close() : d.showModal(); }
     }
     // Command palette: arrow keys move between the search box and visible results.
@@ -281,13 +319,14 @@
     if (t.matches("[data-ae-counter]")) count(t);
     if (t.matches("input[type=range]")) range(t);
     // Typed confirmation: <input data-ae-confirm="lancache-01"> enables its dialog's [data-ae-confirm-action].
-    if (t.matches("[data-ae-confirm]")) t.closest("dialog, form").querySelector("[data-ae-confirm-action]").disabled = t.value !== t.dataset.aeConfirm;
+    if (t.matches("[data-ae-confirm]")) { const go = t.closest("dialog, form")?.querySelector("[data-ae-confirm-action]"); if (go) go.disabled = t.value !== t.dataset.aeConfirm; }
   });
 
   document.addEventListener("change", e => {
     const t = e.target;
     if (t.matches("[data-ae-check-all]")) {
-      $$("input[type=checkbox]:not([data-ae-check-all])", document.getElementById(t.dataset.aeCheckAll)).forEach(k => { k.checked = t.checked; });
+      const group = document.getElementById(t.dataset.aeCheckAll);
+      if (group) $$("input[type=checkbox]:not([data-ae-check-all])", group).forEach(k => { k.checked = t.checked; });
       t.indeterminate = false;
     }
     $$("[data-ae-check-all]").forEach(all => { if (document.getElementById(all.dataset.aeCheckAll)?.contains(t)) syncAll(all); });
@@ -298,7 +337,7 @@
     }
     const zone = t.closest(".ae-dropzone");
     const status = zone?.querySelector(".ae-dropzone__status");
-    if (status && t.files) status.textContent = [...t.files].map(f => `${f.name} (${Math.ceil(f.size / 1024)} KB)`).join(", ");
+    if (status && t.files) status.textContent = [...t.files].map(f => `${f.name} (${nf(Math.ceil(f.size / 1024))} KB)`).join(", ");
   });
 
   // Dropzone highlight while a file is dragged over it.
@@ -335,7 +374,9 @@
     const area = e.target.closest("[data-ae-context-menu]");
     if (!area) return;
     const menu = document.getElementById(area.dataset.aeContextMenu);
+    if (!menu) return;
     e.preventDefault();
+    const prev = document.activeElement;
     if (menu.matches(":popover-open")) menu.hidePopover();
     // Manual popover: an auto one is light-dismissed by the release of the same right-click that opened it.
     menu.popover = "manual";
@@ -349,6 +390,7 @@
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", esc);
       menu.removeEventListener("toggle", cleanup);
+      if (menu.contains(document.activeElement) || document.activeElement === document.body) prev?.isConnected && prev.focus?.();
     };
     menu.addEventListener("toggle", cleanup);
     const { width, height } = menu.getBoundingClientRect();
@@ -367,6 +409,7 @@
 
   // Scrollspy: <nav data-ae-spy="scroller-id"> (or data-ae-spy="" for the page) marks the visible section's link.
   const spy = nav => {
+    if (!once(nav, "aeSpyInit")) return;
     const pane = nav.dataset.aeSpy ? document.getElementById(nav.dataset.aeSpy) : null;
     const links = $$("a[href^='#']", nav);
     const io = new IntersectionObserver(es => es.forEach(en => {
@@ -391,9 +434,11 @@
     $$("table[data-ae-bulk]").forEach(syncBulk);
     $$("[data-ae-spy]").forEach(spy);
   };
+  registry.push(init);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
-  window.AE = { toast, init };
+  // AE.init() re-runs every module's setup and is safe to call again after adding markup.
+  window.AE = { toast, init: () => registry.forEach(f => f()), register: f => registry.push(f), smooth, nf, lang };
 })();
 
 /* Form controls: stepper, tag input, colour, date range, combobox, one-time code, unsaved-changes bar.
@@ -401,10 +446,13 @@
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fire = (el, type) => el.dispatchEvent(new Event(type, { bubbles: true }));
+  const nf = n => n.toLocaleString(window.AE.lang());
 
   // Stepper: <div class="ae-stepper"> <button data-ae-step="down"> <input type=number> <button data-ae-step="up">.
   const syncStepper = box => {
-    const input = box.querySelector("input"), v = input.valueAsNumber;
+    const input = box.querySelector("input");
+    if (!input) return;
+    const v = input.valueAsNumber;
     const down = box.querySelector('[data-ae-step="down"]'), up = box.querySelector('[data-ae-step="up"]');
     if (down) down.disabled = input.disabled || (input.min !== "" && v <= +input.min);
     if (up) up.disabled = input.disabled || (input.max !== "" && v >= +input.max);
@@ -428,7 +476,12 @@
     const chip = document.createElement("span");
     chip.className = "ae-tag";
     chip.dataset.value = value;
-    chip.append(value);
+    // Long tags truncate inside the chip; the title keeps the full value reachable.
+    const text = document.createElement("span");
+    text.className = "ae-tag__text";
+    text.textContent = value;
+    chip.title = value;
+    chip.append(text);
     const x = document.createElement("button");
     x.className = "ae-tag__remove"; x.type = "button"; x.setAttribute("aria-label", `Remove ${value}`);
     x.innerHTML = '<i class="ae-i ae-i-x" aria-hidden="true"></i>';
@@ -438,7 +491,9 @@
       h.type = "hidden"; h.setAttribute("name", box.dataset.aeTags); h.setAttribute("value", value);
       chip.append(h);
     }
-    box.querySelector(".ae-tags-input__field").before(chip);
+    const field = box.querySelector(".ae-tags-input__field");
+    if (!field) return false;
+    field.before(chip);
     announce(box, `${value} added`);
     fire(box, "change");
     return true;
@@ -447,7 +502,7 @@
     const value = chip.dataset.value;
     chip.remove();
     announce(box, `${value} removed`);
-    box.querySelector(".ae-tags-input__field").focus();
+    box.querySelector(".ae-tags-input__field")?.focus();
     fire(box, "change");
   };
 
@@ -477,11 +532,11 @@
     const q = box.querySelector('[role="combobox"]').value.trim().toLowerCase();
     let n = 0;
     $$('[role="option"]', box).forEach(o => {
-      const label = o.querySelector(".ae-combo__label");
-      label.dataset.text ??= label.textContent;
+      const label = o.querySelector(".ae-combo__label") ?? o;
+      label.dataset.text ??= label.textContent.trim();
       const hit = !q || (label.dataset.text + " " + (o.dataset.keywords ?? "")).toLowerCase().includes(q);
       o.hidden = !hit; n += hit;
-      markText(label, label.dataset.text, q);
+      if (label !== o) markText(label, label.dataset.text, q);
     });
     const empty = box.querySelector(".ae-combo__empty");
     if (empty) empty.hidden = n > 0;
@@ -494,11 +549,11 @@
       live.setAttribute("aria-live", "polite");
       box.append(live);
     }
-    live.textContent = n ? `${n} result${n === 1 ? "" : "s"}` : "No results";
+    live.textContent = n ? `${nf(n)} result${n === 1 ? "" : "s"}` : "No results";
   };
   const pick = (box, o) => {
     const input = box.querySelector('[role="combobox"]');
-    input.value = o.dataset.value ?? o.querySelector(".ae-combo__label").dataset.text ?? o.textContent.trim();
+    input.value = o.dataset.value ?? o.querySelector(".ae-combo__label")?.dataset.text ?? o.textContent.trim();
     openList(box, false);
     input.focus();
     box.dispatchEvent(new CustomEvent("ae:combobox-select", { bubbles: true, detail: { option: o, value: input.value } }));
@@ -541,16 +596,18 @@
     if (!bar) return;
     bar.hidden = n === 0;
     const label = bar.querySelector("[data-count]");
-    if (label) label.textContent = `${n} unsaved change${n === 1 ? "" : "s"}`;
+    if (label) label.textContent = `${nf(n)} unsaved change${n === 1 ? "" : "s"}`;
   };
 
   document.addEventListener("click", e => {
     const t = e.target;
     const step = t.closest("[data-ae-step]");
     if (step) {
-      const box = step.closest(".ae-stepper"), input = box.querySelector("input");
-      if (step.dataset.aeStep === "up") input.stepUp(); else input.stepDown();
-      syncStepper(box); fire(input, "input"); fire(input, "change");
+      const box = step.closest(".ae-stepper"), input = box?.querySelector("input");
+      if (input && !input.disabled) {
+        if (step.dataset.aeStep === "up") input.stepUp(); else input.stepDown();
+        syncStepper(box); fire(input, "input"); fire(input, "change");
+      }
     }
     const remove = t.closest(".ae-tags-input .ae-tag__remove");
     if (remove) removeTag(remove.closest("[data-ae-tags]"), remove.closest(".ae-tag"));
@@ -559,7 +616,7 @@
     if (opt) pick(opt.closest("[data-ae-combobox]"), opt);
     else $$("[data-ae-combobox]").forEach(b => { if (!b.contains(t)) openList(b, false); });
     const discard = t.closest("[data-ae-discard]");
-    if (discard) document.querySelector(`form[data-ae-dirty="${discard.closest(".ae-savebar")?.id}"]`)?.reset();
+    if (discard) document.querySelector(`form[data-ae-dirty="${CSS.escape(discard.closest(".ae-savebar")?.id ?? "")}"]`)?.reset();
   });
 
   // Mousedown on an option must not blur the input before the click lands.
@@ -567,6 +624,7 @@
 
   document.addEventListener("keydown", e => {
     const t = e.target;
+    if (!e.key || !t.matches) return;
     if (t.matches(".ae-tags-input__field")) {
       const box = t.closest("[data-ae-tags]");
       if (e.key === "Enter" || e.key === ",") {
@@ -673,12 +731,14 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.AE = Object.assign(window.AE ?? {}, { initControls: init });
+  window.AE.register?.(init);
 })();
 
 /* Media behaviours: lightbox, carousel, track queue. Opt-in via data-ae-lightbox, .ae-carousel, data-ae-queue. */
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const icon = n => `<i class="ae-i ae-i-${n}" aria-hidden="true"></i>`;
+  const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
   // Lightbox: <a href="full.jpg" data-ae-lightbox="group" data-caption="..."><img alt="..."></a>
   let box, items = [], idx = 0, opener = null;
@@ -710,7 +770,9 @@
     });
   }
   function show() {
-    const it = items[idx], img = box.querySelector(".ae-lightbox__img");
+    const it = items[idx];
+    if (!it) return;
+    const img = box.querySelector(".ae-lightbox__img");
     img.src = it.src; img.alt = it.alt;
     box.querySelector(".ae-lightbox__caption").textContent = it.caption;
     box.querySelector(".ae-lightbox__count").textContent = `${idx + 1} of ${items.length}`;
@@ -738,10 +800,11 @@
 
     const nav = e.target.closest("[data-ae-carousel-prev], [data-ae-carousel-next], .ae-carousel__dot");
     if (nav) {
-      const c = nav.closest(".ae-carousel"), t = c.querySelector(".ae-carousel__track");
-      const slides = $$(".ae-carousel__slide", t);
-      if (nav.classList.contains("ae-carousel__dot")) slides[+nav.dataset.i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-      else t.scrollBy({ left: (nav.hasAttribute("data-ae-carousel-next") ? 1 : -1) * slides[0].offsetWidth, behavior: "smooth" });
+      const c = nav.closest(".ae-carousel"), t = c?.querySelector(".ae-carousel__track");
+      const slides = t ? $$(".ae-carousel__slide", t) : [];
+      if (!slides.length) return;
+      if (nav.classList.contains("ae-carousel__dot")) slides[+nav.dataset.i]?.scrollIntoView({ behavior: smooth(), inline: "start", block: "nearest" });
+      else t.scrollBy({ left: (nav.hasAttribute("data-ae-carousel-next") ? 1 : -1) * slides[0].offsetWidth, behavior: smooth() });
     }
 
     // Queue: choosing a row makes it the current track; choosing the current one toggles pause.
@@ -755,16 +818,22 @@
 
   document.addEventListener("keydown", e => {
     const t = e.target.closest?.(".ae-carousel__track");
-    if (t && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const first = t?.querySelector(".ae-carousel__slide");
+    if (first && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
       e.preventDefault();
-      t.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * t.querySelector(".ae-carousel__slide").offsetWidth, behavior: "smooth" });
+      t.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * first.offsetWidth, behavior: smooth() });
     }
   });
 
   function initCarousel(c) {
-    const t = c.querySelector(".ae-carousel__track"), slides = $$(".ae-carousel__slide", t), dots = c.querySelector(".ae-carousel__dots");
+    if (c.dataset.aeInit) return;
+    const t = c.querySelector(".ae-carousel__track");
+    if (!t) return;
+    c.dataset.aeInit = "1";
+    const slides = $$(".ae-carousel__slide", t), dots = c.querySelector(".ae-carousel__dots");
     if (dots) dots.innerHTML = slides.map((_, i) => `<li><button class="ae-carousel__dot" type="button" data-i="${i}" aria-label="Go to slide ${i + 1}"></button></li>`).join("");
     const update = () => {
+      if (!slides.length) return;
       const max = t.scrollWidth - t.clientWidth;
       const i = t.scrollLeft >= max - 2 ? slides.length - 1 : slides.reduce((b, s, n) => Math.abs(s.offsetLeft - t.offsetLeft - t.scrollLeft) < Math.abs(slides[b].offsetLeft - t.offsetLeft - t.scrollLeft) ? n : b, 0);
       $$(".ae-carousel__dot", c).forEach((d, n) => d.setAttribute("aria-current", String(n === i)));
@@ -778,6 +847,7 @@
   }
   const init = () => $$(".ae-carousel").forEach(initCarousel);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  window.AE?.register?.(init);
 })();
 
 /* Applied Entropy data viz: chart tooltips and log viewer. Opt-in data-ae-* hooks, no dependencies.
@@ -833,6 +903,8 @@
 
   const initLog = log => {
     const body = $(".ae-log__body", log);
+    if (!body || log.dataset.aeInit) return;
+    log.dataset.aeInit = "1";
     const search = $("[data-ae-log-search]", log);
     const pill = $("[data-ae-log-new]", log);
     const wrapBtn = $("[data-ae-log-wrap]", log);
@@ -866,6 +938,7 @@
       let shown = 0;
       $$(".ae-log__line", body).forEach(line => {
         const msg = $(".ae-log__msg", line);
+        if (!msg) return;
         const raw = (msg.dataset.raw ??= msg.textContent);
         const hit = (allLevels || levels.has(line.dataset.level)) && (!q || `${raw} ${$(".ae-log__src", line)?.textContent || ""}`.toLowerCase().includes(q));
         line.hidden = !hit;
@@ -927,6 +1000,7 @@
   };
   const init = () => $$("[data-ae-log]").forEach(initLog);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  window.AE?.register?.(init);
 })();
 
 /* Applied Entropy content behaviour. Hooks: data-ae-wizard, data-ae-print, data-ae-reaction, data-ae-chat. */
@@ -946,7 +1020,7 @@
   });
 
   // Chat: <form data-ae-chat="thread-id"> with a textarea; Enter sends, Shift+Enter breaks the line.
-  const time = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const time = () => new Date().toLocaleTimeString(window.AE.lang(), { hour: "2-digit", minute: "2-digit" });
   document.addEventListener("keydown", e => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.matches("form[data-ae-chat] textarea")) {
       e.preventDefault();
@@ -957,9 +1031,9 @@
     const form = e.target.closest("form[data-ae-chat]");
     if (!form) return;
     e.preventDefault();
-    const input = form.querySelector("textarea"), text = input.value.trim();
-    if (!text) return;
+    const input = form.querySelector("textarea"), text = input?.value.trim();
     const thread = document.getElementById(form.dataset.aeChat);
+    if (!text || !thread) return;
     const li = document.createElement("li");
     li.innerHTML = '<article class="ae-chat__msg ae-chat__msg--out"><p class="ae-chat__bubble"></p><span class="ae-chat__time"></span></article>';
     li.querySelector(".ae-chat__bubble").textContent = text;
@@ -975,6 +1049,10 @@
   // panels) and one `[data-ae-wizard-success]` (shown after the review step's Next). Buttons: [data-ae-wizard-back],
   // [data-ae-wizard-next] (data-final-label on the review step), [data-ae-wizard-goto="n"], [data-ae-wizard-reset].
   const initWizard = form => {
+    if (form.dataset.aeInit) return;
+    const next0 = form.querySelector("[data-ae-wizard-next]");
+    if (!next0 || !form.querySelector("[data-ae-wizard-step]")) return;
+    form.dataset.aeInit = "1";
     const steps = $$(".ae-wizard__step", form);
     const panels = $$("[data-ae-wizard-step]", form);
     const success = form.querySelector("[data-ae-wizard-success]");
@@ -1170,8 +1248,12 @@
     go(0, false);
   };
 
-  $$("[data-ae-wizard]").forEach(initWizard);
-  $$(".ae-chat__thread").forEach(t => { t.scrollTop = t.scrollHeight; });
+  const init = () => {
+    $$("[data-ae-wizard]").forEach(initWizard);
+    $$(".ae-chat__thread:not([data-ae-init])").forEach(t => { t.dataset.aeInit = "1"; t.scrollTop = t.scrollHeight; });
+  };
+  init();
+  window.AE?.register?.(init);
 })();
 
 /* Applied Entropy planning behaviour: calendar, date picker, kanban, file tree. Opt-in data-ae-* hooks, no dependencies. */
@@ -1198,11 +1280,14 @@
   };
   const monday = s => addDays(s, -((utc(s).getUTCDay() + 6) % 7));
   const monthKey = s => s.slice(0, 7);
-  const fmt = (s, o) => utc(s).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
-  const pretty = s => fmt(s, { day: "numeric", month: "short", year: "numeric" });
+  const loc = () => window.AE.lang();
+  const fmt = (s, o) => utc(s).toLocaleDateString(loc(), { timeZone: "UTC", ...o });
+  // The date picker's text format is fixed ("1 Dec 2026") so typed dates parse back; see parseDate.
+  const pretty = s => utc(s).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
   const grid42 = s => { const first = monday(s.slice(0, 7) + "-01"); return Array.from({ length: 42 }, (_, i) => addDays(first, i)); };
   const mins = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
-  const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  // 2024-01-01 is a Monday; weeks start on Monday.
+  const weekdays = () => Array.from({ length: 7 }, (_, i) => fmt(addDays("2024-01-01", i), { weekday: "short" }));
   const todayOf = el => el.dataset.today || iso(new Date());
 
   // Calendar: <div data-ae-calendar data-today data-focus data-view="month|week">.
@@ -1211,8 +1296,10 @@
   const calendars = new WeakMap();
 
   const initCalendar = root => {
-    const events = JSON.parse($("script[type='application/json']", root).textContent)
-      .sort((a, b) => (a.start ?? "").localeCompare(b.start ?? ""));
+    if (calendars.has(root)) return;
+    let events = [];
+    try { events = JSON.parse($("script[type='application/json']", root)?.textContent ?? "[]"); } catch {}
+    events = (Array.isArray(events) ? events : []).filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date)).sort((a, b) => (a.start ?? "").localeCompare(b.start ?? ""));
     const st = { focus: root.dataset.focus || todayOf(root), view: root.dataset.view || "month", events };
     calendars.set(root, st);
     render(root);
@@ -1226,10 +1313,12 @@
 
   const render = root => {
     const st = calendars.get(root), body = $(".ae-cal__body", root), today = todayOf(root);
+    if (!body) return;
     body.replaceChildren();
     const week = st.view === "week";
-    $(".ae-cal__title", root).textContent = week
-      ? `${fmt(monday(st.focus), { day: "numeric", month: "short" })} to ${pretty(addDays(monday(st.focus), 6))}`
+    const title = $(".ae-cal__title", root) ?? {};
+    title.textContent = week
+      ? `${fmt(monday(st.focus), { day: "numeric", month: "short" })} to ${fmt(addDays(monday(st.focus), 6), { day: "numeric", month: "short", year: "numeric" })}`
       : fmt(st.focus, { month: "long", year: "numeric" });
     $$("input[name$='-view']", root).forEach(r => { r.checked = r.value === st.view; });
     week ? renderWeek(root, st, body, today) : renderMonth(root, st, body, today);
@@ -1238,7 +1327,7 @@
   const renderMonth = (root, st, body, today) => {
     const grid = h("div", "ae-cal__month", { role: "grid", "aria-label": fmt(st.focus, { month: "long", year: "numeric" }) });
     const head = h("div", "ae-cal__row ae-cal__row--head", { role: "row" });
-    WEEKDAYS.forEach(d => head.append(h("div", "ae-cal__dow", { role: "columnheader" }, d)));
+    weekdays().forEach(d => head.append(h("div", "ae-cal__dow", { role: "columnheader" }, d)));
     grid.append(head);
     const days = grid42(st.focus);
     for (let w = 0; w < 6; w++) {
@@ -1293,11 +1382,11 @@
         const n = 1 + Math.max(...dayEvs.filter(o => mins(o.start ?? "09:00") < mins(e.end ?? "10:00") && mins(o.end ?? "10:00") > mins(e.start ?? "09:00")).map(o => lane.get(o)));
         const s = Math.max(mins(e.start ?? "09:00"), DAY_START * 60), f = Math.min(mins(e.end ?? "10:00"), DAY_END * 60);
         const b = h("div", "ae-cal__block", {
-          "data-cat": e.cat, tabindex: "0", title: `${e.start}-${e.end} ${e.title}`,
+          "data-cat": e.cat, tabindex: "0", title: e.start ? `${e.start}-${e.end ?? ""} ${e.title}` : e.title,
           style: `left:calc(3px + ${lane.get(e)} * (100% - 6px) / ${n});width:calc((100% - 6px) / ${n} - 2px);top:${((s - DAY_START * 60) / 60) * HOUR_PX}px;height:${Math.max(((f - s) / 60) * HOUR_PX, 22)}px`,
         });
         b.append(h("b", "", {}, e.title));
-        if (f - s >= 60) b.append(h("span", "", {}, `${e.start} to ${e.end}`));
+        if (f - s >= 60 && e.start && e.end) b.append(h("span", "", {}, `${e.start} to ${e.end}`));
         col.append(b);
       });
       track.append(col);
@@ -1389,7 +1478,7 @@
     const mk = (n, icon, label) => { const b = h("button", "ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm", { type: "button", "data-dp-nav": n, "aria-label": label }); b.append(h("i", `ae-i ae-i-${icon}`, { "aria-hidden": "true" })); return b; };
     bar.append(mk("-1", "chevron-left", "Previous month"), h("b", "ae-dp__title", { "aria-live": "polite" }, fmt(st.focus, { month: "long", year: "numeric" })), mk("1", "chevron-right", "Next month"));
     const grid = h("div", "ae-dp__grid", { role: "grid", "aria-label": fmt(st.focus, { month: "long", year: "numeric" }) });
-    WEEKDAYS.forEach(d => grid.append(h("span", "ae-dp__dow", { role: "columnheader" }, d.slice(0, 2))));
+    weekdays().forEach(d => grid.append(h("span", "ae-dp__dow", { role: "columnheader" }, [...d].slice(0, 2).join(""))));
     const [lo, hi] = st.from && st.to ? [st.from, st.to] : [st.from, st.from];
     grid42(st.focus).forEach(day => {
       const b = h("button", "ae-dp__day", { type: "button", role: "gridcell", "data-date": day, tabindex: day === st.focus ? "0" : "-1", "aria-label": fmt(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) }, String(utc(day).getUTCDate()));
@@ -1446,7 +1535,7 @@
   // Keyboard: the move button on each card opens a "Move to" menu; Alt+Left/Right moves the focused card.
   let dragged = null, moveMenu = null;
   const colsOf = board => $$(".ae-kanban__col", board);
-  const count = board => colsOf(board).forEach(c => { $(".ae-kanban__count", c).textContent = $$(".ae-kanban__card", c).length; });
+  const count = board => colsOf(board).forEach(c => { const n = $(".ae-kanban__count", c); if (n) n.textContent = $$(".ae-kanban__card", c).length.toLocaleString(loc()); });
   const say = (board, msg) => { const l = $(".ae-kanban__live", board); if (l) l.textContent = msg; };
   const colName = col => $(".ae-kanban__name", col).textContent;
   const moveCard = (board, card, col, before = null) => {
@@ -1578,8 +1667,9 @@
 
   const init = () => {
     $$("[data-ae-calendar]").forEach(initCalendar);
-    $$("[data-ae-datepicker]").forEach(initPicker);
+    $$("[data-ae-datepicker]").forEach(r => { if (!pickers.has(r) && $("input", r)) initPicker(r); });
     $$("[data-ae-kanban]").forEach(count);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  window.AE?.register?.(init);
 })();

@@ -7,6 +7,8 @@
 
   function stage(el) {
     const p = el.parentElement;
+    if (!p || el.dataset.aeInit) return;
+    el.dataset.aeInit = "1";
     const fit = () => {
       const s = Math.min(p.clientWidth / 1920, p.clientHeight / 1080);
       el.style.transform = `scale(${s})`;
@@ -74,6 +76,8 @@
   document.addEventListener("visibilitychange", () => { last = performance.now(); kick(); });
 
   function mount(el) {
+    if (el.dataset.aeInit) return;
+    el.dataset.aeInit = "1";
     const id = "aetv" + uid++;
     el.insertAdjacentHTML("beforeend",
       `<svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs>
@@ -101,7 +105,7 @@
   let cur = null, scope = document;
 
   const isBack = e => ["Escape", "Backspace", "GoBack", "BrowserBack"].includes(e.key) || e.keyCode === 461 || e.keyCode === 10009;
-  const focusable = () => $$(SEL, scope).filter(e => e.getClientRects().length && !e.closest("[inert]"));
+  const focusable = () => (scope.isConnected ? $$(SEL, scope) : (scope = document, $$(SEL))).filter(e => e.getClientRects().length && !e.closest("[inert]"));
 
   function scrollIntoScrollAncestors(el) {
     for (let c = el.closest("[data-ae-tv-scroll]"); c; c = c.parentElement && c.parentElement.closest("[data-ae-tv-scroll]")) {
@@ -147,7 +151,7 @@
   }
 
   function navigate(dir) {
-    if (!cur) return refresh();
+    if (!cur || !cur.isConnected) return refresh();
     if (!cur.dispatchEvent(new CustomEvent("ae-tv:move", { bubbles: true, cancelable: true, detail: { dir } }))) return;
     const horiz = dir === "left" || dir === "right", sign = dir === "left" || dir === "up" ? -1 : 1;
     const a = cur.getBoundingClientRect(), mid = r => horiz ? [r.left + r.width / 2, r.top + r.height / 2] : [r.top + r.height / 2, r.left + r.width / 2];
@@ -171,13 +175,13 @@
   }
 
   document.addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || !focusable().length) return;
+    if (!e.key || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || !focusable().length) return;
     const back = isBack(e);
     const menu = ["ContextMenu", "m", "M"].includes(e.key);
     if (!DIRS[e.key] && e.key !== "Enter" && !back && !menu) return;
     e.preventDefault();
     if (DIRS[e.key]) navigate(DIRS[e.key]);
-    else if (e.key === "Enter") cur ? cur.click() : refresh();
+    else if (e.key === "Enter") cur?.isConnected ? cur.click() : refresh();
     else (cur || document).dispatchEvent(new CustomEvent(back ? "ae-tv:back" : "ae-tv:menu", { bubbles: true, cancelable: true }));
   });
 
@@ -197,6 +201,7 @@
   let toastTimer;
   function toast(msg) {
     const el = document.querySelector(".ae-tv-toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("is-open");
     clearTimeout(toastTimer);
@@ -204,7 +209,8 @@
   }
 
   const hints = list => {
-    document.querySelector(".ae-tv-hints").innerHTML = list.map(([k, t]) => `<span class="ae-tv-hint"><span class="ae-tv-key">${k}</span>${t}</span>`).join("");
+    const host = document.querySelector(".ae-tv-hints");
+    if (host) host.innerHTML = list.map(([k, t]) => `<span class="ae-tv-hint"><span class="ae-tv-key">${k}</span>${t}</span>`).join("");
   };
 
   const PALETTE = [["#1B2550", "#FF2D8A"], ["#0E3B43", "#FFE000"], ["#2A1340", "#00C8FF"], ["#3B1A0E", "#3EE05A"], ["#14281C", "#FF9A00"], ["#1F2937", "#C21CF0"], ["#331414", "#FFE000"], ["#102A3B", "#FF5A2D"]];
@@ -217,12 +223,16 @@
       <circle cx="${w * (0.75 - (seed * 5 % 30) / 100)}" cy="${h * 0.22}" r="${m * 0.06}" fill="#F8FAFC" opacity=".8"/></svg>`;
   }
 
-  const clock = () => $$("[data-ae-tv-clock]").forEach(e => { e.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); });
+  // A bare lang="en" (or none) formats as British English; set a regional lang to override.
+  const lang = () => (!document.documentElement.lang || document.documentElement.lang === "en" ? "en-GB" : document.documentElement.lang);
+  const clock = () => $$("[data-ae-tv-clock]").forEach(e => { e.textContent = new Date().toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }); });
+  let clockTimer;
 
   const init = () => {
     $$("[data-ae-tv-fit]").forEach(stage);
     $$("[data-ae-tv-waves]").forEach(mount);
-    clock(); setInterval(clock, 10000);
+    clock();
+    if (!clockTimer) clockTimer = setInterval(clock, 10000);
     if (focusable().length) refresh();
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();

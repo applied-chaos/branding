@@ -19,7 +19,9 @@ function createMainWindow() {
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#0B0D17' : '#F6F7F9',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
-  nativeTheme.on('updated', () => { if (!isMac) win.setTitleBarOverlay(overlay()); });
+  const retheme = () => { if (!isMac && !win.isDestroyed()) win.setTitleBarOverlay(overlay()); };
+  nativeTheme.on('updated', retheme);
+  win.on('closed', () => nativeTheme.off('updated', retheme));
   win.loadFile('index.html');
   return win;
 }
