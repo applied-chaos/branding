@@ -4,6 +4,7 @@
 <script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Files · Severn LAN 12</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/applied-entropy.css">
@@ -23,7 +24,7 @@
       <a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">lancache</span></a>
       <div class="ae-sidebar__body"><div><p class="ae-sidebar__heading">Event</p><ul class="ae-sidebar__list"><li><a class="ae-sidebar__link" href="dashboard.html"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li><li><a class="ae-sidebar__link" href="files.html" aria-current="page"><i class="ae-i ae-i-folder ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Files</span></a></li><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span></a></li></ul></div><div><p class="ae-sidebar__heading">System</p><ul class="ae-sidebar__list"><li><a class="ae-sidebar__link" href="settings.html"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li></ul></div></div>
       <div class="ae-sidebar__tools">
-        <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle aria-expanded="true"><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+        <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
       </div>
       <div class="ae-sidebar__footer"><a class="ae-sidebar__user" href="../../styleguide.html"><span class="ae-avatar ae-avatar--sm">JS</span><span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">Style guide</span></span></a></div>
     </nav>
@@ -65,7 +66,7 @@
           <div class="ae-field ae-field--wide">
             <span class="ae-label" id="upload-l">Upload to config</span>
             <label class="ae-dropzone" id="upload" aria-labelledby="upload-l">
-              <input type="file" multiple title="">
+              <input type="file" multiple data-max-size="200 MB" title="">
               <i class="ae-i ae-i-upload ae-dropzone__icon" aria-hidden="true"></i>
               <span class="ae-dropzone__title">Drop files here or <u>choose files</u></span>
               <span class="ae-dropzone__hint">Up to 200 MB each. Existing files with the same name are kept as a previous version.</span>

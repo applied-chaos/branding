@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Navigation · Applied Entropy components</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/applied-entropy.css">
@@ -675,7 +676,7 @@
       <h3 id="sidebar-collapse">Collapsing to a rail</h3>
       <p>Inside <code>.ae-app</code> the sidebar can fold to the 72px rail on wide screens, so a data-heavy page gets the room back. Pick one behaviour on the <code>.ae-app</code>. Below the drawer breakpoint (860px) none of this applies: the sidebar stays an off-canvas drawer.</p>
       <ul>
-        <li><strong>User toggle</strong> (default): add a <code>.ae-sidebar__tools</code> row with a <code>data-ae-rail-toggle</code> button, as in the demo. It sets <code>aria-expanded</code> and flips between "Collapse sidebar" and "Expand sidebar"; the <kbd>[</kbd> key does the same when focus is not in a text field. Give the app a <code>data-ae-rail-key</code> and the choice is remembered per app in <code>localStorage</code>.</li>
+        <li><strong>User toggle</strong> (default): add a <code>.ae-sidebar__tools</code> row with a <code>data-ae-rail-toggle</code> button, as in the demo. It flips its label between "Collapse sidebar" and "Expand sidebar", so the label alone names the action (no <code>aria-expanded</code>); the <kbd>[</kbd> key does the same when focus is not in a text field. Give the app a <code>data-ae-rail-key</code> and the choice is remembered per app in <code>localStorage</code>.</li>
         <li><strong>Always rail</strong>: <code>ae-app--rail</code>. The toggle is hidden.</li>
         <li><strong>Auto rail</strong>: <code>ae-app--rail-auto</code> folds the sidebar when the app is between 861px and 1280px wide and opens it above that. Using the toggle overrides it. This one needs <code>ae.js</code>.</li>
         <li><strong>Peek</strong>: hovering the rail (after about 150ms) or tabbing into it opens the full sidebar over the content, which does not move. It closes on leave, blur or <kbd>Esc</kbd>. Add <code>ae-app--rail-nopeek</code> to turn it off; the rail then lends each control a tooltip instead.</li>
@@ -704,7 +705,7 @@
               </ul>
             </div>
             <div class="ae-sidebar__tools">
-              <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle aria-expanded="true"><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+              <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
             </div>
           </nav>
         </aside>
@@ -1519,7 +1520,7 @@
           </ul>
         </nav>
         <div id="an-pane" tabindex="0" aria-label="lancache setup guide" style="height:260px;overflow:auto;background:var(--ae-panel);border:1px solid var(--ae-border);border-radius:var(--ae-radius-card);padding:20px">
-          <section id="an-install" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Install</h4><p class="ae-muted" style="margin:0">Run the container with a data volume mounted at <code>/data</code>. Give it a disk you do not mind filling; a 1 TB NVMe is plenty for a mid-sized LAN.</p></section><section id="an-dns" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Point your DNS</h4><p class="ae-muted" style="margin:0">Set the lancache-dns container as the resolver for your DHCP clients. It answers for 214 CDN hostnames and forwards everything else upstream.</p></section><section id="an-warm" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Warm the cache</h4><p class="ae-muted" style="margin:0">Prefill the games people will actually play. A full Steam library for 40 people is about 1.8 TB, so pick the top ten.</p></section><section id="an-fix" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Troubleshooting</h4><p class="ae-muted" style="margin:0">If the hit rate stays at 0%, a client is probably using DNS-over-HTTPS and skipping your resolver. Turn it off in the browser or block 443 to the usual providers.</p></section>
+          <section id="an-install" style="min-height:150px;padding-bottom:12px"><h3 style="margin:0 0 4px;font-size:var(--ae-text-body)">Install</h3><p class="ae-muted" style="margin:0">Run the container with a data volume mounted at <code>/data</code>. Give it a disk you do not mind filling; a 1 TB NVMe is plenty for a mid-sized LAN.</p></section><section id="an-dns" style="min-height:150px;padding-bottom:12px"><h3 style="margin:0 0 4px;font-size:var(--ae-text-body)">Point your DNS</h3><p class="ae-muted" style="margin:0">Set the lancache-dns container as the resolver for your DHCP clients. It answers for 214 CDN hostnames and forwards everything else upstream.</p></section><section id="an-warm" style="min-height:150px;padding-bottom:12px"><h3 style="margin:0 0 4px;font-size:var(--ae-text-body)">Warm the cache</h3><p class="ae-muted" style="margin:0">Prefill the games people will actually play. A full Steam library for 40 people is about 1.8 TB, so pick the top ten.</p></section><section id="an-fix" style="min-height:150px;padding-bottom:12px"><h3 style="margin:0 0 4px;font-size:var(--ae-text-body)">Troubleshooting</h3><p class="ae-muted" style="margin:0">If the hit rate stays at 0%, a client is probably using DNS-over-HTTPS and skipping your resolver. Turn it off in the browser or block 443 to the usual providers.</p></section>
         </div>
       </div>
       <table class="sg-classes">

@@ -4,6 +4,7 @@
 <script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Severn LAN 13 · lancache</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/applied-entropy.css">
@@ -11,14 +12,18 @@
 <script src="../../js/ae.js" defer></script>
 </head>
 <body>
-<div class="ae-app ae-app--frame">
+<div class="ae-app ae-app--frame ae-app--rail-auto" data-ae-rail-key="lancache">
+<script>try{const v=localStorage.getItem("ae-rail:lancache");if(v)document.currentScript.parentElement.dataset.rail=v}catch{}</script>
 <hr class="ae-spectrum-rule">
   <aside class="ae-app__sidebar" id="app-nav">
     <nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
       <a class="ae-sidebar__brand" href="#"><img src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">lancache</span></a>
       <div class="ae-sidebar__body"><div><p class="ae-sidebar__heading">Cache</p><ul class="ae-sidebar__list"><li><a class="ae-sidebar__link" href="empty.html" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span></a></li><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li></ul></div><div><p class="ae-sidebar__heading">System</p><ul class="ae-sidebar__list"><li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span></a></li><li><a class="ae-sidebar__link" href="settings.html"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li></ul></div></div>
       
-    </nav>
+    <div class="ae-sidebar__tools">
+<button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+</div>
+</nav>
   </aside>
   <header class="ae-app__header ae-navbar--ink">
     <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav" aria-controls="app-nav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>

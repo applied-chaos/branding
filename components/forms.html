@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Forms · Applied Entropy components</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/applied-entropy.css">
@@ -631,9 +632,10 @@ slice 1m;</textarea>
           </div>
           <div class="ae-field">
             <label class="ae-label" for="tg-2">Allowed origins</label>
-            <div class="ae-tags-input" data-ae-tags="origins">
-              <input class="ae-tags-input__field" id="tg-2" placeholder="https://trainboard.example" autocomplete="off">
+            <div class="ae-tags-input" data-ae-tags="origins" data-max-tags="5" data-max-length="40">
+              <input class="ae-tags-input__field" id="tg-2" placeholder="https://trainboard.example" autocomplete="off" aria-describedby="tg-2-help">
             </div>
+            <p class="ae-help" id="tg-2-help">Up to 5 origins, 40 characters each.</p>
           </div>
         </div>
       </div>
@@ -641,6 +643,7 @@ slice 1m;</textarea>
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-tags-input</code></td><td>Input-looking box with <code>data-ae-tags="field-name"</code>. Holds <code>.ae-tag</code> chips (with <code>.ae-tag__remove</code>) and one <code>.ae-tags-input__field</code>. Fires <code>change</code> when the list changes.</td></tr>
+          <tr><td><code>data-max-tags</code> <code>data-max-length</code></td><td>Optional limits on the box: the most chips, and the longest chip in characters. A rejected chip shows an inline <code>.ae-error</code> until the next edit.</td></tr>
         </tbody>
       </table>
     </section>
@@ -1033,7 +1036,7 @@ slice 1m;</textarea>
           <div class="ae-field">
             <span class="ae-label" id="dz-1-l">Portal background</span>
             <label class="ae-dropzone" aria-labelledby="dz-1-l">
-              <input type="file" accept="image/png,image/jpeg" title="" aria-describedby="dz-1-help">
+              <input type="file" accept="image/png,image/jpeg" data-max-size="8 MB" title="" aria-describedby="dz-1-help">
               <i class="ae-i ae-i-upload ae-dropzone__icon" aria-hidden="true"></i>
               <span class="ae-dropzone__title">Drop an image here or <u>choose a file</u></span>
               <span class="ae-dropzone__hint" id="dz-1-help">PNG or JPEG, at least 1920 × 1080, up to 8 MB.</span>
@@ -1066,6 +1069,7 @@ slice 1m;</textarea>
           <tr><td><code>.ae-file</code></td><td>Add to <code>.ae-input</code> on a file input to style the native button as a field segment.</td></tr>
           <tr><td><code>.ae-dropzone</code></td><td>Label with a dashed border wrapping an invisible file input. <code>[data-dragover]</code> highlights it; <code>[aria-invalid]</code> on the input marks an error.</td></tr>
           <tr><td><code>.ae-dropzone__icon</code> <code>__title</code> <code>__hint</code> <code>__status</code></td><td>Parts. Status is hidden while empty; fill it with the chosen file names.</td></tr>
+          <tr><td><code>data-max-size</code> <code>data-max-files</code></td><td>Optional limits on the file input, such as <code>data-max-size="8 MB"</code> and <code>data-max-files="3"</code>. Together with <code>accept</code> (also checked for dropped files) a bad choice is cleared and an inline <code>.ae-error</code> names the problem.</td></tr>
         </tbody>
       </table>
     </section>

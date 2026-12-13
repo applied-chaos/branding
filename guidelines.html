@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Applied Entropy Guidelines</title>
 <meta name="description" content="Brand guidelines for Applied Entropy: logo, colour, typography, voice and applications.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,10 +29,11 @@
   .gl-hero img { width: min(100%, 520px); }
 
   .gl-stage { border-radius: var(--ae-radius-tile); display: flex; align-items: center; justify-content: center; padding: clamp(24px, 5vw, 56px); border: 1px solid var(--ae-border); }
-  .gl-stage--white { background: #FFFFFF; }
-  .gl-stage--canvas { background: var(--ae-canvas); }
-  .gl-stage--ink { background: var(--ae-ink); border-color: var(--ae-slate); }
-  .gl-stage--slate { background: var(--ae-slate); border-color: var(--ae-slate); }
+  /* Stages keep their own surface in both themes, so they set their own text colour too. */
+  .gl-stage--white { background: #FFFFFF; --ae-fg: var(--ae-ink); color: var(--ae-fg); --ae-muted: #5B6072; }
+  .gl-stage--canvas { background: var(--ae-canvas); --ae-fg: var(--ae-ink); color: var(--ae-fg); --ae-muted: #5B6072; }
+  .gl-stage--ink { background: var(--ae-ink); border-color: var(--ae-slate); --ae-fg: var(--ae-canvas); color: var(--ae-fg); --ae-muted: #8E94A6; }
+  .gl-stage--slate { background: var(--ae-slate); border-color: var(--ae-slate); --ae-fg: var(--ae-canvas); color: var(--ae-fg); --ae-muted: #B4BACB; }
   .gl-pair { display: grid; gap: var(--ae-space-4); }
   @media (min-width: 720px) { .gl-pair { grid-template-columns: 1fr 1fr; } }
   figure { margin: 0; }
@@ -640,7 +642,7 @@
               <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#interface">Events</a></li><li class="ae-breadcrumb__item"><a href="#interface">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
               <div class="ae-navbar__actions"><button class="ae-usermenu" type="button" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span></button></div>
             </header>
-            <main class="ae-app__main"><h4 class="gl-ui-title">Severn LAN 12</h4><p class="ae-muted" style="margin:0">Live. Updated 2 minutes ago.</p></main>
+            <div class="ae-app__main"><h4 class="gl-ui-title">Severn LAN 12</h4><p class="ae-muted" style="margin:0">Live. Updated 2 minutes ago.</p></div>
           </div></div>
           <figcaption><b>App frame</b>: sidebar, then the navbar with breadcrumbs and the user menu at top right (<code>.ae-app--frame</code>)</figcaption>
         </figure>

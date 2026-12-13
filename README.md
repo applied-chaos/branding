@@ -87,6 +87,12 @@ Link the stylesheet. It brings the fonts, `--ae-*` tokens, light and dark themes
 <link rel="stylesheet" href="css/applied-entropy.css">
 ```
 
+With the theme toggle (`data-ae-theme-toggle`), put this in `<head>` so a saved choice applies before first paint instead of flashing the OS theme:
+
+```html
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+```
+
 ### Nav
 
 Pair `.ae-logo--light` and `.ae-logo--dark` images so the logo follows the theme.

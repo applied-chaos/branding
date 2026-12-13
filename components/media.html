@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>Media and galleries · Applied Entropy components</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/applied-entropy.css">
@@ -212,7 +213,7 @@
 
     <section class="sg-section" aria-labelledby="lightbox">
       <h2 id="lightbox">Lightbox</h2>
-      <p>A single <code>&lt;dialog&gt;</code> built on first use. Add <code>data-ae-lightbox="group"</code> to the link around each image; items with the same group value become one set. The link <code>href</code> is the full image, the caption comes from <code>data-caption</code> or the tile caption. Arrow keys move, Escape closes, swiping on touch moves, focus returns to the tile.</p>
+      <p>A single <code>&lt;dialog&gt;</code> built on first use. Add <code>data-ae-lightbox="group"</code> to the link around each image; items with the same group value become one set. The link <code>href</code> is the full image, the caption comes from <code>data-caption</code> or the tile caption. Arrow keys move, Escape closes, swiping on touch moves, focus returns to the tile. A slow image shows "Loading image" after a short delay; one that fails shows "This image could not be loaded." in its place.</p>
       <div class="sg-example">
         <a class="ae-pic__media" style="width:160px" href="../assets/demo/art-1.svg" data-ae-lightbox="demo" data-caption="Placeholder 01"><img src="../assets/demo/art-1.svg" alt="Placeholder 01"></a>
         <a class="ae-pic__media" style="width:160px" href="../assets/demo/art-2.svg" data-ae-lightbox="demo" data-caption="Placeholder 02"><img src="../assets/demo/art-2.svg" alt="Placeholder 02"></a>

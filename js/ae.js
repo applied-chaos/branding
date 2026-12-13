@@ -337,8 +337,43 @@
     }
     const zone = t.closest(".ae-dropzone");
     const status = zone?.querySelector(".ae-dropzone__status");
-    if (status && t.files) status.textContent = [...t.files].map(f => `${f.name} (${nf(Math.ceil(f.size / 1024))} KB)`).join(", ");
+    if (zone && t.files) {
+      const problem = fileProblem(t);
+      zone.querySelector(".ae-error")?.remove();
+      t.removeAttribute("aria-invalid");
+      if (problem) {
+        t.value = "";
+        t.setAttribute("aria-invalid", "true");
+        const err = document.createElement("span");
+        err.className = "ae-error";
+        err.setAttribute("role", "alert");
+        err.innerHTML = '<i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>';
+        err.append(problem);
+        zone.append(err);
+      }
+      if (status) status.textContent = problem ? "" : [...t.files].map(f => `${f.name} (${nf(Math.ceil(f.size / 1024))} KB)`).join(", ");
+    }
   });
+
+  // Dropzone limits on the file input: accept (checked on drop too), data-max-size="8 MB", data-max-files="3".
+  const bytes = str => {
+    const m = /^([\d.]+)\s*(b|kb|mb|gb)?$/i.exec((str ?? "").trim());
+    return m ? +m[1] * 1024 ** ["b", "kb", "mb", "gb"].indexOf((m[2] ?? "b").toLowerCase()) : Infinity;
+  };
+  const acceptable = (file, accept) => {
+    const tokens = accept.toLowerCase().split(",").map(x => x.trim()).filter(Boolean);
+    return !tokens.length || tokens.some(x => x.startsWith(".") ? file.name.toLowerCase().endsWith(x) : x.endsWith("/*") ? file.type.startsWith(x.slice(0, -1)) : file.type === x);
+  };
+  const fileProblem = input => {
+    const files = [...input.files];
+    const max = +input.dataset.maxFiles;
+    if (max && files.length > max) return `Choose up to ${max} ${max === 1 ? "file" : "files"}. You chose ${files.length}.`;
+    const bad = files.find(f => !acceptable(f, input.accept));
+    if (bad) return `${bad.name} is not an accepted file type. Use ${input.accept.split(",").map(x => x.trim()).join(", ")}.`;
+    const big = files.find(f => f.size > bytes(input.dataset.maxSize));
+    if (big) return `${big.name} is over the ${input.dataset.maxSize} limit. Choose a smaller file.`;
+    return "";
+  };
 
   // Dropzone highlight while a file is dragged over it.
   for (const [type, on] of [["dragenter", true], ["dragover", true], ["dragleave", false], ["drop", false]])
@@ -436,7 +471,8 @@
     const on = railOn(app);
     if (!on) app.removeAttribute("data-peek");
     $$("[data-ae-rail-toggle]", app).forEach(b => {
-      b.setAttribute("aria-expanded", String(!on));
+      // The flipping label names the action, so no aria-expanded (screen readers would announce both).
+      b.removeAttribute("aria-expanded");
       const label = b.querySelector(".ae-sidebar__label") ?? b;
       label.textContent = on ? "Expand sidebar" : "Collapse sidebar";
       b.querySelector(".ae-i")?.classList.replace(`ae-i-layout-sidebar-left-${on ? "collapse" : "expand"}`, `ae-i-layout-sidebar-left-${on ? "expand" : "collapse"}`);
@@ -558,10 +594,39 @@
     }
     live.textContent = text;
   };
+  // Limits: data-max-tags and data-max-length on the box. The message sits under the box until the next edit.
+  const tagError = (box, text) => {
+    const field = box.querySelector(".ae-tags-input__field");
+    let err = box.nextElementSibling?.classList.contains("ae-tags-input__error") ? box.nextElementSibling : null;
+    if (!err) {
+      err = document.createElement("p");
+      err.className = "ae-error ae-tags-input__error";
+      err.id = `${field.id || `tags-${Math.random().toString(36).slice(2, 7)}`}-err`;
+      err.setAttribute("role", "alert");
+      box.after(err);
+      field.setAttribute("aria-describedby", `${field.getAttribute("aria-describedby") ?? ""} ${err.id}`.trim());
+    }
+    err.innerHTML = '<i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>';
+    err.append(text);
+    box.setAttribute("data-invalid", "");
+    return false;
+  };
+  const clearTagError = box => {
+    if (!box.hasAttribute("data-invalid")) return;
+    const err = box.nextElementSibling;
+    box.removeAttribute("data-invalid");
+    if (err?.classList.contains("ae-tags-input__error")) err.remove();
+    const field = box.querySelector(".ae-tags-input__field");
+    field.setAttribute("aria-describedby", (field.getAttribute("aria-describedby") ?? "").split(" ").filter(x => x && x !== err?.id).join(" "));
+    if (!field.getAttribute("aria-describedby")) field.removeAttribute("aria-describedby");
+  };
   const chipValues = box => $$(".ae-tag", box).map(t => t.dataset.value);
   const addTag = (box, raw) => {
     const value = raw.trim().replace(/\s+/g, " ");
     if (!value || chipValues(box).some(v => v.toLowerCase() === value.toLowerCase())) return false;
+    const maxTags = +box.dataset.maxTags, maxLen = +box.dataset.maxLength;
+    if (maxTags && chipValues(box).length >= maxTags) return tagError(box, `Up to ${maxTags} ${maxTags === 1 ? "tag" : "tags"}. Remove one to add another.`);
+    if (maxLen && value.length > maxLen) return tagError(box, `That tag is ${value.length} characters. The limit is ${maxLen}.`);
     const chip = document.createElement("span");
     chip.className = "ae-tag";
     chip.dataset.value = value;
@@ -590,6 +655,7 @@
   const removeTag = (box, chip) => {
     const value = chip.dataset.value;
     chip.remove();
+    clearTagError(box);
     announce(box, `${value} removed`);
     box.querySelector(".ae-tags-input__field")?.focus();
     fire(box, "change");
@@ -718,8 +784,8 @@
       const box = t.closest("[data-ae-tags]");
       if (e.key === "Enter" || e.key === ",") {
         e.preventDefault();
-        addTag(box, t.value);
-        t.value = "";
+        clearTagError(box);
+        if (addTag(box, t.value) || !box.hasAttribute("data-invalid")) t.value = "";
       } else if (e.key === "Backspace" && !t.value) {
         const last = $$(".ae-tag", box).pop();
         if (last) removeTag(box, last);
@@ -800,7 +866,7 @@
     }
     if (t.matches(".ae-tags-input__field")) {
       const parts = (e.clipboardData?.getData("text") ?? "").split(/[,\n]/);
-      if (parts.length > 1) { e.preventDefault(); parts.forEach(p => addTag(t.closest("[data-ae-tags]"), p)); }
+      if (parts.length > 1) { e.preventDefault(); const box = t.closest("[data-ae-tags]"); clearTagError(box); parts.forEach(p => addTag(box, p)); }
     }
   });
 
@@ -838,7 +904,7 @@
     box.innerHTML = `<div class="ae-lightbox__bar"><span class="ae-lightbox__count" aria-live="polite"></span>
       <button class="ae-btn ae-btn--icon" type="button" data-lb="close" aria-label="Close">${icon("x")}</button></div>
       <button class="ae-btn ae-btn--icon ae-lightbox__nav ae-lightbox__nav--prev" type="button" data-lb="prev" aria-label="Previous image">${icon("chevron-left")}</button>
-      <div class="ae-lightbox__stage"><img class="ae-lightbox__img" alt=""></div>
+      <div class="ae-lightbox__stage"><img class="ae-lightbox__img" alt=""><p class="ae-lightbox__status" role="status"></p></div>
       <button class="ae-btn ae-btn--icon ae-lightbox__nav ae-lightbox__nav--next" type="button" data-lb="next" aria-label="Next image">${icon("chevron-right")}</button>
       <p class="ae-lightbox__caption"></p>`;
     document.body.append(box);
@@ -862,6 +928,11 @@
     const it = items[idx];
     if (!it) return;
     const img = box.querySelector(".ae-lightbox__img");
+    const status = box.querySelector(".ae-lightbox__status");
+    box.dataset.state = "loading";
+    status.textContent = "Loading image";
+    img.onload = () => { delete box.dataset.state; status.textContent = ""; };
+    img.onerror = () => { box.dataset.state = "error"; status.textContent = "This image could not be loaded."; };
     img.src = it.src; img.alt = it.alt;
     box.querySelector(".ae-lightbox__caption").textContent = it.caption;
     box.querySelector(".ae-lightbox__count").textContent = `${idx + 1} of ${items.length}`;

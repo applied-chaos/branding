@@ -18,6 +18,9 @@
 .sg-side .sg-toc a { padding-inline-start: 22px; color: var(--ae-muted); font-weight: 400; }
 .sg-side .sg-toc a:hover { color: var(--ae-fg); }
 @media (max-width: 999px) { .sg-side { border-bottom: 1px solid var(--ae-border); } .sg-side .sg-toc { display: none; } .sg-side > ul { display: flex; flex-wrap: wrap; gap: 4px; } }
+/* sg.js and ae.js build markup after first paint; hold the page until they have, so nothing shifts. The animation is a fail-safe reveal. */
+@media (scripting: enabled) { html:not([data-sg-ready]) body { visibility: hidden; animation: sg-reveal 0s 1.5s forwards; } }
+@keyframes sg-reveal { to { visibility: visible; } }
 .sg-main { min-width: 0; padding-block: var(--ae-space-6) var(--ae-space-9); }
 .sg-intro { padding-bottom: var(--ae-space-6); }
 .sg-section { padding-block: var(--ae-space-7); border-top: 1px solid var(--ae-border); scroll-margin-top: 72px; }
