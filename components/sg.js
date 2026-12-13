@@ -20,6 +20,5 @@
     if (toc) for (const h of document.querySelectorAll(".sg-section > h2[id]"))
       toc.insertAdjacentHTML("beforeend", `<li><a href="#${h.id}">${h.textContent}</a></li>`);
   }
-  // After ae.js has initialised (its DOMContentLoaded handlers run first).
-  addEventListener("DOMContentLoaded", () => setTimeout(() => { document.documentElement.dataset.sgReady = ""; }));
+  document.addEventListener("ae:ready", () => { document.documentElement.dataset.sgReady = ""; }, { once: true });
 })();

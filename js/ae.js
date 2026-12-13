@@ -4,11 +4,9 @@
   const root = document.documentElement;
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const flip = (el, attr) => el.setAttribute(attr, String(el.getAttribute(attr) !== "true"));
-  // A bare lang="en" (or none) formats as British English; set a regional lang to override.
   const lang = () => (!root.lang || root.lang === "en" ? "en-GB" : root.lang);
   const nf = n => n.toLocaleString(lang());
   const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-  // Run an init once per element, so AE.init() is safe to call again after content is added.
   const once = (el, key) => { if (el.dataset[key]) return false; el.dataset[key] = "1"; return true; };
   const registry = [];
 
@@ -97,6 +95,7 @@
   };
 
   // Toasts: AE.toast({ title, message, tone: "success"|"warning"|"danger"|"info", timeout }).
+  const MAX_TOASTS = 4;
   const toast = ({ title = "", message = "", tone = "info", timeout = 5000 } = {}) => {
     let region = document.querySelector(".ae-toasts");
     if (!region) {
@@ -111,8 +110,7 @@
     const icons = { success: "circle-check", warning: "alert-triangle", danger: "alert-circle", info: "info-circle" };
     if (!(tone in icons)) tone = "info";
     const icon = icons[tone];
-    // Cap the stack so a burst of toasts cannot cover the page.
-    while (region.children.length >= 4) region.firstElementChild.remove();
+    while (region.children.length >= MAX_TOASTS) region.firstElementChild.remove();
     const el = document.createElement("div");
     el.className = `ae-toast ae-toast--${tone}`;
     el.innerHTML = `<i class="ae-i ae-i-${icon}" aria-hidden="true"></i><div class="ae-toast__body"><strong></strong><p></p></div>` +
@@ -126,7 +124,6 @@
     };
     el.querySelector("button").addEventListener("click", close);
     region.append(el);
-    // The timer pauses while the pointer or keyboard focus is on the toast, so it can be read and acted on.
     let timer;
     const arm = () => { clearTimeout(timer); if (timeout) timer = setTimeout(close, timeout); };
     el.addEventListener("pointerenter", () => clearTimeout(timer));
@@ -200,12 +197,11 @@
     th.setAttribute("aria-sort", dir);
     const icon = th.querySelector(".ae-i"); if (icon) icon.className = `ae-i ae-i--sm ae-i-sort-${dir}`;
     const value = row => { const c = row.cells[col]; return c ? c.dataset.sort ?? c.textContent.trim() : ""; };
-    // Whole-cell numbers only (thousands separators allowed): "192.168.1.10" or "12 GB" sort as text, not as 192.168 or 12.
-    const num = v => (/^[-+]?[\d,]*\.?\d+$/.test(v) ? Number(v.replace(/,/g, "")) : NaN);
+    const wholeCellNumber = v => (/^[-+]?[\d,]*\.?\d+$/.test(v) ? Number(v.replace(/,/g, "")) : NaN);
     const body = table.tBodies[0];
     if (!body) return;
     body.append(...[...body.rows].sort((a, b) => {
-      const x = value(a), y = value(b), n = num(x), m = num(y);
+      const x = value(a), y = value(b), n = wholeCellNumber(x), m = wholeCellNumber(y);
       const order = isNaN(n) || isNaN(m) ? x.localeCompare(y, lang(), { numeric: true }) : n - m;
       return dir === "ascending" ? order : -order;
     }));
@@ -463,10 +459,11 @@
   const peekable = app => !app.classList.contains("ae-app--rail-nopeek");
   const peekTimers = new WeakMap();
   const later = (app, ms, fn) => { clearTimeout(peekTimers.get(app)); peekTimers.set(app, setTimeout(fn, ms)); };
+  const RAIL_AUTO_MIN = 860, RAIL_AUTO_MAX = 1280;
   const syncRail = app => {
     if (app.classList.contains("ae-app--rail-auto")) {
       const w = app.clientWidth;
-      app.toggleAttribute("data-rail-auto", w > 860 && w <= 1280 && app.dataset.rail !== "off");
+      app.toggleAttribute("data-rail-auto", w > RAIL_AUTO_MIN && w <= RAIL_AUTO_MAX && app.dataset.rail !== "off");
     }
     const on = railOn(app);
     if (!on) app.removeAttribute("data-peek");
@@ -477,12 +474,11 @@
       label.textContent = on ? "Expand sidebar" : "Collapse sidebar";
       b.querySelector(".ae-i")?.classList.replace(`ae-i-layout-sidebar-left-${on ? "collapse" : "expand"}`, `ae-i-layout-sidebar-left-${on ? "expand" : "collapse"}`);
     });
-    // Without peek the rail has no other way to show names, so lend each control a tooltip.
-    const tips = on && !peekable(app);
+    const needsTooltips = on && !peekable(app);
     $$(".ae-sidebar__link, .ae-sidebar__user, .ae-sidebar__switcher", app).forEach(el => {
       const name = el.querySelector(".ae-sidebar__label, .ae-sidebar__user-name, .ae-sidebar__product-name")?.textContent.trim();
-      if (tips && name && !el.title) { el.title = name; el.dataset.aeRailTitle = ""; }
-      else if (!tips && "aeRailTitle" in el.dataset) { el.removeAttribute("title"); delete el.dataset.aeRailTitle; }
+      if (needsTooltips && name && !el.title) { el.title = name; el.dataset.aeRailTitle = ""; }
+      else if (!needsTooltips && "aeRailTitle" in el.dataset) { el.removeAttribute("title"); delete el.dataset.aeRailTitle; }
     });
   };
   const setRail = (app, collapse) => {
@@ -492,14 +488,13 @@
     syncRail(app);
   };
   const railApp = el => el.closest?.(".ae-app__sidebar")?.closest(".ae-app");
-  // data-peek says what opened it: pointer peeks close when the pointer leaves, focus peeks when focus does.
-  const peekOpen = (app, ms, via) => {
-    if (!peekable(app) || "aePeekHeld" in app.dataset || app.hasAttribute("data-peek") || !railOn(app)) return;
-    later(app, ms, () => { if (railOn(app)) app.setAttribute("data-peek", via); });
+  const peekOpen = (app, ms, openedBy) => {
+    if (!peekable(app) || "aePeekHeldUntilLeave" in app.dataset || app.hasAttribute("data-peek") || !railOn(app)) return;
+    later(app, ms, () => { if (railOn(app)) app.setAttribute("data-peek", openedBy); });
   };
-  const peekClose = (app, via) => later(app, 120, () => {
+  const peekClose = (app, openedBy) => later(app, 120, () => {
     const s = railSide(app);
-    if (app.dataset.peek !== via || s.querySelector(":popover-open") || (via === "pointer" ? s.matches(":hover") : s.querySelector(":focus-visible"))) return;
+    if (app.dataset.peek !== openedBy || s.querySelector(":popover-open") || (openedBy === "pointer" ? s.matches(":hover") : s.querySelector(":focus-visible"))) return;
     app.removeAttribute("data-peek");
   });
   const initRail = app => {
@@ -520,7 +515,7 @@
       $$(".ae-app[data-peek]").forEach(app => {
         if (railSide(app).querySelector(":popover-open")) return;
         app.removeAttribute("data-peek");
-        app.dataset.aePeekHeld = "";
+        app.dataset.aePeekHeldUntilLeave = "";
       });
     } else if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])")) {
       const app = e.target.closest?.(".ae-app:has([data-ae-rail-toggle])") ?? document.querySelector(".ae-app:has([data-ae-rail-toggle])");
@@ -532,12 +527,11 @@
     const app = e.pointerType !== "touch" && railApp(e.target);
     if (app && !railSide(app).contains(e.relatedTarget)) peekOpen(app, 150, "pointer");
   });
-  const leave = via => e => {
+  const leave = openedBy => e => {
     const app = railApp(e.target);
     if (!app || railSide(app).contains(e.relatedTarget)) return;
-    // Esc holds the peek shut until the pointer or focus next leaves.
-    delete app.dataset.aePeekHeld;
-    peekClose(app, via);
+    delete app.dataset.aePeekHeldUntilLeave;
+    peekClose(app, openedBy);
   };
   document.addEventListener("pointerout", leave("pointer"));
   document.addEventListener("focusin", e => { const app = railApp(e.target); if (app && e.target.matches(":focus-visible")) peekOpen(app, 0, "focus"); });
@@ -630,7 +624,6 @@
     const chip = document.createElement("span");
     chip.className = "ae-tag";
     chip.dataset.value = value;
-    // Long tags truncate inside the chip; the title keeps the full value reachable.
     const text = document.createElement("span");
     text.className = "ae-tag__text";
     text.textContent = value;
@@ -1084,6 +1077,7 @@
     };
 
     const highlight = (msg, q) => {
+      if (!q && !msg.firstElementChild) return;
       const raw = msg.dataset.raw ??= msg.textContent;
       msg.textContent = raw;
       if (!q) return;
@@ -1100,8 +1094,7 @@
       const raw = (msg.dataset.raw ??= msg.textContent);
       const hit = (allLevels || levels.has(line.dataset.level)) && (!q || `${raw} ${$(".ae-log__src", line)?.textContent || ""}`.toLowerCase().includes(q));
       line.hidden = !hit;
-      // Rewriting the text on every line destroys and rebuilds its node; only do it when a highlight exists or is wanted.
-      if ((hit && q) || msg.firstElementChild) highlight(msg, hit ? q : "");
+      highlight(msg, hit ? q : "");
       return hit;
     };
     const syncEmpty = () => {
@@ -1450,12 +1443,12 @@
   const monthKey = s => s.slice(0, 7);
   const loc = () => window.AE.lang();
   const fmt = (s, o) => utc(s).toLocaleDateString(loc(), { timeZone: "UTC", ...o });
-  // The date picker's text format is fixed ("1 Dec 2026") so typed dates parse back; see parseDate.
-  const pretty = s => utc(s).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+  const PICKER_FORMAT = { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" };
+  const pickerText = s => utc(s).toLocaleDateString("en-GB", PICKER_FORMAT);
   const grid42 = s => { const first = monday(s.slice(0, 7) + "-01"); return Array.from({ length: 42 }, (_, i) => addDays(first, i)); };
   const mins = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
-  // 2024-01-01 is a Monday; weeks start on Monday.
-  const weekdays = () => Array.from({ length: 7 }, (_, i) => fmt(addDays("2024-01-01", i), { weekday: "short" }));
+  const A_MONDAY = "2024-01-01";
+  const weekdays = () => Array.from({ length: 7 }, (_, i) => fmt(addDays(A_MONDAY, i), { weekday: "short" }));
   const todayOf = el => el.dataset.today || iso(new Date());
 
   // Calendar: <div data-ae-calendar data-today data-focus data-view="month|week">.
@@ -1637,7 +1630,7 @@
       $(".ae-dp__day[tabindex='0']", pop)?.focus();
     });
   };
-  const text = st => !st.from ? "" : st.range && st.to ? pretty(st.from) + SEP + pretty(st.to) : pretty(st.from);
+  const text = st => !st.from ? "" : st.range && st.to ? pickerText(st.from) + SEP + pickerText(st.to) : pickerText(st.from);
 
   const drawPicker = root => {
     const st = pickers.get(root), host = $(".ae-dp", root), today = todayOf(root);
@@ -1840,4 +1833,9 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.AE?.register?.(init);
+})();
+
+(() => {
+  const ready = () => document.dispatchEvent(new Event("ae:ready"));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();

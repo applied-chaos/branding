@@ -1245,7 +1245,6 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 .ae-sidebar__user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ae-sidebar__user-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ae-muted); font-size: var(--ae-text-caption); }
 
-/* Collapse control: a link-style row at the foot of the sidebar; ae.js wires [data-ae-rail-toggle]. */
 .ae-sidebar__tools { flex: none; padding: var(--ae-space-1) var(--ae-space-3) var(--ae-space-3); }
 .ae-sidebar__collapse .ae-menu__shortcut { padding-inline-start: 0; }
 
@@ -1318,9 +1317,8 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
   .ae-app__main { padding: var(--ae-space-4); }
 }
 
-/* Collapsible sidebar (wide screens). Collapsed = .ae-app--rail, the user's [data-rail="on"], or ae.js's [data-rail-auto]
-   (set when .ae-app--rail-auto sits between the drawer breakpoint and 1280px). Peek ([data-peek]) widens the rail
-   over the content without moving it. Motion is cut by the global reduced-motion rule. */
+/* Collapsible sidebar (wide screens). Collapsed = .ae-app--rail, the user's [data-rail="on"], or ae.js's [data-rail-auto].
+   Peek ([data-peek]) widens the rail over the content without moving it. */
 .ae-app[data-rail-ready] .ae-app__sidebar { transition: width var(--ae-duration) var(--ae-ease); }
 .ae-app[data-rail-ready] .ae-sidebar { transition: width var(--ae-duration) var(--ae-ease), box-shadow var(--ae-duration) var(--ae-ease); }
 @container ae-app (max-width: 860px) { .ae-sidebar__tools { display: none; } }
@@ -2947,8 +2945,6 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 
 /* ---------- Wizard ---------- */
 .ae-wizard { --ae-wizard-pad: var(--ae-space-5); display: flex; flex-direction: column; min-width: 0; background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); }
-/* The first panel ships hidden; show it before init so the footer does not jump when ae.js reveals it. */
-[data-ae-wizard]:not([data-ae-init]) [data-ae-wizard-step="0"][hidden] { display: block; }
 .ae-wizard__rail { display: flex; margin: 0; padding: var(--ae-space-4) var(--ae-wizard-pad); list-style: none; border-bottom: 1px solid var(--ae-border); }
 .ae-wizard__step { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin: 0; }
 .ae-wizard__step:last-child { flex: 0 0 auto; }
@@ -3026,7 +3022,6 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
   .ae-wizard--page .ae-wizard__main, .ae-wizard--page .ae-wizard__footer { grid-column: 1; }
 }
 
-/* ---------- Standalone screens: sign in, errors ---------- */
 /* On <body>: one centred column filling the viewport. */
 .ae-screen { min-height: 100dvh; display: flex; flex-direction: column; }
 .ae-screen > main { flex: 1; display: grid; place-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
@@ -3045,7 +3040,6 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 .ae-error-page > img { height: 120px; width: auto; margin-bottom: var(--ae-space-4); }
 .ae-error-page__actions { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); margin-top: var(--ae-space-5); }
 
-/* ---------- Long content ---------- */
 /* Names, hostnames and URLs come from users. Inside these containers they wrap at any character, so a long
    unbroken string shrinks its box instead of widening the page. Controls keep break-word: they never split a
    normal word, only a string wider than the space they have. .ae-table scrolls instead; cap a column with .ae-truncate. */

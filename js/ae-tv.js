@@ -223,8 +223,7 @@
       <circle cx="${w * (0.75 - (seed * 5 % 30) / 100)}" cy="${h * 0.22}" r="${m * 0.06}" fill="#F8FAFC" opacity=".8"/></svg>`;
   }
 
-  // A bare lang="en" (or none) formats as British English; set a regional lang to override.
-  const lang = () => (!document.documentElement.lang || document.documentElement.lang === "en" ? "en-GB" : document.documentElement.lang);
+  const lang = () => window.AE?.lang() ?? (document.documentElement.lang || "en-GB");
   const clock = () => $$("[data-ae-tv-clock]").forEach(e => { e.textContent = new Date().toLocaleTimeString(lang(), { hour: "2-digit", minute: "2-digit" }); });
   let clockTimer;
 
