@@ -25,6 +25,10 @@ player-play player-stop plus point question-mark receipt refresh rocket router s
 settings share shield shield-check sort-ascending sort-descending sparkles star sun tag tags terminal-2 trash
 unlink upload user user-circle user-plus users volume wifi world x
 checklist trophy list-check thumb-up player-skip-forward player-skip-back
+repeat repeat-once repeat-off arrows-shuffle movie device-tv playlist playlist-add disc album badge-cc badge-hd
+badge-4k rewind-backward-10 rewind-forward-10 volume-2 volume-3 headphones microphone cast device-speaker
+device-remote device-gamepad-2 antenna radio qrcode language layout-grid list calendar-event ticket wifi-off
+player-track-next player-track-prev maximize minimize picture-in-picture-on photo-video users-group hourglass
 """.split()
 
 ROOT = Path(__file__).resolve().parent.parent
