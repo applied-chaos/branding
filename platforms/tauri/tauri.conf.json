@@ -1,0 +1,26 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "My App",
+        "width": 1100,
+        "height": 720,
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      },
+      {
+        "label": "about",
+        "title": "About My App",
+        "url": "about.html",
+        "width": 320,
+        "height": 400,
+        "resizable": false,
+        "minimizable": false,
+        "maximizable": false,
+        "visible": false
+      }
+    ]
+  }
+}

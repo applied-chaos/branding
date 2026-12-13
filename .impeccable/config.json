@@ -305,6 +305,18 @@
         ],
         "createdAt": "2026-12-13T16:30:28.453Z",
         "reason": "Claude triage: chat typing indicator from the shared library, live state only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hat display",
+        "createdAt": "2026-12-13T17:00:39.939Z",
+        "reason": "Claude: parser false positive; it is Red Hat Display from DESIGN.md split from the quoted family in font shorthand"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hat text\",system-ui,sans-serif",
+        "createdAt": "2026-12-13T17:00:39.956Z",
+        "reason": "Claude: parser false positive; it is Red Hat Text from DESIGN.md split from the quoted family in font shorthand"
       }
     ]
   }

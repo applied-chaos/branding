@@ -1,0 +1,36 @@
+@define-color accent_bg_color #06B6D4;
+@define-color accent_fg_color #0B0D17;
+@define-color accent_color #0E7490;
+@define-color window_bg_color #F6F7F9;
+@define-color window_fg_color #0B0D17;
+@define-color view_bg_color #FFFFFF;
+@define-color view_fg_color #0B0D17;
+@define-color headerbar_bg_color #F6F7F9;
+@define-color headerbar_fg_color #0B0D17;
+@define-color headerbar_border_color alpha(#0B0D17, 0.08);
+@define-color sidebar_bg_color #EFF1F4;
+@define-color sidebar_fg_color #0B0D17;
+@define-color card_bg_color #FFFFFF;
+@define-color card_fg_color #0B0D17;
+@define-color success_color #15803D;
+@define-color warning_color #B45309;
+@define-color error_color #B91C1C;
+@define-color destructive_bg_color #B91C1C;
+@define-color destructive_fg_color #FFFFFF;
+
+* { font-family: "Red Hat Text", system-ui, sans-serif; }
+.monospace, textview.monospace { font-family: "Red Hat Mono", monospace; }
+.title-1, .title-2, .title-3, .title-4, .ae-display { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; }
+
+headerbar { box-shadow: none; background: transparent; }
+
+.ae-spectrum-rule {
+  min-height: 3px;
+  background-image: linear-gradient(to right,
+    #C21CF0 0%, #FF2D8A 14%, #FF5A2D 28%, #FF9A00 40%, #FFE000 50%,
+    #3EE05A 62%, #00C8FF 76%, #3D5AFE 90%, #8E2DE2 100%);
+}
+
+.ae-about-band { background: #0B0D17; color: #FFFFFF; padding: 28px 24px; }
+.ae-about-band .ae-display { font-weight: 740; font-size: 24px; }
+.ae-about-band .ae-version { color: #8E94A6; font-feature-settings: "tnum"; font-size: 13px; }

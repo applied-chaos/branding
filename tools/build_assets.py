@@ -168,6 +168,22 @@ mh = 620
 write("app-icon.svg", svg(1024, 1024, f'<rect width="1024" height="1024" rx="228" fill="url(#ae-bg)"/>'
                           + place(mark(WHITE), 512 - mh * FW / FH / 2, 512 - mh / 2 + 10, mh), MARK_DEFS + icon_bg))
 
+PLATE_DEFS = re.sub(r'<clipPath id="ae-liquid">.*?</clipPath>', "", MARK_DEFS, flags=re.S)
+LIQUID = re.search(r'<g clip-path="url\(#ae-liquid\)">(.*?)</g>\s*<path d="M82', src, re.S).group(1)
+LIQUID_X0, LIQUID_X1, LIQUID_CREST_Y, LIQUID_BOTTOM_Y, PLATE_CREST_Y = 40, 166, 132, 230, 700
+psx, psy = 1024 / (LIQUID_X1 - LIQUID_X0), (1024 - PLATE_CREST_Y) / (LIQUID_BOTTOM_Y - LIQUID_CREST_Y)
+write("app-icon-plate.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>{PLATE_DEFS}
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2937"/><stop offset="1" stop-color="#0B0D17"/></linearGradient>
+<clipPath id="sq"><rect width="1024" height="1024" rx="228"/></clipPath></defs>
+<g clip-path="url(#sq)"><rect width="1024" height="1024" fill="url(#plate)"/>
+<g transform="translate(0 {1024 - LIQUID_BOTTOM_Y * psy:.2f}) scale({psx:.4f} {psy:.4f}) translate({-LIQUID_X0} 0)">{LIQUID}</g></g></svg>''')
+
+# macOS template images must be black on transparent; the OS recolours them.
+TRAY_DEFS = '<clipPath id="ae-tray"><path d="M92 104 L50 186 Q45 197 58 197 H142 Q155 197 150 186 L108 104 Z"/></clipPath>'
+TRAY_SVG = svg(200, 240, mark_small(BLACK).replace("ae-sm", "ae-tray").replace('fill="url(#ae-s2)"', f'fill="{BLACK}"'), defs=TRAY_DEFS)
+write("tray-template.svg", TRAY_SVG)
+
 # GitHub avatar (circle-safe)
 mh = 340
 write("avatar.svg", svg(512, 512, f'<rect width="512" height="512" fill="{CANVAS}"/>' + place(mark(), 256 - mh * FW / FH / 2, 256 - mh / 2 + 8, mh)))
@@ -278,6 +294,10 @@ for vname, colour, mb, bg, outline in [
         fill = f'<rect width="100%" height="100%" fill="{bg}"/>' if bg else ""
         doc = svg(w + 2 * pad, h + 2 * pad, f'{fill}<g transform="translate({pad} {pad})">{under}{inner}</g>')
         subprocess.run(["rsvg-convert", *size, "-o", PNG / f"{layout}-{vname}.png"], input=doc.encode(), check=True)
+
+for px in (16, 18, 22, 32):
+    for suffix, scale in (("", 1), ("@2x", 2)):
+        subprocess.run(["rsvg-convert", "-h", str(px * scale), "-o", PNG / f"tray-template-{px}{suffix}.png"], input=TRAY_SVG.encode(), check=True)
 
 # Die-cut sticker
 ms, mh = 150, 420

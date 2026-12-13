@@ -255,7 +255,7 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 - **Tiles:** 16px.
 - **Pills (999px):** badges, tags, avatars, switches and progress bars only.
 - **Swatches:** 14px.
-- **App icon:** the 1024 squircle-equivalent (228px radius).
+- **App icon:** the 1024 squircle-equivalent (228px radius). Per-app icons use the same plate (see Applications).
 - **Flask:** round line joins throughout and a fully rounded pill rim.
 - **Sticker:** die-cut follows the artwork silhouette with a 33-unit white border and a light grey (#D1D5DB) cut line.
 
@@ -301,6 +301,22 @@ The components in `components/*.html` cover application screens: navbar and seco
 ### Badges and alerts
 - **Badges:** pill-shaped (999px), 12px semibold, on Panel Sunken or a status tint.
 - **Alerts:** 10px radius, 1px border in the status colour at about 55%, status tint background, bold heading and muted body, one line where it fits.
+
+### Applications (desktop and mobile)
+Native apps (SwiftUI/AppKit, WinUI, GTK/libadwaita, Jetpack Compose) and web-tech apps (Electron, Tauri) on macOS, Windows, Linux, iPhone and Android. `components/apps.html` shows every surface; `platforms/` holds a starter theme per toolkit.
+
+**The Native Frame Rule.** The OS owns the frame; the brand owns the content. Window buttons, menu bars and menus, context menus, system alerts, file pickers, share sheets and notifications stay native and in the system font. Everything inside the window is Applied Entropy: Red Hat type, the semantic tokens, the components in this file. Never draw custom window buttons, a fake menu bar or an ink title bar.
+
+- **Window:** content runs under a transparent title bar (macOS full-size content view, WinUI `ExtendsContentIntoTitleBar` with system caption buttons, flat `AdwHeaderBar`, Electron `titleBarStyle: "hiddenInset"` on macOS and `titleBarOverlay` on Windows). The 3px spectrum rule runs across the very top edge of the window. The toolbar row (page context, search, actions) sits in the title-bar band, clear of the window buttons.
+- **Sidebar:** Panel Sunken, 1px right border. Small flask (22px, `mark-small.svg`) and app name (Display 800, 16px) at its top, below the window buttons. Current item follows the current nav item rule.
+- **Theme:** follow the system light/dark setting; map to the `--ae-` semantic tokens. Bundle Red Hat Text, Display and Mono with the app.
+- **Controls:** native apps use the toolkit's own controls with Signal Cyan as the accent colour and Red Hat type; they never rebuild buttons or switches. Electron and Tauri use `css/applied-entropy.css` unchanged.
+- **Phone:** the 3px spectrum rule along the top edge, above the status bar. Large title in Display 800 (28pt). No flask inside the app: the app icon carries the mark. System tab bar (iOS) or navigation bar (Android) on Panel, selected item in the link colour (Cyan Deep on light, Cyan Light on dark); Android keeps its pill indicator in `--ae-selected`.
+- **About window:** ink band in both themes holding the reversed flask (64px), app name (Display, 740 on ink, 24px) and "Version X.Y.Z (build)" in muted tabular figures, the 3px spectrum rule beneath, then the panel: a one-line description, "An Applied Entropy project" linking to https://appliedentropy.dev, "Licence · Source" links and any disclaimer, all centred, 12 to 13px. 320px wide, not resizable. Opened from the app menu (macOS), the overflow menu (Windows) or the primary menu (GNOME); on phones it is the last row of Settings and uses the same composition full width. Never `AdwAboutDialog` or the stock macOS panel.
+- **Settings:** a sidebar of panes beside grouped cards, like current System Settings, Windows Settings and GNOME preferences. Pane title Display 800 at 20px; groups are cards (10px, 1px border, flat) of rows with the label left (13px muted help beneath) and the control right; group headings 13px 600 muted, sentence case. Changes apply instantly: no Save button. Opens with ⌘, or Ctrl+,. Phones use the system grouped list with the same groups.
+- **Menus:** native, standard order. macOS app menu: About, Check for Updates…, Settings… (⌘,), Hide, Quit. Help menu: "<App> Help" and "Applied Entropy". Windows: no menu bar unless the app is document-heavy; an overflow button in the title band holds Settings, Check for updates, About and Exit; Electron sets `autoHideMenuBar`. GNOME: primary menu at the right of the header bar: Preferences, Keyboard Shortcuts, About; Quit is Ctrl+Q only. Tray menus: Open, Settings, Quit.
+- **App icon:** each app gets its own icon on the shared plate (`assets/app-icon-plate.svg`): Slate-to-Ink squircle, the flask's three liquid layers across the bottom third showing the whole spectrum from violet at the left to purple at the right, and one white Tabler outline glyph (2.5 stroke on the 24 grid) centred at 34% height, 46% wide. The studio icon (`app-icon.svg`) is for the studio, not for apps. `tools/build_app_icons.py` exports every platform format.
+- **Tray and menu-bar icon:** the small mark in one colour (`assets/tray-template.svg`: outline plus solid wave) where the platform requires it: macOS template image, GNOME symbolic icon, Android status bar. Full-colour small mark where colour is allowed: Windows tray, KDE and AppIndicator trays, Android notification large icon. Show state in the menu text or a dot, never by tinting the icon.
 
 ### The Flask Mark (signature)
 - **Full** (`mark.svg`): 48px and up, three layered waves cresting right of centre.

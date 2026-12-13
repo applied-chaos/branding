@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <title>About</title>
+  <link rel="stylesheet" href="../../css/applied-entropy.css">
+  <style>
+    body { margin: 0; width: 320px; text-align: center; user-select: none; background: var(--ae-bg); color: var(--ae-fg); font: 13px/1.5 var(--ae-font-text); }
+    .band { background: var(--ae-ink); color: #fff; padding: 28px 24px; }
+    .band img { width: 64px; height: 77px; }
+    .band h1 { margin: 16px 0 0; font: 740 24px/1.1 var(--ae-font-display); letter-spacing: -0.025em; }
+    .band p { margin: 6px 0 0; color: #8E94A6; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .rule { height: 3px; background: var(--ae-spectrum); }
+    .panel { padding: 24px 28px; }
+    .panel p { margin: 0 0 10px; }
+    .panel a { display: block; color: var(--ae-link); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="band">
+    <img src="../../assets/mark-reversed.svg" alt="">
+    <h1 id="name"></h1>
+    <p id="version"></p>
+  </div>
+  <div class="rule"></div>
+  <div class="panel">
+    <p>One-line description.</p>
+    <a href="https://appliedentropy.dev">An Applied Entropy project</a>
+    <a href="https://example.com/source">Licence · Source</a>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById('name').textContent = q.get('name');
+    document.getElementById('version').textContent = `Version ${q.get('version')}`;
+  </script>
+</body>
+</html>

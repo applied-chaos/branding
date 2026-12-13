@@ -185,3 +185,12 @@ uv run --with fonttools --with uharfbuzz --with shapely python tools/build_asset
 ```
 
 Tune the hero waves in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`.
+
+### App icons
+
+Per-app icons for every platform (needs `rsvg-convert`; `iconutil` on macOS for `.icns`). `glyph.svg` is a [Tabler](https://tabler.io/icons) outline icon.
+
+```sh
+python3 tools/build_app_icons.py glyph.svg out-dir --name app-name
+python3 tools/build_app_icons.py --self-test
+```

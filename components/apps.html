@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications · Applied Entropy components</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<link rel="stylesheet" href="../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="sg.css">
+<style>
+.ap { --ap-fg: light-dark(#1D1D1F, #F2F2F7); --ap-muted: light-dark(#6E6E73, #A1A1A6); --ap-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+  --ap-menu: light-dark(#F6F6F6, #2A2A2C); --ap-sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+.ap[data-os="win"] { --ap-sys: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.ap[data-os="linux"] { --ap-sys: Cantarell, "Adwaita Sans", Inter, system-ui, sans-serif; }
+
+.ap[data-os="mac"] :is(.o-win, .o-linux),
+.ap[data-os="win"] :is(.o-mac, .o-linux),
+.ap[data-os="linux"] :is(.o-mac, .o-win),
+.ap[data-phone="ios"] .p-android,
+.ap[data-phone="android"] .p-ios { display: none !important; }
+
+.ap-bar { position: sticky; top: var(--ap-top, 59px); z-index: 5; display: flex; flex-wrap: wrap; gap: var(--ae-space-3) var(--ae-space-5); padding-block: var(--ae-space-3); background: var(--ae-bg); border-bottom: 1px solid var(--ae-border); margin-bottom: var(--ae-space-5); }
+.ap-bar .ae-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-2) var(--ae-space-3); max-width: 100%; min-width: 0; }
+.ap-bar .ae-label { margin: 0; }
+
+@media (max-width: 719px) { .ap-bar { position: static; } }
+.ap-fig { margin: var(--ae-space-4) 0 0; }
+.ap-stage { border-radius: var(--ae-radius-tile, 16px); background: linear-gradient(160deg, #3a4a6b, #1d2436 60%, #141826); overflow-x: auto; }
+.ap-stage > [inert], .ap-stage > .ap-fixed { min-width: 640px; }
+.ap-pad { padding: var(--ae-space-5); }
+.ap-row-stage { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: var(--ae-space-5); padding: var(--ae-space-5); min-width: 0 !important; }
+.ap-fig figcaption { margin-top: var(--ae-space-2); color: var(--ae-muted); font-size: 13px; }
+.ap-dd { display: grid; gap: var(--ae-space-4) var(--ae-space-6); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: var(--ae-space-5); }
+.ap-dd h3 { font-size: 15px; margin: 0 0 var(--ae-space-2); }
+.ap-dd ul { margin: 0; padding-left: 18px; font-size: var(--ae-text-small, 14px); }
+.ap-dd li + li { margin-top: 4px; }
+.ap-split { display: grid; gap: var(--ae-space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 860px) { .ap-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.ap-sysbar { height: 26px; display: flex; align-items: center; gap: 18px; padding: 0 14px; font: 500 13px var(--ap-sys); color: #fff; background: rgb(255 255 255 / 0.14); }
+.ap-sysbar b { font-weight: 700; }
+.ap-sysbar .tray { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+.ap-sysbar .tray img { height: 15px; filter: invert(1); }
+.ap-apple { width: 12px; height: 14px; background: #fff; border-radius: 50% 50% 45% 45%; }
+.ap-gnome { height: 28px; display: flex; align-items: center; justify-content: center; font: 700 13px var(--ap-sys); color: #fff; background: #000; position: relative; }
+.ap-gnome span { position: absolute; left: 14px; font-weight: 600; }
+.ap-taskbar { height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgb(32 32 32 / 0.9); }
+.ap-ti { width: 30px; height: 30px; border-radius: 6px; background: rgb(255 255 255 / 0.1); display: grid; place-items: center; }
+.ap-ti img { width: 22px; height: 22px; }
+.ap-ti.on { background: rgb(255 255 255 / 0.18); box-shadow: inset 0 -2px 0 var(--ae-cyan-bright); }
+.ap-desk { display: flex; flex-direction: column; }
+.ap[data-os="win"] .ap-desk .ap-winwrap { order: 1; }
+.ap[data-os="win"] .ap-desk .ap-taskbar { order: 2; }
+
+.ap-winwrap { padding: 24px 28px; display: flex; justify-content: center; }
+.ap-win { position: relative; overflow: hidden; width: 100%; max-width: 760px; height: 400px; display: flex; flex-direction: column; background: var(--ae-bg); color: var(--ae-fg); font-family: var(--ae-font-text);
+  border-radius: 10px; box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(0 0 0 / 0.25); }
+.ap[data-os="win"] .ap-win { border-radius: 8px; }
+.ap[data-os="linux"] .ap-win { border-radius: 12px; }
+.ap-rule { position: absolute; inset: 0 0 auto; height: 3px; background: var(--ae-spectrum); z-index: 4; }
+.ap-ctl { position: absolute; top: 3px; height: 40px; z-index: 3; display: flex; align-items: center; color: var(--ae-fg); }
+.ap-ctl--mac { left: 16px; gap: 8px; }
+.ap-ctl--mac i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.ap-ctl--mac i:nth-child(2) { background: #FEBC2E; } .ap-ctl--mac i:nth-child(3) { background: #28C840; }
+.ap-ctl--mac.off i + i { background: light-dark(#D1D1D6, #48484A); }
+.ap-ctl--win { right: 0; align-self: stretch; }
+.ap-ctl--win b { width: 46px; height: 40px; display: grid; place-items: center; }
+.ap-ctl--linux { right: 12px; gap: 8px; }
+.ap-ctl--linux b { width: 24px; height: 24px; border-radius: 50%; background: rgb(127 127 127 / 0.2); display: grid; place-items: center; }
+.ap-ctl i.g { position: relative; display: block; width: 10px; height: 10px; }
+.g.min::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: currentColor; }
+.g.max::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 1px; }
+.g.cls::before, .g.cls::after { content: ""; position: absolute; left: -2px; right: -2px; top: 5px; height: 1px; background: currentColor; rotate: 45deg; }
+.g.cls::after { rotate: -45deg; }
+.ap-ctl--mac.on-ink i { background: #FF5F57; }
+.on-ink.ap-ctl { color: #EEF1F6; }
+
+.ap-toolbar { position: absolute; top: 3px; left: 200px; right: 0; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 22px; font-size: 13.5px; color: var(--ae-muted); z-index: 2; }
+.ap[data-os="win"] .ap-toolbar { right: 138px; } .ap[data-os="linux"] .ap-toolbar { right: 76px; }
+.ap-toolbar .cur { color: var(--ae-fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ae-accent); padding-block: 9px; }
+.ap-search { margin-left: auto; width: 170px; height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--ae-border-strong); border-radius: 6px; background: var(--ae-panel); font-size: 13px; color: var(--ae-muted); }
+.ap-body { flex: 1; display: flex; min-height: 0; }
+.ap-side { width: 200px; flex: none; background: var(--ae-panel-sunken); border-right: 1px solid var(--ae-border); padding: 0 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.ap-brandrow { display: flex; align-items: center; gap: 8px; padding: 46px 10px 10px; font: 800 16px var(--ae-font-display); letter-spacing: -0.01em; }
+.ap-brandrow img { width: 22px; height: 22px; }
+.ap-side .h, .ap-grouph { font-size: 13px; font-weight: 600; color: var(--ae-muted); padding: 10px 10px 4px; }
+.ap-side a { font-weight: 400; position: relative; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--ae-fg); text-decoration: none; }
+.ap-side a .ae-i { width: 16px; height: 16px; color: var(--ae-muted); }
+.ap-side a[aria-current] { font-weight: 600; }
+.ap-side a[aria-current]::before { content: ""; position: absolute; left: 0; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: var(--ae-accent); }
+.ap-side a[aria-current] .ae-i { color: var(--ae-link); }
+.ap-main { flex: 1; min-width: 0; padding: 52px 22px 16px; overflow: hidden; }
+.ap-ttl { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.ap-ttl b { font: 800 20px/1.2 var(--ae-font-display); letter-spacing: -0.015em; }
+.ap-ttl span { font-size: 13px; color: var(--ae-muted); }
+.ap-card { background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: 10px; overflow: hidden; }
+.ap-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ap-tbl th { text-align: left; font-size: 13px; font-weight: 600; padding: 7px 12px; background: var(--ae-panel-sunken); border-bottom: 1px solid var(--ae-border); }
+.ap-tbl td { padding: 9px 12px; border-bottom: 1px solid var(--ae-border); }
+.ap-tbl tr:last-child td { border: 0; }
+.ap-tbl td:first-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.ap-phone { width: 270px; height: 560px; border-radius: 40px; padding: 9px; background: #111; box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.6); flex: none; }
+.ap[data-phone="android"] .ap-phone { border-radius: 30px; }
+.ap-screen { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: var(--ae-bg); color: var(--ae-fg); display: flex; flex-direction: column; font-family: var(--ae-font-text); }
+.ap[data-phone="android"] .ap-screen { border-radius: 22px; }
+.ap-sb { position: relative; height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 3px 24px 0; font: 600 12px var(--ap-sys); color: var(--ae-fg); }
+.ap-sb::after { content: ""; position: absolute; left: 50%; top: 11px; width: 78px; height: 22px; border-radius: 12px; background: #000; translate: -50% 0; }
+.ap[data-phone="android"] .ap-sb { height: 30px; padding: 3px 18px 0; font-weight: 500; }
+.ap[data-phone="android"] .ap-sb::after { width: 10px; height: 10px; top: 11px; border-radius: 50%; }
+.ap-sb.on-ink { background: var(--ae-ink); color: #EEF1F6; }
+.ap-prule { height: 3px; flex: none; background: var(--ae-spectrum); }
+.ap-content { flex: 1; overflow: hidden; padding: 0 14px; }
+.ap-large { font: 800 28px/1.1 var(--ae-font-display); letter-spacing: -0.02em; margin: 6px 2px 4px; }
+.ap-sub { font-size: 12px; color: var(--ae-muted); margin: 0 2px 12px; }
+.ap-prow { display: flex; align-items: center; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--ae-border); font-size: 13.5px; }
+.ap-prow:last-child { border: 0; }
+.ap-prow .t { font-weight: 700; font-variant-numeric: tabular-nums; width: 38px; flex: none; }
+.ap-prow .d, .ap-prow small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-prow .ae-badge { flex: none; }
+.ap-prow .d { flex: 1; min-width: 0; } .ap-prow .d small { display: block; color: var(--ae-muted); font-size: 12px; }
+.ap-tabs { height: 62px; flex: none; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 8px; border-top: 1px solid var(--ae-border); background: var(--ae-panel); font: 500 11px var(--ap-sys); color: var(--ae-muted); }
+.ap-tabs span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.ap-tabs .ae-i { width: 22px; height: 22px; }
+.ap-tabs .on { color: var(--ae-link); font-weight: 600; }
+.ap[data-phone="android"] .ap-tabs { height: 66px; border: 0; background: var(--ae-panel-sunken); padding-top: 10px; }
+.ap-tabs b { display: grid; place-items: center; }
+.ap[data-phone="android"] .ap-tabs b { width: 56px; height: 28px; border-radius: 14px; }
+.ap[data-phone="android"] .ap-tabs .on b { background: var(--ae-selected); }
+.ap-home { height: 18px; flex: none; display: grid; place-items: center; background: var(--ae-panel); }
+.ap-home::after { content: ""; width: 96px; height: 4px; border-radius: 2px; background: var(--ae-fg); opacity: 0.8; }
+.ap[data-phone="android"] .ap-home { background: var(--ae-panel-sunken); }
+.ap-group { background: var(--ae-panel); border: 1px solid var(--ae-border); border-radius: 10px; overflow: hidden; }
+.ap-grow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--ae-border); font-size: 14px; }
+.ap-grow:last-child { border: 0; }
+.ap-grow small { display: block; color: var(--ae-muted); font-size: 13px; }
+.ap-grow .val { color: var(--ae-muted); display: flex; align-items: center; gap: 2px; font-size: 14px; }
+.ap-grow .val .ae-i { width: 16px; height: 16px; }
+.ap-gh { font-size: 13px; font-weight: 600; color: var(--ae-muted); margin: 14px 4px 6px; }
+
+.ap-win--about { width: 320px; height: auto; flex: none; }
+.ap-band { background: var(--ae-ink); color: #EEF1F6; text-align: center; padding: 44px 20px 22px; }
+.ap-band img { width: 64px; height: 64px; margin: 0 auto; display: block; }
+.ap-band b { display: block; margin-top: 12px; font: 740 24px/1.2 var(--ae-font-display); letter-spacing: -0.02em; }
+.ap-band small { display: block; margin-top: 2px; color: #9CA3AF; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ap-arule { height: 3px; background: var(--ae-spectrum); }
+.ap-abody { padding: 18px 22px 22px; text-align: center; font-size: 13px; background: var(--ae-bg); }
+.ap-abody p { margin: 0 0 12px; }
+.ap-abody .links { color: var(--ae-muted); line-height: 1.7; }
+.ap-abody a { color: var(--ae-link); text-decoration: underline; text-underline-offset: 2px; }
+.ap-screen--about .ap-band { padding-top: 16px; }
+
+.ap-win--set { max-width: 600px; height: 400px; }
+.ap-win--set .ap-side { padding-top: 0; }
+.ap-win--set .ap-main { padding: 30px 22px 16px; }
+.ap-win--set .ap-ttl b { font-size: 20px; }
+.ap-sel { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 150px; height: 30px; padding: 0 10px; background: var(--ae-panel); border: 1px solid var(--ae-border-strong); border-radius: 6px; box-shadow: var(--ae-shadow-control); font-size: 14px; }
+.ap-sel .ae-i { width: 14px; height: 14px; color: var(--ae-muted); }
+.ap-win .ae-switch { min-height: 0; }
+
+.ap-menus { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: var(--ae-space-5); min-width: 0 !important; }
+.ap-m h3 { color: #fff; font-size: 15px; margin: 0 0 10px; }
+.ap-m h3 + p { margin: -6px 0 10px; color: #C9CEDA; font-size: 13px; }
+.ap-mbar { display: flex; gap: 14px; align-items: center; height: 26px; padding: 0 12px; font: 400 13px var(--ap-sys); color: #fff; background: rgb(255 255 255 / 0.14); border-radius: 6px 6px 0 0; }
+.ap-mbar b { font-weight: 700; }
+.ap-drop { padding: 5px; font: 400 14px var(--ap-sys); color: var(--ap-fg); background: var(--ap-menu); border: 1px solid var(--ap-line); border-radius: 10px; box-shadow: var(--ae-shadow-overlay); width: 100%; max-width: 270px; }
+.ap-mbar + .ap-drop { border-radius: 6px 6px 10px 10px; margin-left: 38px; width: calc(100% - 38px); }
+.ap-drop > div { display: flex; justify-content: space-between; gap: 18px; padding: 5px 10px; border-radius: 5px; }
+.ap-drop > div.dim { color: var(--ap-muted); }
+.ap-drop > div.hl { background: var(--ae-cyan); color: var(--ae-ink); }
+.ap-drop > div.hl .k { color: inherit; }
+.ap-drop hr { border: 0; height: 1px; background: var(--ap-line); margin: 5px 6px; }
+.ap-drop .k { color: var(--ap-muted); font-variant-numeric: tabular-nums; }
+.ap-drop--win { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; border-radius: 8px; }
+.ap-drop--win > div { padding: 7px 10px; }
+.ap-drop--win > div.hl { background: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)); color: var(--ap-fg); box-shadow: inset 3px 0 0 var(--ae-accent); }
+.ap-drop--gnome { font-family: Cantarell, "Adwaita Sans", Inter, system-ui, sans-serif; border-radius: 12px; }
+.ap-drop--gnome > div.hl { background: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1)); color: var(--ap-fg); }
+.ap-drop--tray { font-family: var(--ap-sys); }
+.ap-m ul { margin: 10px 0 0; padding-left: 18px; color: #C9CEDA; font-size: 13px; }
+.ap-m ul code { color: #fff; background: rgb(255 255 255 / 0.1); border-color: transparent; }
+.ap-hdrbar { display: flex; align-items: center; height: 38px; padding: 0 10px; background: light-dark(#EBEBED, #2E2E32); color: var(--ap-fg); font: 700 13px Cantarell, "Adwaita Sans", Inter, system-ui, sans-serif; border-radius: 12px 12px 0 0; justify-content: space-between; }
+.ap-hdrbar .ae-i { width: 18px; height: 18px; }
+.ap-hdrbar + .ap-drop { border-radius: 12px; margin-left: auto; width: 230px; }
+.ap-wbar { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; justify-content: flex-end; background: light-dark(#F3F3F3, #202020); color: var(--ap-fg); border-radius: 8px 8px 0 0; }
+.ap-wbar .ae-i { width: 18px; height: 18px; }
+.ap-wbar + .ap-drop { border-radius: 8px; margin-left: auto; width: 240px; }
+
+.ap-dock { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 28px; padding: 32px; color: #EEF1F6; font-size: 13px; }
+.ap-app { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ap-ic { display: block; flex: none; object-fit: contain; }
+.ap-dock .ap-ic { width: 128px; height: 128px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45)); }
+.ap-ladder { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; padding: 20px; border: 1px solid var(--ae-border); border-radius: 14px; background: var(--ae-panel); margin-top: var(--ae-space-4); }
+.ap-ladder figure { margin: 0; display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--ae-muted); }
+.ap-bars { display: grid; gap: 10px; padding: var(--ae-space-5); min-width: 0 !important; }
+.ap-tb { height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 12px; font: 500 13px -apple-system, "Segoe UI", system-ui, sans-serif; }
+.ap-tb .tag { margin-right: auto; font-size: 12px; opacity: 0.85; }
+.ap-tb img { height: 18px; width: auto; flex: none; }
+.ap-tb.l { background: #E9E9EB; color: #1D1D1F; } .ap-tb.d { background: #1E1E20; color: #F2F2F7; } .ap-tb.w { background: #1C1C1C; color: #fff; height: 40px; } .ap-tb.wl { background: #F3F3F3; color: #1A1A1A; height: 40px; } .ap-tb.gn { background: #000; color: #fff; } .ap-tb.an { background: #F3F4F6; color: #111; }
+.ap-tb img.inv { filter: invert(1); }
+@media (max-width: 520px) { .ap-tb .tag { font-size: 11px; } }
+
+.ap-kits { margin-top: var(--ae-space-4); }
+.ap-kits td:first-child { white-space: nowrap; }
+</style>
+<script src="sg.js" defer></script>
+<script src="../js/ae.js" defer></script>
+</head>
+<body>
+<a class="sg-skip ae-visually-hidden" href="#main">Skip to content</a>
+<header class="sg-top">
+  <div class="ae-container" style="max-width:1440px">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="../index.html">
+        <img class="ae-logo--light" src="../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links">
+        <li><a href="../index.html">Brand board</a></li>
+        <li><a href="../guidelines.html">Guidelines</a></li>
+        <li><a href="../styleguide.html" aria-current="page">Style guide</a></li>
+      </ul>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<div class="sg-layout">
+  <aside class="sg-side" aria-label="Style guide">
+    <h2>Foundations</h2>
+    <ul>
+      <li><a href="../styleguide.html">Colour, type and space</a></li>
+    </ul>
+    <h2>Components</h2>
+    <ul>
+      <li><a href="navigation.html">Navigation</a></li>
+      <li><a href="menus.html">Menus</a></li>
+      <li><a href="apps.html" aria-current="page">Applications</a></li>
+      <li><a href="overlays.html">Overlays</a></li>
+      <li><a href="buttons.html">Buttons and badges</a></li>
+      <li><a href="forms.html">Forms</a></li>
+      <li><a href="data.html">Data display</a></li>
+      <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
+    </ul>
+    <h2>Examples: apps</h2>
+    <ul>
+      <li><a href="examples/dashboard.html">Dashboard</a></li>
+      <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
+      <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
+      <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
+    </ul>
+    <h2>On this page</h2>
+    <ul class="sg-toc"></ul>
+  </aside>
+
+  <main class="sg-main" id="main">
+<header class="sg-intro"><h1>Applications</h1>
+<p class="ae-lead">How Applied Entropy desktop and mobile apps look: the OS owns the frame, the brand owns the content. Every mockup below is live HTML, shown with a train departures board called Trainboard.</p></header>
+<div class="ap" data-os="mac" data-phone="ios">
+<div class="ap-bar">
+  <div class="ae-field"><span class="ae-label" id="ap-os-l">Desktop</span>
+    <div class="ae-segmented" role="radiogroup" aria-labelledby="ap-os-l">
+      <label><input type="radio" name="ap-os" value="mac" checked> macOS</label>
+      <label><input type="radio" name="ap-os" value="win"> Windows 11</label>
+      <label><input type="radio" name="ap-os" value="linux"> Linux (GNOME)</label>
+    </div></div>
+  <div class="ae-field"><span class="ae-label" id="ap-ph-l">Phone</span>
+    <div class="ae-segmented" role="radiogroup" aria-labelledby="ap-ph-l">
+      <label><input type="radio" name="ap-ph" value="ios" checked> iPhone</label>
+      <label><input type="radio" name="ap-ph" value="android"> Android</label>
+    </div></div>
+</div>
+<section class="sg-section" aria-labelledby="window"><h2 id="window">Window</h2><p>Content runs under a transparent title bar. The 3px spectrum rule crosses the very top edge, the toolbar sits in the title band clear of the window buttons, and the sidebar starts with the small flask and the app name.</p><figure class="ap-fig">
+  <div class="ap-stage" role="img" aria-label="Trainboard departures window with a spectrum rule across the top edge, native window controls, a sidebar headed by the small flask and the toolbar in the title band. Shown for the selected operating system.">
+    <div class="ap-desk" inert>
+      <div class="ap-sysbar o-mac" aria-hidden="true"><span class="ap-apple"></span><b>Trainboard</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="tray"><img src="../assets/tray-template.svg" alt=""><span>Sun 13 Dec 14:32</span></span></div><div class="ap-gnome o-linux" aria-hidden="true"><span>Activities</span>Sun 13 Dec 14:32</div>
+      <div class="ap-winwrap">
+        <div class="ap-win">
+          <div class="ap-rule"></div>
+          <span class="ap-ctl ap-ctl--mac o-mac" aria-hidden="true"><i></i><i></i><i></i></span><span class="ap-ctl ap-ctl--win o-win" aria-hidden="true"><b><i class="g min"></i></b><b><i class="g max"></i></b><b><i class="g cls"></i></b></span><span class="ap-ctl ap-ctl--linux o-linux" aria-hidden="true"><b><i class="g min"></i></b><b><i class="g cls"></i></b></span>
+          <div class="ap-toolbar"><span class="cur">Departures</span><span>Arrivals</span><span class="ap-search"><i class="ae-i ae-i-search ae-i--sm" aria-hidden="true"></i>Find a station</span></div>
+          <div class="ap-body">
+            <nav class="ap-side" aria-label="Stations"><div class="ap-brandrow"><img class="ae-logo--light" src="../assets/mark-small.svg" alt=""><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="">Trainboard</div><div class="h">Stations</div><a href="#" tabindex="-1" aria-current="page"><i class="ae-i ae-i-clock" aria-hidden="true"></i>London Bridge</a><a href="#" tabindex="-1"><i class="ae-i ae-i-clock" aria-hidden="true"></i>Brighton</a><a href="#" tabindex="-1"><i class="ae-i ae-i-clock" aria-hidden="true"></i>Haywards Heath</a><div class="h">Saved</div><a href="#" tabindex="-1"><i class="ae-i ae-i-bookmark" aria-hidden="true"></i>Commute home</a></nav>
+            <div class="ap-main"><div class="ap-ttl"><b>London Bridge</b><span>Updated 14:32</span></div><div class="ap-card"><table class="ap-tbl"><thead><tr><th scope="col">Due</th><th scope="col">Destination</th><th scope="col">Plat</th><th scope="col">Status</th></tr></thead><tbody><tr><td>14:36</td><td>Brighton</td><td>5</td><td><span class="ae-badge ae-badge--success ae-badge--dot">On time</span></td></tr><tr><td>14:41</td><td>Horsham</td><td>4</td><td><span class="ae-badge ae-badge--warning ae-badge--dot">Exp 14:47</span></td></tr><tr><td>14:48</td><td>East Grinstead</td><td>6</td><td><span class="ae-badge ae-badge--success ae-badge--dot">On time</span></td></tr><tr><td>14:53</td><td>Littlehampton</td><td>5</td><td><span class="ae-badge ae-badge--success ae-badge--dot">On time</span></td></tr></tbody></table></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ap-taskbar o-win" aria-hidden="true"><span class="ap-ti"></span><span class="ap-ti on"><img src="../assets/app-icons/trainboard/icon.svg" alt=""></span><span class="ap-ti"></span><span class="ap-ti"></span></div>
+    </div>
+  </div>
+  <figcaption>Window controls, menu bar and taskbar are the OS's own, in the system font. Everything inside the window is brand.</figcaption>
+</figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Use the OS’s own window buttons, menu bar and taskbar.</li><li>Mark the current sidebar item with a 2px cyan line, a 600 weight and a cyan icon.</li><li>Follow the system light or dark setting and map it to the <code>--ae-</code> tokens.</li><li>Bundle Red Hat Text, Display and Mono.</li></ul></div><div><h3>Don't</h3><ul><li>Draw custom window buttons, a fake menu bar or an ink title bar.</li><li>Tint the current sidebar item.</li><li>Put the spectrum behind text.</li><li>Rebuild native controls in a native app. Use the toolkit’s own with Signal Cyan as the accent.</li></ul></div></div></section><section class="sg-section" aria-labelledby="phone"><h2 id="phone">Phone</h2><p>The spectrum rule runs along the top edge, above the status bar. The title is large Display 800. There is no flask inside the app: the app icon carries the mark. The tab bar is the system’s, with the selected item in the link colour.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Trainboard on a phone: spectrum rule above the status bar, large title London Bridge, a card of departures and the system tab bar. Shown for the selected phone."><div class="ap-fixed ap-row-stage" inert><div class="ap-phone"><div class="ap-screen"><div class="ap-prule"></div><div class="ap-sb"><span>14:32</span><span class="p-ios">5G</span><span class="p-android">Wi-Fi</span></div>
+  <div class="ap-content"><div class="ap-large">London Bridge</div><p class="ap-sub">Departures, updated 14:32</p><div class="ap-card"><div class="ap-prow"><span class="t">14:36</span><span class="d">Brighton<small>Platform 5</small></span><span class="ae-badge ae-badge--success">On time</span></div><div class="ap-prow"><span class="t">14:41</span><span class="d">Horsham<small>Platform 4</small></span><span class="ae-badge ae-badge--warning">Exp 14:47</span></div><div class="ap-prow"><span class="t">14:48</span><span class="d">East Grinstead<small>Platform 6</small></span><span class="ae-badge ae-badge--success">On time</span></div><div class="ap-prow"><span class="t">14:53</span><span class="d">Littlehampton<small>Platform 5</small></span><span class="ae-badge ae-badge--success">On time</span></div></div></div><div class="ap-tabs" aria-hidden="true"><span class="on"><b><i class="ae-i ae-i-clock"></i></b>Board</span><span><b><i class="ae-i ae-i-search"></i></b>Stations</span><span><b><i class="ae-i ae-i-bookmark"></i></b>Saved</span><span><b><i class="ae-i ae-i-settings"></i></b>Settings</span></div><div class="ap-home"></div></div></div></div></div></figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Put the rule above the status bar.</li><li>Use the system tab bar (iOS) or navigation bar (Android) on Panel.</li><li>Keep the Android pill indicator in <code>--ae-selected</code>.</li></ul></div><div><h3>Don't</h3><ul><li>Add the flask to the app bar.</li><li>Colour the tab bar with cyan fills.</li><li>Use brand type in the status bar.</li></ul></div></div></section><section class="sg-section" aria-labelledby="about"><h2 id="about">About window</h2><p>An ink band in both themes holds the reversed flask, the name and the version, with the spectrum rule beneath. 320px wide, not resizable. Open it from the app menu on macOS, the overflow menu on Windows and the primary menu on GNOME. On phones it is the last row of Settings and uses the same composition full width.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="About window for Trainboard: ink band with the reversed flask, name and version, a spectrum rule, then a panel with a description and links. Shown for the selected desktop OS."><div class="ap-desk" inert><div class="ap-sysbar o-mac" aria-hidden="true"><span class="ap-apple"></span><b>Trainboard</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="tray"><img src="../assets/tray-template.svg" alt=""><span>Sun 13 Dec 14:32</span></span></div><div class="ap-gnome o-linux" aria-hidden="true"><span>Activities</span>Sun 13 Dec 14:32</div><div class="ap-winwrap" style="min-height:440px;align-items:flex-start"><div class="ap-win ap-win--about"><div class="ap-rule"></div>
+  <span class="ap-ctl ap-ctl--mac off on-ink o-mac" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="ap-ctl ap-ctl--win on-ink o-win" aria-hidden="true"><b><i class="g cls"></i></b></span>
+  <span class="ap-ctl ap-ctl--linux on-ink o-linux" aria-hidden="true"><b><i class="g cls"></i></b></span>
+  <div class="ap-band"><img src="../assets/mark-reversed.svg" alt="" width="64" height="64"><b>Trainboard</b><small>Version 1.4.0 (212)</small></div><div class="ap-arule"></div><div class="ap-abody"><p>Live departures for the stations you use.</p><div class="links"><a href="#" tabindex="-1">An Applied Entropy project</a><br>MIT licence · <a href="#" tabindex="-1">Source</a></div></div></div></div><div class="ap-taskbar o-win" aria-hidden="true"><span class="ap-ti"></span><span class="ap-ti on"><img src="../assets/app-icons/trainboard/icon.svg" alt=""></span><span class="ap-ti"></span><span class="ap-ti"></span></div></div></div></figure><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="About screen on a phone, with the same ink band composition full width."><div class="ap-fixed ap-row-stage" inert><div class="ap-phone"><div class="ap-screen ap-screen--about"><div class="ap-prule"></div><div class="ap-sb on-ink"><span>14:32</span><span class="p-ios">5G</span><span class="p-android">Wi-Fi</span></div>
+  <div class="ap-band"><img src="../assets/mark-reversed.svg" alt="" width="64" height="64"><b>Trainboard</b><small>Version 1.4.0 (212)</small></div><div class="ap-arule"></div><div class="ap-abody"><p>Live departures for the stations you use.</p><div class="links"><a href="#" tabindex="-1">An Applied Entropy project</a><br>MIT licence · <a href="#" tabindex="-1">Source</a></div></div><div style="flex:1"></div><div class="ap-tabs" aria-hidden="true"><span><b><i class="ae-i ae-i-clock"></i></b>Board</span><span><b><i class="ae-i ae-i-search"></i></b>Stations</span><span><b><i class="ae-i ae-i-bookmark"></i></b>Saved</span><span class="on"><b><i class="ae-i ae-i-settings"></i></b>Settings</span></div><div class="ap-home"></div></div></div></div></div></figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Keep the band ink in light and dark.</li><li>Set the name in Display 740 on ink, the version in muted tabular figures.</li><li>Link “An Applied Entropy project” to https://appliedentropy.dev.</li></ul></div><div><h3>Don't</h3><ul><li>Use <code>AdwAboutDialog</code> or the stock macOS panel.</li><li>Add buttons the app menu already offers.</li><li>Let the window resize.</li></ul></div></div></section><section class="sg-section" aria-labelledby="settings"><h2 id="settings">Settings</h2><p>A sidebar of panes beside grouped cards, like current System Settings, Windows Settings and GNOME preferences. Changes apply instantly, so there is no Save button. Open with ⌘, or Ctrl+,. Phones use the system grouped list with the same groups.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Settings window with a sidebar of panes and grouped cards of rows with the label left and the control right. Shown for the selected desktop OS."><div class="ap-desk" inert><div class="ap-sysbar o-mac" aria-hidden="true"><span class="ap-apple"></span><b>Trainboard</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span><span class="tray"><img src="../assets/tray-template.svg" alt=""><span>Sun 13 Dec 14:32</span></span></div><div class="ap-gnome o-linux" aria-hidden="true"><span>Activities</span>Sun 13 Dec 14:32</div><div class="ap-winwrap" style="min-height:440px;align-items:flex-start"><div class="ap-win ap-win--set"><div class="ap-rule"></div><span class="ap-ctl ap-ctl--mac o-mac" aria-hidden="true"><i></i><i></i><i></i></span><span class="ap-ctl ap-ctl--win o-win" aria-hidden="true"><b><i class="g min"></i></b><b><i class="g max"></i></b><b><i class="g cls"></i></b></span><span class="ap-ctl ap-ctl--linux o-linux" aria-hidden="true"><b><i class="g min"></i></b><b><i class="g cls"></i></b></span>
+  <div class="ap-body"><nav class="ap-side" style="padding-top:48px" aria-label="Panes"><a href="#" tabindex="-1" aria-current="page"><i class="ae-i ae-i-settings" aria-hidden="true"></i>General</a><a href="#" tabindex="-1"><i class="ae-i ae-i-clock" aria-hidden="true"></i>Stations</a><a href="#" tabindex="-1"><i class="ae-i ae-i-bell" aria-hidden="true"></i>Alerts</a><a href="#" tabindex="-1"><i class="ae-i ae-i-adjustments" aria-hidden="true"></i>Advanced</a><a href="#" tabindex="-1"><i class="ae-i ae-i-info-circle" aria-hidden="true"></i>About</a></nav>
+    <div class="ap-main"><div class="ap-ttl"><b>General</b></div>
+      <div class="ap-group"><div class="ap-grow"><span>Home station</span><span class="ap-sel">London Bridge<i class="ae-i ae-i-chevron-down" aria-hidden="true"></i></span></div><div class="ap-grow"><span>Refresh every</span><span class="ap-sel">30 seconds<i class="ae-i ae-i-chevron-down" aria-hidden="true"></i></span></div></div>
+      <div class="ap-gh" style="margin-left:2px">Startup</div>
+      <div class="ap-group"><div class="ap-grow"><span>Open at login</span><label class="ae-switch"><input type="checkbox" role="switch" checked aria-label="Open at login"></label></div><div class="ap-grow"><span>Show in menu bar<small style="display:block;color:var(--ae-muted);font-size:13px">Next departure appears next to the clock.</small></span><label class="ae-switch"><input type="checkbox" role="switch" aria-label="Show in menu bar"></label></div></div>
+    </div></div></div></div><div class="ap-taskbar o-win" aria-hidden="true"><span class="ap-ti"></span><span class="ap-ti on"><img src="../assets/app-icons/trainboard/icon.svg" alt=""></span><span class="ap-ti"></span><span class="ap-ti"></span></div></div></div></figure><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Settings on a phone as a grouped list, the last row opens About."><div class="ap-fixed ap-row-stage" inert><div class="ap-phone"><div class="ap-screen"><div class="ap-prule"></div><div class="ap-sb"><span>14:32</span><span class="p-ios">5G</span><span class="p-android">Wi-Fi</span></div>
+  <div class="ap-content"><div class="ap-large">Settings</div>
+    <div class="ap-group"><div class="ap-grow"><span>Station</span><span class="val">London Bridge<i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></span></div><div class="ap-grow"><span>Refresh every</span><span class="val">30 seconds<i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></span></div></div>
+    <div class="ap-gh">Startup</div>
+    <div class="ap-group"><div class="ap-grow"><span>Open at login</span><label class="ae-switch"><input type="checkbox" role="switch" checked aria-label="Open at login"></label></div><div class="ap-grow"><span>Delay alerts<small>Only when a train is late.</small></span><label class="ae-switch"><input type="checkbox" role="switch" aria-label="Delay alerts"></label></div></div>
+    <div class="ap-gh">About</div>
+    <div class="ap-group"><div class="ap-grow"><span>About Trainboard</span><span class="val">1.4.0<i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></span></div></div>
+  </div><div class="ap-tabs" aria-hidden="true"><span><b><i class="ae-i ae-i-clock"></i></b>Board</span><span><b><i class="ae-i ae-i-search"></i></b>Stations</span><span><b><i class="ae-i ae-i-bookmark"></i></b>Saved</span><span class="on"><b><i class="ae-i ae-i-settings"></i></b>Settings</span></div><div class="ap-home"></div></div></div></div></div></figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Title the pane in Display 800 at 20px.</li><li>Head groups in 13px 600 muted, sentence case.</li><li>Put help text beneath the label at 13px.</li></ul></div><div><h3>Don't</h3><ul><li>Add a Save button.</li><li>Nest cards inside cards.</li><li>Show more than one primary action.</li></ul></div></div></section><section class="sg-section" aria-labelledby="menus"><h2 id="menus">Menus</h2><p>Menus stay native and follow each platform’s standard order. They are shown here in their own system fonts regardless of the platform toggle.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Four native menus in their platform fonts: macOS app menu, Windows overflow menu, GNOME primary menu and the tray menu."><div class="ap-menus" inert><div class="ap-m"><h3>macOS app menu</h3><div class="ap-mbar"><b>Trainboard</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+<div class="ap-drop"><div class="hl">About Trainboard</div><div>Check for Updates…</div><hr><div>Settings…<span class="k">⌘,</span></div><hr><div>Hide Trainboard<span class="k">⌘H</span></div><div>Quit Trainboard<span class="k">⌘Q</span></div></div>
+<ul><li>Help menu holds “Trainboard Help” and “Applied Entropy”.</li></ul></div><div class="ap-m"><h3>Windows overflow menu</h3><div class="ap-wbar"><i class="ae-i ae-i-dots" aria-hidden="true"></i></div>
+<div class="ap-drop ap-drop--win"><div>Settings<span class="k">Ctrl+,</span></div><div>Check for updates</div><hr><div class="hl">About Trainboard</div><hr><div>Exit<span class="k">Alt+F4</span></div></div>
+<ul><li>No menu bar unless the app is document-heavy.</li><li>Electron sets <code>autoHideMenuBar</code>.</li></ul></div><div class="ap-m"><h3>GNOME primary menu</h3><div class="ap-hdrbar"><span>Trainboard</span><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></div>
+<div class="ap-drop ap-drop--gnome"><div>Preferences<span class="k">Ctrl+,</span></div><div>Keyboard Shortcuts<span class="k">Ctrl+?</span></div><hr><div class="hl">About Trainboard</div></div>
+<ul><li>Quit is Ctrl+Q only, never in the menu.</li></ul></div><div class="ap-m"><h3>Tray menu</h3><p>Same on every platform.</p>
+<div class="ap-drop ap-drop--tray"><div class="dim">Next: 14:36 to Brighton</div><hr><div class="hl">Open Trainboard</div><div>Settings…</div><hr><div>Quit</div></div>
+<ul><li>State goes in the menu text, never in a tinted icon.</li></ul></div></div></div><figcaption>Always native, in the system font, in the platform’s standard order. The highlight uses Signal Cyan with Ink text where the OS lets you set it.</figcaption></figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Keep the standard order: About, Check for Updates, Settings, Hide, Quit on macOS.</li><li>Show shortcuts in the platform’s notation.</li><li>Open Settings with ⌘, or Ctrl+,.</li></ul></div><div><h3>Don't</h3><ul><li>Add a menu bar on Windows unless the app is document-heavy.</li><li>Put Quit in the GNOME menu.</li><li>Restyle native menus.</li></ul></div></div></section><section class="sg-section" aria-labelledby="app-icon"><h2 id="app-icon">App icon</h2><p>Each app gets its own icon on the shared plate: a Slate to Ink squircle, the flask’s three liquid layers across the bottom third and one white Tabler outline glyph. The studio icon is for the studio, not for apps. <code>tools/build_app_icons.py</code> exports every platform format.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Three app icons on the shared plate, each with its own white glyph: HD60 S, Musicparty and Trainboard."><div class="ap-fixed ap-dock" inert><div class="ap-app"><img class="ap-ic" src="../assets/app-icons/hd60s/icon.svg" alt="" width="128" height="128">HD60 S</div><div class="ap-app"><img class="ap-ic" src="../assets/app-icons/musicparty/icon.svg" alt="" width="128" height="128">Musicparty</div><div class="ap-app"><img class="ap-ic" src="../assets/app-icons/trainboard/icon.svg" alt="" width="128" height="128">Trainboard</div></div></div></figure>
+<div class="ap-ladder" role="img" aria-label="The same icons at 64, 32 and 16 pixels on a light panel."><figure><img class="ap-ic" src="../assets/app-icons/hd60s/icon.svg" alt="" width="64" height="64">64px</figure><figure><img class="ap-ic" src="../assets/app-icons/hd60s/icon.svg" alt="" width="32" height="32">32px</figure><figure><img class="ap-ic" src="../assets/app-icons/hd60s/icon.svg" alt="" width="16" height="16">16px</figure><figure><img class="ap-ic" src="../assets/app-icons/trainboard/icon.svg" alt="" width="64" height="64">64px</figure><figure><img class="ap-ic" src="../assets/app-icons/trainboard/icon.svg" alt="" width="32" height="32">32px</figure><figure><img class="ap-ic" src="../assets/app-icons/trainboard/icon.svg" alt="" width="16" height="16">16px</figure></div><div class="ap-dd"><div><h3>Do</h3><ul><li>Pick one Tabler outline glyph, 2.5 stroke on the 24 grid.</li><li>Centre the glyph at 34% height and 46% wide.</li><li>Keep the spectrum violet at the left.</li></ul></div><div><h3>Don't</h3><ul><li>Use <code>app-icon.svg</code> for an app.</li><li>Add text, bubbles or a second glyph.</li><li>Recolour the plate.</li></ul></div></div></section><section class="sg-section" aria-labelledby="tray-icon"><h2 id="tray-icon">Tray icon</h2><p>The small mark in one colour where the platform requires it (<code>assets/tray-template.svg</code>: outline plus solid wave): macOS template image, GNOME symbolic icon, Android status bar. The full-colour small mark where colour is allowed: Windows tray, KDE and AppIndicator trays.</p><figure class="ap-fig"><div class="ap-stage" role="img" aria-label="Tray and menu bar icons: mono on macOS, GNOME and Android; colour on Windows and KDE."><div class="ap-bars" inert>
+<div class="ap-tb l"><span class="tag">macOS light: template, mono</span><img src="../assets/tray-template.svg" alt=""><span>Sun 14:32</span></div>
+<div class="ap-tb d"><span class="tag">macOS dark: template, mono</span><img class="inv" src="../assets/tray-template.svg" alt=""><span>Sun 14:32</span></div>
+<div class="ap-tb gn"><span class="tag">GNOME: symbolic, mono</span><img class="inv" src="../assets/tray-template.svg" alt=""><span>14:32</span></div>
+<div class="ap-tb an"><span class="tag">Android status bar: mono</span><img src="../assets/tray-template.svg" alt=""><span>14:32</span></div>
+<div class="ap-tb w"><span class="tag">Windows tray, dark: colour</span><img src="../assets/mark-small-reversed.svg" alt=""><span>ENG</span><span>14:32</span></div>
+<div class="ap-tb wl"><span class="tag">Windows tray, light: colour</span><img src="../assets/mark-small.svg" alt=""><span>ENG</span><span>14:32</span></div>
+<div class="ap-tb gn"><span class="tag">KDE and AppIndicator trays: colour</span><img src="../assets/mark-small-reversed.svg" alt=""><span>14:32</span></div></div></div></figure><div class="ap-dd"><div><h3>Do</h3><ul><li>Show state in the menu text or a dot.</li><li>Ship mono icons as SVG plus 16, 18, 22 and 32px PNG at 1x and 2x.</li></ul></div><div><h3>Don't</h3><ul><li>Tint the icon to show state.</li><li>Use the full-colour mark where the OS needs a template.</li></ul></div></div></section><section class="sg-section" aria-labelledby="platform-kits"><h2 id="platform-kits">Platform starter kits</h2><p>One starter theme per toolkit. Native toolkits keep their own controls with Signal Cyan as the accent; Electron and Tauri use <code>css/applied-entropy.css</code> unchanged.</p><table class="sg-classes ap-kits"><thead><tr><th scope="col">Toolkit</th><th scope="col">Platforms</th><th scope="col">Folder</th></tr></thead><tbody><tr><td><a href="../platforms/swiftui/">SwiftUI</a></td><td>macOS, iOS</td><td><code>platforms/swiftui/</code></td></tr><tr><td><a href="../platforms/winui/">WinUI</a></td><td>Windows</td><td><code>platforms/winui/</code></td></tr><tr><td><a href="../platforms/gtk/">GTK</a></td><td>Linux, libadwaita</td><td><code>platforms/gtk/</code></td></tr><tr><td><a href="../platforms/compose/">Compose</a></td><td>Android</td><td><code>platforms/compose/</code></td></tr><tr><td><a href="../platforms/electron/">Electron</a></td><td>macOS, Windows, Linux</td><td><code>platforms/electron/</code></td></tr><tr><td><a href="../platforms/tauri/">Tauri</a></td><td>macOS, Windows, Linux</td><td><code>platforms/tauri/</code></td></tr></tbody></table></section></div>
+  </main>
+</div>
+<script>
+document.querySelectorAll(".ap-bar input[type=radio]").forEach(r => r.addEventListener("change", () => {
+  document.querySelector(".ap").dataset[r.name === "ap-os" ? "os" : "phone"] = r.value;
+}));
+</script>
+</body>
+</html>
