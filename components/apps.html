@@ -28,15 +28,12 @@
 .ap-fig { margin: var(--ae-space-4) 0 0; }
 .ap-stage { border-radius: var(--ae-radius-tile, 16px); background: linear-gradient(160deg, #3a4a6b, #1d2436 60%, #141826); overflow-x: auto; }
 .ap-stage > [inert], .ap-stage > .ap-fixed { min-width: 640px; }
-.ap-pad { padding: var(--ae-space-5); }
 .ap-row-stage { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: var(--ae-space-5); padding: var(--ae-space-5); min-width: 0 !important; }
 .ap-fig figcaption { margin-top: var(--ae-space-2); color: var(--ae-muted); font-size: 13px; }
 .ap-dd { display: grid; gap: var(--ae-space-4) var(--ae-space-6); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: var(--ae-space-5); }
 .ap-dd h3 { font-size: 15px; margin: 0 0 var(--ae-space-2); }
 .ap-dd ul { margin: 0; padding-left: 18px; font-size: var(--ae-text-small, 14px); }
 .ap-dd li + li { margin-top: 4px; }
-.ap-split { display: grid; gap: var(--ae-space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 860px) { .ap-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 .ap-sysbar { height: 26px; display: flex; align-items: center; gap: 18px; padding: 0 14px; font: 500 13px var(--ap-sys); color: #fff; background: rgb(255 255 255 / 0.14); }
 .ap-sysbar b { font-weight: 700; }
@@ -84,7 +81,7 @@
 .ap-side { width: 200px; flex: none; background: var(--ae-panel-sunken); border-right: 1px solid var(--ae-border); padding: 0 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .ap-brandrow { display: flex; align-items: center; gap: 8px; padding: 46px 10px 10px; font: 800 16px var(--ae-font-display); letter-spacing: -0.01em; }
 .ap-brandrow img { width: 22px; height: 22px; }
-.ap-side .h, .ap-grouph { font-size: 13px; font-weight: 600; color: var(--ae-muted); padding: 10px 10px 4px; }
+.ap-side .h { font-size: 13px; font-weight: 600; color: var(--ae-muted); padding: 10px 10px 4px; }
 .ap-side a { font-weight: 400; position: relative; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--ae-fg); text-decoration: none; }
 .ap-side a .ae-i { width: 16px; height: 16px; color: var(--ae-muted); }
 .ap-side a[aria-current] { font-weight: 600; }
