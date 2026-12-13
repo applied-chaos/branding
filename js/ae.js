@@ -45,8 +45,8 @@
     });
   };
 
-  // Popovers added after load are wired on first use, before the click toggles them.
-  document.addEventListener("click", e => { const i = e.target.closest?.("[popovertarget]"); if (i) wire(i); }, true);
+  const wireLatePopover = e => { const i = e.target.closest?.("[popovertarget]"); if (i) wire(i); };
+  document.addEventListener("click", wireLatePopover, true);
 
   // Menus: arrow keys, Home/End and type-ahead inside [role=menu].
   const menuKeys = e => {
@@ -497,14 +497,14 @@
     if (app.dataset.peek !== openedBy || s.querySelector(":popover-open") || (openedBy === "pointer" ? s.matches(":hover") : s.querySelector(":focus-visible"))) return;
     app.removeAttribute("data-peek");
   });
+  const afterFirstPaint = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
   const initRail = app => {
     if (!railSide(app) || !once(app, "aeRailInit")) return;
     try { const v = localStorage.getItem(`ae-rail:${app.dataset.aeRailKey}`); if (v && !app.dataset.rail) app.dataset.rail = v; } catch {}
     syncRail(app);
     new ResizeObserver(() => syncRail(app)).observe(app);
     new MutationObserver(() => syncRail(app)).observe(app, { attributes: true, attributeFilter: ["class"] });
-    // Transitions start only after the stored state is in place, so a reload does not animate.
-    requestAnimationFrame(() => requestAnimationFrame(() => app.setAttribute("data-rail-ready", "")));
+    afterFirstPaint(() => app.setAttribute("data-rail-animate", ""));
   };
   document.addEventListener("click", e => {
     const b = e.target.closest?.("[data-ae-rail-toggle]"), app = b?.closest(".ae-app");

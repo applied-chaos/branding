@@ -1319,8 +1319,8 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 
 /* Collapsible sidebar (wide screens). Collapsed = .ae-app--rail, the user's [data-rail="on"], or ae.js's [data-rail-auto].
    Peek ([data-peek]) widens the rail over the content without moving it. */
-.ae-app[data-rail-ready] .ae-app__sidebar { transition: width var(--ae-duration) var(--ae-ease); }
-.ae-app[data-rail-ready] .ae-sidebar { transition: width var(--ae-duration) var(--ae-ease), box-shadow var(--ae-duration) var(--ae-ease); }
+.ae-app[data-rail-animate] .ae-app__sidebar { transition: width var(--ae-duration) var(--ae-ease); }
+.ae-app[data-rail-animate] .ae-sidebar { transition: width var(--ae-duration) var(--ae-ease), box-shadow var(--ae-duration) var(--ae-ease); }
 @container ae-app (max-width: 860px) { .ae-sidebar__tools { display: none; } }
 @container ae-app (min-width: 861px) {
   .ae-app--rail .ae-sidebar__tools { display: none; }
