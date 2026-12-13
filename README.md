@@ -148,7 +148,9 @@ Always dark, with `web-hero.svg` waves along the bottom. Keep the headline short
 </div>
 ```
 
-Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Every other component, with live examples and copyable markup, is in [`styleguide.html`](styleguide.html) and [`components/`](components/). Icons need `css/applied-entropy-icons.css`; keyboard support and the `data-ae-*` hooks need `js/ae.js`.
+Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Every other component, with live examples and copyable markup, is in [`styleguide.html`](styleguide.html) and [`components/`](components/). App pages sit in `.ae-page` (wide by default, `--narrow` 720px, `--full`), centred in the main column; `.ae-container` has the same content width for site pages. Sign-in and error pages use `.ae-screen` with `.ae-auth` or `.ae-error-page`. The sidebar folds to a 72px rail with `.ae-app--rail`, `--rail-auto` or a remembered toggle (`data-ae-rail-toggle`, `data-ae-rail-key`, `[` key). Set `lang="en-GB"` on `<html>`.
+
+Icons need `css/applied-entropy-icons.css`; keyboard support and the `data-ae-*` hooks need `js/ae.js`.
 
 TV (10-foot) apps add `css/applied-entropy-tv.css` (`ae-tv-` prefix, a 1920 × 1080 stage that is always dark) and `js/ae-tv.js` (stage scaling, remote focus, waves). See [`components/tv.html`](components/tv.html) and the five `components/examples/tv-*.html` screens.
 

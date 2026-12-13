@@ -7,6 +7,7 @@ colors:
   neutral: "#6B7280"
   surface: "#E5E7EB"
   canvas: "#F8FAFC"
+  fg-on-ink: "#EEF1F6"
   white: "#FFFFFF"
   muted-text: "#4B5563"
   muted-text-dark: "#9CA3AF"
@@ -85,6 +86,11 @@ typography:
     fontSize: "28px"
     fontWeight: 800
     lineHeight: 1.1
+  heading:
+    fontFamily: "Red Hat Display, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 800
+    lineHeight: 1.15
   stat:
     fontFamily: "Red Hat Display, system-ui, sans-serif"
     fontSize: "30px"
@@ -129,6 +135,9 @@ rounded:
 spacing:
   gutter-mobile: "16px"
   gutter-desktop: "40px"
+  container: "1240px"
+  page-narrow: "720px"
+  rail: "72px"
   section: "72px"
   tile: "clamp(24px, 5vw, 56px)"
 components:
@@ -199,7 +208,7 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 - **Slate** (`slate`): secondary dark surface, top of the app-icon gradient, knockout tiles.
 - **Neutral** (`neutral`): non-text UI greys, README tagline on light.
 - **Surface** (`surface`): borders and dividers on light.
-- **Canvas** (`canvas`): brand page background on light, text on dark. App UI uses the ink-tinted semantic set: background #F6F7F9, borders at 8% and 15% ink, hover at 4.5% ink (see `--ae-bg`, `--ae-border`, `--ae-border-strong`, `--ae-hover` in `css/applied-entropy.css`).
+- **Canvas** (`canvas`): brand page background on light, text on dark. `fg-on-ink` (`--ae-fg-on-ink`) is the foreground on any Ink surface, including dark-theme app text. App UI uses the ink-tinted semantic set: background #F6F7F9, borders at 8% and 15% ink, hover at 4.5% ink (see `--ae-bg`, `--ae-border`, `--ae-border-strong`, `--ae-hover` in `css/applied-entropy.css`).
 - **Muted Text** (`muted-text` on light, `muted-text-dark` on dark): secondary prose and captions.
 
 ### Named Rules
@@ -217,6 +226,8 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 **Body Font:** Red Hat Text (fallback: system-ui)
 **Mono Font:** Red Hat Mono (fallback: ui-monospace)
 
+Each family lists a metric-matched local fallback ("Red Hat Display Fallback", "Red Hat Text Fallback", "Red Hat Mono Fallback": Arial or Menlo with `size-adjust` and ascent/descent overrides) so the swap to the web font does not reflow text.
+
 **Character:** Dense, confident and slightly rounded, with open-source heritage. ExtraBold display gives the sticker-ready punch, and the Text cut keeps long reading calm. All three are OFL and self-hosted from `fonts/`.
 
 ### Hierarchy
@@ -224,18 +235,23 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 - **Headline** (800, clamp 30–44px, 1.05, −0.025em): section heads.
 - **Title** (800, 20px): sub-heads and specimen names.
 - **Lead** (400, 19px, 1.5, Muted Text): the intro paragraph under a page title.
-- **Body** (400, 17px, 1.6): prose. Fills its container; no character-width cap.
+- **Body** (400, 17px, 1.6): prose. Fills its container; only `.ae-prose` (long-form reading) caps its width, at 70ch.
 - **Label** (600, 15px): captions and figure labels, sentence case.
+- **Heading** (Display 800, 24px, `--ae-text-heading`): auth and card-scale headings. **Caption** (13px, `--ae-text-caption`) and **Micro** (12px, `--ae-text-micro`): help text, table heads, badges, counts and key caps; nothing in the app UI goes below 12px.
 - **Code** (Mono 500, 16px): commands, CLI output and README snippets only.
 
 ### Named Rules
 **The Mono Is For Code Rule.** Red Hat Mono appears only where the content is code, commands or hex values. It never dresses up headings or labels.
 
+**The Reading Measure Rule.** A character-width cap (`ch` max-width) belongs to long-form prose (`.ae-prose`) only. Intros, descriptions, sections and cards fill their container; never narrow them to look editorial. Narrow widths that are not a reading measure stay: step flows (`.ae-howto`, wizard intros), empty-state text, dialogs, inputs, truncation and display headings (`.ae-hero h1`).
+
+**The No Kicker Rule.** No eyebrow, kicker or badge label above a heading. The heading stands alone; context goes in the breadcrumb or the page header meta.
+
 **The Outlined Wordmark Rule.** The wordmark always ships as outlines from `tools/build_assets.py` (Red Hat Display 800, −0.02em tracking, HarfBuzz-kerned). Never retype it live.
 
 ## Layout
 
-The page is a single centred column, max 1240px, with a 16px gutter on mobile and 40px from 720px up. Sections are separated by a 1px divider and 72px of vertical padding. Grids collapse to one column below about 820px. Figures pair a tile with a caption beneath, never a label above. Nothing scrolls horizontally at 390px except code blocks, which scroll inside their own box.
+The page is a single centred column, max 1240px (`--ae-container`, `.ae-container`), with a 16px gutter on mobile and 40px from 720px up. Sections are separated by a 1px divider and 72px of vertical padding. Grids collapse to one column below about 820px. Figures pair a tile with a caption beneath, never a label above. Nothing scrolls horizontally at 390px except code blocks, which scroll inside their own box.
 
 ## Elevation & Depth
 
@@ -286,15 +302,18 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 ### App UI library
 The components in `components/*.html` cover application screens: navbar and secondary nav, sidebar and app shell, tabs, breadcrumbs, pagination, steps, dropdown and user menus, notifications, command palette, modals, drawers, popovers, tooltips, toasts, every form control, tables, lists, stats, progress, status, timelines, empty states, skeletons, cards, page headers, split panes, accordions, banners, spinners, charts, log viewers, galleries and lightbox, carousels, players, prose, pricing, invoices, chat, comments, wizards, calendars, date pickers, kanban, task lists and file trees. `components/examples/` holds 25 full pages: app screens, sign-in flows (including a full-page cover sign-in) and error pages.
 - **App frames (`.ae-app`):** full-height sidebar (`--sidebar`), navbar only (`--navbar`), or a full-height sidebar with the navbar to its right (`--frame`). Sidebars and navbars come light or ink (`--ink`). The 3px spectrum rule runs across the top. Breadcrumbs sit in the navbar or above the page title. The user menu sits top right in the navbar or in the sidebar footer.
-- **Collapsible sidebar:** on wide screens the sidebar folds to the 72px rail: a remembered user toggle (`data-ae-rail-toggle`, `[` key), `.ae-app--rail` (always) or `.ae-app--rail-auto` (861 to 1280px), with hover or focus peeking it open over the content (`--rail-nopeek` turns that off). The drawer below 860px is unchanged. The peek uses the overlay shadow, as menus do.
-- **Page widths (`.ae-page`):** wide by default (same content width as `.ae-container`), `--narrow` (720px, settings and single forms), `--full` (tables, boards, logs). Centred in the main column, so it re-centres when the rail toggles. Only `.ae-prose` carries a character measure.
-- **Linked rows and cards:** a table whose first column opens a detail page uses `.ae-table--links`: a semibold text-colour name link stretched over the row, underlined only on hover or focus, menus and checkboxes above it. A card that summarises a detail page carries a muted "All nodes" link with a chevron (`.ae-card__more`) in its header, or a full-width footer link on long cards. Name the destination, never "More".
+- **Collapsible sidebar:** on wide screens the sidebar folds to the 72px rail (`--ae-rail`): a remembered user toggle (`data-ae-rail-toggle` in the `.ae-sidebar__tools` row, stored under the `.ae-app`'s `data-ae-rail-key`, `[` key), `.ae-app--rail` (always) or `.ae-app--rail-auto` (861 to 1280px), with hover or focus peeking it open over the content, Esc closing it (`.ae-app--rail-nopeek` turns that off and lends each control a tooltip instead). Every example with a sidebar carries the toggle. The drawer below 860px is unchanged. The peek uses the overlay shadow, as menus do.
+- **Page widths (`.ae-page`):** wide by default (same content width as `.ae-container`), `.ae-page--narrow` (`--ae-page-narrow`, 720px, settings and single forms), `.ae-page--full` (tables, boards, logs). Centred in the main column, so it re-centres when the rail toggles. Only `.ae-prose` carries a character measure.
+- **Standalone page layouts:** `.ae-screen` (full-height flex column, `main` centres its content) holds either `.ae-auth` (400px, sign-in and recovery flows: `.ae-auth__brand` lockup, a form, `.ae-auth__foot`) or `.ae-error-page` (480px: 120px illustration, `h1`, one line, `.ae-error-page__actions`). The error and maintenance pages carry no badge above the title. Example pages share `components/examples/demo.js` for demo-only toggles ("Preview empty state"); it is not part of the library.
+- **Linked rows and cards:** a table whose first column opens a detail page uses `.ae-table--links`: the name (`.ae-table__link`) is a semibold, text-colour link stretched over the row, underlined only on hover or focus, menus and checkboxes above it. It is never the blue underlined link style. A card that summarises a detail page carries a muted link with a chevron (`.ae-card__more`) in its header, or a full-width footer link on long cards. The link names its destination ("All nodes"), never "More".
 - **Mixed containers:** page structure (page header, stats strip, form sections) sits open on the page, divided by rules and space; data objects (tables, charts, lists, alerts, choice cards) sit in cards (`.ae-card`, 10px, 1px border, flat). Never cards on cards. Tiles stay the brand stage for logos and assets.
 - **Current nav item:** a 2px cyan line (left edge in vertical nav, underline in horizontal nav and tabs), text 600 and a cyan icon. Never a tint. **Menu highlight:** a tint (`--ae-overlay-hover`). Selected rows and choices use `--ae-selected`. Never colour alone: pair with `aria-current`, `aria-selected` or `aria-pressed`.
 - **Breadcrumbs:** slashes, no icons, muted medium links, bold current page.
 - **Type:** UI is Red Hat Text 15px (`--ae-text-ui`), labels 13.5px/600, help 13px; counts and key caps may drop to 12px, never below. Page titles are calm: Display 800 at 28px (`--ae-text-page`). Card titles Display 800 at about 17px. Numbers in stats use Display 800 (`--ae-text-stat`, 30px).
 - **Distilled:** one line of text per object; no decoration that repeats information (no counts the page already shows, no halo rings on status dots, no subtitle unless it adds something); one primary action per view.
 - **Table heads** are a band (Panel Sunken, foreground, 600, 13px). **Alerts** are bordered (tone at about 55%) with a tint, compact, with an inline link action.
+- **Overlays and feedback:** toasts stack at most four (oldest dropped) and pause their timer while hovered or focused. The lightbox shows a loading status after a short delay and "This image could not be loaded." on error (`data-state` on `.ae-lightbox`, message in `.ae-lightbox__status`). The dropzone checks `accept`, `data-max-size` and `data-max-files`, and the tag input `data-max-tags` and `data-max-length`, with a clear inline error.
+- **Document setup:** every page sets `lang="en-GB"` and, with a theme toggle, a `<head>` script that applies the saved `ae-theme` before first paint (snippet in README.md).
 - **Behaviour** comes from native elements first (`popover`, `<dialog>`, `<details>`). `js/ae.js` adds keyboard support, anchoring fallback and opt-in `data-ae-*` hooks.
 
 ### Forms
@@ -369,4 +388,8 @@ Web-tech TV apps (Android TV and Google TV WebView, webOS, Tizen, a browser), ki
 - **Don't** put white text on cyan.
 - **Don't** set the wordmark in any face other than outlined Red Hat Display 800.
 - **Don't** add drop shadows to page surfaces. Depth lives in the liquid; only floating layers and the subtle control finish take a shadow.
+- **Don't** add a character-width cap to intros, descriptions, sections or cards; `.ae-prose` only.
+- **Don't** put an eyebrow or kicker label above a heading.
+- **Don't** style a table name that opens a detail page as a blue underlined link.
+- **Don't** label a card link "More"; name where it goes.
 - **Don't** put cards inside cards, or box page structure that can sit open on the page.

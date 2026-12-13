@@ -1,28 +1,133 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-06T16:30:00Z",
+  "generatedAt": "2026-12-13T12:00:00Z",
   "title": "Design System: Applied Entropy",
   "extensions": {
     "colorMeta": {
-      "ink": { "role": "neutral", "displayName": "Ink", "tonalRamp": ["#05060B", "#0B0D17", "#1A1D2B", "#2C3042", "#4A4F63", "#7A7F92", "#B4B8C6", "#E8EAF0"] },
-      "slate": { "role": "neutral", "displayName": "Slate", "tonalRamp": ["#0F141C", "#1F2937", "#2F3B4C", "#445063", "#5F6B7D", "#8A94A3", "#BCC3CD", "#E9ECF0"] },
-      "canvas": { "role": "neutral", "displayName": "Canvas", "tonalRamp": ["#2A2E35", "#4A4F57", "#737982", "#9EA4AC", "#C8CDD3", "#E5E7EB", "#F1F4F7", "#F8FAFC"] },
-      "cyan": { "role": "secondary", "displayName": "Signal Cyan", "tonalRamp": ["#083344", "#155E75", "#0E7490", "#0891B2", "#06B6D4", "#22D3EE", "#67E8F9", "#CFFAFE"] },
-      "spectrum-violet": { "role": "primary", "displayName": "Full Spectrum (start)" }
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#05060B",
+          "#0B0D17",
+          "#1A1D2B",
+          "#2C3042",
+          "#4A4F63",
+          "#7A7F92",
+          "#B4B8C6",
+          "#E8EAF0"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "#0F141C",
+          "#1F2937",
+          "#2F3B4C",
+          "#445063",
+          "#5F6B7D",
+          "#8A94A3",
+          "#BCC3CD",
+          "#E9ECF0"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "#2A2E35",
+          "#4A4F57",
+          "#737982",
+          "#9EA4AC",
+          "#C8CDD3",
+          "#E5E7EB",
+          "#F1F4F7",
+          "#F8FAFC"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Signal Cyan",
+        "tonalRamp": [
+          "#083344",
+          "#155E75",
+          "#0E7490",
+          "#0891B2",
+          "#06B6D4",
+          "#22D3EE",
+          "#67E8F9",
+          "#CFFAFE"
+        ]
+      },
+      "spectrum-violet": {
+        "role": "primary",
+        "displayName": "Full Spectrum (start)"
+      },
+      "fg-on-ink": {
+        "role": "neutral",
+        "displayName": "Foreground on Ink"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero statements and the outlined wordmark." },
-      "headline": { "displayName": "Headline", "purpose": "Section heads." },
-      "body": { "displayName": "Body", "purpose": "Prose. Fills its container; no character-width cap." },
-      "code": { "displayName": "Code", "purpose": "Commands, CLI output, hex values only." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero statements and the outlined wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose. Fills its container; only .ae-prose caps its width (70ch)."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Commands, CLI output, hex values only."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Auth and card-scale headings (24px)."
+      }
     },
     "shadows": [
-      { "name": "liquid-fold", "value": "SVG: deep-spectrum gradient at 85%, feGaussianBlur 5, offset −3y, clipped to layer behind", "purpose": "Fold shadow between flask liquid layers; artwork only, never UI." }
+      {
+        "name": "liquid-fold",
+        "value": "SVG: deep-spectrum gradient at 85%, feGaussianBlur 5, offset −3y, clipped to layer behind",
+        "purpose": "Fold shadow between flask liquid layers; artwork only, never UI."
+      },
+      {
+        "name": "overlay",
+        "value": "var(--ae-shadow-overlay)",
+        "purpose": "Floating layers and the peeked rail only."
+      }
     ],
     "breakpoints": [
-      { "name": "gutter", "value": "720px" },
-      { "name": "two-column", "value": "820px" },
-      { "name": "hero-split", "value": "900px" }
+      {
+        "name": "gutter",
+        "value": "720px"
+      },
+      {
+        "name": "two-column",
+        "value": "820px"
+      },
+      {
+        "name": "hero-split",
+        "value": "900px"
+      },
+      {
+        "name": "rail-auto",
+        "value": "861px to 1280px"
+      },
+      {
+        "name": "drawer",
+        "value": "860px"
+      },
+      {
+        "name": "page-narrow",
+        "value": "720px"
+      }
     ]
   },
   "components": [
@@ -83,26 +188,96 @@
       "Assets are generated, not hand-exported: `tools/build_assets.py` derives every variant from `assets/mark.svg`."
     ],
     "rules": [
-      { "name": "The Spectrum Is Never Behind Text Rule", "body": "The gradient appears in the flask, accent bars and swatches only. Never use it as a text background, and never as gradient text.", "section": "colors" },
-      { "name": "The Ink-On-Cyan Rule", "body": "Cyan buttons always carry Ink text. White on cyan fails contrast in both themes.", "section": "colors" },
-      { "name": "The One Accent Rule", "body": "Cyan is the only interactive colour. Spectrum hues never colour buttons or links.", "section": "colors" },
-      { "name": "The Mono Is For Code Rule", "body": "Red Hat Mono appears only where the content is code, commands or hex values. It never dresses up headings or labels.", "section": "typography" },
-      { "name": "The Outlined Wordmark Rule", "body": "The wordmark always ships as outlines from `tools/build_assets.py` (Red Hat Display 800, −0.02em tracking, HarfBuzz-kerned). Never retype it live.", "section": "typography" },
-      { "name": "The Depth Lives In The Liquid Rule", "body": "Shadows and gloss belong to the flask artwork. UI surfaces stay flat.", "section": "elevation" }
+      {
+        "name": "The Spectrum Is Never Behind Text Rule",
+        "body": "The gradient appears in the flask, accent bars, swatches, the generated artwork (hero waves, business-card liquid and contours) and the 3px `.ae-spectrum-rule` across the top of an app or site only. Never use it as a text background, never as gradient text, never inside a component and never as a gradient in data.",
+        "section": "colors"
+      },
+      {
+        "name": "The Series Rule",
+        "body": "Where data has genuinely different categories (services in a traffic mix, calendar categories), the spectrum hues are used one at a time as separate colours, `--ae-cat-1` to `--ae-cat-8`, in an order that keeps neighbours distinct under colour blindness. Always with a legend or direct label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-On-Cyan Rule",
+        "body": "Cyan buttons always carry Ink text. White on cyan fails contrast in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Cyan is the only interactive colour. Spectrum hues never colour buttons or links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is For Code Rule",
+        "body": "Red Hat Mono appears only where the content is code, commands or hex values. It never dresses up headings or labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Measure Rule",
+        "body": "A character-width cap (`ch` max-width) belongs to long-form prose (`.ae-prose`) only. Intros, descriptions, sections and cards fill their container; never narrow them to look editorial.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow, kicker or badge label above a heading. The heading stands alone; context goes in the breadcrumb or the page header meta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Outlined Wordmark Rule",
+        "body": "The wordmark always ships as outlines from `tools/build_assets.py` (Red Hat Display 800, −0.02em tracking, HarfBuzz-kerned). Never retype it live.",
+        "section": "typography"
+      },
+      {
+        "name": "The Depth Lives In The Liquid Rule",
+        "body": "Shadows, glow and gloss belong to the flask and the spectrum artwork. UI surfaces stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Floating Layer Exception",
+        "body": "Things that float over the page (menus, popovers, tooltips, modals, drawers, toasts) take a 1px border plus `--ae-shadow-overlay`, one soft offset shadow. Nothing attached to the page ever does: cards, tiles, navbars and tables stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Subtle Finish",
+        "body": "Buttons and inputs carry a 1px soft control shadow (`--ae-shadow-control`); the cyan primary also takes a 1px inset top highlight (`--ae-highlight`) and a darker 1px border. It reads as a pressable object, not elevation.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Native Frame Rule",
+        "body": "The OS owns the frame; the brand owns the content. Window buttons, menu bars and menus, context menus, system alerts, file pickers, share sheets and notifications stay native and in the system font. Everything inside the window is Applied Entropy: Red Hat type, the semantic tokens, the components in this file. Never draw custom window buttons, a fake menu bar or an ink title bar.",
+        "section": "components"
+      },
+      {
+        "name": "The Remote Rule",
+        "body": "Everything works with arrows, OK and Back. Exactly one thing has focus, always visible, never lost when the screen redraws. Back goes up one level: closes a drawer, leaves a zone, then at the app's root asks before exiting. Menu opens the options drawer. Home belongs to the system. After idle or ambient, the first key only wakes the screen. No passwords and no on-screen keyboard for sign-in.",
+        "section": "components"
+      },
+      {
+        "name": "The Optical Weight Rule",
+        "body": "Light strokes on dark read heavier, so every white flask outline is about 15% thinner than its ink counterpart (12 vs 14), and white wordmarks are set at 740 instead of 800. `tools/build_assets.py` applies this automatically.",
+        "section": "components"
+      }
     ],
     "dos": [
-      "**Do** regenerate every variant from `assets/mark.svg` with `tools/build_assets.py` after changing the mark.",
-      "**Do** switch to the small mark below 48px.",
-      "**Do** keep the liquid separated from the glass by a visible white gap.",
-      "**Do** use the mono lockups for one-colour print, embroidery and engraving.",
-      "**Do** use `<picture>` with both README headers so GitHub follows the reader's theme."
+      "Do regenerate every variant from `assets/mark.svg` with `tools/build_assets.py` after changing the mark.",
+      "Do switch to the small mark below 48px.",
+      "Do keep the liquid separated from the glass by a visible white gap.",
+      "Do use the mono lockups for one-colour print, embroidery and engraving.",
+      "Do use the PNGs in `assets/png/` (flask, lockup, lockup + tagline; light, dark, on white, on black, and outlined in white or black) where SVG isn't accepted.",
+      "Do use `<picture>` with both README headers so GitHub follows the reader's theme."
     ],
     "donts": [
-      "**Don't** add bubbles or other decoration to the flask. They were deliberately removed.",
-      "**Don't** use the spectrum as a text background or as gradient text.",
-      "**Don't** put white text on cyan.",
-      "**Don't** set the wordmark in any face other than outlined Red Hat Display 800.",
-      "**Don't** add drop shadows to UI surfaces. Depth lives in the liquid."
+      "Don't add bubbles or other decoration to the flask. They were deliberately removed.",
+      "Don't use the spectrum as a text background or as gradient text.",
+      "Don't put white text on cyan.",
+      "Don't set the wordmark in any face other than outlined Red Hat Display 800.",
+      "Don't add drop shadows to page surfaces. Depth lives in the liquid; only floating layers and the subtle control finish take a shadow.",
+      "Don't add a character-width cap to intros, descriptions, sections or cards; `.ae-prose` only.",
+      "Don't put an eyebrow or kicker label above a heading.",
+      "Don't style a table name that opens a detail page as a blue underlined link.",
+      "Don't label a card link \"More\"; name where it goes.",
+      "Don't put cards inside cards, or box page structure that can sit open on the page."
     ]
   }
 }
