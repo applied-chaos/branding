@@ -317,6 +317,105 @@
         "value": "hat text\",system-ui,sans-serif",
         "createdAt": "2026-12-13T17:00:39.956Z",
         "reason": "Claude: parser false positive; it is Red Hat Text from DESIGN.md split from the quoted family in font shorthand"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/4423-1797182404/content/tv-music.html"
+        ],
+        "createdAt": "2026-12-13T17:32:00.624Z",
+        "reason": "Cyan line focus: chosen TV default; matches DESIGN.md current-nav-item rule"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/4423-1797182404/content/tv-music-v3.html"
+        ],
+        "createdAt": "2026-12-13T17:32:00.643Z",
+        "reason": "Cyan line focus: chosen TV default; matches DESIGN.md current-nav-item rule"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/4423-1797182404/content/tv-video.html"
+        ],
+        "createdAt": "2026-12-13T17:35:06.843Z",
+        "reason": "Cyan line focus: chosen TV default; matches DESIGN.md current-nav-item rule"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/4423-1797182404/content/tv-video-v3.html"
+        ],
+        "createdAt": "2026-12-13T17:35:06.862Z",
+        "reason": "Cyan line focus: chosen TV default; matches DESIGN.md current-nav-item rule"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/applied-entropy-tv.css"
+        ],
+        "createdAt": "2026-12-13T18:03:58.315Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/tv.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.334Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/examples/tv-menu.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.348Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/examples/tv-sign-in.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.364Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/examples/tv-music.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.380Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/examples/tv-video.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.395Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/examples/tv-browse.html"
+        ],
+        "createdAt": "2026-12-13T18:03:58.410Z",
+        "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
       }
     ]
   }

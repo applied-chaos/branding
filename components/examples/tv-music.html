@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV music · Applied Entropy examples</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="../../css/applied-entropy-tv.css">
+<script src="../../js/ae-tv.js" defer></script>
+</head>
+<body>
+<div class="ae-tv-viewport ae-tv-viewport--screen">
+  <div class="ae-tv-stage" data-ae-tv-fit id="stage">
+    <div class="ae-tv-waves" data-ae-tv-waves data-ae-tv-lift="-70" id="waves"></div>
+
+    <div class="ae-tv-header ae-tv-fade"><img src="../../assets/mark-small-reversed.svg" alt=""><b>Musicparty</b></div>
+    <div class="ae-tv-status ae-tv-fade"><span class="ae-tv-status__time" data-ae-tv-clock></span><i class="ae-i ae-i-wifi" aria-hidden="true"></i><span class="ae-tv-avatar">J</span></div>
+
+    <div class="ae-tv-cover ae-tv-fade" id="cover" style="position:absolute;left:96px;top:190px;width:520px;height:520px"></div>
+
+    <section class="ae-tv-fade" aria-label="Now playing" style="position:absolute;left:680px;top:210px;width:640px">
+      <h1 class="ae-tv-now__title" id="title"></h1>
+      <div class="ae-tv-now__artist" id="artist"></div>
+      <div class="ae-tv-now__album" id="album"></div>
+      <div style="margin-top:56px" data-ae-tv-zone>
+        <div class="ae-tv-seek" id="seek" data-ae-tv-focus aria-label="Seek">
+          <div class="ae-tv-seek__track"><div class="ae-tv-seek__fill" id="fill"></div></div>
+          <div class="ae-tv-seek__times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+        </div>
+      </div>
+      <div class="ae-tv-transport" style="margin-top:40px" data-ae-tv-zone id="transport">
+        <div class="ae-tv-ctl is-active" data-ae-tv-focus data-k="shuffle" aria-label="Shuffle"><i class="ae-i ae-i-arrows-shuffle" aria-hidden="true"></i></div>
+        <div class="ae-tv-ctl" data-ae-tv-focus data-k="prev" aria-label="Previous"><i class="ae-i ae-i-player-skip-back" aria-hidden="true"></i></div>
+        <div class="ae-tv-ctl ae-tv-ctl--play" data-ae-tv-focus data-ae-tv-autofocus data-k="play" aria-label="Play or pause"><i class="ae-i ae-i-player-pause" id="playicon" aria-hidden="true"></i></div>
+        <div class="ae-tv-ctl" data-ae-tv-focus data-k="next" aria-label="Next"><i class="ae-i ae-i-player-skip-forward" aria-hidden="true"></i></div>
+        <div class="ae-tv-ctl" data-ae-tv-focus data-k="repeat" aria-label="Repeat"><i class="ae-i ae-i-repeat" aria-hidden="true"></i></div>
+      </div>
+    </section>
+
+    <aside class="ae-tv-fade" aria-label="Up next" style="position:absolute;left:1400px;top:200px;width:424px">
+      <h2 class="ae-tv-heading">Up next</h2>
+      <div id="queue" data-ae-tv-zone></div>
+    </aside>
+
+    <div class="ae-tv-ambient" id="ambient">
+      <div class="ae-tv-cover ae-tv-ambient__cover" id="acover"></div>
+      <div><div class="ae-tv-ambient__title" id="atitle"></div><div class="ae-tv-ambient__artist" id="aartist"></div></div>
+    </div>
+
+    <div class="ae-tv-hints ae-tv-fade"></div>
+    <div class="ae-tv-toast" role="status"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  const stage = $("stage");
+  const TRACKS = [
+    { title: "Midnight Static", artist: "Neon Harbour", album: "Low Tide Lights · 2025", seconds: 252, art: 1, addedBy: "Jess" },
+    { title: "Copper Wires", artist: "The Packet Loss", album: "Ping · 2024", seconds: 214, art: 2, addedBy: "Sam" },
+    { title: "Lantern Hours", artist: "Mira Vale", album: "Lanterns · 2023", seconds: 189, art: 3, addedBy: "Priya" },
+    { title: "Overclock", artist: "Fan Noise", album: "Thermal Paste · 2026", seconds: 230, art: 4, addedBy: "Ade" },
+    { title: "Soft Reboot", artist: "Kernel Panic Club", album: "Uptime · 2022", seconds: 201, art: 5, addedBy: "Jess" },
+    { title: "Night Bus", artist: "Orbital Drift", album: "Late Lines · 2025", seconds: 244, art: 6, addedBy: "Sam" },
+  ];
+  const s = { cur: 0, pos: 74, playing: true };
+  const fmt = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
+  const upNext = () => TRACKS.map((_, i) => i).filter(i => i !== s.cur).slice(0, 5);
+
+  const rows = upNext().map(() => {
+    const el = document.createElement("div");
+    el.className = "ae-tv-item ae-tv-item--media";
+    el.setAttribute("data-ae-tv-focus", "");
+    el.innerHTML = '<div class="ae-tv-item__thumb"></div><div class="ae-tv-item__text"><div class="ae-tv-item__title"></div><div class="ae-tv-item__sub"></div></div>';
+    $("queue").append(el);
+    return el;
+  });
+
+  function playTrack(i) { s.cur = i; s.pos = 0; renderTrack(); }
+  function renderTrack() {
+    const { title: t, artist: a, album: al, art: seed } = TRACKS[s.cur];
+    $("cover").innerHTML = AETV.art(seed, 520, 520);
+    $("acover").innerHTML = AETV.art(seed, 160, 160);
+    $("title").textContent = $("atitle").textContent = t;
+    $("artist").textContent = $("aartist").textContent = a;
+    $("album").textContent = al;
+    upNext().forEach((i, k) => {
+      const x = TRACKS[i];
+      rows[k].dataset.i = i;
+      rows[k].querySelector(".ae-tv-item__thumb").innerHTML = AETV.art(x.art, 64, 64);
+      rows[k].querySelector(".ae-tv-item__title").textContent = x.title;
+      rows[k].querySelector(".ae-tv-item__sub").textContent = `${x.artist} · added by ${x.addedBy}`;
+    });
+    renderTime();
+  }
+  function renderTime() {
+    const dur = TRACKS[s.cur].seconds;
+    $("fill").style.width = s.pos / dur * 100 + "%";
+    $("pos").textContent = fmt(s.pos);
+    $("dur").textContent = fmt(dur);
+  }
+  const seekBy = d => { s.pos = Math.max(0, Math.min(TRACKS[s.cur].seconds - 1, s.pos + d)); renderTime(); };
+
+  setInterval(() => {
+    if (!s.playing) return;
+    s.pos += 1;
+    if (s.pos >= TRACKS[s.cur].seconds) playTrack((s.cur + 1) % TRACKS.length); else renderTime();
+  }, 1000);
+
+  $("transport").addEventListener("click", e => {
+    const el = e.target.closest("[data-k]");
+    if (!el) return;
+    const k = el.dataset.k;
+    if (k === "play") { s.playing = !s.playing; $("playicon").className = "ae-i ae-i-" + (s.playing ? "player-pause" : "player-play"); }
+    else if (k === "next") playTrack((s.cur + 1) % TRACKS.length);
+    else if (k === "prev") s.pos > 3 ? playTrack(s.cur) : playTrack((s.cur + TRACKS.length - 1) % TRACKS.length);
+    else el.classList.toggle("is-active");
+    hints(el);
+  });
+  $("queue").addEventListener("click", e => { const el = e.target.closest(".ae-tv-item"); if (el) { playTrack(+el.dataset.i); AETV.focus.set(document.querySelector("[data-k=play]")); } });
+
+  const SEEK_STEP_S = 10;
+  function seekWithArrows(e) {
+    if (e.target !== $("seek") || !/left|right/.test(e.detail.dir)) return;
+    e.preventDefault();
+    seekBy(e.detail.dir === "left" ? -SEEK_STEP_S : SEEK_STEP_S);
+  }
+  document.addEventListener("ae-tv:move", seekWithArrows);
+  document.addEventListener("ae-tv:back", () => {
+    const play = document.querySelector("[data-k=play]");
+    if (!$("transport").contains(AETV.focus.current)) AETV.focus.set(play); else AETV.toast("Closes Now playing (demo)");
+  });
+
+  function hints(el) {
+    AETV.hints(el === $("seek") ? [["←→", "Seek 10 s"], ["Back", "Close"]]
+      : el.closest("#queue") ? [["OK", "Play now"], ["Back", "Close"]]
+      : [["OK", el.dataset.k === "play" ? (s.playing ? "Pause" : "Play") : "Select"], ["↑", "Seek"], ["Back", "Close"]]);
+  }
+  document.addEventListener("ae-tv:focus", e => hints(e.target));
+
+  AETV.idle(10000, {
+    sleep() { stage.classList.add("is-ambient"); AETV.lift($("waves"), 60); },
+    wake() { stage.classList.remove("is-ambient"); AETV.lift($("waves"), -70); },
+  });
+
+  renderTrack();
+  AETV.focus.refresh();
+});
+</script>
+</body>
+</html>

@@ -24,6 +24,23 @@ function createMainWindow() {
   return win;
 }
 
+function createTvWindow() {
+  const win = new BrowserWindow({
+    kiosk: true,
+    backgroundColor: '#0B0D17',
+    autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
+  });
+  win.removeMenu();
+  win.webContents.on('did-finish-load', () => win.webContents.insertCSS('*{cursor:none!important}'));
+  // kiosk swallows window chrome, so keep a keyboard way out for the HTPC owner
+  win.webContents.on('before-input-event', (e, i) => {
+    if (i.type === 'keyDown' && i.control && i.shift && i.key.toLowerCase() === 'q') app.quit();
+  });
+  win.loadFile('index.html');
+  return win;
+}
+
 function openAbout() {
   const win = new BrowserWindow({
     width: 320,
@@ -61,4 +78,4 @@ function appMenu({ checkForUpdates, openSettings, helpUrl }) {
   ]);
 }
 
-module.exports = { createMainWindow, openAbout, appMenu };
+module.exports = { createMainWindow, createTvWindow, openAbout, appMenu };

@@ -2,6 +2,8 @@
 
 Minimal copy-in theme kits for the application branding in `DESIGN.md` ("Applications (desktop and mobile)"): tokens plus the signature pieces (spectrum rule, sidebar brand, About), not component libraries.
 
+TV (10-foot) rules live in `DESIGN.md` "TV (10-foot)"; `electron/` and `tauri/` also carry kiosk notes.
+
 **Tokens come from `css/applied-entropy.css`; update the kits when tokens change.**
 
 | Kit | Contains | Status |
@@ -10,6 +12,8 @@ Minimal copy-in theme kits for the application branding in `DESIGN.md` ("Applica
 | `winui/` | Light/Dark ResourceDictionary, accent override, fonts, spectrum brush, title bar snippet | XML checked |
 | `gtk/` | libadwaita light and dark CSS, fonts, `.ae-spectrum-rule`, About note | Not run |
 | `compose/` | Material 3 schemes, Typography, `SpectrumRule`, `AboutScreen` | Not compiled |
+| `compose-tv/` | Compose for TV (tv-material) always-dark scheme, TV type, focus ring and edge line, `SafeArea`, `HintBar`, `StatusCluster`, `AppHeader`, `Waves`; banner notes | Not compiled |
+| `tv-web/` | Packaging notes for Android TV WebView, webOS, Tizen (viewport, Back and media keys) | Notes only, untested on devices |
 | `electron/` | `main.js` windows and menu, `about.html` | `node --check` |
 | `tauri/` | Window config, menu and About notes | JSON parsed |
 

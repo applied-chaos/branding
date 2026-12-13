@@ -7,3 +7,22 @@ Use `css/applied-entropy.css` unchanged in the web view. `tauri.conf.json` is a 
 - About: the hidden `about` window (320px, not resizable); show it from the menu handler. Reuse `../electron/about.html`, filling name and version from `getName()` / `getVersion()` in `@tauri-apps/api/app`.
 - Menu (Rust, `tauri::menu`): macOS app menu in order About, Check for Updates…, Settings… (Cmd+,), Hide, Quit via `Submenu` + `MenuItem`; Help has "<App> Help" and "Applied Entropy". Windows: no menu bar, put Settings, Check for updates, About, Exit behind an overflow button in the title band. Linux: Preferences, Keyboard Shortcuts, About; Quit is Ctrl+Q only.
 - Tray menu: Open, Settings, Quit; use `assets/tray-template.svg` as a template image on macOS.
+
+## TV and HTPC kiosk
+
+Rules in `DESIGN.md` ("TV (10-foot)"). Use `css/applied-entropy-tv.css` and `js/ae-tv.js` in a separate page (for example `tv.html`); `ae-tv.js` scales the stage and handles arrows, OK, Back and Menu. Add a second window beside the desktop one in `tauri.conf.json`:
+
+```json
+{
+  "label": "tv",
+  "url": "tv.html",
+  "fullscreen": true,
+  "decorations": false,
+  "resizable": false,
+  "backgroundColor": "#0B0D17"
+}
+```
+
+- Hide the cursor with `html, * { cursor: none }` in the TV page (or `window.set_cursor_visible(false)` from Rust).
+- No menu: do not call `app.set_menu`, and `window.remove_menu()` on Windows and Linux.
+- For a TV-only build make this the only window and add a keyboard way out (a `global-shortcut` handler for Ctrl+Shift+Q calling `app.exit(0)`).

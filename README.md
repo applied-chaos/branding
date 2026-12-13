@@ -144,6 +144,8 @@ Always dark, with `web-hero.svg` waves along the bottom. Keep the headline short
 
 Sizes: `ae-btn--sm`, `ae-btn--lg`. Badges: `--accent`, `--success`. Alerts: `--info`, `--success`, `--warning`, `--danger`. Every other component, with live examples and copyable markup, is in [`styleguide.html`](styleguide.html) and [`components/`](components/). Icons need `css/applied-entropy-icons.css`; keyboard support and the `data-ae-*` hooks need `js/ae.js`.
 
+TV (10-foot) apps add `css/applied-entropy-tv.css` (`ae-tv-` prefix, a 1920 × 1080 stage that is always dark) and `js/ae-tv.js` (stage scaling, remote focus, waves). See [`components/tv.html`](components/tv.html) and the five `components/examples/tv-*.html` screens.
+
 ### Footer
 
 Compact, for project sites and docs:

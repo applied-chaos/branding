@@ -18,3 +18,11 @@ app.whenReady().then(() => {
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 ```
+
+## TV and HTPC kiosk
+
+Rules in `DESIGN.md` ("TV (10-foot)"). Load `css/applied-entropy-tv.css` and `js/ae-tv.js` instead of the desktop stylesheet; `ae-tv.js` scales the 1920 x 1080 stage and handles arrows, OK, Back and Menu.
+
+- `createTvWindow()` in `main.js`: `kiosk: true` (full screen, no chrome), Ink `backgroundColor` so there is no white flash, menu removed, cursor hidden by injected CSS, and Ctrl+Shift+Q to quit. Call it instead of `createMainWindow()`; do not call `Menu.setApplicationMenu(appMenu(...))`.
+- Remote keys: a CEC or MCE remote arrives as keyboard events (arrows, Enter, Escape or Backspace for Back, `ContextMenu` for Menu). Map any others in `ae-tv.js`'s key table rather than in the app.
+- For video and music apps add `app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required')` for video and music apps so playback starts without a click.
