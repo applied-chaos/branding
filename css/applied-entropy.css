@@ -328,7 +328,7 @@ td { font-variant-numeric: tabular-nums; }
 .ae-footer { background: var(--ae-bg); color: var(--ae-muted); border-top: var(--ae-border-width) solid var(--ae-border); font-size: var(--ae-text-small); line-height: 1.5; }
 .ae-footer a { color: inherit; font-weight: 500; text-decoration: none; }
 .ae-footer a:hover { color: var(--ae-fg); text-decoration: underline; }
-.ae-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-3) var(--ae-space-5); padding-block: var(--ae-space-6); }
+.ae-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-3) var(--ae-space-5); padding-block: var(--ae-space-6) var(--ae-space-4); }
 .ae-footer__credit { display: flex; align-items: center; gap: var(--ae-space-2); margin-inline-end: auto; }
 .ae-footer__credit img { height: 24px; width: auto; }
 .ae-footer__links { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ae-space-2) var(--ae-space-4); margin: 0; padding: 0; list-style: none; }
