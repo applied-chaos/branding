@@ -12,7 +12,8 @@
 </head>
 <body>
 <a class="ae-skip-link" href="#main">Skip to content</a>
-<div class="ae-app ae-app--frame">
+<div class="ae-app ae-app--frame ae-app--rail-auto" data-ae-rail-key="lancache">
+<script>try{const v=localStorage.getItem("ae-rail:lancache");if(v)document.currentScript.parentElement.dataset.rail=v}catch{}</script>
 <hr class="ae-spectrum-rule">
 <aside class="ae-app__sidebar" id="sidenav">
 <nav class="ae-sidebar" aria-label="Main">
@@ -61,7 +62,9 @@
       </ul>
     </details>
   </div>
-  
+  <div class="ae-sidebar__tools">
+    <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle aria-expanded="true"><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+  </div>
 </nav>
 </aside>
 <header class="ae-app__header">
@@ -94,7 +97,7 @@
   </div>
 </header>
 <main class="ae-app__main" id="main">
-<div class="ae-container" style="padding-inline:0">
+<div class="ae-page ae-page--narrow">
   <header class="ae-page-header">
     <div class="ae-page-header__main">
       <div class="ae-page-header__heading">

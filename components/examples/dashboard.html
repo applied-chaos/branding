@@ -12,7 +12,8 @@
 </head>
 <body>
 <a class="ae-skip-link" href="#main">Skip to content</a>
-<div class="ae-app ae-app--frame">
+<div class="ae-app ae-app--frame ae-app--rail-auto" data-ae-rail-key="lancache">
+<script>try{const v=localStorage.getItem("ae-rail:lancache");if(v)document.currentScript.parentElement.dataset.rail=v}catch{}</script>
 <hr class="ae-spectrum-rule">
 <aside class="ae-app__sidebar" id="sidenav">
 <nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
@@ -61,7 +62,9 @@
       </ul>
     </details>
   </div>
-  
+  <div class="ae-sidebar__tools">
+    <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle aria-expanded="true"><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+  </div>
 </nav>
 </aside>
 <header class="ae-app__header">
@@ -95,7 +98,7 @@
   </div>
 </header>
 <main class="ae-app__main" id="main">
-<div class="ae-container" style="padding-inline:0">
+<div class="ae-page">
   <header class="ae-page-header">
     <div class="ae-page-header__main">
       <div class="ae-page-header__heading">
@@ -119,14 +122,14 @@
   <div class="ae-grid--split">
     <div style="display:grid;gap:var(--ae-space-4);min-width:0;align-content:start">
       <article class="ae-card ae-card--flush">
-        <header class="ae-card__header"><h2 class="ae-card__title">Cache nodes</h2></header>
+        <header class="ae-card__header"><h2 class="ae-card__title">Cache nodes</h2><div class="ae-card__actions"><a class="ae-card__more" href="#">All nodes<i class="ae-i ae-i-chevron-right ae-i--sm" aria-hidden="true"></i></a></div></header>
         <div class="ae-card__body">
           <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Cache nodes" tabindex="0">
-            <table class="ae-table" data-ae-sortable id="nodes">
+            <table class="ae-table ae-table--links" data-ae-sortable id="nodes">
               <caption class="ae-visually-hidden">Cache nodes</caption>
               <thead><tr><th scope="col" aria-sort="ascending"><button class="ae-table__sort" type="button">Node <i class="ae-i ae-i-sort-ascending ae-i--sm" aria-hidden="true"></i></button></th><th scope="col">Status</th><th scope="col" class="ae-hide-narrow ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Disk <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Hit rate <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col" class="ae-hide-narrow ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Served <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col"><span class="ae-visually-hidden">Actions</span></th></tr></thead>
               <tbody>
-<tr><th scope="row">lan-cache-01</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">48%</td><td class="ae-table__num" data-sort="93">93%</td><td class="ae-hide-narrow ae-table__num" data-sort="640">640 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-0" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-01"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<tr><th scope="row"><a class="ae-table__link" href="#lan-cache-01">lan-cache-01</a></th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">48%</td><td class="ae-table__num" data-sort="93">93%</td><td class="ae-hide-narrow ae-table__num" data-sort="640">640 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-0" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-01"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
 <div class="ae-menu ae-menu--end" id="rm-0" popover role="menu" aria-label="lan-cache-01">
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-01 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-01","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
@@ -134,7 +137,7 @@
   <div class="ae-menu__divider" role="separator"></div>
   <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
 </div></td></tr>
-<tr><th scope="row">lan-cache-03</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">61%</td><td class="ae-table__num" data-sort="89">89%</td><td class="ae-hide-narrow ae-table__num" data-sort="390">390 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-1" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-03"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<tr><th scope="row"><a class="ae-table__link" href="#lan-cache-03">lan-cache-03</a></th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">61%</td><td class="ae-table__num" data-sort="89">89%</td><td class="ae-hide-narrow ae-table__num" data-sort="390">390 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-1" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-03"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
 <div class="ae-menu ae-menu--end" id="rm-1" popover role="menu" aria-label="lan-cache-03">
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-03 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-03","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
@@ -142,7 +145,7 @@
   <div class="ae-menu__divider" role="separator"></div>
   <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
 </div></td></tr>
-<tr><th scope="row">lan-cache-02</th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td class="ae-hide-narrow ae-table__num">94%</td><td class="ae-table__num" data-sort="64">64%</td><td class="ae-hide-narrow ae-table__num" data-sort="210">210 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-2" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-02"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<tr><th scope="row"><a class="ae-table__link" href="#lan-cache-02">lan-cache-02</a></th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td class="ae-hide-narrow ae-table__num">94%</td><td class="ae-table__num" data-sort="64">64%</td><td class="ae-hide-narrow ae-table__num" data-sort="210">210 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-2" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-02"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
 <div class="ae-menu ae-menu--end" id="rm-2" popover role="menu" aria-label="lan-cache-02">
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-02 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-02","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
@@ -150,7 +153,7 @@
   <div class="ae-menu__divider" role="separator"></div>
   <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
 </div></td></tr>
-<tr><th scope="row">lan-cache-04</th><td><span class="ae-status ae-status--unknown">Offline</span></td><td class="ae-hide-narrow ae-table__num">12%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-hide-narrow ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-3" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-04"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<tr><th scope="row"><a class="ae-table__link" href="#lan-cache-04">lan-cache-04</a></th><td><span class="ae-status ae-status--unknown">Offline</span></td><td class="ae-hide-narrow ae-table__num">12%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-hide-narrow ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-3" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-04"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
 <div class="ae-menu ae-menu--end" id="rm-3" popover role="menu" aria-label="lan-cache-04">
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-04 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
   <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-04","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
@@ -173,6 +176,7 @@
             <li><span class="ae-timeline__marker"><i class="ae-i ae-i-settings" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">Cache size raised to 8 TB</span><time class="ae-timeline__time" datetime="2026-12-11T22:10">Fri 22:10</time></div></div></li>
           </ol>
         </div>
+        <a class="ae-card__footer" href="#">View all activity<i class="ae-i ae-i-chevron-right ae-i--sm" aria-hidden="true"></i></a>
       </article>
     </div>
     <div style="display:grid;gap:var(--ae-space-4);min-width:0;align-content:start">
@@ -264,8 +268,8 @@
   add.addEventListener("close", () => {
     if (add.returnValue !== "add") return;
     const name = $("#node-name").value.trim(), id = `rm-${n++}`, tr = body.insertRow(0);
-    tr.innerHTML = `<th scope="row"></th><td><span class="ae-status ae-status--maintenance">Warming</span></td><td class="ae-table__num">0%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions">${menu(id, name)}</td>`;
-    tr.firstChild.textContent = name;
+    tr.innerHTML = `<th scope="row"><a class="ae-table__link" href="#"></a></th><td><span class="ae-status ae-status--maintenance">Warming</span></td><td class="ae-table__num">0%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions">${menu(id, name)}</td>`;
+    tr.firstChild.firstChild.textContent = name;
     AE.init();
     AE.toast({ title: `${name} added`, message: "It starts serving within a minute.", tone: "success" });
     add.querySelector("form").reset();

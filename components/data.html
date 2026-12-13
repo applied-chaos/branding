@@ -136,8 +136,8 @@
         </div>
       </div>
 
-      <h3>Compact, hover and bordered</h3>
-      <p>Compact tightens the rows to 36px for dense reference data. Hover highlights the row under the pointer, so only add it when rows are actionable. Bordered adds column rules for tables people read across.</p>
+      <h3>Compact, linked and bordered</h3>
+      <p>Compact tightens the rows to 36px for dense reference data. <code>ae-table--hover</code> highlights the row under the pointer, for rows that act without a link. The repositories table shows rows that open a page (<a href="#table-links">described below</a>), which highlight on their own. Bordered adds column rules for tables people read across.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-table-wrap" role="region" aria-label="php-base-images tags, compact" tabindex="0">
           <table class="ae-table ae-table--compact">
@@ -151,15 +151,15 @@
             </tbody>
           </table>
         </div>
-        <div class="ae-table-wrap" role="region" aria-label="Repositories, with hover" tabindex="0">
-          <table class="ae-table ae-table--hover">
+        <div class="ae-table-wrap" role="region" aria-label="Repositories, linked rows" tabindex="0">
+          <table class="ae-table ae-table--links">
             <caption class="ae-visually-hidden">Repositories</caption>
             <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col" class="ae-table__num">Open issues</th><th scope="col">Last push</th></tr></thead>
             <tbody>
-              <tr><th scope="row">atemlib</th><td>PHP</td><td class="ae-table__num">6</td><td>2 hours ago</td></tr>
-              <tr><th scope="row">musicparty</th><td>TypeScript</td><td class="ae-table__num">14</td><td>Yesterday</td></tr>
-              <tr><th scope="row">aperture</th><td>Go</td><td class="ae-table__num">3</td><td>4 days ago</td></tr>
-              <tr><th scope="row">trainboard</th><td>Python</td><td class="ae-table__num">1</td><td>3 weeks ago</td></tr>
+              <tr><th scope="row"><a class="ae-table__link" href="#">atemlib</a></th><td>PHP</td><td class="ae-table__num">6</td><td>2 hours ago</td></tr>
+              <tr><th scope="row"><a class="ae-table__link" href="#">musicparty</a></th><td>TypeScript</td><td class="ae-table__num">14</td><td>Yesterday</td></tr>
+              <tr><th scope="row"><a class="ae-table__link" href="#">aperture</a></th><td>Go</td><td class="ae-table__num">3</td><td>4 days ago</td></tr>
+              <tr><th scope="row"><a class="ae-table__link" href="#">trainboard</a></th><td>Python</td><td class="ae-table__num">1</td><td>3 weeks ago</td></tr>
             </tbody>
           </table>
         </div>
@@ -275,6 +275,49 @@
                     <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-history ae-menu__icon" aria-hidden="true"></i>Roll back</button>
                     <hr class="ae-menu__divider">
                     <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem"><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 id="table-links">Rows that open a detail page</h3>
+      <p>Use <code>ae-table--links</code> when the first column names a thing that has its own page. The name is a plain <code>&lt;a class="ae-table__link"&gt;</code> in the text colour and semibold, with no underline until the row is hovered or focused. The link stretches over the whole row, so the row is the click target, with a hover background and a ring on the row when the link has keyboard focus. Menus, checkboxes and buttons in other cells sit above the link and keep working. Use it for servers, nodes, repositories and anything else that opens on click; a button with the same class works for rows that open a drawer or dialog instead.</p>
+      <div class="sg-example sg-example--stack sg-example--tall">
+        <div class="ae-table-wrap" role="region" aria-label="Servers" tabindex="0">
+          <table class="ae-table ae-table--links">
+            <caption class="ae-visually-hidden">Servers</caption>
+            <thead><tr><th scope="col">Server</th><th scope="col">Status</th><th scope="col">Zone</th><th scope="col" class="ae-table__num">CPU</th><th scope="col"><span class="ae-visually-hidden">Actions</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a class="ae-table__link" href="#table-links">lan-cache-01</a></th><td><span class="ae-status ae-status--online">Online</span></td><td>Main hall</td><td class="ae-table__num">34%</td>
+                <td class="ae-table__actions">
+                  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="link-menu-1" aria-label="Actions for lan-cache-01"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+                  <div class="ae-menu ae-menu--end" id="link-menu-1" popover role="menu" aria-label="lan-cache-01 actions">
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ae-table__link" href="#table-links">lan-cache-02</a></th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td>Main hall</td><td class="ae-table__num">81%</td>
+                <td class="ae-table__actions">
+                  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="link-menu-2" aria-label="Actions for lan-cache-02"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+                  <div class="ae-menu ae-menu--end" id="link-menu-2" popover role="menu" aria-label="lan-cache-02 actions">
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ae-table__link" href="#table-links">lan-cache-03</a></th><td><span class="ae-status ae-status--online">Online</span></td><td>Overflow</td><td class="ae-table__num">22%</td>
+                <td class="ae-table__actions">
+                  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="link-menu-3" aria-label="Actions for lan-cache-03"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+                  <div class="ae-menu ae-menu--end" id="link-menu-3" popover role="menu" aria-label="lan-cache-03 actions">
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+                    <button class="ae-menu__item" type="button" role="menuitem"><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
                   </div>
                 </td>
               </tr>

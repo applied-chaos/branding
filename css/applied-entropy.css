@@ -111,6 +111,8 @@
 
   /* Layout */
   --ae-container: 1240px;
+  --ae-page-narrow: 720px;
+  --ae-rail: 72px;
   --ae-gutter: 16px;
   --ae-sidebar: 248px;
   --ae-navbar-height: 56px;
@@ -197,6 +199,10 @@ td { font-variant-numeric: tabular-nums; }
 
 /* ---------- Layout ---------- */
 .ae-container { max-width: var(--ae-container); margin-inline: auto; padding-inline: var(--ae-gutter); }
+/* Page width inside .ae-app__main (which already pads it). Default wide has the same content width as .ae-container, so pages line up with or without a sidebar. */
+.ae-page { width: 100%; max-width: calc(var(--ae-container) - 2 * var(--ae-gutter)); margin-inline: auto; }
+.ae-page--narrow { max-width: var(--ae-page-narrow); }
+.ae-page--full { max-width: none; }
 .ae-stack > * + * { margin-top: var(--ae-space-4); }
 .ae-cluster { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); align-items: center; }
 .ae-grid { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
@@ -905,7 +911,7 @@ legend.ae-legend { padding: 0; margin-bottom: var(--ae-space-1); font: 600 13.5p
 /* ---------- Form grid, inline label ---------- */
 .ae-form-grid { display: grid; gap: var(--ae-space-4) var(--ae-space-4); }
 .ae-form-grid > .ae-field { max-width: none; }
-.ae-form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ae-form-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .ae-form-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ae-form-grid > .ae-form-grid__wide { grid-column: 1 / -1; }
 @media (max-width: 639px) {
@@ -1229,6 +1235,10 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 .ae-sidebar__user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .ae-sidebar__user-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ae-muted); font-size: 13px; }
 
+/* Collapse control: a link-style row at the foot of the sidebar; ae.js wires [data-ae-rail-toggle]. */
+.ae-sidebar__tools { flex: none; padding: var(--ae-space-1) var(--ae-space-3) var(--ae-space-3); }
+.ae-sidebar__collapse .ae-menu__shortcut { padding-inline-start: 0; }
+
 /* Rail: icons only. Give every link a title and aria-label. */
 .ae-sidebar--rail { width: 72px; }
 .ae-sidebar--rail .ae-sidebar__top { padding-inline: var(--ae-space-2); }
@@ -1257,7 +1267,8 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
   height: 100dvh; background: var(--ae-bg); color: var(--ae-fg);
 }
 .ae-app > .ae-spectrum-rule { position: absolute; inset: 0 0 auto; z-index: 30; pointer-events: none; }
-.ae-app__sidebar { grid-area: sidebar; min-height: 0; }
+.ae-app__sidebar { position: relative; z-index: 15; grid-area: sidebar; min-height: 0; width: var(--ae-sidebar); }
+.ae-app__sidebar > .ae-sidebar { width: 100%; }
 .ae-app__header, .ae-app > .ae-navbar {
   grid-area: header; display: flex; align-items: center; gap: var(--ae-space-4); min-width: 0; height: var(--ae-navbar-height); padding-inline: var(--ae-space-5);
   background: var(--ae-panel); color: var(--ae-fg); box-shadow: inset 0 calc(-1 * var(--ae-border-width)) 0 var(--ae-border);
@@ -1295,6 +1306,37 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
   .ae-app__header .ae-navbar__actions { margin-inline-start: auto; }
   .ae-app__header .ae-usermenu__name { display: none; }
   .ae-app__main { padding: var(--ae-space-4); }
+}
+
+/* Collapsible sidebar (wide screens). Collapsed = .ae-app--rail, the user's [data-rail="on"], or ae.js's [data-rail-auto]
+   (set when .ae-app--rail-auto sits between the drawer breakpoint and 1280px). Peek ([data-peek]) widens the rail
+   over the content without moving it. Motion is cut by the global reduced-motion rule. */
+.ae-app[data-rail-ready] .ae-app__sidebar { transition: width var(--ae-duration) var(--ae-ease); }
+.ae-app[data-rail-ready] .ae-sidebar { transition: width var(--ae-duration) var(--ae-ease), box-shadow var(--ae-duration) var(--ae-ease); }
+@container ae-app (max-width: 860px) { .ae-sidebar__tools { display: none; } }
+@container ae-app (min-width: 861px) {
+  .ae-app--rail .ae-sidebar__tools { display: none; }
+  .ae-app:is(.ae-app--rail, [data-rail="on"], [data-rail-auto]) {
+    .ae-app__sidebar { width: var(--ae-rail); --ae-rail-on: 1; }
+    .ae-sidebar { position: absolute; inset: 0 auto 0 0; width: var(--ae-rail); max-width: none; }
+    &[data-peek] .ae-sidebar { width: var(--ae-sidebar); box-shadow: var(--ae-shadow-overlay); }
+    &:not([data-peek]) .ae-sidebar {
+      .ae-sidebar__top { padding-inline: var(--ae-space-2); }
+      .ae-sidebar__switcher, .ae-sidebar__brand { justify-content: center; padding-inline: 0; }
+      .ae-sidebar__brand-name, .ae-sidebar__product, .ae-sidebar__chevron, .ae-sidebar__label, .ae-sidebar__user-text, .ae-sidebar__collapse .ae-menu__shortcut {
+        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      .ae-sidebar__body { padding-inline: var(--ae-space-2); gap: var(--ae-space-3); }
+      .ae-sidebar__heading { height: 1px; min-height: 0; margin: 0 var(--ae-space-2); padding: 0; overflow: hidden; background: var(--ae-border); font-size: 0; }
+      .ae-sidebar__heading::after { display: none; }
+      .ae-sidebar__link { justify-content: center; min-height: 40px; padding: 0; }
+      .ae-sidebar__icon { width: 20px; height: 20px; }
+      .ae-sidebar__badge { position: absolute; top: 7px; right: 12px; min-width: 0; width: 10px; height: 10px; padding: 0; background: var(--ae-accent); border: 2px solid var(--ae-panel); font-size: 0; }
+      .ae-sidebar__group > summary::after, .ae-sidebar__sub { display: none; }
+      .ae-sidebar__tools, .ae-sidebar__footer { padding-inline: var(--ae-space-2); }
+      .ae-sidebar__user { justify-content: center; padding: var(--ae-space-1); }
+    }
+  }
 }
 
 /* Narrow: crumbs win over secondary actions; mark them .ae-app__optional and keep them reachable elsewhere (menu, palette). */
@@ -1725,6 +1767,16 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .ae-table-bulk__count { margin-inline-end: auto; }
 
+/* Rows that lead to a detail page: the name link is stretched over the whole row; other controls sit above it. */
+.ae-table--links tbody tr { position: relative; cursor: pointer; }
+.ae-table--links tbody tr:not([data-selected], :has(.ae-table__check input:checked)):hover > * { background: var(--ae-hover); }
+.ae-table__link { display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; color: var(--ae-fg); font: inherit; font-weight: 600; text-align: start; text-decoration: none; cursor: pointer; }
+.ae-table__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--ae-radius-sm); }
+.ae-table__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ae-table__link:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ae-table__link:focus-visible::after { outline: 3px solid var(--ae-focus); outline-offset: -3px; }
+.ae-table--links tbody td > :is(button, a, input, label, select, .ae-check) { position: relative; z-index: 1; }
+
 /* ---------- List group ---------- */
 .ae-list { margin: 0; padding: 0; list-style: none; overflow: hidden; background: var(--ae-panel); border: var(--ae-border-width) solid var(--ae-border); border-radius: var(--ae-radius-card); }
 .ae-list > li { margin: 0; }
@@ -1911,6 +1963,24 @@ a.ae-list__item[aria-current] .ae-list__lead, button.ae-list__item[aria-current]
   border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px);
 }
 .ae-card__footer > p { margin: 0; }
+
+/* Link to the detail page: a quiet text link with a chevron in the header, or a full-width footer link on long cards. Name the destination. */
+.ae-card__more {
+  display: inline-flex; align-items: center; gap: 2px; margin: -5px -6px; padding: 5px 6px; border-radius: var(--ae-radius-control);
+  color: var(--ae-muted); font: 500 13.5px/1.2 var(--ae-font-text); text-decoration: none;
+  transition: color var(--ae-duration-fast) var(--ae-ease), background-color var(--ae-duration-fast) var(--ae-ease);
+}
+.ae-card__more .ae-i { transition: translate var(--ae-duration) var(--ae-ease); }
+.ae-card__more:hover, .ae-card__more:focus-visible { color: var(--ae-fg); background: var(--ae-hover); }
+.ae-card__more:hover .ae-i { translate: 2px 0; }
+a.ae-card__footer {
+  justify-content: space-between; min-height: 44px; color: var(--ae-muted); font-weight: 500; text-decoration: none;
+  transition: color var(--ae-duration-fast) var(--ae-ease), background-color var(--ae-duration-fast) var(--ae-ease);
+}
+a.ae-card__footer:hover, a.ae-card__footer:focus-visible { color: var(--ae-fg); background: var(--ae-hover); }
+a.ae-card__footer:focus-visible { outline-offset: -3px; }
+a.ae-card__footer .ae-i { transition: translate var(--ae-duration) var(--ae-ease); }
+a.ae-card__footer:hover .ae-i { translate: 2px 0; }
 
 /* Flush: tables and lists run edge to edge; the table's band head separates it from the title. */
 .ae-card--flush > .ae-card__body, .ae-card--flush > .ae-card__header + .ae-card__body { padding: 0; }

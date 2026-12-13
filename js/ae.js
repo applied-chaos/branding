@@ -420,8 +420,97 @@
     links.forEach(l => { const s = document.getElementById(l.hash.slice(1)); if (s) io.observe(s); });
   };
 
+  // Collapsible sidebar: <div class="ae-app" data-ae-rail-key="app-name"> with a [data-ae-rail-toggle] button. The "[" key
+  // toggles, hovering or keyboard-focusing the rail peeks it open over the content, Esc closes it. The choice is
+  // remembered in localStorage("ae-rail:<key>"). The CSS decides what is collapsed; --ae-rail-on on the sidebar reports it.
+  const railSide = app => app.querySelector(".ae-app__sidebar");
+  const railOn = app => getComputedStyle(railSide(app)).getPropertyValue("--ae-rail-on").trim() === "1";
+  const peekable = app => !app.classList.contains("ae-app--rail-nopeek");
+  const peekTimers = new WeakMap();
+  const later = (app, ms, fn) => { clearTimeout(peekTimers.get(app)); peekTimers.set(app, setTimeout(fn, ms)); };
+  const syncRail = app => {
+    if (app.classList.contains("ae-app--rail-auto")) {
+      const w = app.clientWidth;
+      app.toggleAttribute("data-rail-auto", w > 860 && w <= 1280 && app.dataset.rail !== "off");
+    }
+    const on = railOn(app);
+    if (!on) app.removeAttribute("data-peek");
+    $$("[data-ae-rail-toggle]", app).forEach(b => {
+      b.setAttribute("aria-expanded", String(!on));
+      const label = b.querySelector(".ae-sidebar__label") ?? b;
+      label.textContent = on ? "Expand sidebar" : "Collapse sidebar";
+      b.querySelector(".ae-i")?.classList.replace(`ae-i-layout-sidebar-left-${on ? "collapse" : "expand"}`, `ae-i-layout-sidebar-left-${on ? "expand" : "collapse"}`);
+    });
+    // Without peek the rail has no other way to show names, so lend each control a tooltip.
+    const tips = on && !peekable(app);
+    $$(".ae-sidebar__link, .ae-sidebar__user, .ae-sidebar__switcher", app).forEach(el => {
+      const name = el.querySelector(".ae-sidebar__label, .ae-sidebar__user-name, .ae-sidebar__product-name")?.textContent.trim();
+      if (tips && name && !el.title) { el.title = name; el.dataset.aeRailTitle = ""; }
+      else if (!tips && "aeRailTitle" in el.dataset) { el.removeAttribute("title"); delete el.dataset.aeRailTitle; }
+    });
+  };
+  const setRail = (app, collapse) => {
+    app.dataset.rail = collapse ? "on" : "off";
+    app.removeAttribute("data-peek");
+    try { const k = app.dataset.aeRailKey; if (k) localStorage.setItem(`ae-rail:${k}`, app.dataset.rail); } catch {}
+    syncRail(app);
+  };
+  const railApp = el => el.closest?.(".ae-app__sidebar")?.closest(".ae-app");
+  // data-peek says what opened it: pointer peeks close when the pointer leaves, focus peeks when focus does.
+  const peekOpen = (app, ms, via) => {
+    if (!peekable(app) || "aePeekHeld" in app.dataset || app.hasAttribute("data-peek") || !railOn(app)) return;
+    later(app, ms, () => { if (railOn(app)) app.setAttribute("data-peek", via); });
+  };
+  const peekClose = (app, via) => later(app, 120, () => {
+    const s = railSide(app);
+    if (app.dataset.peek !== via || s.querySelector(":popover-open") || (via === "pointer" ? s.matches(":hover") : s.querySelector(":focus-visible"))) return;
+    app.removeAttribute("data-peek");
+  });
+  const initRail = app => {
+    if (!railSide(app) || !once(app, "aeRailInit")) return;
+    try { const v = localStorage.getItem(`ae-rail:${app.dataset.aeRailKey}`); if (v && !app.dataset.rail) app.dataset.rail = v; } catch {}
+    syncRail(app);
+    new ResizeObserver(() => syncRail(app)).observe(app);
+    new MutationObserver(() => syncRail(app)).observe(app, { attributes: true, attributeFilter: ["class"] });
+    // Transitions start only after the stored state is in place, so a reload does not animate.
+    requestAnimationFrame(() => requestAnimationFrame(() => app.setAttribute("data-rail-ready", "")));
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest?.("[data-ae-rail-toggle]"), app = b?.closest(".ae-app");
+    if (app) setRail(app, !railOn(app));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      $$(".ae-app[data-peek]").forEach(app => {
+        if (railSide(app).querySelector(":popover-open")) return;
+        app.removeAttribute("data-peek");
+        app.dataset.aePeekHeld = "";
+      });
+    } else if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.defaultPrevented && !e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false])")) {
+      const app = e.target.closest?.(".ae-app:has([data-ae-rail-toggle])") ?? document.querySelector(".ae-app:has([data-ae-rail-toggle])");
+      const b = app?.querySelector("[data-ae-rail-toggle]");
+      if (b?.offsetParent) { e.preventDefault(); setRail(app, !railOn(app)); }
+    }
+  });
+  document.addEventListener("pointerover", e => {
+    const app = e.pointerType !== "touch" && railApp(e.target);
+    if (app && !railSide(app).contains(e.relatedTarget)) peekOpen(app, 150, "pointer");
+  });
+  const leave = via => e => {
+    const app = railApp(e.target);
+    if (!app || railSide(app).contains(e.relatedTarget)) return;
+    // Esc holds the peek shut until the pointer or focus next leaves.
+    delete app.dataset.aePeekHeld;
+    peekClose(app, via);
+  };
+  document.addEventListener("pointerout", leave("pointer"));
+  document.addEventListener("focusin", e => { const app = railApp(e.target); if (app && e.target.matches(":focus-visible")) peekOpen(app, 0, "focus"); });
+  document.addEventListener("focusout", leave("focus"));
+  document.addEventListener("toggle", e => { const app = e.newState === "closed" && railApp(e.target); if (app) peekClose(app, app.dataset.peek); }, true);
+
   const init = () => {
     syncTheme();
+    $$(".ae-app").forEach(initRail);
     $$("[popovertarget]").forEach(wire);
     $$('[role="tablist"]').forEach(list => {
       const sel = list.querySelector('[role="tab"][aria-selected="true"]') ?? list.querySelector('[role="tab"]');

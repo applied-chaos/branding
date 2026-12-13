@@ -672,12 +672,68 @@
       </div>
       <h3>Rail</h3>
       <p>The third sidebar is <code>--rail</code>: icons only at 72px. Labels are visually hidden, so every link still needs a name: add <code>title</code> for the hover tooltip and <code>aria-label</code> for assistive tech. Badges collapse to a dot and nested groups are not supported.</p>
+      <h3 id="sidebar-collapse">Collapsing to a rail</h3>
+      <p>Inside <code>.ae-app</code> the sidebar can fold to the 72px rail on wide screens, so a data-heavy page gets the room back. Pick one behaviour on the <code>.ae-app</code>. Below the drawer breakpoint (860px) none of this applies: the sidebar stays an off-canvas drawer.</p>
+      <ul>
+        <li><strong>User toggle</strong> (default): add a <code>.ae-sidebar__tools</code> row with a <code>data-ae-rail-toggle</code> button, as in the demo. It sets <code>aria-expanded</code> and flips between "Collapse sidebar" and "Expand sidebar"; the <kbd>[</kbd> key does the same when focus is not in a text field. Give the app a <code>data-ae-rail-key</code> and the choice is remembered per app in <code>localStorage</code>.</li>
+        <li><strong>Always rail</strong>: <code>ae-app--rail</code>. The toggle is hidden.</li>
+        <li><strong>Auto rail</strong>: <code>ae-app--rail-auto</code> folds the sidebar when the app is between 861px and 1280px wide and opens it above that. Using the toggle overrides it. This one needs <code>ae.js</code>.</li>
+        <li><strong>Peek</strong>: hovering the rail (after about 150ms) or tabbing into it opens the full sidebar over the content, which does not move. It closes on leave, blur or <kbd>Esc</kbd>. Add <code>ae-app--rail-nopeek</code> to turn it off; the rail then lends each control a tooltip instead.</li>
+      </ul>
+      <p>Labels stay in the DOM when folded, so every control keeps its accessible name. To stop the page flashing open before the script runs, put this as the first child of the <code>.ae-app</code> (match the key):</p>
+      <pre tabindex="0"><code>&lt;script&gt;try{const v=localStorage.getItem("ae-rail:lancache");if(v)document.currentScript.parentElement.dataset.rail=v}catch{}&lt;/script&gt;</code></pre>
+      <div class="ae-btn-group" role="group" aria-label="Sidebar behaviour" data-ae-press-group style="margin-top:var(--ae-space-4)">
+        <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-rail-mode="" aria-pressed="true">User toggle</button>
+        <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-rail-mode="ae-app--rail" aria-pressed="false">Always rail</button>
+        <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-rail-mode="ae-app--rail-auto" aria-pressed="false">Auto rail</button>
+        <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-rail-mode="ae-app--rail ae-app--rail-nopeek" aria-pressed="false">Rail, no peek</button>
+      </div>
+      <div class="sg-example sg-example--flush sg-example--sunken" style="margin-top:var(--ae-space-3)">
+      <div class="ae-app" id="rail-demo" data-ae-rail-key="docs-demo" style="height:420px">
+        <hr class="ae-spectrum-rule">
+        <aside class="ae-app__sidebar" id="rail-demo-nav">
+          <nav class="ae-sidebar" aria-label="Main">
+            <div class="ae-sidebar__top"><a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__brand-name">lancache</span></a></div>
+            <div class="ae-sidebar__body">
+              <ul class="ae-sidebar__list">
+                <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span></a></li>
+                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+              </ul>
+            </div>
+            <div class="ae-sidebar__tools">
+              <button class="ae-sidebar__link ae-sidebar__collapse" type="button" data-ae-rail-toggle aria-expanded="true"><i class="ae-i ae-i-layout-sidebar-left-collapse ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Collapse sidebar</span><kbd class="ae-menu__shortcut" aria-hidden="true">[</kbd></button>
+            </div>
+          </nav>
+        </aside>
+        <header class="ae-app__header">
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="rail-demo-nav" aria-controls="rail-demo-nav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+          <p class="ae-app__title">Severn LAN 12</p>
+        </header>
+        <main class="ae-app__main">
+          <div class="ae-page">
+            <p class="ae-muted" style="margin:0">Hover or tab into the rail to peek. The page does not shift.</p>
+          </div>
+        </main>
+      </div>
+      </div>
+      <script>
+        document.querySelectorAll("[data-rail-mode]").forEach(b => b.addEventListener("click", () => {
+          const app = document.getElementById("rail-demo");
+          app.classList.remove("ae-app--rail", "ae-app--rail-auto", "ae-app--rail-nopeek");
+          if (b.dataset.railMode) app.classList.add(...b.dataset.railMode.split(" "));
+        }));
+      </script>
+
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>ae-sidebar</code></td><td>Panel, 248px (<code>--ae-sidebar</code>). Fills its parent height. Use on a <code>&lt;nav aria-label&gt;</code>.</td></tr>
           <tr><td><code>ae-sidebar--ink</code></td><td>Always dark.</td></tr>
-          <tr><td><code>ae-sidebar--rail</code></td><td>72px, icon only.</td></tr>
+          <tr><td><code>ae-sidebar--rail</code></td><td>72px, icon only. For a sidebar outside <code>.ae-app</code>; inside one, use the <code>ae-app--rail</code> modifiers below.</td></tr>
+          <tr><td><code>ae-sidebar__tools</code></td><td>Row above the footer holding the <code>data-ae-rail-toggle</code> button. Hidden by <code>ae-app--rail</code> and in the drawer.</td></tr>
           <tr><td><code>ae-sidebar__top</code></td><td>Holds the product switcher.</td></tr>
           <tr><td><code>ae-sidebar__switcher</code></td><td>Button: mark, <code>__product</code> (<code>-name</code>, <code>-context</code>) and a chevron. Opens an <code>.ae-menu</code> via <code>popovertarget</code>.</td></tr>
           <tr><td><code>ae-sidebar__brand</code></td><td>Plain logo row where there is only one product.</td></tr>
@@ -1240,6 +1296,10 @@
           <tr><td><code>ae-app</code></td><td>Frame, <code>--sidebar</code> by default: <code>__sidebar</code> column plus <code>__header</code> and <code>__main</code>. Collapses by its own width (860px).</td></tr>
           <tr><td><code>ae-app--frame</code></td><td>Same grid; the header holds the user menu and the sidebar footer is hidden.</td></tr>
           <tr><td><code>ae-app--navbar</code></td><td>No sidebar column; use an <code>ae-navbar</code> as the header.</td></tr>
+          <tr><td><code>ae-app--rail</code></td><td>Sidebar always folded to the 72px rail on wide screens; no toggle.</td></tr>
+          <tr><td><code>ae-app--rail-auto</code></td><td>Folded between 861px and 1280px wide, open above. Needs <code>ae.js</code>; the user toggle overrides it.</td></tr>
+          <tr><td><code>ae-app--rail-nopeek</code></td><td>Folded sidebar does not open on hover or focus; the rail shows tooltips.</td></tr>
+          <tr><td><code>data-ae-rail-key</code></td><td>On <code>ae-app</code>: remembers the toggle in <code>localStorage</code> under <code>ae-rail:&lt;key&gt;</code>.</td></tr>
           <tr><td><code>ae-app__sidebar</code></td><td>Wrapper for the <code>ae-sidebar</code>. Off-canvas when narrow; <code>data-open</code> shows it.</td></tr>
           <tr><td><code>ae-app__header</code></td><td>Light top bar (add <code>ae-navbar--ink</code> for dark). Holds <code>ae-navbar__crumbs</code> or <code>ae-navbar__links</code>, search and <code>ae-navbar__actions</code>.</td></tr>
           <tr><td><code>ae-app__toggle</code></td><td>Menu button, shown when narrow. Use <code>data-ae-toggle</code> pointing at the sidebar wrapper.</td></tr>

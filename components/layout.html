@@ -244,6 +244,38 @@
         </article>
       </div>
 
+      <h3 id="cards-more">Link to the detail page</h3>
+      <p>A card that summarises something with its own page says where the rest is. In the header, put a text link with a chevron in <code>.ae-card__actions</code> (<code>ae-card__more</code>): muted until hovered, never a button. On a long card, make the footer itself the link (<code>a.ae-card__footer</code>) so the whole strip is the target. Name the destination ("All nodes", "View all 24 nodes"), never a bare "More".</p>
+      <div class="sg-example sg-example--sunken">
+        <div class="ae-grid--2" style="width:100%">
+          <article class="ae-card ae-card--flush">
+            <header class="ae-card__header">
+              <h3 class="ae-card__title">Cache nodes</h3>
+              <div class="ae-card__actions"><a class="ae-card__more" href="#cards-more">All nodes<i class="ae-i ae-i-chevron-right ae-i--sm" aria-hidden="true"></i></a></div>
+            </header>
+            <div class="ae-card__body">
+              <ul class="ae-list ae-list--flush">
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-cache-01</span></span><span class="ae-list__trail"><span class="ae-status ae-status--online">Online</span></span></div></li>
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-cache-02</span></span><span class="ae-list__trail"><span class="ae-status ae-status--degraded">Degraded</span></span></div></li>
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-cache-03</span></span><span class="ae-list__trail"><span class="ae-status ae-status--online">Online</span></span></div></li>
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-cache-04</span></span><span class="ae-list__trail"><span class="ae-status ae-status--unknown">Offline</span></span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ae-card ae-card--flush">
+            <header class="ae-card__header"><h3 class="ae-card__title">Clients</h3></header>
+            <div class="ae-card__body">
+              <ul class="ae-list ae-list--flush">
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-0142</span></span><span class="ae-list__trail">18.4 GB</span></div></li>
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-0278</span></span><span class="ae-list__trail">12.9 GB</span></div></li>
+                <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lan-0031</span></span><span class="ae-list__trail">9.6 GB</span></div></li>
+              </ul>
+            </div>
+            <a class="ae-card__footer" href="#cards-more">View all 412 clients<i class="ae-i ae-i-chevron-right ae-i--sm" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+
       <h3 id="cards-link">Linkable cards</h3>
       <p>When the whole card goes somewhere, make the card itself the <code>&lt;a&gt;</code>. Do not also put links or buttons inside it: nested interactive elements are invalid and confuse screen readers. Give it one heading and let the arrow show it is a destination.</p>
       <div class="sg-example sg-example--sunken">
@@ -413,6 +445,43 @@
           <tr><td><code>.ae-page-header__tabs</code></td><td>Slot for an <code>.ae-tabs</code> list; removes the header's bottom padding.</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="page-widths">
+      <h2 id="page-widths">Page widths</h2>
+      <p>Inside <code>.ae-app__main</code>, wrap the page in <code>.ae-page</code>. Its width is the choice: <strong>wide</strong> by default, <code>ae-page--narrow</code> for a settings page or one form, <code>ae-page--full</code> for tables, boards, logs and maps that want every pixel. The wrapper is centred in the main column, not the viewport, so content re-centres when the sidebar folds to the rail. The page header goes inside it and lines up with the content edge.</p>
+      <div class="sg-example sg-example--stack" data-no-code>
+        <div class="sg-widths">
+        <figure class="sg-width">
+          <div class="sg-width__frame" role="img" aria-label="Wide"><div class="sg-width__side"></div><div class="sg-width__main"><div class="sg-width__page"></div></div></div>
+          <figcaption><strong>Wide.</strong> Capped at 1160px and centred in the main column.</figcaption>
+        </figure>
+        <figure class="sg-width">
+          <div class="sg-width__frame" role="img" aria-label="Wide, rail"><div class="sg-width__side sg-width__side--rail"></div><div class="sg-width__main"><div class="sg-width__page"></div></div></div>
+          <figcaption><strong>Wide, rail.</strong> Same cap; the main column grows and the page stays centred in it.</figcaption>
+        </figure>
+        <figure class="sg-width">
+          <div class="sg-width__frame" role="img" aria-label="Narrow"><div class="sg-width__side"></div><div class="sg-width__main"><div class="sg-width__page sg-width__page--narrow"></div></div></div>
+          <figcaption><strong>Narrow.</strong> 720px, for settings and single forms.</figcaption>
+        </figure>
+        <figure class="sg-width">
+          <div class="sg-width__frame" role="img" aria-label="Full"><div class="sg-width__side"></div><div class="sg-width__main"><div class="sg-width__page sg-width__page--full"></div></div></div>
+          <figcaption><strong>Full.</strong> Edge to edge, for data that needs the room.</figcaption>
+        </figure>
+        <figure class="sg-width">
+          <div class="sg-width__frame" role="img" aria-label="Wide, no sidebar"><div class="sg-width__main"><div class="sg-width__page"></div></div></div>
+          <figcaption><strong>Wide, no sidebar.</strong> A marketing page with no sidebar uses <code>.ae-container</code>, which has the same content width.</figcaption>
+        </figure>
+        </div>
+        <p class="ae-muted" style="margin:0;font-size:var(--ae-text-small)">Drawn to scale for a 1920px screen. On smaller screens a capped page simply fills the column.</p>
+      </div>
+      <pre tabindex="0" style="margin-top:var(--ae-space-4)"><code>&lt;main class="ae-app__main"&gt;
+  &lt;div class="ae-page ae-page--narrow"&gt;   &lt;!-- or ae-page--full; none for wide --&gt;
+    &lt;header class="ae-page-header"&gt;…&lt;/header&gt;
+    …
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+      <p>The wide content width equals the content width of <code>.ae-container</code> (<code>--ae-container</code> less the gutters), so a marketing page and an app page share one edge. Reading text keeps its own limit: put long prose in <code>.ae-prose</code>, the only place with a character measure, at any page width.</p>
     </section>
 
     <section class="sg-section" aria-labelledby="accordion">
