@@ -43,13 +43,14 @@
             <p class="ae-page-header__desc">The top voted track plays next. Request something and the room decides.</p>
             <div class="ae-page-header__meta"><span class="ae-badge ae-badge--success">Live</span><span>Main hall</span><span>38 listening</span></div>
           </div>
+          <div class="ae-page-header__actions"><button class="ae-btn ae-btn--quiet" type="button" aria-pressed="false" data-demo-empty="#queue-wrap"><i class="ae-i ae-i-eye" aria-hidden="true"></i><span>Preview empty state</span></button></div>
         </div>
       </header>
       <div class="ae-grid--split">
         <article class="ae-card ae-card--flush">
           <header class="ae-card__header"><div><h2 class="ae-card__title">Up next</h2><p class="ae-card__subtitle">One vote each. Tap again to take it back.</p></div></header>
           <div class="ae-card__body">
-            <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Queue" tabindex="0">
+            <div class="ae-table-wrap ae-table-wrap--flush" id="queue-wrap" role="region" aria-label="Queue" tabindex="0">
               <table class="ae-table ae-table--hover" id="queue">
                 <caption class="ae-visually-hidden">Queue, ordered by votes</caption>
                 <thead><tr><th scope="col">Track</th><th scope="col">Requested by</th><th scope="col" class="ae-table__num">Votes</th></tr></thead>
@@ -82,6 +83,12 @@
                 </tbody>
               </table>
             </div>
+<div class="ae-empty ae-empty--sm" id="queue-wrap-empty" hidden>
+  <span class="ae-empty__icon"><i class="ae-i ae-i-playlist" aria-hidden="true"></i></span>
+  <p class="ae-empty__title">The queue is empty</p>
+  <p class="ae-empty__text">Nothing is lined up, so the room hears the house playlist. Request a track and it plays next.</p>
+  <div class="ae-empty__actions"><a class="ae-btn ae-btn--primary" href="#req"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Request a track</a></div>
+</div>
           </div>
         </article>
         <div class="ae-stack">
@@ -111,6 +118,13 @@
 </div>
 <script>
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(b)setTimeout(()=>b.querySelector("span").textContent=+b.dataset.vote+(b.getAttribute("aria-pressed")==="true"))});
+</script>
+<script>
+document.querySelectorAll("[data-demo-empty]").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.getAttribute("aria-pressed")!=="true",id=b.dataset.demoEmpty.slice(1);
+  b.setAttribute("aria-pressed",on);document.getElementById(id).hidden=on;document.getElementById(id+"-empty").hidden=!on;
+  b.querySelector("span").textContent=on?"Show sample data":"Preview empty state";
+}));
 </script>
 </body>
 </html>

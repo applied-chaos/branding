@@ -51,7 +51,7 @@
             <h1 class="ae-page-header__title">Files</h1>
             <p class="ae-page-header__desc">Configs, reports and photos for the event. Everything here is stored on lan-cache-01 and mirrored overnight.</p>
           </div>
-          <div class="ae-page-header__actions"><a class="ae-btn ae-btn--primary" href="#upload"><i class="ae-i ae-i-upload" aria-hidden="true"></i>Upload</a></div>
+          <div class="ae-page-header__actions"><button class="ae-btn ae-btn--quiet" type="button" aria-pressed="false" data-demo-empty="#file-wrap"><i class="ae-i ae-i-eye" aria-hidden="true"></i><span>Preview empty state</span></button><a class="ae-btn ae-btn--primary" href="#upload"><i class="ae-i ae-i-upload" aria-hidden="true"></i>Upload</a></div>
         </div>
       </header>
 
@@ -76,7 +76,7 @@
               </div>
             </header>
             <div class="ae-card__body">
-              <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Files in config" tabindex="0">
+              <div class="ae-table-wrap ae-table-wrap--flush" role="region" id="file-wrap" aria-label="Files in config" tabindex="0">
                 <table class="ae-table ae-table--hover" data-ae-sortable>
                   <caption class="ae-visually-hidden">Files in config, sortable</caption>
                   <thead><tr>
@@ -158,10 +158,11 @@
                     </div>
                   </td>
                 </tr>
-                    <tr data-ae-filter-empty hidden><td colspan="4" class="ae-muted">No files match that filter.</td></tr>
+                    <tr data-ae-filter-empty hidden><td class="ae-table__empty" colspan="4"><div class="ae-empty ae-empty--sm"><span class="ae-empty__icon"><i class="ae-i ae-i-search" aria-hidden="true"></i></span><p class="ae-empty__title">No files match that filter</p><p class="ae-empty__text">Check the spelling, or clear the filter to see all 6 files.</p><div class="ae-empty__actions"><button class="ae-btn ae-btn--ghost" type="button" data-clear-filter>Clear filter</button></div></div></td></tr>
                   </tbody>
                 </table>
               </div>
+              <div class="ae-empty ae-empty--sm" id="file-wrap-empty" hidden><span class="ae-empty__icon"><i class="ae-i ae-i-folder" aria-hidden="true"></i></span><p class="ae-empty__title">This folder is empty</p><p class="ae-empty__text">Drop files onto the upload area above, or choose them from your computer. Anyone with access to this event can see them.</p><div class="ae-empty__actions"><a class="ae-btn ae-btn--primary" href="#upload"><i class="ae-i ae-i-upload" aria-hidden="true"></i>Upload files</a></div></div>
             </div>
           </article>
         </div>
@@ -205,5 +206,13 @@ server {
     </div>
   </form>
 </dialog>
+<script>
+document.querySelectorAll("[data-demo-empty]").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.getAttribute("aria-pressed")!=="true",id=b.dataset.demoEmpty.slice(1);
+  b.setAttribute("aria-pressed",on);document.getElementById(id).hidden=on;document.getElementById(id+"-empty").hidden=!on;
+  b.querySelector("span").textContent=on?"Show sample data":"Preview empty state";
+}));
+document.querySelector("[data-clear-filter]").addEventListener("click",()=>{const i=document.querySelector("[data-ae-filter]");i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()});
+</script>
 </body>
 </html>

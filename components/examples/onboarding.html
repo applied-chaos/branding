@@ -30,7 +30,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:var(--ae-bg
         <div class="ae-wizard__main">
           <section class="ae-wizard__panel" data-ae-wizard-step="0" hidden aria-labelledby="ob-h0">
             <h2 class="ae-wizard__title" id="ob-h0" tabindex="-1">Hardware</h2>
-            <p class="ae-wizard__intro">Describe the machine this node runs on.</p>
+            <p class="ae-wizard__intro">Describe the machine this node runs on. Five short steps, about three minutes. Use Save and exit to leave and come back to it later.</p>
             <div class="ae-wizard__fields">
               <div class="ae-field"><label class="ae-label" for="ob-host">Hostname</label><input class="ae-input" id="ob-host" name="host" required pattern="[a-z][a-z0-9\-]{2,30}" data-error="Use lowercase letters, numbers and hyphens, starting with a letter." placeholder="lancache-01" autocomplete="off"><p class="ae-help">Shown in the dashboard and in log lines.</p></div>
               <div class="ae-field"><label class="ae-label" for="ob-cpu">CPU cores</label><select class="ae-select" id="ob-cpu" name="cpu" required><option value="">Choose</option><option>8 cores</option><option>16 cores</option><option>32 cores</option></select></div>
@@ -78,7 +78,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;background:var(--ae-bg
               <label class="ae-check ae-field--full"><input type="checkbox" name="stats" data-review-label="Send stats to dashboard" checked> <span class="ae-check__text">Send hit and miss stats to the dashboard</span></label>
             </div>
           </section>
-          <section class="ae-wizard__panel" data-ae-wizard-step="5" data-ae-wizard-review hidden aria-labelledby="ob-h5">
+          <section class="ae-wizard__panel" data-ae-wizard-step="4" data-ae-wizard-review hidden aria-labelledby="ob-h5">
             <h2 class="ae-wizard__title" id="ob-h5" tabindex="-1">Review</h2>
             <p class="ae-wizard__intro">Check the details. Use Edit to change a step; your answers are kept.</p>
             <div class="ae-wizard__summary" data-ae-wizard-summary></div>
