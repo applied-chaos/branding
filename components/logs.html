@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs · Applied Entropy components</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<link rel="stylesheet" href="../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="sg.css">
+<script src="sg.js" defer></script>
+<script src="../js/ae.js" defer></script>
+</head>
+<body>
+<a class="sg-skip ae-visually-hidden" href="#main">Skip to content</a>
+<header class="sg-top">
+  <div class="ae-container" style="max-width:1440px">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="../index.html">
+        <img class="ae-logo--light" src="../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links">
+        <li><a href="../index.html">Brand board</a></li>
+        <li><a href="../guidelines.html">Guidelines</a></li>
+        <li><a href="../styleguide.html" aria-current="page">Style guide</a></li>
+      </ul>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<div class="sg-layout">
+  <aside class="sg-side" aria-label="Style guide">
+    <h2>Foundations</h2>
+    <ul>
+      <li><a href="../styleguide.html">Colour, type and space</a></li>
+    </ul>
+    <h2>Components</h2>
+    <ul>
+      <li><a href="navigation.html">Navigation</a></li>
+      <li><a href="menus.html">Menus</a></li>
+      <li><a href="overlays.html">Overlays</a></li>
+      <li><a href="buttons.html">Buttons and badges</a></li>
+      <li><a href="forms.html">Forms</a></li>
+      <li><a href="data.html">Data display</a></li>
+      <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html" aria-current="page">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
+    </ul>
+    <h2>Examples: apps</h2>
+    <ul>
+      <li><a href="examples/dashboard.html">Dashboard</a></li>
+      <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
+      <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
+      <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
+    </ul>
+    <h2>On this page</h2>
+    <ul class="sg-toc"></ul>
+  </aside>
+
+  <main class="sg-main" id="main">
+    <header class="sg-intro">
+      <h1>Logs</h1>
+      <p class="ae-lead">Log viewers for machine output and a table for human activity. The terminal views stay dark in both themes; the audit log is a plain table.</p>
+    </header>
+    <section class="sg-section" aria-labelledby="viewer">
+      <h2 id="viewer">Log viewer</h2>
+      <p>A terminal-style panel that stays dark in both themes. Columns: line number, time, level badge, source, message, in Red Hat Mono 13px. Filter by level, search with highlight, wrap long lines, follow the tail. Scroll up and Follow switches off; a New lines pill appears until you click it. Wired by <code>js/ae.js</code>; this one appends a line every few seconds.</p>
+      <div class="sg-example sg-example--flush">
+<div style="width:100%;min-width:0"><div class="ae-log" data-ae-log data-ae-log-live="2400" role="region" aria-label="Log viewer">
+  <div class="ae-log__bar">
+    <div class="ae-log__filters" role="group" aria-label="Levels"><button class="ae-log__chip" type="button" data-ae-log-level="debug" aria-pressed="true">Debug</button><button class="ae-log__chip" type="button" data-ae-log-level="info" aria-pressed="true">Info</button><button class="ae-log__chip" type="button" data-ae-log-level="warn" aria-pressed="true">Warn</button><button class="ae-log__chip" type="button" data-ae-log-level="error" aria-pressed="true">Error</button></div>
+    <input class="ae-input ae-input--sm ae-log__search" type="search" placeholder="Search logs" aria-label="Search logs" data-ae-log-search>
+    <div class="ae-log__tools">
+      <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" aria-pressed="false" data-ae-log-wrap>Wrap</button>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" aria-pressed="true" data-ae-log-follow><i class="ae-i ae-i-arrow-down" aria-hidden="true"></i>Follow</button>
+    </div>
+  </div>
+  <div class="ae-log__body" tabindex="0" role="log" aria-label="Log lines">
+        <div class="ae-log__line" data-level="info" data-n="1"><span class="ae-log__time">14:02:03.118</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1a  612 KB  0.8 ms</span></div>
+        <div class="ae-log__line" data-level="info" data-n="2"><span class="ae-log__time">14:02:03.402</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1b  1.0 MB  1.1 ms</span></div>
+        <div class="ae-log__line" data-level="debug" data-n="3"><span class="ae-log__time">14:02:04.077</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">scheduler tick: 3 jobs due, 0 running</span></div>
+        <div class="ae-log__line" data-level="info" data-n="4"><span class="ae-log__time">14:02:04.560</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: listener joined (23 connected)</span></div>
+        <div class="ae-log__line" data-level="warn" data-n="5"><span class="ae-log__time">14:02:05.214</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache miss steam/depot/2807960/chunk/0c91de, fetching upstream</span></div>
+        <div class="ae-log__line" data-level="info" data-n="6"><span class="ae-log__time">14:02:05.980</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored steam/depot/2807960/chunk/0c91de  1.0 MB  upstream 412 ms</span></div>
+        <div class="ae-log__line" data-level="info" data-n="7"><span class="ae-log__time">14:02:06.331</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 started: transcode set-0412.flac -&gt; opus 128k</span></div>
+        <div class="ae-log__line" data-level="debug" data-n="8"><span class="ae-log__time">14:02:07.009</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">poll cr1: 6 sessions established, 0 flapping</span></div>
+        <div class="ae-log__line" data-level="info" data-n="9"><span class="ae-log__time">14:02:07.745</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: queue advanced, now playing track 14 of 31</span></div>
+        <div class="ae-log__line" data-level="warn" data-n="10"><span class="ae-log__time">14:02:08.126</span><span class="ae-log__level">warn</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">disk usage on cache-02 at 87% (threshold 85%)</span></div>
+        <div class="ae-log__line" data-level="info" data-n="11"><span class="ae-log__time">14:02:09.380</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit epic/Fortnite/Pak/chunk/aa07  1.0 MB  0.9 ms</span></div>
+        <div class="ae-log__line" data-level="error" data-n="12"><span class="ae-log__time">14:02:10.004</span><span class="ae-log__level">error</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">upstream timeout after 10000 ms: lancache-dl.example.net/depot/578080/chunk/11b2 (attempt 1 of 3)</span></div>
+        <div class="ae-log__line" data-level="info" data-n="13"><span class="ae-log__time">14:02:10.512</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 progress 38%  ETA 41 s</span></div>
+        <div class="ae-log__line" data-level="info" data-n="14"><span class="ae-log__time">14:02:11.299</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: vote skip 4/12</span></div>
+        <div class="ae-log__line" data-level="debug" data-n="15"><span class="ae-log__time">14:02:12.108</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">config reload requested by mintopia from 203.0.113.24</span></div>
+        <div class="ae-log__line" data-level="info" data-n="16"><span class="ae-log__time">14:02:12.640</span><span class="ae-log__level">info</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">config reloaded in 82 ms, 0 changes</span></div>
+        <div class="ae-log__line" data-level="info" data-n="17"><span class="ae-log__time">14:02:13.455</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored epic/Fortnite/Pak/chunk/aa08  1.0 MB  upstream 188 ms</span></div>
+        <div class="ae-log__line" data-level="error" data-n="18"><span class="ae-log__time">14:02:14.017</span><span class="ae-log__level">error</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4819 failed: ffmpeg exited with status 1: moov atom not found in /srv/incoming/set-0409.m4a</span></div>
+        <div class="ae-log__line" data-level="warn" data-n="19"><span class="ae-log__time">14:02:14.771</span><span class="ae-log__level">warn</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4819 queued for retry in 60 s (retry 1 of 3)</span></div>
+        <div class="ae-log__line" data-level="info" data-n="20"><span class="ae-log__time">14:02:15.230</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: track 15 started, 3:42</span></div>
+        <div class="ae-log__line" data-level="info" data-n="21"><span class="ae-log__time">14:02:16.088</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit riot/valorant/patch/chunk/77e1  1.0 MB  0.7 ms</span></div>
+        <div class="ae-log__line" data-level="debug" data-n="22"><span class="ae-log__time">14:02:16.912</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">poll cr2: 6 sessions established, 0 flapping</span></div>
+        <div class="ae-log__line" data-level="info" data-n="23"><span class="ae-log__time">14:02:17.664</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1c  1.0 MB  0.9 ms</span></div>
+        <div class="ae-log__line" data-level="info" data-n="24"><span class="ae-log__time">14:02:18.350</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 progress 71%  ETA 18 s</span></div>
+        <div class="ae-log__line" data-level="warn" data-n="25"><span class="ae-log__time">14:02:19.041</span><span class="ae-log__level">warn</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: websocket reconnect from 198.51.100.42 (code 1006)</span></div>
+        <div class="ae-log__line" data-level="info" data-n="26"><span class="ae-log__time">14:02:19.700</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: listener joined (24 connected)</span></div>
+        <div class="ae-log__line" data-level="info" data-n="27"><span class="ae-log__time">14:02:20.318</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 finished in 14.0 s, 4.2 MB written</span></div>
+  </div>
+  <button class="ae-log__new" type="button" data-ae-log-new hidden><i class="ae-i ae-i-arrow-down" aria-hidden="true"></i>New lines</button>
+  <template data-ae-log-feed>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c2a  1.0 MB  0.8 ms</span></div>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: track 16 started, 4:05</span></div>
+          <div class="ae-log__line" data-level="warn" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache miss steam/depot/2807960/chunk/0c91ef, fetching upstream</span></div>
+          <div class="ae-log__line" data-level="debug" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">poll cr1: 6 sessions established, 0 flapping</span></div>
+          <div class="ae-log__line" data-level="error" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">error</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4822 failed: ffmpeg exited with status 1: invalid data found when processing input</span></div>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4823 started: transcode set-0413.flac -&gt; opus 128k</span></div>
+  </template>
+</div></div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+        <tr><td><code>.ae-log</code></td><td>Always-dark panel. Add <code>data-ae-log</code> to wire it.</td></tr>
+        <tr><td><code>.ae-log__bar</code></td><td>Toolbar: level chips, search, wrap and follow.</td></tr>
+        <tr><td><code>.ae-log__body</code></td><td>Scroll area; height from <code>--log-height</code> (default 320px).</td></tr>
+        <tr><td><code>.ae-log__line[data-level]</code></td><td>A line. Needs <code>data-n</code> for its number.</td></tr>
+        <tr><td><code>.ae-log__time / __level / __src / __msg</code></td><td>The four cells.</td></tr>
+        <tr><td><code>data-ae-log-level / -search / -wrap / -follow / -new</code></td><td>Hooks for chips, search input, wrap and follow toggles and the new-lines pill.</td></tr>
+        <tr><td><code>data-ae-log-live="ms"</code></td><td>Demo: append rows from <code>&lt;template data-ae-log-feed&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="compact">
+      <h2 id="compact">Compact live log</h2>
+      <p>For a dashboard card: time, a level dot and the message, nothing else. It sits flush under the card header, with the same follow and new-lines behaviour.</p>
+      <div class="sg-example ">
+<div style="flex:1 1 min(100%,440px);min-width:0;max-width:760px"><div class="ae-card ae-card--flush">
+  <div class="ae-card__header">
+    <div><h3 class="ae-card__title">aperture-worker</h3><p class="ae-card__subtitle">Live output</p></div>
+    <div class="ae-card__actions"><span class="ae-status ae-status--online">Streaming</span><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button"><i class="ae-i ae-i-copy" aria-hidden="true"></i>Copy</button></div>
+  </div>
+  <div class="ae-log ae-log--compact" data-ae-log data-ae-log-live="1800" role="region" aria-label="aperture-worker output">
+    <div class="ae-log__body" tabindex="0" role="log" aria-label="Log lines">
+          <div class="ae-log__line" data-level="info" data-n="1"><span class="ae-log__time">14:02:12.640</span><span class="ae-log__level">info</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">config reloaded in 82 ms, 0 changes</span></div>
+          <div class="ae-log__line" data-level="info" data-n="2"><span class="ae-log__time">14:02:13.455</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored epic/Fortnite/Pak/chunk/aa08  1.0 MB  upstream 188 ms</span></div>
+          <div class="ae-log__line" data-level="error" data-n="3"><span class="ae-log__time">14:02:14.017</span><span class="ae-log__level">error</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4819 failed: ffmpeg exited with status 1: moov atom not found in /srv/incoming/set-0409.m4a</span></div>
+          <div class="ae-log__line" data-level="warn" data-n="4"><span class="ae-log__time">14:02:14.771</span><span class="ae-log__level">warn</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4819 queued for retry in 60 s (retry 1 of 3)</span></div>
+          <div class="ae-log__line" data-level="info" data-n="5"><span class="ae-log__time">14:02:15.230</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: track 15 started, 3:42</span></div>
+          <div class="ae-log__line" data-level="info" data-n="6"><span class="ae-log__time">14:02:16.088</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit riot/valorant/patch/chunk/77e1  1.0 MB  0.7 ms</span></div>
+          <div class="ae-log__line" data-level="debug" data-n="7"><span class="ae-log__time">14:02:16.912</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">poll cr2: 6 sessions established, 0 flapping</span></div>
+          <div class="ae-log__line" data-level="info" data-n="8"><span class="ae-log__time">14:02:17.664</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1c  1.0 MB  0.9 ms</span></div>
+          <div class="ae-log__line" data-level="info" data-n="9"><span class="ae-log__time">14:02:18.350</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 progress 71%  ETA 18 s</span></div>
+          <div class="ae-log__line" data-level="warn" data-n="10"><span class="ae-log__time">14:02:19.041</span><span class="ae-log__level">warn</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: websocket reconnect from 198.51.100.42 (code 1006)</span></div>
+          <div class="ae-log__line" data-level="info" data-n="11"><span class="ae-log__time">14:02:19.700</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: listener joined (24 connected)</span></div>
+          <div class="ae-log__line" data-level="info" data-n="12"><span class="ae-log__time">14:02:20.318</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4821 finished in 14.0 s, 4.2 MB written</span></div>
+    </div>
+    <button class="ae-log__new" type="button" data-ae-log-new hidden><i class="ae-i ae-i-arrow-down" aria-hidden="true"></i>New lines</button>
+    <template data-ae-log-feed>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c2a  1.0 MB  0.8 ms</span></div>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">musicparty</span><span class="ae-log__msg">room party-7f3a: track 16 started, 4:05</span></div>
+          <div class="ae-log__line" data-level="warn" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache miss steam/depot/2807960/chunk/0c91ef, fetching upstream</span></div>
+          <div class="ae-log__line" data-level="debug" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">debug</span><span class="ae-log__src">aperture</span><span class="ae-log__msg">poll cr1: 6 sessions established, 0 flapping</span></div>
+          <div class="ae-log__line" data-level="error" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">error</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4822 failed: ffmpeg exited with status 1: invalid data found when processing input</span></div>
+          <div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">harmonic</span><span class="ae-log__msg">job 4823 started: transcode set-0413.flac -&gt; opus 128k</span></div>
+    </template>
+  </div>
+</div></div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+        <tr><td><code>.ae-log--compact</code></td><td>Three columns and a 220px body; drops the toolbar, line numbers and source.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="audit">
+      <h2 id="audit">Audit and activity log</h2>
+      <p>A record of changes for people, so it is a table, not a terminal: time, actor, action, target, source IP and result. IPs and targets are mono; the result is a badge, never colour alone.</p>
+      <div class="sg-example ">
+<div style="width:100%;min-width:0"><div class="ae-card ae-card--flush ae-audit">
+  <div class="ae-card__header">
+    <div><h3 class="ae-card__title">Audit log</h3><p class="ae-card__subtitle">Who did what, when, and from where</p></div>
+    <div class="ae-card__actions"><label class="ae-visually-hidden" for="aud-f">Filter</label><select class="ae-select ae-input--sm" id="aud-f" style="width:auto"><option>All actions</option><option>Sign-ins</option><option>Configuration</option><option>Deployments</option></select><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button"><i class="ae-i ae-i-download" aria-hidden="true"></i>Export</button></div>
+  </div>
+  <div class="ae-card__body"><div class="ae-table-wrap"><table class="ae-table ae-table--hover"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">IP address</th><th scope="col">Result</th></tr></thead><tbody><tr><td class="ae-audit__when">13 Dec, 14:02</td><td><span class="ae-audit__who">mintopia</span></td><td>Changed role to Admin</td><td class="ae-audit__target">user harmonic-ci</td><td class="ae-audit__ip">203.0.113.24</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 13:48</td><td><span class="ae-audit__who">harmonic-ci</span></td><td>Pushed image</td><td class="ae-audit__target">php-base-images:8.4-fpm</td><td class="ae-audit__ip">198.51.100.17</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 13:31</td><td><span class="ae-audit__who">mintopia</span></td><td>Updated firewall rule</td><td class="ae-audit__target">rule 140 (allow 51820/udp)</td><td class="ae-audit__ip">203.0.113.24</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 11:09</td><td><span class="ae-audit__who">unknown</span></td><td>Failed sign-in</td><td class="ae-audit__target">aperture-prod</td><td class="ae-audit__ip">192.0.2.88</td><td><span class="ae-badge ae-badge--danger">Denied</span></td></tr><tr><td class="ae-audit__when">13 Dec, 10:55</td><td><span class="ae-audit__who">deploy-bot</span></td><td>Rolled out release</td><td class="ae-audit__target">musicparty v3.12.0</td><td class="ae-audit__ip">198.51.100.9</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">12 Dec, 22:14</td><td><span class="ae-audit__who">mintopia</span></td><td>Rotated API token</td><td class="ae-audit__target">trainboard-api</td><td class="ae-audit__ip">203.0.113.24</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">12 Dec, 19:40</td><td><span class="ae-audit__who">mintopia</span></td><td>Deleted cache node</td><td class="ae-audit__target">cache-03.lan</td><td class="ae-audit__ip">2001:db8:204::24</td><td><span class="ae-badge ae-badge--warning">Needs review</span></td></tr><tr><td class="ae-audit__when">12 Dec, 09:12</td><td><span class="ae-audit__who">deploy-bot</span></td><td>Restarted service</td><td class="ae-audit__target">lancache-monitor</td><td class="ae-audit__ip">198.51.100.9</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr></tbody></table></div></div>
+</div></div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+        <tr><td><code>.ae-audit__when</code></td><td>Muted timestamp.</td></tr>
+        <tr><td><code>.ae-audit__who</code></td><td>Actor name, semibold.</td></tr>
+        <tr><td><code>.ae-audit__target / __ip</code></td><td>Mono cells for identifiers and addresses.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="build">
+      <h2 id="build">Build and CI output</h2>
+      <p>Each step is a disclosure with its state, name and duration; open the one you care about and read the output in mono. Failed steps open by default, skipped steps are muted. State is an icon and a label, never colour alone.</p>
+      <div class="sg-example sg-example--flush">
+<div style="width:100%;min-width:0"><div class="ae-build" role="region" aria-label="Build output">
+  <div class="ae-build__head">
+    <h3 class="ae-build__title">php-base-images <span style="color:var(--ae-muted);font-weight:600">/ build 8.4-fpm-alpine</span></h3>
+    <span class="ae-badge ae-badge--danger">Failed</span>
+    <div class="ae-build__meta"><span>main</span><code>3f9c1ab</code><span>2m 48s</span><span>13 Dec, 14:01</span></div>
+  </div>
+    <details class="ae-build__step" data-state="ok">
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-circle-check ae-build__state" aria-label="Passed"></i><span class="ae-build__name">Checkout</span><span class="ae-build__time">2s</span></summary>
+      <div class="ae-build__out" role="log" tabindex="0"><span data-t="cmd">$ git fetch --depth 1 origin 3f9c1ab</span><span data-t="dim">From github.com:mintopia/php-base-images</span><span data-t="ok">HEAD is now at 3f9c1ab Bump PHP to 8.4.2</span></div>
+    </details>
+    <details class="ae-build__step" data-state="ok">
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-circle-check ae-build__state" aria-label="Passed"></i><span class="ae-build__name">Set up buildx</span><span class="ae-build__time">4s</span></summary>
+      
+    </details>
+    <details class="ae-build__step" data-state="ok" open>
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-circle-check ae-build__state" aria-label="Passed"></i><span class="ae-build__name">Build php:8.4-fpm-alpine (amd64, arm64)</span><span class="ae-build__time">1m 48s</span></summary>
+      <div class="ae-build__out" role="log" tabindex="0"><span data-t="cmd">$ docker buildx build --platform linux/amd64,linux/arm64 -t php-base:8.4-fpm-alpine .</span><span data-t="dim">#5 [linux/amd64 2/6] RUN apk add --no-cache icu-libs libzip oniguruma</span><span data-t="dim">#5 DONE 11.2s</span><span data-t="dim">#6 [linux/amd64 3/6] RUN docker-php-ext-install intl zip opcache pdo_mysql</span><span data-t="dim">#6 DONE 52.7s</span><span data-t="dim">#9 [linux/arm64 3/6] RUN docker-php-ext-install intl zip opcache pdo_mysql</span><span data-t="warn">#9 WARN: emulated build, this step is 4x slower than native</span><span data-t="dim">#9 DONE 97.4s</span><span data-t="ok">exporting to image done</span></div>
+    </details>
+    <details class="ae-build__step" data-state="ok">
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-circle-check ae-build__state" aria-label="Passed"></i><span class="ae-build__name">Run tests</span><span class="ae-build__time">23s</span></summary>
+      <div class="ae-build__out" role="log" tabindex="0"><span data-t="cmd">$ ./tests/smoke.sh php-base:8.4-fpm-alpine</span><span data-t="ok">php -v ... ok</span><span data-t="ok">extensions: intl zip opcache pdo_mysql ... ok</span><span data-t="ok">fpm-config-test ... ok</span></div>
+    </details>
+    <details class="ae-build__step" data-state="fail" open>
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-circle-x ae-build__state" aria-label="Failed"></i><span class="ae-build__name">Scan image (trivy)</span><span class="ae-build__time">31s</span></summary>
+      <div class="ae-build__out" role="log" tabindex="0"><span data-t="cmd">$ trivy image --severity HIGH,CRITICAL --exit-code 1 php-base:8.4-fpm-alpine</span><span data-t="dim">2026-12-13T14:03:11Z  INFO  Detected OS: alpine 3.21.0</span><span data-t="dim">php-base:8.4-fpm-alpine (alpine 3.21.0)</span><span data-t="dim">Total: 1 (HIGH: 1, CRITICAL: 0)</span><span data-t="err">libxml2 2.13.4-r2  CVE-2026-1182  HIGH  fixed in 2.13.4-r3</span><span data-t="err">Error: process exited with code 1</span></div>
+    </details>
+    <details class="ae-build__step" data-state="skip">
+      <summary><svg class="ae-build__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg><i class="ae-i ae-i-minus ae-build__state" aria-label="Skipped"></i><span class="ae-build__name">Push to registry</span><span class="ae-build__time">skipped</span></summary>
+      
+    </details>
+</div></div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+        <tr><td><code>.ae-build</code></td><td>Always-dark panel.</td></tr>
+        <tr><td><code>.ae-build__head / __title / __meta</code></td><td>Pipeline name, status badge, branch, commit, total time.</td></tr>
+        <tr><td><code>.ae-build__step[data-state]</code></td><td>A <code>&lt;details&gt;</code> step: <code>ok</code>, <code>fail</code>, <code>skip</code> or <code>run</code>.</td></tr>
+        <tr><td><code>.ae-build__out > span[data-t]</code></td><td>Output line: <code>cmd</code>, <code>dim</code>, <code>warn</code>, <code>err</code>, <code>ok</code>.</td></tr>
+        <tr><td><code>.ae-build__spin</code></td><td>Spinner for a running step.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

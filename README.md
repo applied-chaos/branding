@@ -151,7 +151,7 @@ Compact, for project sites and docs:
 ```html
 <footer class="ae-footer">
   <div class="ae-container ae-footer__row">
-    <a class="ae-footer__credit" href="https://mintopia.net">
+    <a class="ae-footer__credit" href="https://appliedentropy.dev">
       <img class="ae-logo--light" src="assets/mark-small.svg" alt="" width="20" height="24">
       <img class="ae-logo--dark" src="assets/mark-small-reversed.svg" alt="" width="20" height="24">
       An Applied Entropy project

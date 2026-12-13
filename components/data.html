@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html" aria-current="page">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -61,16 +94,16 @@
   <main class="sg-main" id="main">
     <header class="sg-intro">
       <h1>Data display</h1>
-      <p class="ae-lead">Tables, lists, stats, progress, status, timelines, empty states, skeletons and code. Show the data first and keep the chrome flat: every surface here is a 1px border, never a shadow.</p>
+      <p class="ae-lead">Tables, lists, stats, progress, status, timelines, empty states, skeletons and code. Show the data first and keep the chrome flat: every surface here is a 1px border, never a shadow, and one object carries one line of text where it can. Tables, lists and code sit in a card; stats are an open strip on the page.</p>
     </header>
 
     <section class="sg-section" aria-labelledby="tables">
       <h2 id="tables">Tables</h2>
-      <p>Wrap every table in <code>.ae-table-wrap</code>. The wrapper owns the horizontal scroll, so a wide table scrolls inside its box and the page never does. Right-align numbers with <code>.ae-table__num</code> (on the <code>th</code> too) so the digits line up. Give the wrapper <code>tabindex="0"</code>, <code>role="region"</code> and a label so keyboard users can scroll it.</p>
+      <p>Wrap every table in <code>.ae-table-wrap</code>. The wrapper owns the horizontal scroll, so a wide table scrolls inside its box and the page never does. The head is a band (sunken, 13px semibold, in the text colour) and rows are 44px. Right-align numbers with <code>.ae-table__num</code> (on the <code>th</code> too); figures are tabular so the digits line up. Give the wrapper <code>tabindex="0"</code>, <code>role="region"</code> and a label so keyboard users can scroll it.</p>
       <div class="sg-example sg-example--stack">
-        <div class="ae-table-wrap" role="region" aria-label="Lancache nodes at Severn LAN 12" tabindex="0">
+        <div class="ae-table-wrap" role="region" aria-label="lancache nodes at Severn LAN 12" tabindex="0">
           <table class="ae-table">
-            <caption class="ae-visually-hidden">Lancache nodes at Severn LAN 12</caption>
+            <caption class="ae-visually-hidden">lancache nodes at Severn LAN 12</caption>
             <thead>
               <tr>
                 <th scope="col">Node</th>
@@ -94,7 +127,7 @@
       </div>
 
       <h3>Compact, hover and bordered</h3>
-      <p>Compact tightens the rows for dense reference data. Hover highlights the row under the pointer, so only add it when rows are actionable. Bordered adds column rules for tables people read across.</p>
+      <p>Compact tightens the rows to 36px for dense reference data. Hover highlights the row under the pointer, so only add it when rows are actionable. Bordered adds column rules for tables people read across.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-table-wrap" role="region" aria-label="php-base-images tags, compact" tabindex="0">
           <table class="ae-table ae-table--compact">
@@ -170,7 +203,7 @@
           </div>
           <div class="ae-table-wrap" role="region" aria-label="Select lancache nodes" tabindex="0">
             <table class="ae-table ae-table--hover" data-ae-bulk="bulk-nodes">
-              <caption class="ae-visually-hidden">Lancache nodes</caption>
+              <caption class="ae-visually-hidden">lancache nodes</caption>
               <thead>
                 <tr>
                   <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all nodes"></label></th>
@@ -300,11 +333,11 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-table-wrap</code></td><td>Bordered wrapper that scrolls the table sideways. Add <code>tabindex="0"</code>, <code>role="region"</code> and a label.</td></tr>
+          <tr><td><code>.ae-table-wrap</code></td><td>Card-radius bordered wrapper that scrolls the table sideways. Add <code>tabindex="0"</code>, <code>role="region"</code> and a label.</td></tr>
           <tr><td><code>.ae-table-wrap--flush</code></td><td>Drops the border and radius, for a table inside a flush card.</td></tr>
           <tr><td><code>.ae-table-wrap--sticky</code></td><td>Fixed height (<code>--ae-table-height</code>, default 320px) with a sticky header.</td></tr>
           <tr><td><code>.ae-table</code></td><td>The table. Cells do not wrap; add <code>.ae-wrap</code> to a cell that should.</td></tr>
-          <tr><td><code>.ae-table--compact</code></td><td>Tighter row padding.</td></tr>
+          <tr><td><code>.ae-table--compact</code></td><td>36px rows.</td></tr>
           <tr><td><code>.ae-table--hover</code></td><td>Row highlight on hover.</td></tr>
           <tr><td><code>.ae-table--bordered</code></td><td>Vertical rules between columns.</td></tr>
           <tr><td><code>.ae-table__num</code></td><td>Right-aligned, tabular figures. Put it on the <code>th</code> and the <code>td</code>.</td></tr>
@@ -332,7 +365,7 @@
       </div>
 
       <h3>Interactive</h3>
-      <p>Links and buttons share the same row. The current item takes the selected tint and is marked with <code>aria-current</code>.</p>
+      <p>Links and buttons share the same row. The current item gets the 2px cyan line on its left edge and a cyan icon, and is marked with <code>aria-current</code>; hover is the ink tint.</p>
       <div class="sg-example">
         <ul class="ae-list" style="width:100%; max-width:480px">
           <li><a class="ae-list__item" href="#lists" aria-current="true"><span class="ae-list__lead"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-list__body"><span class="ae-list__title">lancache</span><span class="ae-list__meta">LAN game-download cache</span></span><span class="ae-list__trail"><i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></span></a></li>
@@ -396,7 +429,7 @@
 
     <section class="sg-section" aria-labelledby="stats">
       <h2 id="stats">Stats</h2>
-      <p>A stat is a label, a value and what changed, in that order, and it stays small. Say what the change is measured against (<em>vs Brum Bash 7</em>), not just a percentage. Direction is the arrow; tone is separate. Upstream traffic going down is good, so the arrow points down and the colour says good. Never rely on colour alone: the arrow and a hidden word carry the direction.</p>
+      <p>A stat is a label, a number and at most one trend line, in that order. Stats are page structure, so they sit open on the page: a rule above and below, a vertical divider between cells, no box and no card. The number is Red Hat Display 800 at <code>--ae-text-stat</code> (30px). Say what the change is measured against (<em>vs Brum Bash 7</em>), not just a percentage, and drop the trend when it adds nothing. Direction is the arrow; tone is separate. Upstream traffic going down is good, so the arrow points down and the colour says good. Never rely on colour alone: the arrow and a hidden word carry the direction.</p>
       <div class="sg-example sg-example--stack">
         <dl class="ae-stats">
           <div class="ae-stat">
@@ -424,8 +457,8 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-stats</code></td><td>A <code>dl</code> that lays stats in one bordered strip with 1px dividers. Reflows from four columns to one.</td></tr>
-          <tr><td><code>.ae-stat</code></td><td>One stat. Contains <code>__label</code> (<code>dt</code>), <code>__value</code> (<code>dd</code>, optional <code>__unit</code>) and <code>__trend</code> (<code>dd</code>).</td></tr>
+          <tr><td><code>.ae-stats</code></td><td>A <code>dl</code> that lays stats in an open strip: top and bottom rule, 1px vertical dividers, no box. One row from 900px, two columns from 480px, then one.</td></tr>
+          <tr><td><code>.ae-stat</code></td><td>One stat. Contains <code>__label</code> (<code>dt</code>), <code>__value</code> (<code>dd</code>, Display 800, optional <code>__unit</code>) and an optional single <code>__trend</code> (<code>dd</code>).</td></tr>
           <tr><td><code>.ae-stat__trend--good</code> <code>--bad</code></td><td>Tints the delta. Omit for a neutral change.</td></tr>
           <tr><td><code>.ae-stat__delta</code></td><td>Arrow icon plus the change.</td></tr>
         </tbody>
@@ -434,7 +467,7 @@
 
     <section class="sg-section" aria-labelledby="progress">
       <h2 id="progress">Progress</h2>
-      <p>Use <code>&lt;progress&gt;</code> for work that finishes: a prefill, an upload, a build. Omit <code>value</code> when you do not know how long it will take. A tone is a statement about the value, so use it only when the number crosses a threshold you care about.</p>
+      <p>Use <code>&lt;progress&gt;</code> for work that finishes: a prefill, an upload, a build. Fills are always one solid colour, never a gradient or the spectrum. Omit <code>value</code> when you do not know how long it will take. A tone is a statement about the value, so use it only when the number crosses a threshold you care about.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-gauge" style="max-width:480px">
           <div class="ae-gauge__head"><span class="ae-gauge__label" id="p-steam">Steam prefill</span><span class="ae-gauge__value">62%</span></div>
@@ -466,8 +499,8 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-progress</code></td><td>Styled <code>&lt;progress&gt;</code>. No <code>value</code> gives the indeterminate animation.</td></tr>
-          <tr><td><code>.ae-progress--sm</code> <code>--lg</code></td><td>4px and 12px tracks. Default is 8px.</td></tr>
-          <tr><td><code>.ae-progress--success</code> <code>--warning</code> <code>--danger</code></td><td>Status fills.</td></tr>
+          <tr><td><code>.ae-progress--sm</code> <code>--lg</code></td><td>4px and 10px tracks. Default is 6px.</td></tr>
+          <tr><td><code>.ae-progress--success</code> <code>--warning</code> <code>--danger</code></td><td>Solid status fills.</td></tr>
           <tr><td><code>.ae-gauge</code></td><td>Label row above a progress bar or meter: <code>__head</code>, <code>__label</code>, <code>__value</code>.</td></tr>
         </tbody>
       </table>
@@ -498,7 +531,7 @@
 
     <section class="sg-section" aria-labelledby="status">
       <h2 id="status">Status indicators</h2>
-      <p>A dot and a word, always both. The dot is the glance, the word is for everyone who cannot tell amber from green. Unknown is a hollow ring so it reads as "no data" rather than "fine".</p>
+      <p>A flat 7px dot and a word, always both: no halo ring, no glow. The dot is the glance, the word is for everyone who cannot tell amber from green. Unknown is a hollow ring so it reads as "no data" rather than "fine".</p>
       <div class="sg-example">
         <span class="ae-status ae-status--online">Online</span>
         <span class="ae-status ae-status--degraded">Degraded</span>
@@ -520,7 +553,7 @@
 
     <section class="sg-section" aria-labelledby="timeline">
       <h2 id="timeline">Timeline</h2>
-      <p>An activity feed, newest first. One line says what happened and to what; the optional second line adds the detail that saves a click. Marker tone follows the outcome (a failed build is danger), not the event type.</p>
+      <p>An activity feed, newest first. One line says what happened and to what; the optional second line adds the detail that saves a click. The marker is a 28px outlined square and only its icon takes the tone, which follows the outcome (a failed build is danger), not the event type.</p>
       <div class="sg-example">
         <ol class="ae-timeline" aria-label="Recent activity" style="width:100%; max-width:640px">
           <li>
@@ -564,7 +597,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-timeline</code></td><td>The <code>ol</code>. A 1px rail joins the markers.</td></tr>
-          <tr><td><code>.ae-timeline__marker</code></td><td>32px icon tile. Modifiers <code>--accent</code> <code>--success</code> <code>--warning</code> <code>--danger</code>.</td></tr>
+          <tr><td><code>.ae-timeline__marker</code></td><td>28px outlined icon square. Modifiers <code>--accent</code> <code>--success</code> <code>--warning</code> <code>--danger</code>.</td></tr>
           <tr><td><code>.ae-timeline__body</code></td><td>Holds <code>__head</code> (<code>__title</code> and <code>__time</code>) and optional <code>__text</code>.</td></tr>
         </tbody>
       </table>
@@ -572,7 +605,7 @@
 
     <section class="sg-section" aria-labelledby="empty">
       <h2 id="empty">Empty states</h2>
-      <p>An empty state is the first screen someone sees, so teach the next step: say what will live here, why it is empty, and give the one action that fills it. "Nothing here" with no button is a dead end. Use <code>--sm</code> inside a table or card, and <code>--boxed</code> when it stands alone on a page.</p>
+      <p>An empty state is the first screen someone sees, so teach the next step: say what will live here, why it is empty, and give the one action that fills it. Keep it to an icon, a Display title, one muted line and one primary action. "Nothing here" with no button is a dead end. Use <code>--sm</code> inside a table or card, and <code>--boxed</code> when it stands alone on a page.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-empty ae-empty--boxed">
           <span class="ae-empty__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span>
@@ -635,7 +668,7 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-skeleton</code></td><td>Pulsing block. Set the width inline. Stills under reduced motion.</td></tr>
+          <tr><td><code>.ae-skeleton</code></td><td>Pulsing block in a flat tint. Set the width inline. Stills under reduced motion.</td></tr>
           <tr><td><code>.ae-skeleton--text</code> <code>--title</code> <code>--avatar</code> <code>--block</code></td><td>Shapes: a line of text, a heading, a 40px circle, an image area.</td></tr>
           <tr><td><code>.ae-skeleton-row</code></td><td>Avatar plus text lines.</td></tr>
           <tr><td><code>.ae-skeleton-card</code></td><td>Bordered container for a card-shaped placeholder.</td></tr>
@@ -645,7 +678,7 @@
 
     <section class="sg-section" aria-labelledby="code">
       <h2 id="code">Code blocks</h2>
-      <p>The copy button reads the text of the element named in <code>data-ae-copy</code>, so point it at the <code>code</code> element and nothing else. Put the prompt in a separate span outside that element and a copied command never includes <code>mintopia:~$</code>. Long lines scroll inside the block; the page does not.</p>
+      <p>The copy button reads the text of the element named in <code>data-ae-copy</code>, so point it at the <code>code</code> element and nothing else. Put the prompt in a separate span outside that element and a copied command never includes <code>mintopia:~$</code>. Long lines scroll inside the block; the page does not. The head is a band with the filename in mono; the body is 13.5px.</p>
       <div class="sg-example sg-example--stack">
         <figure class="ae-code">
           <figcaption class="ae-code__head">

@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -89,10 +122,12 @@
         <div>
           <div class="ae-modal ae-modal--sm sg-static" role="presentation">
             <div class="ae-modal__header">
-              <h3 class="ae-modal__title">Sign out everywhere?</h3>
+              <div class="ae-modal__heading">
+                <h3 class="ae-modal__title">Sign out everywhere?</h3>
+                <p class="ae-modal__desc">You will be signed out of 3 devices. Open trainboard admin sessions end straight away.</p>
+              </div>
               <span class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm"><i class="ae-i ae-i-x" aria-hidden="true"></i></span>
             </div>
-            <div class="ae-modal__body"><p>You will be signed out of 3 devices. Your open sessions on the trainboard admin page end straight away.</p></div>
             <div class="ae-modal__footer">
               <span class="ae-btn ae-btn--ghost">Stay signed in</span>
               <span class="ae-btn ae-btn--primary">Sign out</span>
@@ -117,7 +152,10 @@
         <div>
           <div class="ae-drawer sg-static" role="presentation">
             <div class="ae-drawer__header">
-              <h3 class="ae-drawer__title">lan-cache-02 settings</h3>
+              <div class="ae-drawer__heading">
+                <h3 class="ae-drawer__title">lan-cache-02 settings</h3>
+                <p class="ae-drawer__desc">Applies to this node only.</p>
+              </div>
               <span class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm"><i class="ae-i ae-i-x" aria-hidden="true"></i></span>
             </div>
             <div class="ae-drawer__body">
@@ -189,7 +227,7 @@
           <tr><td><code>.ae-popover</code></td><td>Floating panel. Use with <code>popover</code>, <code>role="dialog"</code> and a label.</td></tr>
           <tr><td><code>.ae-popover--end</code></td><td>Aligns to the trigger's end edge.</td></tr>
           <tr><td><code>.ae-popover--top</code></td><td>Opens above the trigger. Combine with <code>--end</code>.</td></tr>
-          <tr><td><code>.ae-popover__title</code></td><td>Panel heading, 16px bold. Use a heading element at the right level.</td></tr>
+          <tr><td><code>.ae-popover__title</code></td><td>Panel heading, Display 15px. Use a heading element at the right level.</td></tr>
           <tr><td><code>.ae-popover__body</code></td><td>Muted body text.</td></tr>
           <tr><td><code>.ae-popover__row</code></td><td>Inline row for a copyable value and its button.</td></tr>
           <tr><td><code>.ae-popover__footer</code></td><td>Right-aligned actions.</td></tr>
@@ -238,7 +276,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-tooltip-host</code></td><td>Wrapper that scopes the anchor and owns the hover and focus-within triggers.</td></tr>
-          <tr><td><code>.ae-tooltip</code></td><td>The hint. Inverted colours, 240px max width. Add <code>role="tooltip"</code> and an <code>id</code>.</td></tr>
+          <tr><td><code>.ae-tooltip</code></td><td>The hint, a small ink label: inverted colours, 12.5px, 240px max width, no shadow. Add <code>role="tooltip"</code> and an <code>id</code>.</td></tr>
           <tr><td><code>.ae-tooltip--bottom</code>, <code>--start</code>, <code>--end</code></td><td>Other placements. Top is the default. Flips when there is no room.</td></tr>
         </tbody>
       </table>
@@ -246,7 +284,7 @@
 
     <section class="sg-section" aria-labelledby="modal">
       <h2 id="modal">Modal</h2>
-      <p>A native <code>dialog</code> opened with <code>showModal()</code> or an invoker button (<code>command="show-modal" commandfor="id"</code>). The browser traps focus, makes the page inert, closes on Esc and returns focus to the opener. Label it with <code>aria-labelledby</code>, always include a close button in the header and put the primary action last. Add <code>data-ae-light-dismiss</code> to close on a backdrop click, but leave it off anything holding unsaved input or a destructive choice.</p>
+      <p>A native <code>dialog</code> opened with <code>showModal()</code> or an invoker button (<code>command="show-modal" commandfor="id"</code>). The browser traps focus, makes the page inert, closes on Esc and returns focus to the opener. Label it with <code>aria-labelledby</code>, give it a display title and one muted line of description, include a close button in the header and put the primary action last. The footer is a strip on the page background with right-aligned actions; a modal that only asks a question can skip the body. Add <code>data-ae-light-dismiss</code> to close on a backdrop click, but leave it off anything holding unsaved input or a destructive choice.</p>
       <div class="sg-example">
         <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-sm">Small</button>
         <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-md">Default</button>
@@ -254,10 +292,12 @@
 
         <dialog class="ae-modal ae-modal--sm" id="dlg-sm" aria-labelledby="dlg-sm-t" data-ae-light-dismiss>
           <div class="ae-modal__header">
-            <h2 class="ae-modal__title" id="dlg-sm-t">Sign out everywhere?</h2>
+            <div class="ae-modal__heading">
+              <h2 class="ae-modal__title" id="dlg-sm-t">Sign out everywhere?</h2>
+              <p class="ae-modal__desc">You will be signed out of 3 devices. Open trainboard admin sessions end straight away.</p>
+            </div>
             <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-sm"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
           </div>
-          <div class="ae-modal__body"><p>You will be signed out of 3 devices. Your open sessions on the trainboard admin page end straight away.</p></div>
           <div class="ae-modal__footer">
             <button class="ae-btn ae-btn--ghost" type="button" command="close" commandfor="dlg-sm">Stay signed in</button>
             <button class="ae-btn ae-btn--primary" type="button" command="close" commandfor="dlg-sm">Sign out</button>
@@ -266,11 +306,13 @@
 
         <dialog class="ae-modal" id="dlg-md" aria-labelledby="dlg-md-t" data-ae-light-dismiss>
           <div class="ae-modal__header">
-            <h2 class="ae-modal__title" id="dlg-md-t">Pause cache warming?</h2>
+            <div class="ae-modal__heading">
+              <h2 class="ae-modal__title" id="dlg-md-t">Pause cache warming?</h2>
+              <p class="ae-modal__desc">lan-cache-02 is halfway through the Steam library: 640 GB of 1.2 TB. Pausing keeps what is cached and resumes from the same depot.</p>
+            </div>
             <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-md"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
           </div>
           <div class="ae-modal__body">
-            <p>lan-cache-02 is halfway through warming the Steam library: 640 GB of 1.2 TB. Pausing keeps what is already cached and resumes from the same depot.</p>
             <p class="ae-muted">Clients keep working while warming is paused, but first downloads of uncached games come from the internet.</p>
           </div>
           <div class="ae-modal__footer">
@@ -281,11 +323,13 @@
 
         <dialog class="ae-modal ae-modal--lg" id="dlg-lg" aria-labelledby="dlg-lg-t" data-ae-light-dismiss>
           <div class="ae-modal__header">
-            <h2 class="ae-modal__title" id="dlg-lg-t">Review task before running</h2>
+            <div class="ae-modal__heading">
+              <h2 class="ae-modal__title" id="dlg-lg-t">Review task before running</h2>
+              <p class="ae-modal__desc">harmonic runs this in a fresh worktree and opens a pull request when the tests pass.</p>
+            </div>
             <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-lg"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
           </div>
           <div class="ae-modal__body">
-            <p>harmonic will run this in a fresh worktree and open a pull request when the tests pass. Use the large size for content that needs room, like code or a comparison.</p>
 <pre><code>harmonic run \
   --repo mintopia/php-base-images \
   --branch bump-php-8.4.2 \
@@ -340,17 +384,19 @@
         </dialog>
       </div>
       <h3>Confirm a destructive action</h3>
-      <p>For actions that cannot be undone, say exactly what will be lost and make people type the resource's name before the danger button enables. Use <code>role="alertdialog"</code>, no light dismiss, and put Cancel first so Enter on the default focus never deletes anything. The button label names the action ("Delete node"), not "OK".</p>
+      <p>For actions that cannot be undone, say exactly what will be lost in the description and make people type the resource's name before the danger button enables. The header gets a tinted icon square. Use <code>role="alertdialog"</code>, no light dismiss, and put Cancel first so Enter on the default focus never deletes anything. The button label names the action ("Delete node"), not "OK".</p>
       <div class="sg-example">
         <button class="ae-btn ae-btn--danger" type="button" command="show-modal" commandfor="dlg-delete"><i class="ae-i ae-i-trash" aria-hidden="true"></i>Delete node</button>
         <dialog class="ae-modal ae-modal--sm" id="dlg-delete" role="alertdialog" aria-labelledby="dlg-delete-t" aria-describedby="dlg-delete-d">
           <form method="dialog">
             <div class="ae-modal__header">
-              <span class="ae-modal__icon ae-modal__icon--danger"><i class="ae-i ae-i-alert-triangle ae-i--lg" aria-hidden="true"></i></span>
-              <h2 class="ae-modal__title" id="dlg-delete-t">Delete lancache-monolithic?</h2>
+              <span class="ae-modal__icon ae-modal__icon--danger"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span>
+              <div class="ae-modal__heading">
+                <h2 class="ae-modal__title" id="dlg-delete-t">Delete lancache-monolithic?</h2>
+                <p class="ae-modal__desc" id="dlg-delete-d">Its 1.2 TB of cached game downloads go with it. The 412 clients fall back to the upstream CDN until you add a node.</p>
+              </div>
             </div>
             <div class="ae-modal__body">
-              <p id="dlg-delete-d">This permanently deletes the node and its 1.2 TB of cached game downloads. 412 clients will fall back to the upstream CDN until you add a new node. This cannot be undone.</p>
               <div class="ae-field">
                 <label class="ae-label" for="confirm-name">Type <strong>lancache-monolithic</strong> to confirm</label>
                 <input class="ae-input" id="confirm-name" type="text" autocomplete="off" spellcheck="false" data-ae-confirm="lancache-monolithic">
@@ -370,13 +416,16 @@
         <dialog class="ae-modal" id="dlg-form" aria-labelledby="dlg-form-t">
           <form method="dialog">
             <div class="ae-modal__header">
-              <h2 class="ae-modal__title" id="dlg-form-t">Add cache node</h2>
+              <div class="ae-modal__heading">
+                <h2 class="ae-modal__title" id="dlg-form-t">Add cache node</h2>
+                <p class="ae-modal__desc">It joins Severn LAN 12 and starts serving within a minute.</p>
+              </div>
               <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-form"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
             </div>
             <div class="ae-modal__body">
               <div class="ae-field">
                 <label class="ae-label" for="node-name">Node name</label>
-                <input class="ae-input" id="node-name" type="text" placeholder="lan-cache-04" autocomplete="off" required>
+                <input class="ae-input" id="node-name" type="text" placeholder="lan-cache-04" autocomplete="off" required autofocus>
               </div>
               <div class="ae-field">
                 <label class="ae-label" for="node-address">IP address</label>
@@ -401,12 +450,12 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-modal</code></td><td>The <code>dialog</code>. 520px wide, capped to the viewport, with a tinted backdrop from <code>--ae-backdrop</code>.</td></tr>
-          <tr><td><code>.ae-modal--sm</code>, <code>.ae-modal--lg</code></td><td>400px and 720px widths.</td></tr>
-          <tr><td><code>.ae-modal__header</code>, <code>__title</code></td><td>Header row with the title (display type) and a close button.</td></tr>
+          <tr><td><code>.ae-modal</code></td><td>The <code>dialog</code>. 520px wide, 12px radius (<code>--ae-radius-modal</code>), capped to the viewport, with a tinted backdrop from <code>--ae-backdrop</code>.</td></tr>
+          <tr><td><code>.ae-modal--sm</code>, <code>.ae-modal--lg</code></td><td>440px and 720px widths.</td></tr>
+          <tr><td><code>.ae-modal__header</code>, <code>__heading</code>, <code>__title</code>, <code>__desc</code></td><td>Header row: optional icon square, a heading holding the 19px display title and a 13.5px muted description, and the close button.</td></tr>
           <tr><td><code>.ae-modal__body</code></td><td>The scrolling region. Fields inside it fill the width.</td></tr>
-          <tr><td><code>.ae-modal__footer</code></td><td>Right-aligned actions on a sunken strip. Primary action last.</td></tr>
-          <tr><td><code>.ae-modal__icon</code>, <code>--danger</code>, <code>--warning</code></td><td>Square status icon in the header, for confirmations.</td></tr>
+          <tr><td><code>.ae-modal__footer</code></td><td>Right-aligned actions on a strip in the page background, with a top rule. Primary action last.</td></tr>
+          <tr><td><code>.ae-modal__icon</code>, <code>--danger</code>, <code>--warning</code></td><td>36px tinted icon square in the header, for confirmations.</td></tr>
           <tr><td><code>data-ae-light-dismiss</code></td><td>Close on backdrop click (handled by <code>ae.js</code>).</td></tr>
         </tbody>
       </table>
@@ -420,13 +469,16 @@
         <dialog class="ae-drawer" id="dlg-drawer" aria-labelledby="dlg-drawer-t">
           <form method="dialog">
             <div class="ae-drawer__header">
-              <h2 class="ae-drawer__title" id="dlg-drawer-t">lan-cache-02 settings</h2>
+              <div class="ae-drawer__heading">
+                <h2 class="ae-drawer__title" id="dlg-drawer-t">lan-cache-02 settings</h2>
+                <p class="ae-drawer__desc">Applies to this node only, within a minute.</p>
+              </div>
               <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-drawer"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
             </div>
             <div class="ae-drawer__body">
               <div class="ae-field">
                 <label class="ae-label" for="dr-host">Hostname</label>
-                <input class="ae-input" id="dr-host" type="text" value="lan-cache-02.events.example" autocomplete="off">
+                <input class="ae-input" id="dr-host" type="text" value="lan-cache-02.events.example" autocomplete="off" autofocus>
               </div>
               <div class="ae-field">
                 <label class="ae-label" for="dr-size">Cache size</label>
@@ -455,16 +507,16 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-drawer</code></td><td>The <code>dialog</code>, docked right, full height, 440px wide, slides in.</td></tr>
-          <tr><td><code>.ae-drawer__header</code>, <code>__title</code></td><td>Header row with title and close button.</td></tr>
+          <tr><td><code>.ae-drawer__header</code>, <code>__heading</code>, <code>__title</code>, <code>__desc</code></td><td>Header row with the same title and description as a modal, over a bottom rule.</td></tr>
           <tr><td><code>.ae-drawer__body</code></td><td>Scrolling content.</td></tr>
-          <tr><td><code>.ae-drawer__footer</code></td><td>Actions pinned to the bottom edge.</td></tr>
+          <tr><td><code>.ae-drawer__footer</code></td><td>Actions pinned to the bottom edge, same strip as a modal.</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="sg-section" aria-labelledby="toast">
       <h2 id="toast">Toasts</h2>
-      <p>A toast confirms something that already happened and needs nothing back. Call <code>AE.toast({ title, message, tone, timeout })</code> from script, or put <code>data-ae-toast</code> with a JSON object on any element. The region is a polite live area, so screen readers announce each toast without moving focus. Toasts stack bottom-right on wide screens and along the bottom on phones; they dismiss themselves after 5 seconds unless <code>timeout</code> is 0. Do not use a toast for errors people must act on: use an alert next to the thing that failed.</p>
+      <p>A toast confirms something that already happened and needs nothing back. Call <code>AE.toast({ title, message, tone, timeout })</code> from script, or put <code>data-ae-toast</code> with a JSON object on any element. The region is a polite live area, so screen readers announce each toast without moving focus. Toasts are compact (a semibold line, an optional muted line, a neutral border and a tone-coloured icon) and stack bottom-right on wide screens and along the bottom on phones; they dismiss themselves after 5 seconds unless <code>timeout</code> is 0. Do not use a toast for errors people must act on: use an alert next to the thing that failed.</p>
       <div class="sg-example" data-no-code>
         <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Cache warmed","message":"1.2 TB across 3 nodes in 14 minutes.","tone":"success"}'>Success</button>
         <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Syncing departures","message":"trainboard checks National Rail every 30 seconds.","tone":"info"}'>Info</button>
@@ -487,8 +539,8 @@
         <tbody>
           <tr><td><code>.ae-toasts</code></td><td>The fixed live region <code>ae.js</code> creates: bottom-right, full width on phones. Pointer events pass through the gaps.</td></tr>
           <tr><td><code>.ae-toast</code></td><td>One toast. Icon, body and dismiss button in a row. Slides in on creation.</td></tr>
-          <tr><td><code>.ae-toast--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code></td><td>Tone: sets the icon and border tint.</td></tr>
-          <tr><td><code>.ae-toast__body</code></td><td>Bold title over a muted message.</td></tr>
+          <tr><td><code>.ae-toast--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code></td><td>Tone: sets the icon colour.</td></tr>
+          <tr><td><code>.ae-toast__body</code></td><td>Semibold title over a muted 13px message.</td></tr>
           <tr><td><code>.ae-toast[data-leaving]</code></td><td>Exit state: fades and drops 4px before removal.</td></tr>
           <tr><td><code>data-ae-toast='{...}'</code></td><td>Any element: click shows a toast from the JSON (<code>title</code>, <code>message</code>, <code>tone</code>, <code>timeout</code>).</td></tr>
         </tbody>

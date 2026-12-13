@@ -80,6 +80,36 @@ typography:
     fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.4
+  page-title:
+    fontFamily: "Red Hat Display, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 800
+    lineHeight: 1.1
+  stat:
+    fontFamily: "Red Hat Display, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 800
+    lineHeight: 1
+  ui:
+    fontFamily: "Red Hat Text, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.45
+  ui-label:
+    fontFamily: "Red Hat Text, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 600
+    lineHeight: 1.4
+  ui-meta:
+    fontFamily: "Red Hat Text, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.4
+  ui-caption:
+    fontFamily: "Red Hat Text, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.3
   code:
     fontFamily: "Red Hat Mono, ui-monospace, monospace"
     fontSize: "16px"
@@ -88,9 +118,10 @@ typography:
 rounded:
   xs: "4px"
   sm: "6px"
-  control: "10px"
-  code: "12px"
-  card: "12px"
+  control: "6px"
+  code: "10px"
+  card: "10px"
+  modal: "12px"
   pill: "999px"
   tile: "16px"
   swatch: "14px"
@@ -105,16 +136,19 @@ components:
     backgroundColor: "{colors.cyan}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "12px 22px"
+    padding: "0 14px"
+    height: "36px"
   button-primary-dark:
     backgroundColor: "{colors.cyan-bright}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "12px 22px"
+    padding: "0 14px"
+    height: "36px"
   button-ghost:
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "12px 22px"
+    padding: "0 14px"
+    height: "36px"
   tile-light:
     backgroundColor: "#FFFFFF"
     rounded: "{rounded.tile}"
@@ -138,7 +172,7 @@ The mark is a heavy-outlined Erlenmeyer flask with a pill-shaped rim. A white ga
 The type is one superfamily, Red Hat, set heavy and tight for display and plainly for reading. The wordmark is Red Hat Display ExtraBold (800), converted to outlines.
 
 **Key Characteristics:**
-- Ink/slate/canvas neutrals with a single full-spectrum gradient as the brand colour.
+- Ink-tinted neutrals with a single full-spectrum gradient as the brand colour.
 - Heavy rounded outline (14/200 of the mark's width), thinned to 12 for white-on-dark versions.
 - Cyan is the only interactive colour.
 - One type superfamily: Red Hat Display, Text and Mono.
@@ -165,11 +199,13 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 - **Slate** (`slate`): secondary dark surface, top of the app-icon gradient, knockout tiles.
 - **Neutral** (`neutral`): non-text UI greys, README tagline on light.
 - **Surface** (`surface`): borders and dividers on light.
-- **Canvas** (`canvas`): page background on light, text on dark.
+- **Canvas** (`canvas`): brand page background on light, text on dark. App UI uses the ink-tinted semantic set: background #F6F7F9, borders at 8% and 15% ink, hover at 4.5% ink (see `--ae-bg`, `--ae-border`, `--ae-border-strong`, `--ae-hover` in `css/applied-entropy.css`).
 - **Muted Text** (`muted-text` on light, `muted-text-dark` on dark): secondary prose and captions.
 
 ### Named Rules
-**The Spectrum Is Never Behind Text Rule.** The gradient appears in the flask, accent bars, swatches and the generated artwork (hero waves, business-card liquid and contours) only. Never use it as a text background, and never as gradient text.
+**The Spectrum Is Never Behind Text Rule.** The gradient appears in the flask, accent bars, swatches, the generated artwork (hero waves, business-card liquid and contours) and the 3px `.ae-spectrum-rule` across the top of an app or site only. Never use it as a text background, never as gradient text, never inside a component and never as a gradient in data.
+
+**The Series Rule.** Where data has genuinely different categories (services in a traffic mix, calendar categories), the spectrum hues are used one at a time as separate colours, `--ae-cat-1` to `--ae-cat-8`, in an order that keeps neighbours distinct under colour blindness. Always with a legend or direct label.
 
 **The Ink-On-Cyan Rule.** Cyan buttons always carry Ink text. White on cyan fails contrast in both themes.
 
@@ -210,10 +246,12 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 
 **The Floating Layer Exception.** Things that float over the page (menus, popovers, tooltips, modals, drawers, toasts) take a 1px border plus `--ae-shadow-overlay`, one soft offset shadow. Nothing attached to the page ever does: cards, tiles, navbars and tables stay flat.
 
+**The Subtle Finish.** Buttons and inputs carry a 1px soft control shadow (`--ae-shadow-control`); the cyan primary also takes a 1px inset top highlight (`--ae-highlight`) and a darker 1px border. It reads as a pressable object, not elevation.
+
 ## Shapes
 
-- **Controls:** gently rounded (10px).
-- **Cards, alerts, modals, code blocks:** 12px.
+- **Controls:** 6px.
+- **Cards, alerts, menus, code blocks:** 10px. **Modals:** 12px.
 - **Tiles:** 16px.
 - **Pills (999px):** badges, tags, avatars, switches and progress bars only.
 - **Swatches:** 14px.
@@ -224,10 +262,10 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 ## Components
 
 ### Buttons
-- **Shape:** gently rounded (10px), 12px × 22px padding, Red Hat Text 700 16px.
-- **Primary:** Signal Cyan fill with Ink text, using the bright cyan on dark.
-- **Hover / Focus:** brightness lifts 8% on hover. Focus is a 3px cyan-family outline at a 3px offset.
-- **Ghost:** transparent with a 2px Surface border and foreground text. On hover the border takes the foreground colour.
+- **Shape:** 6px radius, 36px tall (30px small, 44px large), 14px horizontal padding, Red Hat Text 600 14.5px. 1px borders throughout.
+- **Primary:** Signal Cyan fill with Ink text and the subtle finish; bright cyan on dark. Cyan is the primary action colour: one per view.
+- **Ghost:** panel fill, 1px Border Strong, control shadow. Hover adds the hover tint.
+- **Focus:** 3px cyan-family outline at a 3px offset; inputs use a cyan border plus a soft 3px ring instead.
 
 ### Tiles
 - **Corner Style:** 16px.
@@ -239,24 +277,30 @@ The page is flat. Depth comes from tone (canvas, white tiles, ink tiles) and 1px
 - **`.ae-hero`:** always dark, regardless of theme. Ink with `web-hero.svg` (three glowing spectrum ribbons that rise from the bottom-left over a small crest to a main crest at the right edge, with faint navy ribbons behind; tune it in `tools/hero-tuner.html`, then paste its settings into `HERO` in `tools/build_assets.py`) anchored to the bottom. Copy sits above the waves, never on them. Reversed lockup in the nav, bright-cyan primary button.
 
 ### Footers
-- **Compact (`.ae-footer` + `.ae-footer__row`):** project sites and docs. Small mark at 24px (`mark-small.svg`, or `mark-small-reversed.svg` on dark) with "An Applied Entropy project" in Red Hat Text, then the project's links and "© 2026 · licence". All 14px muted, 1px top border, 32px vertical padding. Never carries the tagline.
-- **Studio (`.ae-footer__main` + `.ae-footer__brand`):** studio-owned pages only. Horizontal lockup at 32px (28px under 720px) with the optional tagline (`.ae-footer__tagline`: Display 800/740, 20px, foreground colour, ≤22ch, 16px below the lockup). The main links sit on the right; a bottom row below a 1px divider holds the copyright. `.ae-footer--ink` forces it dark; use the dark logo files there.
+- **Compact (`.ae-footer` + `.ae-footer__row`):** project sites and docs. Small mark at 24px (`mark-small.svg`, or `mark-small-reversed.svg` on dark) with "An Applied Entropy project" in Red Hat Text, linking to https://appliedentropy.dev, then the project's links and "© 2026 · licence". All 14px muted, 1px top border, 32px vertical padding. Never carries the tagline.
+- **Studio (`.ae-footer__main` + `.ae-footer__brand`):** studio-owned pages only. Horizontal lockup at 32px (28px under 720px) with the optional tagline (`.ae-footer__tagline`: Display 800/740, 20px, foreground colour, one line (balanced wrap only on narrow screens), 16px below the lockup). The main links sit on the right; a bottom row below a 1px divider holds the copyright. `.ae-footer--ink` forces it dark; use the dark logo files there.
+- **Links:** the credit and the lockup always link to https://appliedentropy.dev, the studio site.
 - **Tagline:** "Making something useful out of chaos." exactly, once per page, beside the full lockup only. Live text on the web; elsewhere use the generated `assets/png/lockup-tagline-*.png`. Leave it out of the footer when the hero or headline already uses it.
 - **Never:** a footer logo larger than the nav logo, the stacked lockup, a spectrum bar or wave art, or the name typed in Display 800 to imitate the wordmark.
 
 ### App UI library
-The components in `components/*.html` cover application screens: navbar and secondary nav, sidebar and app shell, tabs, breadcrumbs, pagination, steps, dropdown and user menus, notifications, command palette, modals, drawers, popovers, tooltips, toasts, every form control, tables, lists, stats, progress, status, timelines, empty states, skeletons, cards, page headers, accordions, banners and spinners.
-- **Cards (`.ae-card`)** are the app container: 12px radius, 1px border, flat. Tiles stay the brand stage for logos and assets. Neither nests.
-- **Current and selected** use `--ae-selected` with `--ae-info` text, or a cyan underline. Never colour alone: pair with `aria-current`, `aria-selected` or `aria-pressed`.
-- **Dense UI type** is Red Hat Text at 15px (`--ae-text-ui`); counts and key caps may drop to 12-13px. Display stays for page titles.
+The components in `components/*.html` cover application screens: navbar and secondary nav, sidebar and app shell, tabs, breadcrumbs, pagination, steps, dropdown and user menus, notifications, command palette, modals, drawers, popovers, tooltips, toasts, every form control, tables, lists, stats, progress, status, timelines, empty states, skeletons, cards, page headers, split panes, accordions, banners, spinners, charts, log viewers, galleries and lightbox, carousels, players, prose, pricing, invoices, chat, comments, wizards, calendars, date pickers, kanban, task lists and file trees. `components/examples/` holds 25 full pages: app screens, sign-in flows (including a full-page cover sign-in) and error pages.
+- **App frames (`.ae-app`):** full-height sidebar (`--sidebar`), navbar only (`--navbar`), or a full-height sidebar with the navbar to its right (`--frame`). Sidebars and navbars come light or ink (`--ink`). The 3px spectrum rule runs across the top. Breadcrumbs sit in the navbar or above the page title. The user menu sits top right in the navbar or in the sidebar footer.
+- **Mixed containers:** page structure (page header, stats strip, form sections) sits open on the page, divided by rules and space; data objects (tables, charts, lists, alerts, choice cards) sit in cards (`.ae-card`, 10px, 1px border, flat). Never cards on cards. Tiles stay the brand stage for logos and assets.
+- **Current nav item:** a 2px cyan line (left edge in vertical nav, underline in horizontal nav and tabs), text 600 and a cyan icon. Never a tint. **Menu highlight:** a tint (`--ae-overlay-hover`). Selected rows and choices use `--ae-selected`. Never colour alone: pair with `aria-current`, `aria-selected` or `aria-pressed`.
+- **Breadcrumbs:** slashes, no icons, muted medium links, bold current page.
+- **Type:** UI is Red Hat Text 15px (`--ae-text-ui`), labels 13.5px/600, help 13px; counts and key caps may drop to 12px, never below. Page titles are calm: Display 800 at 28px (`--ae-text-page`). Card titles Display 800 at about 17px. Numbers in stats use Display 800 (`--ae-text-stat`, 30px).
+- **Distilled:** one line of text per object; no decoration that repeats information (no counts the page already shows, no halo rings on status dots, no subtitle unless it adds something); one primary action per view.
+- **Table heads** are a band (Panel Sunken, foreground, 600, 13px). **Alerts** are bordered (tone at about 55%) with a tint, compact, with an inline link action.
 - **Behaviour** comes from native elements first (`popover`, `<dialog>`, `<details>`). `js/ae.js` adds keyboard support, anchoring fallback and opt-in `data-ae-*` hooks.
 
 ### Forms
-- **Inputs:** 2px Border Strong outline, 10px radius, 44px minimum height. Focus adds a 3px cyan-family outline. Invalid fields switch the border to Danger and show a bold Danger message beneath.
+- **Inputs:** 1px Border Strong, 6px radius, 36px tall, control shadow. Focus: cyan border and a soft 3px ring. Invalid fields switch the border to Danger with a danger ring and a bold Danger message beneath.
+- **Form sections (`.ae-form-section`):** a label column (title and one-line description) beside the fields, sections separated by rules, open on the page. Unsaved changes raise the ink save bar (`.ae-savebar`).
 
 ### Badges and alerts
-- **Badges:** pill-shaped (999px), 14px semibold, on Panel Sunken or a status tint.
-- **Alerts:** 12px radius, 1px border in the status colour, status tint background, bold status-coloured heading over body-colour text.
+- **Badges:** pill-shaped (999px), 12px semibold, on Panel Sunken or a status tint.
+- **Alerts:** 10px radius, 1px border in the status colour at about 55%, status tint background, bold heading and muted body, one line where it fits.
 
 ### The Flask Mark (signature)
 - **Full** (`mark.svg`): 48px and up, three layered waves cresting right of centre.
@@ -281,4 +325,5 @@ The components in `components/*.html` cover application screens: navbar and seco
 - **Don't** use the spectrum as a text background or as gradient text.
 - **Don't** put white text on cyan.
 - **Don't** set the wordmark in any face other than outlined Red Hat Display 800.
-- **Don't** add drop shadows to UI surfaces. Depth lives in the liquid.
+- **Don't** add drop shadows to page surfaces. Depth lives in the liquid; only floating layers and the subtle control finish take a shadow.
+- **Don't** put cards inside cards, or box page structure that can sit open on the page.

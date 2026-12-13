@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
 <meta charset="utf-8">
@@ -11,383 +11,216 @@
 <script src="../../js/ae.js" defer></script>
 </head>
 <body>
-<div class="ae-app">
-  <aside class="ae-app__sidebar" id="app-nav">
-    <nav class="ae-sidebar" aria-label="Main">
-      <a class="ae-sidebar__brand" href="dashboard.html"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">lancache</span></a>
-      <div class="ae-sidebar__body">
-        <div>
-          <p class="ae-sidebar__heading">Cache</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="dashboard.html" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-            <li><a class="ae-sidebar__link" href="#nodes"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span><span class="ae-sidebar__badge">4</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-            <li>
-              <details class="ae-sidebar__group">
-                <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-                <ul class="ae-sidebar__list ae-sidebar__sub">
-                  <li><a class="ae-sidebar__link" href="#disk"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#prefills"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefill</span></a></li>
-                </ul>
-              </details>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="ae-sidebar__heading">Network</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="ae-sidebar__heading">System</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
-            <li><a class="ae-sidebar__link" href="settings.html"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="ae-sidebar__footer">
-        <a class="ae-sidebar__user" href="settings.html">
-          <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-          <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-        </a>
-      </div>
-    </nav>
-  </aside>
-
-  <header class="ae-app__header">
-    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav" aria-controls="app-nav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-    <a class="ae-app__brand" href="dashboard.html" aria-label="lancache"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"></a>
-    <p class="ae-app__title">Severn LAN 12</p>
-    <div class="ae-navbar__search" role="search">
-      <label class="ae-visually-hidden" for="app-search">Search cache nodes</label>
-      <div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="app-search" type="search" placeholder="Search nodes" autocomplete="off" data-ae-filter="node-rows" aria-keyshortcuts="/"><kbd class="ae-search__kbd">/</kbd></div>
+<a class="ae-skip-link" href="#main">Skip to content</a>
+<div class="ae-app ae-app--frame">
+<hr class="ae-spectrum-rule">
+<aside class="ae-app__sidebar" id="sidenav">
+<nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
+  <div class="ae-sidebar__top">
+    <button class="ae-sidebar__switcher" type="button" popovertarget="ps-side" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+      <img src="../../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+    </button>
+    <div class="ae-menu" id="ps-side" popover role="menu" aria-label="Products">
+      <p class="ae-menu__header">Products</p>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="dashboard.html"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
     </div>
-    <div class="ae-navbar__actions">
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-app__optional" type="button" command="show-modal" commandfor="cmd" aria-keyshortcuts="Control+K Meta+K" aria-label="Command palette"><i class="ae-i ae-i-command" aria-hidden="true"></i></button>
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-app__optional" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-        <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-      </button>
-      <div class="ae-notifications ae-popover--end" id="nt" popover role="dialog" aria-label="Notifications">
-        <div class="ae-notifications__header"><h2 class="ae-notifications__title">Notifications</h2><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" data-mark-read autofocus>Mark all as read</button></div>
-        <ul class="ae-notifications__list">
-          <li><a class="ae-notifications__item" href="#disk" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%</span><span>12 minutes ago</span></span></a></li>
-          <li><a class="ae-notifications__item" href="#activity" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB, first hit from 10.20.4.31</span><span>1 hour ago</span></span></a></li>
-          <li><a class="ae-notifications__item" href="#activity" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-player-pause" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-04 is in maintenance</strong><span>Moved out of rotation for a firmware update</span><span>Yesterday</span></span></a></li>
-          <li><a class="ae-notifications__item" href="#activity"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Friday prefill finished</strong><span>62 Steam titles, 1.4 TB in 3 h 12 min</span><span>Friday</span></span></a></li>
-        </ul>
-        <div class="ae-notifications__footer"><a href="#activity">View all activity</a></div>
+  </div>
+  <div class="ae-sidebar__body">
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">Cache</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="dashboard.html" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+        <li>
+          <details class="ae-sidebar__group">
+            <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+            <ul class="ae-sidebar__list ae-sidebar__sub">
+              <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </details>
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">Network</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+      </ul>
+    </details>
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">System</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="search.html"><i class="ae-i ae-i-search ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Search</span></a></li>
+        <li><a class="ae-sidebar__link" href="settings.html"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+      </ul>
+    </details>
+  </div>
+  
+</nav>
+</aside>
+<header class="ae-app__header">
+  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="sidenav" aria-controls="sidenav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="dashboard.html" aria-label="lancache"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+  <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+  <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-dash">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-dash" name="q" type="search" placeholder="Search or jump to" autocomplete="off" data-palette><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+  <div class="ae-navbar__actions">
+  <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-dash" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+<div class="ae-notifications ae-popover--end" id="nt-dash" popover role="dialog" aria-label="Notifications">
+  <div class="ae-notifications__header"><h2 class="ae-notifications__title">Notifications</h2><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+  <ul class="ae-notifications__list">
+    <li><a class="ae-notifications__item" href="dashboard.html" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li>
+    <li><a class="ae-notifications__item" href="dashboard.html" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li>
+  </ul>
+  <div class="ae-notifications__footer"><a href="dashboard.html">View all activity</a></div>
+</div>
+  <button class="ae-usermenu" type="button" popovertarget="um-dash" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="um-dash" popover role="menu" aria-label="Account">
+<div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+<div class="ae-menu__divider" role="separator"></div>
+<a class="ae-menu__item" role="menuitem" href="profile.html"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+<a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+<a class="ae-menu__item" role="menuitem" href="invoice.html"><i class="ae-i ae-i-receipt ae-menu__icon" aria-hidden="true"></i>Invoices</a>
+<button class="ae-menu__item" type="button" role="menuitem" command="show-modal" commandfor="cmd"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></button>
+<div class="ae-menu__divider" role="separator"></div>
+<button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
+<a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-book ae-menu__icon" aria-hidden="true"></i>Style guide</a>
+<div class="ae-menu__divider" role="separator"></div>
+<a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="sign-in.html"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+</div>
+  </div>
+</header>
+<main class="ae-app__main" id="main">
+<div class="ae-container" style="padding-inline:0">
+  <header class="ae-page-header">
+    <div class="ae-page-header__main">
+      <div class="ae-page-header__heading">
+        <h1 class="ae-page-header__title">Severn LAN 12</h1>
+        <div class="ae-page-header__meta"><span class="ae-status ae-status--online">Live</span><span>Fri 11 to Sun 13 December, updated 2 minutes ago</span></div>
       </div>
-      <button class="ae-usermenu" type="button" popovertarget="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-        <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-      </button>
-      <div class="ae-menu ae-menu--end" id="um" popover role="menu" aria-label="Account">
-        <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
-        <div class="ae-menu__divider" role="separator"></div>
-        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
-        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
-        <button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
-        <button class="ae-menu__item" type="button" role="menuitem" command="show-modal" commandfor="cmd"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl+K</kbd></button>
-        <a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-arrow-left ae-menu__icon" aria-hidden="true"></i>Back to the style guide</a>
-        <div class="ae-menu__divider" role="separator"></div>
-        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Sign out is not wired up","message":"This is an example page, so you stay signed in.","tone":"info"}'><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</button>
+      <div class="ae-page-header__actions">
+        <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Export started","message":"The CSV lands in your downloads in a few seconds.","tone":"success"}'><i class="ae-i ae-i-download" aria-hidden="true"></i>Export</button>
+        <button class="ae-btn ae-btn--primary" type="button" command="show-modal" commandfor="add-node"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add node</button>
       </div>
     </div>
   </header>
 
-  <main class="ae-app__main" id="main">
-    <div class="ae-stack">
-      <header class="ae-page-header">
-        <nav class="ae-breadcrumb" aria-label="Breadcrumb">
-          <ol class="ae-breadcrumb__list">
-            <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text">Events</span></a></li>
-            <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">Severn LAN 12</span></span></li>
-          </ol>
-        </nav>
-        <div class="ae-page-header__main">
-          <div class="ae-page-header__heading">
-            <h1 class="ae-page-header__title">Severn LAN 12</h1>
-            <p class="ae-page-header__desc">Game downloads for the whole venue, stored once and served from the cache. Four nodes, one DNS change.</p>
-            <div class="ae-page-header__meta">
-              <span class="ae-badge ae-badge--success">Live</span>
-              <span>Fri 11 to Sun 13 December</span>
-              <span>Updated <time datetime="2026-12-13T14:32">2 minutes ago</time></span>
-            </div>
-          </div>
-          <div class="ae-page-header__actions">
-            <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Report queued","message":"The event summary lands in jess@example.net within a minute.","tone":"success"}'><i class="ae-i ae-i-download" aria-hidden="true"></i>Export report</button>
-            <button class="ae-btn ae-btn--primary" type="button" command="show-modal" commandfor="dlg-add"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add node</button>
-          </div>
-        </div>
-      </header>
+  <dl class="ae-stats" style="margin-block:var(--ae-space-5)">
+    <div class="ae-stat"><dt class="ae-stat__label">Cache hit rate</dt><dd class="ae-stat__value">87<span class="ae-stat__unit">%</span></dd><dd class="ae-stat__trend ae-stat__trend--good"><span class="ae-stat__delta"><i class="ae-i ae-i-arrow-up ae-i--sm" aria-hidden="true"></i><span class="ae-visually-hidden">Up </span>2.1 pts</span> vs Friday</dd></div>
+    <div class="ae-stat"><dt class="ae-stat__label">Served today</dt><dd class="ae-stat__value">1.24<span class="ae-stat__unit">TB</span></dd></div>
+    <div class="ae-stat"><dt class="ae-stat__label">Clients</dt><dd class="ae-stat__value">412</dd></div>
+    <div class="ae-stat"><dt class="ae-stat__label">Disk used</dt><dd class="ae-stat__value">8.0<span class="ae-stat__unit">of 16 TB</span></dd></div>
+  </dl>
 
-      <div class="ae-alert ae-alert--warning" role="status" id="disk-alert">
-        <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
-        <div class="ae-alert__body"><strong>lan-cache-02 is degraded</strong><p>Its disk is 94% full and the hit rate has fallen to 64%. Eviction starts at 95%, so some downloads will stall while it clears space.</p></div>
-        <div class="ae-alert__actions">
-          <button class="ae-btn ae-btn--primary ae-btn--sm" type="button" data-ae-toast='{"title":"Draining lan-cache-02","message":"88 clients are moving to lan-cache-01 and lan-cache-03.","tone":"info"}'>Drain clients</button>
-          <a class="ae-btn ae-btn--ghost ae-btn--sm" href="#activity">See what happened</a>
-        </div>
-      </div>
-
-      <div>
-      <dl class="ae-stats">
-        <div class="ae-stat">
-          <dt class="ae-stat__label">Cache hit rate</dt>
-          <dd class="ae-stat__value">87<span class="ae-stat__unit">%</span></dd>
-          <dd class="ae-stat__trend ae-stat__trend--good"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-up" aria-hidden="true"></i><span class="ae-visually-hidden">Up </span>2.1 pts</span> vs Friday</dd>
-        </div>
-        <div class="ae-stat">
-          <dt class="ae-stat__label">Served today</dt>
-          <dd class="ae-stat__value">1.24<span class="ae-stat__unit">TB</span></dd>
-          <dd class="ae-stat__trend"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-down" aria-hidden="true"></i><span class="ae-visually-hidden">Down </span>18%</span> vs Saturday at this time</dd>
-        </div>
-        <div class="ae-stat">
-          <dt class="ae-stat__label">Clients</dt>
-          <dd class="ae-stat__value">412</dd>
-          <dd class="ae-stat__trend"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-down" aria-hidden="true"></i><span class="ae-visually-hidden">Down </span>119</span> from Saturday's peak of 531</dd>
-        </div>
-        <div class="ae-stat">
-          <dt class="ae-stat__label">Disk used</dt>
-          <dd class="ae-stat__value">8.0<span class="ae-stat__unit">TB</span></dd>
-          <dd class="ae-stat__trend ae-stat__trend--bad"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-up" aria-hidden="true"></i><span class="ae-visually-hidden">Up </span>3.1 TB</span> of 16 TB since Friday</dd>
-        </div>
-      </dl>
-      </div>
-
-      <article class="ae-card ae-card--flush" id="nodes">
-        <header class="ae-card__header">
-          <div>
-            <h2 class="ae-card__title">Cache nodes</h2>
-            <p class="ae-card__subtitle">Sorted by data served today. Search in the top bar to filter.</p>
-          </div>
-          <div class="ae-card__actions">
-            <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-toast='{"title":"Nodes rescanned","message":"4 nodes answered in 380 ms.","tone":"success"}'><i class="ae-i ae-i-refresh" aria-hidden="true"></i>Rescan</button>
-          </div>
-        </header>
+  <div class="ae-grid--split">
+    <div style="display:grid;gap:var(--ae-space-4);min-width:0;align-content:start">
+      <article class="ae-card ae-card--flush">
+        <header class="ae-card__header"><h2 class="ae-card__title">Cache nodes</h2></header>
         <div class="ae-card__body">
           <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Cache nodes" tabindex="0">
-            <table class="ae-table ae-table--hover" data-ae-sortable>
-              <caption class="ae-visually-hidden">Cache nodes, sortable</caption>
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort="none"><button class="ae-table__sort" type="button">Node <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
-                  <th scope="col">Location</th>
-                  <th scope="col" aria-sort="none"><button class="ae-table__sort" type="button">Status <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
-                  <th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Hit rate <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
-                  <th scope="col" class="ae-table__num" aria-sort="descending"><button class="ae-table__sort" type="button">Served today <i class="ae-i ae-i--sm ae-i-sort-descending" aria-hidden="true"></i></button></th>
-                  <th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Clients <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
-                  <th scope="col"><span class="ae-visually-hidden">Actions</span></th>
-                </tr>
-              </thead>
-              <tbody id="node-rows">
-                <tr data-ae-filter-item>
-                  <th scope="row">lan-cache-01</th><td>East hall</td><td><span class="ae-status ae-status--online">Online</span></td>
-                  <td class="ae-table__num" data-sort="93">93%</td><td class="ae-table__num" data-sort="640">640 GB</td><td class="ae-table__num">214</td>
-                  <td class="ae-table__actions">
-                    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="rm-1" aria-label="Actions for lan-cache-01"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                    <div class="ae-menu ae-menu--end" id="rm-1" popover role="menu" aria-label="lan-cache-01 actions">
-                      <a class="ae-menu__item" role="menuitem" href="#activity"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</a>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-01","message":"Clients fail over to the other nodes for about 40 seconds.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-01","message":"214 clients are moving to lan-cache-03.","tone":"info"}'><i class="ae-i ae-i-unlink ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-ae-filter-item>
-                  <th scope="row">lan-cache-03</th><td>Overflow room</td><td><span class="ae-status ae-status--online">Online</span></td>
-                  <td class="ae-table__num" data-sort="89">89%</td><td class="ae-table__num" data-sort="390">390 GB</td><td class="ae-table__num">110</td>
-                  <td class="ae-table__actions">
-                    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="rm-3" aria-label="Actions for lan-cache-03"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                    <div class="ae-menu ae-menu--end" id="rm-3" popover role="menu" aria-label="lan-cache-03 actions">
-                      <a class="ae-menu__item" role="menuitem" href="#activity"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</a>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-03","message":"Clients fail over to the other nodes for about 40 seconds.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-03","message":"110 clients are moving to lan-cache-01.","tone":"info"}'><i class="ae-i ae-i-unlink ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-ae-filter-item>
-                  <th scope="row">lan-cache-02</th><td>West hall</td><td><span class="ae-status ae-status--degraded">Degraded</span></td>
-                  <td class="ae-table__num" data-sort="64">64%</td><td class="ae-table__num" data-sort="210">210 GB</td><td class="ae-table__num">88</td>
-                  <td class="ae-table__actions">
-                    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="rm-2" aria-label="Actions for lan-cache-02"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                    <div class="ae-menu ae-menu--end" id="rm-2" popover role="menu" aria-label="lan-cache-02 actions">
-                      <a class="ae-menu__item" role="menuitem" href="#activity"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</a>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Freeing space on lan-cache-02","message":"Evicting the least recently used chunks. Aiming for 85%.","tone":"success"}'><i class="ae-i ae-i-box ae-menu__icon" aria-hidden="true"></i>Free space now</button>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-02","message":"Clients fail over to the other nodes for about 40 seconds.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-02","message":"88 clients are moving to lan-cache-01 and lan-cache-03.","tone":"info"}'><i class="ae-i ae-i-unlink ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-ae-filter-item>
-                  <th scope="row">lan-cache-04</th><td>Stage room</td><td><span class="ae-status ae-status--maintenance">Maintenance</span></td>
-                  <td class="ae-table__num" data-sort="-1">&ndash;</td><td class="ae-table__num" data-sort="0">0 GB</td><td class="ae-table__num">0</td>
-                  <td class="ae-table__actions">
-                    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="rm-4" aria-label="Actions for lan-cache-04"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                    <div class="ae-menu ae-menu--end" id="rm-4" popover role="menu" aria-label="lan-cache-04 actions">
-                      <a class="ae-menu__item" role="menuitem" href="#activity"><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</a>
-                      <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Bringing lan-cache-04 back","message":"It rejoins DNS once its health check passes.","tone":"success"}'><i class="ae-i ae-i-player-play ae-menu__icon" aria-hidden="true"></i>Resume</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-ae-filter-empty hidden>
-                  <td class="ae-table__empty" colspan="7">
-                    <div class="ae-empty ae-empty--sm">
-                      <span class="ae-empty__icon"><i class="ae-i ae-i-search" aria-hidden="true"></i></span>
-                      <p class="ae-empty__title">No nodes match that</p>
-                      <p class="ae-empty__text">Try a node name such as lan-cache-02, or a hall such as West.</p>
-                    </div>
-                  </td>
-                </tr>
+            <table class="ae-table" data-ae-sortable id="nodes">
+              <caption class="ae-visually-hidden">Cache nodes</caption>
+              <thead><tr><th scope="col" aria-sort="ascending"><button class="ae-table__sort" type="button">Node <i class="ae-i ae-i-sort-ascending ae-i--sm" aria-hidden="true"></i></button></th><th scope="col">Status</th><th scope="col" class="ae-hide-narrow ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Disk <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Hit rate <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col" class="ae-hide-narrow ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Served <i class="ae-i ae-i-arrows-sort ae-i--sm" aria-hidden="true"></i></button></th><th scope="col"><span class="ae-visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+<tr><th scope="row">lan-cache-01</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">48%</td><td class="ae-table__num" data-sort="93">93%</td><td class="ae-hide-narrow ae-table__num" data-sort="640">640 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-0" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-01"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="rm-0" popover role="menu" aria-label="lan-cache-01">
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-01 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-01","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-01","message":"Clients move to the other nodes over the next minute.","tone":"warning"}'><i class="ae-i ae-i-arrow-forward-up ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
+  <div class="ae-menu__divider" role="separator"></div>
+  <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
+</div></td></tr>
+<tr><th scope="row">lan-cache-03</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-hide-narrow ae-table__num">61%</td><td class="ae-table__num" data-sort="89">89%</td><td class="ae-hide-narrow ae-table__num" data-sort="390">390 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-1" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-03"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="rm-1" popover role="menu" aria-label="lan-cache-03">
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-03 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-03","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-03","message":"Clients move to the other nodes over the next minute.","tone":"warning"}'><i class="ae-i ae-i-arrow-forward-up ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
+  <div class="ae-menu__divider" role="separator"></div>
+  <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
+</div></td></tr>
+<tr><th scope="row">lan-cache-02</th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td class="ae-hide-narrow ae-table__num">94%</td><td class="ae-table__num" data-sort="64">64%</td><td class="ae-hide-narrow ae-table__num" data-sort="210">210 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-2" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-02"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="rm-2" popover role="menu" aria-label="lan-cache-02">
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-02 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-02","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-02","message":"Clients move to the other nodes over the next minute.","tone":"warning"}'><i class="ae-i ae-i-arrow-forward-up ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
+  <div class="ae-menu__divider" role="separator"></div>
+  <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
+</div></td></tr>
+<tr><th scope="row">lan-cache-04</th><td><span class="ae-status ae-status--unknown">Offline</span></td><td class="ae-hide-narrow ae-table__num">12%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-hide-narrow ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="rm-3" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for lan-cache-04"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="rm-3" popover role="menu" aria-label="lan-cache-04">
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Opening logs","message":"Tailing lan-cache-04 access.log.","tone":"info"}'><i class="ae-i ae-i-terminal-2 ae-menu__icon" aria-hidden="true"></i>View logs</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Restarting lan-cache-04","message":"Clients stay on the other nodes meanwhile.","tone":"info"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Restart</button>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Draining lan-cache-04","message":"Clients move to the other nodes over the next minute.","tone":"warning"}'><i class="ae-i ae-i-arrow-forward-up ae-menu__icon" aria-hidden="true"></i>Drain clients</button>
+  <div class="ae-menu__divider" role="separator"></div>
+  <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button>
+</div></td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <footer class="ae-card__footer">
-          <p>4 nodes, 3 serving. lancache-monolithic 3.0.1 on all of them.</p>
-        </footer>
       </article>
-
-      <div class="ae-grid--2">
-        <div class="ae-stack">
-          <article class="ae-card" id="disk">
-            <header class="ae-card__header">
-              <div>
-                <h2 class="ae-card__title">Disk usage</h2>
-                <p class="ae-card__subtitle">8.0 TB of 16 TB across 4 nodes</p>
-              </div>
-            </header>
-            <div class="ae-card__body ae-stack">
-              <div class="ae-gauge">
-                <div class="ae-gauge__head"><span class="ae-gauge__label" id="m-1">lan-cache-01</span><span class="ae-gauge__value">71%, 2.8 TB of 4 TB</span></div>
-                <meter class="ae-meter" aria-labelledby="m-1" min="0" max="100" low="70" high="90" optimum="0" value="71">71%</meter>
-              </div>
-              <div class="ae-gauge">
-                <div class="ae-gauge__head"><span class="ae-gauge__label" id="m-2">lan-cache-02</span><span class="ae-gauge__value">94%, 1.9 TB of 2 TB</span></div>
-                <meter class="ae-meter" aria-labelledby="m-2" min="0" max="100" low="70" high="90" optimum="0" value="94">94%</meter>
-              </div>
-              <div class="ae-gauge">
-                <div class="ae-gauge__head"><span class="ae-gauge__label" id="m-3">lan-cache-03</span><span class="ae-gauge__value">38%, 3.0 TB of 8 TB</span></div>
-                <meter class="ae-meter" aria-labelledby="m-3" min="0" max="100" low="70" high="90" optimum="0" value="38">38%</meter>
-              </div>
-              <div class="ae-gauge">
-                <div class="ae-gauge__head"><span class="ae-gauge__label" id="m-4">lan-cache-04</span><span class="ae-gauge__value">12%, 0.2 TB of 2 TB</span></div>
-                <meter class="ae-meter" aria-labelledby="m-4" min="0" max="100" low="70" high="90" optimum="0" value="12">12%</meter>
-              </div>
-            </div>
-            <footer class="ae-card__footer">
-              <p>Eviction starts at 95% and removes the least recently used chunks first.</p>
-            </footer>
-          </article>
-
-          <article class="ae-card" id="prefills">
-            <header class="ae-card__header">
-              <div>
-                <h2 class="ae-card__title">Scheduled prefills</h2>
-                <p class="ae-card__subtitle">Warm the cache before the doors open</p>
-              </div>
-            </header>
-            <div class="ae-card__body">
-              <div class="ae-empty ae-empty--sm">
-                <span class="ae-empty__icon"><i class="ae-i ae-i-clock" aria-hidden="true"></i></span>
-                <p class="ae-empty__title">No prefills scheduled</p>
-                <p class="ae-empty__text">Queue the top 50 Steam titles overnight so the first client to ask does not wait on the upstream CDN. Friday's run took 3 h 12 min.</p>
-                <div class="ae-empty__actions">
-                  <button class="ae-btn ae-btn--primary ae-btn--sm" type="button" data-ae-toast='{"title":"Prefill scheduled","message":"Top 50 Steam titles, tonight at 02:00.","tone":"success"}'><i class="ae-i ae-i-plus" aria-hidden="true"></i>Schedule a prefill</button>
-                </div>
-              </div>
-            </div>
-          </article>
+      <article class="ae-card">
+        <header class="ae-card__header"><h2 class="ae-card__title">Recent activity</h2></header>
+        <div class="ae-card__body">
+          <ol class="ae-timeline" aria-label="Recent activity">
+            <li><span class="ae-timeline__marker ae-timeline__marker--warning"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">lan-cache-02 passed 90% disk</span><time class="ae-timeline__time" datetime="2026-12-13T14:32">14:32</time></div><p class="ae-timeline__text">Eviction starts at 95%.</p></div></li>
+            <li><span class="ae-timeline__marker ae-timeline__marker--accent"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">Helldivers 2 cached</span><time class="ae-timeline__time" datetime="2026-12-13T13:05">13:05</time></div><p class="ae-timeline__text">38 GB, first pulled by steam-deck-14.</p></div></li>
+            <li><span class="ae-timeline__marker ae-timeline__marker--danger"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">lan-cache-04 went offline</span><time class="ae-timeline__time" datetime="2026-12-13T11:48">11:48</time></div><p class="ae-timeline__text">No heartbeat for 5 minutes. Clients moved to the other nodes.</p></div></li>
+            <li><span class="ae-timeline__marker"><i class="ae-i ae-i-settings" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">Cache size raised to 8 TB</span><time class="ae-timeline__time" datetime="2026-12-11T22:10">Fri 22:10</time></div></div></li>
+          </ol>
         </div>
-
-        <article class="ae-card" id="activity">
-          <header class="ae-card__header">
-            <div>
-              <h2 class="ae-card__title">Activity</h2>
-              <p class="ae-card__subtitle">Newest first</p>
-            </div>
-          </header>
-          <div class="ae-card__body">
-            <ol class="ae-timeline" aria-label="Recent activity">
-              <li>
-                <span class="ae-timeline__marker ae-timeline__marker--warning"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span>
-                <div class="ae-timeline__body">
-                  <div class="ae-timeline__head"><span class="ae-timeline__title">lan-cache-02 passed 90% disk</span><time class="ae-timeline__time" datetime="2026-12-13T14:20">Today, 14:20</time></div>
-                  <p class="ae-timeline__text">Hit rate dropped from 81% to 64% as hot chunks were evicted.</p>
-                </div>
-              </li>
-              <li>
-                <span class="ae-timeline__marker ae-timeline__marker--accent"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span>
-                <div class="ae-timeline__body">
-                  <div class="ae-timeline__head"><span class="ae-timeline__title">Cached Helldivers 2 update from Steam</span><time class="ae-timeline__time" datetime="2026-12-13T13:12">Today, 13:12</time></div>
-                  <p class="ae-timeline__text">38 GB. 61 clients had it within 20 minutes, none touched the upstream link.</p>
-                </div>
-              </li>
-              <li>
-                <span class="ae-timeline__marker ae-timeline__marker--success"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span>
-                <div class="ae-timeline__body">
-                  <div class="ae-timeline__head"><span class="ae-timeline__title">Certificates renewed for the Battle.net CDN</span><time class="ae-timeline__time" datetime="2026-12-13T09:00">Today, 09:00</time></div>
-                  <p class="ae-timeline__text">Next renewal in 60 days.</p>
-                </div>
-              </li>
-              <li>
-                <span class="ae-timeline__marker"><i class="ae-i ae-i-player-pause" aria-hidden="true"></i></span>
-                <div class="ae-timeline__body">
-                  <div class="ae-timeline__head"><span class="ae-timeline__title">lan-cache-04 moved to maintenance</span><time class="ae-timeline__time" datetime="2026-12-12T22:48">Yesterday, 22:48</time></div>
-                  <p class="ae-timeline__text">Firmware update on the stage room switch. 14 clients moved to lan-cache-03.</p>
-                </div>
-              </li>
-              <li>
-                <span class="ae-timeline__marker ae-timeline__marker--success"><i class="ae-i ae-i-rocket" aria-hidden="true"></i></span>
-                <div class="ae-timeline__body">
-                  <div class="ae-timeline__head"><span class="ae-timeline__title">Friday prefill finished</span><time class="ae-timeline__time" datetime="2026-12-11T05:12">Fri, 05:12</time></div>
-                  <p class="ae-timeline__text">62 Steam titles, 1.4 TB in 3 h 12 min.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <footer class="ae-card__footer">
-            <p>Showing 5 of 214 events</p>
-            <div class="ae-card__actions"><a href="#activity">All activity</a></div>
-          </footer>
-        </article>
-      </div>
+      </article>
     </div>
-  </main>
+    <div style="display:grid;gap:var(--ae-space-4);min-width:0;align-content:start">
+      <div class="ae-alert ae-alert--warning ae-alert--compact" role="status" id="degraded">
+        <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
+        <div class="ae-alert__body"><p><strong>lan-cache-02</strong> is degraded, disk 94% full.</p></div>
+        <a class="ae-alert__link" href="#" data-ae-toast='{"title":"Draining lan-cache-02","message":"Clients move to the other nodes over the next minute.","tone":"warning"}'>Drain clients</a>
+      </div>
+      <article class="ae-card">
+        <header class="ae-card__header"><h2 class="ae-card__title">Traffic mix</h2></header>
+        <div class="ae-card__body ae-stack">
+          <ul class="ae-stackbars"><li><span>lan-cache-01</span><span class="ae-stackbar" role="img" aria-label="lan-cache-01: Steam 330 GB, Epic 150 GB, Battle.net 90 GB, Riot 70 GB"><span data-s="1" style="--w:330"></span><span data-s="2" style="--w:150"></span><span data-s="3" style="--w:90"></span><span data-s="4" style="--w:70"></span></span><span class="ae-stackbars__value">640 GB</span></li><li><span>lan-cache-03</span><span class="ae-stackbar" role="img" aria-label="lan-cache-03: Steam 190 GB, Epic 110 GB, Battle.net 50 GB, Riot 40 GB"><span data-s="1" style="--w:190"></span><span data-s="2" style="--w:110"></span><span data-s="3" style="--w:50"></span><span data-s="4" style="--w:40"></span></span><span class="ae-stackbars__value">390 GB</span></li><li><span>lan-cache-02</span><span class="ae-stackbar" role="img" aria-label="lan-cache-02: Steam 110 GB, Epic 40 GB, Battle.net 35 GB, Riot 25 GB"><span data-s="1" style="--w:110"></span><span data-s="2" style="--w:40"></span><span data-s="3" style="--w:35"></span><span data-s="4" style="--w:25"></span></span><span class="ae-stackbars__value">210 GB</span></li></ul>
+          <ul class="ae-legend" aria-label="Services" style="margin-top:var(--ae-space-4)"><li data-s="1">Steam</li><li data-s="2">Epic</li><li data-s="3">Battle.net</li><li data-s="4">Riot</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</main>
 </div>
 
-<dialog class="ae-modal" id="dlg-add" aria-labelledby="dlg-add-t">
+<dialog class="ae-modal" id="add-node" aria-labelledby="add-node-t">
   <form method="dialog">
     <div class="ae-modal__header">
-      <h2 class="ae-modal__title" id="dlg-add-t">Add cache node</h2>
-      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-add"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+      <div class="ae-modal__heading">
+        <h2 class="ae-modal__title" id="add-node-t">Add cache node</h2>
+        <p class="ae-modal__desc">It joins Severn LAN 12 and starts serving within a minute.</p>
+      </div>
+      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="add-node"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
     </div>
     <div class="ae-modal__body">
       <div class="ae-field">
         <label class="ae-label" for="node-name">Node name</label>
-        <input class="ae-input" id="node-name" type="text" value="lan-cache-05" autocomplete="off" spellcheck="false">
+        <input class="ae-input" id="node-name" name="name" type="text" placeholder="lan-cache-05" autocomplete="off" required autofocus>
       </div>
       <div class="ae-field">
-        <label class="ae-label" for="node-address">IP address</label>
-        <input class="ae-input ae-input--mono" id="node-address" type="text" inputmode="decimal" value="10.20.0.15" autocomplete="off">
-        <span class="ae-help">The DNS container points clients at this address.</span>
+        <label class="ae-label" for="node-ip">IP address</label>
+        <input class="ae-input ae-input--mono" id="node-ip" type="text" inputmode="decimal" placeholder="10.20.0.15" autocomplete="off" required pattern="(\d{1,3}\.){3}\d{1,3}">
+        <span class="ae-help">Clients are pointed at this address by lancache-dns.</span>
       </div>
       <div class="ae-field">
-        <label class="ae-label" for="node-disk">Cache volume</label>
-        <select class="ae-select" id="node-disk">
-          <option>/srv/cache (2 TB NVMe)</option>
-          <option>/mnt/steam (8 TB HDD)</option>
-        </select>
+        <label class="ae-label" for="node-vol">Cache volume</label>
+        <select class="ae-select" id="node-vol"><option>/srv/lancache/data (2 TB NVMe)</option><option>/mnt/steam (8 TB HDD)</option></select>
       </div>
     </div>
     <div class="ae-modal__footer">
       <button class="ae-btn ae-btn--ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
-      <button class="ae-btn ae-btn--primary" type="submit" value="add" data-ae-toast='{"title":"Node added","message":"lan-cache-05 is syncing. This takes about ten minutes.","tone":"success"}'>Add node</button>
+      <button class="ae-btn ae-btn--primary" type="submit" value="add">Add node</button>
     </div>
   </form>
 </dialog>
@@ -395,55 +228,55 @@
 <dialog class="ae-command" id="cmd" aria-label="Command palette" data-ae-light-dismiss data-ae-hotkey="k">
   <div class="ae-command__search">
     <i class="ae-i ae-i-search" aria-hidden="true"></i>
-    <input class="ae-command__input" type="search" placeholder="Search nodes, pages and commands" aria-label="Search nodes, pages and commands" autocomplete="off" data-ae-filter="cmd-list" autofocus>
+    <input class="ae-command__input" id="cmd-input" type="search" placeholder="Search nodes, clients and commands" aria-label="Search nodes, clients and commands" autocomplete="off" data-ae-filter="cmd-list" autofocus>
     <kbd>Esc</kbd>
   </div>
   <div class="ae-command__list" id="cmd-list">
     <div class="ae-command__group" role="group" aria-labelledby="cg-jump">
       <div class="ae-command__heading" id="cg-jump">Jump to</div>
-      <a class="ae-command__item" href="#nodes" data-ae-filter-item><i class="ae-i ae-i-server ae-command__icon" aria-hidden="true"></i>Cache nodes<span class="ae-command__detail">Overview</span></a>
-      <a class="ae-command__item" href="#disk" data-ae-filter-item><i class="ae-i ae-i-box ae-command__icon" aria-hidden="true"></i>Disk usage<span class="ae-command__detail">Overview</span></a>
-      <a class="ae-command__item" href="#activity" data-ae-filter-item><i class="ae-i ae-i-history ae-command__icon" aria-hidden="true"></i>Activity<span class="ae-command__detail">Overview</span></a>
-      <a class="ae-command__item" href="settings.html" data-ae-filter-item><i class="ae-i ae-i-settings ae-command__icon" aria-hidden="true"></i>Settings<span class="ae-command__detail">Account</span></a>
-      <a class="ae-command__item" href="settings.html#api-keys" data-ae-filter-item><i class="ae-i ae-i-key ae-command__icon" aria-hidden="true"></i>API keys<span class="ae-command__detail">Settings</span></a>
+      <a class="ae-command__item" href="dashboard.html" data-ae-filter-item><i class="ae-i ae-i-layout-dashboard ae-command__icon" aria-hidden="true"></i>Overview<span class="ae-command__detail">Severn LAN 12</span></a>
+      <a class="ae-command__item" href="#nodes" data-ae-filter-item command="close" commandfor="cmd"><i class="ae-i ae-i-server ae-command__icon" aria-hidden="true"></i>Cache nodes<kbd class="ae-menu__shortcut">G N</kbd></a>
+      <a class="ae-command__item" href="settings.html" data-ae-filter-item><i class="ae-i ae-i-settings ae-command__icon" aria-hidden="true"></i>Settings<kbd class="ae-menu__shortcut">G S</kbd></a>
+      <a class="ae-command__item" href="search.html" data-ae-filter-item><i class="ae-i ae-i-search ae-command__icon" aria-hidden="true"></i>Search everything</a>
     </div>
     <div class="ae-command__group" role="group" aria-labelledby="cg-run">
       <div class="ae-command__heading" id="cg-run">Run</div>
-      <button class="ae-command__item" type="button" data-ae-filter-item command="close" commandfor="cmd" data-ae-toast='{"title":"Freeing space on lan-cache-02","message":"Evicting the least recently used chunks. Aiming for 85%.","tone":"success"}'><i class="ae-i ae-i-box ae-command__icon" aria-hidden="true"></i>Free space on lan-cache-02<span class="ae-command__detail">lancache</span></button>
-      <button class="ae-command__item" type="button" data-ae-filter-item command="close" commandfor="cmd" data-ae-toast='{"title":"Warming the Steam cache","message":"Top 50 titles queued. Expect about 3 hours.","tone":"info"}'><i class="ae-i ae-i-cloud-download ae-command__icon" aria-hidden="true"></i>Warm the Steam cache<span class="ae-command__detail">lancache</span></button>
-      <button class="ae-command__item" type="button" data-ae-filter-item command="close" commandfor="cmd" data-add-node><i class="ae-i ae-i-plus ae-command__icon" aria-hidden="true"></i>Add cache node<span class="ae-command__detail">lancache</span></button>
+      <button class="ae-command__item" type="button" data-ae-filter-item data-open-add><i class="ae-i ae-i-plus ae-command__icon" aria-hidden="true"></i>Add cache node</button>
+      <button class="ae-command__item" type="button" data-ae-filter-item command="close" commandfor="cmd" data-ae-toast='{"title":"Warming the Steam cache","message":"Queued the top 50 games.","tone":"success"}'><i class="ae-i ae-i-cloud-download ae-command__icon" aria-hidden="true"></i>Warm the Steam cache</button>
+      <button class="ae-command__item" type="button" data-ae-filter-item command="close" commandfor="cmd" data-ae-toast='{"title":"Export started","message":"The CSV lands in your downloads in a few seconds.","tone":"success"}'><i class="ae-i ae-i-download ae-command__icon" aria-hidden="true"></i>Export event report</button>
     </div>
     <div class="ae-command__group" role="group" aria-labelledby="cg-prefs">
       <div class="ae-command__heading" id="cg-prefs">Preferences</div>
       <button class="ae-command__item" type="button" data-ae-filter-item data-ae-theme-toggle command="close" commandfor="cmd"><i class="ae-i ae-i-moon ae-command__icon" aria-hidden="true"></i>Switch theme</button>
     </div>
-    <div class="ae-command__empty" data-ae-filter-empty hidden role="status">
-      <strong>Nothing matches that</strong>
-      Try cache, disk or settings.
-    </div>
+    <div class="ae-command__empty" data-ae-filter-empty hidden role="status"><strong>Nothing matches that</strong>Try a node name, settings or export.</div>
   </div>
   <div class="ae-command__footer"><span><kbd>Up</kbd> <kbd>Down</kbd> to move</span><span><kbd>Enter</kbd> to run</span><span><kbd>Esc</kbd> to close</span></div>
 </dialog>
 
 <script>
-document.addEventListener("click", e => {
-  const mark = e.target.closest("[data-mark-read]");
-  if (mark) {
-    const panel = mark.closest(".ae-notifications");
-    panel.querySelectorAll("[data-unread]").forEach(i => i.removeAttribute("data-unread"));
-    const bell = document.querySelector(`[popovertarget="${panel.id}"]`);
-    bell.querySelector(".ae-notifications__count")?.remove();
-    bell.setAttribute("aria-label", "Notifications, none unread");
-    mark.disabled = true;
-  }
-  if (e.target.closest("a.ae-command__item")) document.getElementById("cmd").close();
-  if (e.target.closest("[data-add-node]")) document.getElementById("dlg-add").showModal();
-});
-document.addEventListener("keydown", e => {
-  if (e.key !== "/" || e.target.closest("input, textarea, select, [contenteditable]")) return;
-  e.preventDefault();
-  document.getElementById("app-search").focus();
-});
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const add = $("#add-node"), cmd = $("#cmd"), body = $("#nodes tbody");
+  let n = 4;
+  const menu = (id, name) => `<button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" popovertarget="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${name}"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>` +
+    `<div class="ae-menu ae-menu--end" id="${id}" popover role="menu" aria-label="${name}"><button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-remove><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove</button></div>`;
+  add.addEventListener("close", () => {
+    if (add.returnValue !== "add") return;
+    const name = $("#node-name").value.trim(), id = `rm-${n++}`, tr = body.insertRow(0);
+    tr.innerHTML = `<th scope="row"></th><td><span class="ae-status ae-status--maintenance">Warming</span></td><td class="ae-table__num">0%</td><td class="ae-table__num" data-sort="-1">n/a</td><td class="ae-table__num" data-sort="0">0 GB</td><td class="ae-table__actions">${menu(id, name)}</td>`;
+    tr.firstChild.textContent = name;
+    AE.init();
+    AE.toast({ title: `${name} added`, message: "It starts serving within a minute.", tone: "success" });
+    add.querySelector("form").reset();
+  });
+  document.addEventListener("click", e => {
+    const rm = e.target.closest("[data-remove]");
+    if (rm) { const tr = rm.closest("tr") ?? document.querySelector(`[popovertarget="${rm.closest("[popover]").id}"]`).closest("tr"); const name = tr.cells[0].textContent; tr.remove(); AE.toast({ title: `${name} removed`, tone: "info" }); }
+    if (e.target.closest("[data-open-add]")) { cmd.close(); add.showModal(); }
+  });
+  $("[data-palette]").addEventListener("focus", e => { e.target.blur(); cmd.showModal(); });
+}
 </script>
 </body>
 </html>

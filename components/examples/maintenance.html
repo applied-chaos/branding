@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance · aperture</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+<style>
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; display: grid; align-content: center; justify-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
+  .err { width: 100%; max-width: 480px; }
+  .err > .ae-badge { margin-bottom: var(--ae-space-3); }
+  .err h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(32px, 6vw, 44px); }
+  .err p { margin: 0 0 var(--ae-space-4); }
+  .err > img { height: 80px; width: auto; margin-bottom: var(--ae-space-4); }
+  .err .ae-card { margin-bottom: var(--ae-space-4); }
+</style>
+</head>
+<body>
+<header>
+  <div class="ae-container">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="#">
+        <img class="ae-logo--light" src="../../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links"><li><a href="#">Docs</a></li><li><a href="#">Status</a></li></ul>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<main id="main">
+  <div class="err">
+    <img class="ae-logo--light" src="../../assets/mark.svg" alt="" width="67" height="80">
+    <img class="ae-logo--dark" src="../../assets/mark-reversed.svg" alt="" width="67" height="80">
+    <span class="ae-badge ae-badge--info ae-badge--dot">Planned maintenance</span>
+    <h1>Back in a bit.</h1>
+    <p class="ae-muted">We're swapping out the cache disks and upgrading the portal database. Sign-in and the voucher API are paused while we do it.</p>
+    <div class="ae-card"><div class="ae-card__body"><dl class="ae-dl ae-dl--cols">
+      <div><dt>Starts</dt><dd><time datetime="2026-12-14T01:00Z">Mon 14 Dec, 01:00 UTC</time></dd></div>
+      <div><dt>Expected end</dt><dd><time datetime="2026-12-14T03:00Z">Mon 14 Dec, 03:00 UTC</time></dd></div>
+    </dl></div></div>
+    <ul class="ae-list">
+      <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">Admin console</span></span><span class="ae-status ae-status--maintenance">Maintenance</span></div></li>
+      <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">Voucher API</span></span><span class="ae-status ae-status--maintenance">Maintenance</span></div></li>
+      <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">Captive portal</span></span><span class="ae-status ae-status--degraded">Degraded</span></div></li>
+      <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">lancache</span></span><span class="ae-status ae-status--online">Online</span></div></li>
+      <li><div class="ae-list__item"><span class="ae-list__body"><span class="ae-list__title">DNS</span></span><span class="ae-status ae-status--online">Online</span></div></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="ae-footer"><div class="ae-container ae-footer__row">
+  <a class="ae-footer__credit" href="https://appliedentropy.dev"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="20" height="24"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+  <ul class="ae-footer__links"><li><a href="#">Docs</a></li><li><a href="#">Source</a></li><li><a href="../../styleguide.html">Style guide</a></li></ul>
+</div></footer>
+</body>
+</html>

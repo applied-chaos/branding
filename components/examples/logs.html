@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs · lan-cache-02</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+</head>
+<body>
+<div class="ae-app ae-app--navbar">
+<hr class="ae-spectrum-rule">
+<header class="ae-navbar ae-navbar--ink">
+<div class="ae-navbar__inner">
+  <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img src="../../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+  <nav class="ae-navbar__collapse" id="nb-l" aria-label="Primary">
+    <ul class="ae-navbar__links">
+      <li><a href="#"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+      <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
+      <li><a href="#" aria-current="page"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
+      <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
+    </ul>
+  </nav>
+  <div class="ae-navbar__actions"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-l" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+<div class="ae-notifications ae-popover--end" id="nt-l" popover role="dialog" aria-label="Notifications">
+  <div class="ae-notifications__header"><h2 class="ae-notifications__title">Notifications</h2><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+  <ul class="ae-notifications__list">
+    <li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%</span><span>12 minutes ago</span></span></a></li>
+    <li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB</span><span>1 hour ago</span></span></a></li>
+  </ul>
+  <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+</div><button class="ae-usermenu" type="button" popovertarget="um-l" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="um-l" popover role="menu" aria-label="Account">
+  <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+  <div class="ae-menu__divider" role="separator"></div>
+  <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+  <button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
+  <a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-arrow-left ae-menu__icon" aria-hidden="true"></i>Style guide</a>
+  <div class="ae-menu__divider" role="separator"></div>
+  <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Sign out is not wired up","message":"This is an example page, so you stay signed in.","tone":"info"}'><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</button>
+</div></div>
+  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-l" aria-controls="nb-l" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+</div>
+</header>
+<main class="ae-app__main" id="main">
+<div class="ae-stack">
+<header class="ae-page-header">
+  <nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><a href="#">Nodes</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">lan-cache-02</span></li></ol></nav>
+  <div class="ae-page-header__main">
+    <div class="ae-page-header__heading">
+      <h1 class="ae-page-header__title">Logs</h1>
+      <p class="ae-page-header__desc">Cache requests and system events for <span id="node-name">lan-cache-02</span>.</p>
+    </div>
+    <div class="ae-page-header__actions">
+      <label class="ae-visually-hidden" for="node">Node</label>
+      <select class="ae-select" id="node" style="width:auto"><option>lan-cache-01</option><option selected>lan-cache-02</option><option>lan-cache-03</option><option>lan-cache-04</option></select>
+      <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Log export queued","message":"The last hour of lan-cache-02 lands in jess@example.net shortly.","tone":"success"}'><i class="ae-i ae-i-download" aria-hidden="true"></i>Export</button>
+    </div>
+  </div>
+</header>
+<div class="ae-tabs">
+  <div class="ae-tabs__list" role="tablist" aria-label="Log type"><button class="ae-tabs__tab" type="button" role="tab" id="lt-live" aria-controls="lp-live" aria-selected="true">Live log</button><button class="ae-tabs__tab" type="button" role="tab" id="lt-audit" aria-controls="lp-audit" aria-selected="false" tabindex=-1>Audit log</button></div>
+  <div class="ae-tabs__panel" role="tabpanel" id="lp-live" aria-labelledby="lt-live" tabindex="0">
+<div class="ae-log" data-ae-log data-ae-log-live="2400" style="--log-height:360px" role="region" aria-label="Log viewer">
+  <div class="ae-log__bar">
+    <div class="ae-log__filters" role="group" aria-label="Levels"><button class="ae-log__chip" type="button" data-ae-log-level="debug" aria-pressed="true">Debug</button><button class="ae-log__chip" type="button" data-ae-log-level="info" aria-pressed="true">Info</button><button class="ae-log__chip" type="button" data-ae-log-level="warn" aria-pressed="true">Warn</button><button class="ae-log__chip" type="button" data-ae-log-level="error" aria-pressed="true">Error</button></div>
+    <input class="ae-input ae-input--sm ae-log__search" type="search" placeholder="Search logs" aria-label="Search logs" data-ae-log-search>
+    <div class="ae-log__tools"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" aria-pressed="false" data-ae-log-wrap>Wrap</button><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" aria-pressed="true" data-ae-log-follow><i class="ae-i ae-i-arrow-down" aria-hidden="true"></i>Follow</button></div>
+  </div>
+  <div class="ae-log__body" tabindex="0" role="log" aria-label="Log lines"><div class="ae-log__line" data-level="info" data-n="1"><span class="ae-log__time">14:02:03.118</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1a  612 KB  0.8 ms</span></div><div class="ae-log__line" data-level="info" data-n="2"><span class="ae-log__time">14:02:03.402</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1b  1.0 MB  1.1 ms</span></div><div class="ae-log__line" data-level="debug" data-n="3"><span class="ae-log__time">14:02:04.077</span><span class="ae-log__level">debug</span><span class="ae-log__src">nginx</span><span class="ae-log__msg">worker 3 accepted 10.20.4.31:51822 (214 active)</span></div><div class="ae-log__line" data-level="warn" data-n="4"><span class="ae-log__time">14:02:05.214</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache miss steam/depot/2807960/chunk/0c91de, fetching upstream</span></div><div class="ae-log__line" data-level="info" data-n="5"><span class="ae-log__time">14:02:05.980</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored steam/depot/2807960/chunk/0c91de  1.0 MB  upstream 412 ms</span></div><div class="ae-log__line" data-level="debug" data-n="6"><span class="ae-log__time">14:02:07.009</span><span class="ae-log__level">debug</span><span class="ae-log__src">nginx</span><span class="ae-log__msg">slice 2807960/0c91df range 1048576-2097151 served from disk</span></div><div class="ae-log__line" data-level="warn" data-n="7"><span class="ae-log__time">14:02:08.126</span><span class="ae-log__level">warn</span><span class="ae-log__src">disk</span><span class="ae-log__msg">/srv/cache at 94% (eviction starts at 95%)</span></div><div class="ae-log__line" data-level="info" data-n="8"><span class="ae-log__time">14:02:09.380</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit epic/Fortnite/Pak/chunk/aa07  1.0 MB  0.9 ms</span></div><div class="ae-log__line" data-level="error" data-n="9"><span class="ae-log__time">14:02:10.004</span><span class="ae-log__level">error</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">upstream timeout after 10000 ms: lancache-dl.example.net/depot/578080/chunk/11b2 (attempt 1 of 3)</span></div><div class="ae-log__line" data-level="info" data-n="10"><span class="ae-log__time">14:02:13.455</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored epic/Fortnite/Pak/chunk/aa08  1.0 MB  upstream 188 ms</span></div><div class="ae-log__line" data-level="warn" data-n="11"><span class="ae-log__time">14:02:14.771</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">retrying depot/578080/chunk/11b2 via upstream 2 (attempt 2 of 3)</span></div><div class="ae-log__line" data-level="info" data-n="12"><span class="ae-log__time">14:02:16.088</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit riot/valorant/patch/chunk/77e1  1.0 MB  0.7 ms</span></div><div class="ae-log__line" data-level="info" data-n="13"><span class="ae-log__time">14:02:17.664</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c1c  1.0 MB  0.9 ms</span></div><div class="ae-log__line" data-level="info" data-n="14"><span class="ae-log__time">14:02:19.041</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">stored depot/578080/chunk/11b2  1.0 MB  upstream 2 640 ms</span></div><div class="ae-log__line" data-level="debug" data-n="15"><span class="ae-log__time">14:02:20.318</span><span class="ae-log__level">debug</span><span class="ae-log__src">nginx</span><span class="ae-log__msg">keepalive pool: 38 idle, 214 active</span></div></div>
+  <button class="ae-log__new" type="button" data-ae-log-new hidden><i class="ae-i ae-i-arrow-down" aria-hidden="true"></i>New lines</button>
+  <template data-ae-log-feed><div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c2a  1.0 MB  0.8 ms</span></div><div class="ae-log__line" data-level="info" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">info</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache hit steam/depot/730/chunk/9f2c2b  1.0 MB  0.7 ms</span></div><div class="ae-log__line" data-level="warn" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">warn</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">cache miss steam/depot/2807960/chunk/0c91ef, fetching upstream</span></div><div class="ae-log__line" data-level="debug" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">debug</span><span class="ae-log__src">nginx</span><span class="ae-log__msg">worker 1 accepted 10.20.4.77:40113 (215 active)</span></div><div class="ae-log__line" data-level="error" data-n="0"><span class="ae-log__time">00:00:00.000</span><span class="ae-log__level">error</span><span class="ae-log__src">lancache</span><span class="ae-log__msg">upstream reset by peer: lancache-dl.example.net (attempt 1 of 3)</span></div></template>
+</div>
+  </div>
+  <div class="ae-tabs__panel" role="tabpanel" id="lp-audit" aria-labelledby="lt-audit" tabindex="0" hidden>
+<div class="ae-card ae-card--flush ae-audit">
+  <div class="ae-card__header"><div><h2 class="ae-card__title">Audit log</h2><p class="ae-card__subtitle">Who changed what on this node</p></div>
+  <div class="ae-card__actions"><label class="ae-visually-hidden" for="aud-f">Filter</label><select class="ae-select ae-input--sm" id="aud-f" style="width:auto"><option>All actions</option><option>Sign-ins</option><option>Configuration</option><option>Prefill</option></select></div></div>
+  <div class="ae-card__body"><div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Audit log" tabindex="0"><table class="ae-table ae-table--hover"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">IP address</th><th scope="col">Result</th></tr></thead><tbody><tr><td class="ae-audit__when">13 Dec, 14:02</td><td><span class="ae-audit__who">jess</span></td><td>Restarted node</td><td class="ae-audit__target">lan-cache-02</td><td class="ae-audit__ip">203.0.113.24</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 13:48</td><td><span class="ae-audit__who">prefill-bot</span></td><td>Started prefill</td><td class="ae-audit__target">steam, 62 titles</td><td class="ae-audit__ip">10.20.0.9</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 13:31</td><td><span class="ae-audit__who">jess</span></td><td>Changed eviction threshold</td><td class="ae-audit__target">95% to 92%</td><td class="ae-audit__ip">203.0.113.24</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 12:15</td><td><span class="ae-audit__who">tomk</span></td><td>Drained clients</td><td class="ae-audit__target">lan-cache-04</td><td class="ae-audit__ip">10.20.0.12</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">13 Dec, 11:09</td><td><span class="ae-audit__who">unknown</span></td><td>Failed sign-in</td><td class="ae-audit__target">lancache admin</td><td class="ae-audit__ip">192.0.2.88</td><td><span class="ae-badge ae-badge--danger">Denied</span></td></tr><tr><td class="ae-audit__when">13 Dec, 09:40</td><td><span class="ae-audit__who">ali</span></td><td>Added upstream DNS</td><td class="ae-audit__target">1.1.1.1</td><td class="ae-audit__ip">10.20.0.14</td><td><span class="ae-badge ae-badge--success">Succeeded</span></td></tr><tr><td class="ae-audit__when">12 Dec, 22:03</td><td><span class="ae-audit__who">prefill-bot</span></td><td>Started prefill</td><td class="ae-audit__target">epic, 18 titles</td><td class="ae-audit__ip">10.20.0.9</td><td><span class="ae-badge ae-badge--danger">Failed</span></td></tr></tbody></table></div></div>
+</div>
+  </div>
+</div>
+</div>
+</main>
+</div>
+<script>
+document.getElementById("node").addEventListener("change",e=>{document.getElementById("node-name").textContent=e.target.value;document.title="Logs · "+e.target.value});
+</script>
+</body>
+</html>

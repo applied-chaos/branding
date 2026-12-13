@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media and galleries · Applied Entropy components</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<link rel="stylesheet" href="../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="sg.css">
+<script src="sg.js" defer></script>
+<script src="../js/ae.js" defer></script>
+</head>
+<body>
+<a class="sg-skip ae-visually-hidden" href="#main">Skip to content</a>
+<header class="sg-top">
+  <div class="ae-container" style="max-width:1440px">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="../index.html">
+        <img class="ae-logo--light" src="../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links">
+        <li><a href="../index.html">Brand board</a></li>
+        <li><a href="../guidelines.html">Guidelines</a></li>
+        <li><a href="../styleguide.html" aria-current="page">Style guide</a></li>
+      </ul>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<div class="sg-layout">
+  <aside class="sg-side" aria-label="Style guide">
+    <h2>Foundations</h2>
+    <ul>
+      <li><a href="../styleguide.html">Colour, type and space</a></li>
+    </ul>
+    <h2>Components</h2>
+    <ul>
+      <li><a href="navigation.html">Navigation</a></li>
+      <li><a href="menus.html">Menus</a></li>
+      <li><a href="overlays.html">Overlays</a></li>
+      <li><a href="buttons.html">Buttons and badges</a></li>
+      <li><a href="forms.html">Forms</a></li>
+      <li><a href="data.html">Data display</a></li>
+      <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html" aria-current="page">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
+    </ul>
+    <h2>Examples: apps</h2>
+    <ul>
+      <li><a href="examples/dashboard.html">Dashboard</a></li>
+      <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
+      <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
+      <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
+    </ul>
+    <h2>On this page</h2>
+    <ul class="sg-toc"></ul>
+  </aside>
+
+  <main class="sg-main" id="main">
+    <header class="sg-intro">
+      <h1>Media and galleries</h1>
+      <p class="ae-lead">Images, video, audio and files as data objects. Media sits in a rounded frame with a 1px border; chrome stays quiet so the content leads. All artwork on this page is placeholder artwork in <code>assets/demo/</code>: abstract, flat and single-hue. Swap in real photography in production.</p>
+    </header>
+
+    <section class="sg-section" aria-labelledby="gallery">
+      <h2 id="gallery">Image gallery</h2>
+      <p>A responsive grid of tiles. Each tile opens the lightbox; actions appear on hover or focus. Use <code>.ae-pic__caption</code> below the image when captions matter, or the overlay label when the grid should stay dense.</p>
+      <h3>Uniform ratio, captions and hover actions</h3>
+      <div class="sg-example">
+        <ul class="ae-gallery" style="width:100%">
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-1.svg" data-ae-lightbox="u" data-caption="Placeholder 01"><img src="../assets/demo/art-1.svg" alt="Placeholder 01" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 01"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 01"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Placeholder 01</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-2.svg" data-ae-lightbox="u" data-caption="Placeholder 02"><img src="../assets/demo/art-2.svg" alt="Placeholder 02" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 02"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 02"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Placeholder 02</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-3.svg" data-ae-lightbox="u" data-caption="Placeholder 03"><img src="../assets/demo/art-3.svg" alt="Placeholder 03" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 03"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 03"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Placeholder 03</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/network.svg" data-ae-lightbox="u" data-caption="Edge topology. AS204776 edge and core."><img src="../assets/demo/network.svg" alt="Edge topology" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Edge topology"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Edge topology"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Edge topology</strong>AS204776 edge and core</figcaption>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/routes.svg" data-ae-lightbox="u" data-caption="Route map. Transit and peering paths."><img src="../assets/demo/routes.svg" alt="Route map" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Route map"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Route map"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Route map</strong>Transit and peering paths</figcaption>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-4.svg" data-ae-lightbox="u" data-caption="Placeholder 04"><img src="../assets/demo/art-4.svg" alt="Placeholder 04" loading="lazy"></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 04"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 04"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div><figcaption class="ae-pic__caption"><strong>Placeholder 04</strong></figcaption>
+      </li>
+        </ul>
+      </div>
+      <h3>Mixed aspect ratios</h3>
+      <p>Rows have a fixed height; tiles span with <code>.ae-pic--wide</code> and <code>.ae-pic--tall</code>. Images are cropped to fill, so keep the subject centred.</p>
+      <div class="sg-example">
+        <ul class="ae-gallery ae-gallery--mixed" style="width:100%">
+      <li class="ae-pic ae-pic--wide" style="--ae-pic-ratio:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-5.svg" data-ae-lightbox="m" data-caption="Placeholder 05"><img src="../assets/demo/art-5.svg" alt="Placeholder 05" loading="lazy"><span class="ae-pic__label">Placeholder 05</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 05"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 05"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="ae-pic ae-pic--tall" style="--ae-pic-ratio:3 / 4">
+        <a class="ae-pic__media" href="../assets/demo/art-6.svg" data-ae-lightbox="m" data-caption="Placeholder 06"><img src="../assets/demo/art-6.svg" alt="Placeholder 06" loading="lazy"><span class="ae-pic__label">Placeholder 06</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 06"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 06"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="ae-pic ae-pic--wide" style="--ae-pic-ratio:16 / 9">
+        <a class="ae-pic__media" href="../assets/demo/art-7.svg" data-ae-lightbox="m" data-caption="Placeholder 07"><img src="../assets/demo/art-7.svg" alt="Placeholder 07" loading="lazy"><span class="ae-pic__label">Placeholder 07</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 07"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 07"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="ae-pic " style="--ae-pic-ratio:1">
+        <a class="ae-pic__media" href="../assets/demo/network.svg" data-ae-lightbox="m" data-caption="Edge topology. AS204776 edge and core."><img src="../assets/demo/network.svg" alt="Edge topology" loading="lazy"><span class="ae-pic__label">Edge topology</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Edge topology"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Edge topology"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="ae-pic ae-pic--wide" style="--ae-pic-ratio:2 / 1">
+        <a class="ae-pic__media" href="../assets/demo/routes.svg" data-ae-lightbox="m" data-caption="Route map. Transit and peering paths."><img src="../assets/demo/routes.svg" alt="Route map" loading="lazy"><span class="ae-pic__label">Route map</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Route map"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Route map"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+      <li class="ae-pic ae-pic--tall" style="--ae-pic-ratio:3 / 4">
+        <a class="ae-pic__media" href="../assets/demo/art-8.svg" data-ae-lightbox="m" data-caption="Placeholder 08"><img src="../assets/demo/art-8.svg" alt="Placeholder 08" loading="lazy"><span class="ae-pic__label">Placeholder 08</span></a>
+        <div class="ae-pic__actions"><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Download Placeholder 08"><i class="ae-i ae-i-download" aria-hidden="true"></i></button><button class="ae-btn ae-btn--icon ae-btn--sm" type="button" aria-label="Copy link to Placeholder 08"><i class="ae-i ae-i-link" aria-hidden="true"></i></button></div>
+      </li>
+        </ul>
+      </div>
+      <h3>Masonry</h3>
+      <p>CSS columns. Tiles keep their natural ratio, set by the image, and flow top to bottom.</p>
+      <div class="sg-example">
+        <ul class="ae-masonry" style="width:100%">
+      <li class="ae-pic " style="--unused:3 / 4">
+        <a class="ae-pic__media" href="../assets/demo/art-9.svg" data-ae-lightbox="ms" data-caption="Placeholder 09"><img src="../assets/demo/art-9.svg" alt="Placeholder 09" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Placeholder 09</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--unused:4 / 3">
+        <a class="ae-pic__media" href="../assets/demo/art-10.svg" data-ae-lightbox="ms" data-caption="Placeholder 10"><img src="../assets/demo/art-10.svg" alt="Placeholder 10" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Placeholder 10</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--unused:3 / 4">
+        <a class="ae-pic__media" href="../assets/demo/art-11.svg" data-ae-lightbox="ms" data-caption="Placeholder 11"><img src="../assets/demo/art-11.svg" alt="Placeholder 11" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Placeholder 11</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--unused:16 / 9">
+        <a class="ae-pic__media" href="../assets/demo/art-12.svg" data-ae-lightbox="ms" data-caption="Placeholder 12"><img src="../assets/demo/art-12.svg" alt="Placeholder 12" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Placeholder 12</strong></figcaption>
+      </li>
+      <li class="ae-pic " style="--unused:1">
+        <a class="ae-pic__media" href="../assets/demo/network.svg" data-ae-lightbox="ms" data-caption="Edge topology. AS204776 edge and core."><img src="../assets/demo/network.svg" alt="Edge topology" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Edge topology</strong>AS204776 edge and core</figcaption>
+      </li>
+      <li class="ae-pic " style="--unused:2 / 1">
+        <a class="ae-pic__media" href="../assets/demo/routes.svg" data-ae-lightbox="ms" data-caption="Route map. Transit and peering paths."><img src="../assets/demo/routes.svg" alt="Route map" loading="lazy"></a>
+        <figcaption class="ae-pic__caption"><strong>Route map</strong>Transit and peering paths</figcaption>
+      </li>
+        </ul>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-gallery</code></td><td>Auto-fill grid. <code>--lg</code> for 280px minimum, <code>--mixed</code> for spanning tiles.</td></tr>
+          <tr><td><code>.ae-masonry</code></td><td>Column layout, natural ratios.</td></tr>
+          <tr><td><code>.ae-pic</code></td><td>One item. <code>__media</code> (the link), <code>__caption</code>, <code>__actions</code>, <code>__label</code>. Set <code>--ae-pic-ratio</code> to change the crop.</td></tr>
+          <tr><td><code>.ae-pic--wide</code> / <code>--tall</code></td><td>Span two columns or rows in a mixed gallery.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="lightbox">
+      <h2 id="lightbox">Lightbox</h2>
+      <p>A single <code>&lt;dialog&gt;</code> built on first use. Add <code>data-ae-lightbox="group"</code> to the link around each image; items with the same group value become one set. The link <code>href</code> is the full image, the caption comes from <code>data-caption</code> or the tile caption. Arrow keys move, Escape closes, swiping on touch moves, focus returns to the tile.</p>
+      <div class="sg-example">
+        <a class="ae-pic__media" style="width:160px" href="../assets/demo/art-1.svg" data-ae-lightbox="demo" data-caption="Placeholder 01"><img src="../assets/demo/art-1.svg" alt="Placeholder 01"></a>
+        <a class="ae-pic__media" style="width:160px" href="../assets/demo/art-2.svg" data-ae-lightbox="demo" data-caption="Placeholder 02"><img src="../assets/demo/art-2.svg" alt="Placeholder 02"></a>
+        <a class="ae-pic__media" style="width:160px" href="../assets/demo/art-3.svg" data-ae-lightbox="demo" data-caption="Placeholder 03"><img src="../assets/demo/art-3.svg" alt="Placeholder 03"></a>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="carousel">
+      <h2 id="carousel">Carousel</h2>
+      <p>A scroll-snap track, so touch, trackpad and wheel work natively. The track is focusable and responds to the arrow keys; buttons and dots are generated and kept in sync by <code>media.js</code>. Not for critical content: nothing advances automatically.</p>
+      <h3>One slide</h3>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-carousel" role="region" aria-roledescription="carousel" aria-label="Image carousel">
+          <div class="ae-carousel__track" tabindex="0" aria-label="Slides, use the arrow keys">
+      <figure class="ae-carousel__slide"><img src="../assets/demo/art-4.svg" alt="Placeholder 04"><figcaption>Placeholder 04. Placeholder artwork</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/art-5.svg" alt="Placeholder 05"><figcaption>Placeholder 05. Placeholder artwork</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/routes.svg" alt="Route map"><figcaption>Route map. Transit and peering paths</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/network.svg" alt="Edge topology"><figcaption>Edge topology. AS204776 edge and core</figcaption></figure>
+          </div>
+          <div class="ae-carousel__footer">
+            <ul class="ae-carousel__dots" aria-label="Choose slide"></ul>
+            <div class="ae-carousel__buttons">
+              <button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" type="button" data-ae-carousel-prev aria-label="Previous slide"><i class="ae-i ae-i-chevron-left" aria-hidden="true"></i></button>
+              <button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" type="button" data-ae-carousel-next aria-label="Next slide"><i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3>Several slides in view</h3>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-carousel ae-carousel--multi" role="region" aria-roledescription="carousel" aria-label="Studio gallery">
+          <div class="ae-carousel__track" tabindex="0" aria-label="Slides, use the arrow keys">
+      <figure class="ae-carousel__slide"><img src="../assets/demo/art-6.svg" alt="Placeholder 06"><figcaption>Placeholder 06</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/art-7.svg" alt="Placeholder 07"><figcaption>Placeholder 07</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/routes.svg" alt="Routes"><figcaption>Routes. AS204776</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/network.svg" alt="Edge"><figcaption>Edge. Topology</figcaption></figure>
+        <figure class="ae-carousel__slide"><img src="../assets/demo/art-8.svg" alt="Placeholder 08"><figcaption>Placeholder 08</figcaption></figure>
+          </div>
+          <div class="ae-carousel__footer">
+            <ul class="ae-carousel__dots" aria-label="Choose slide"></ul>
+            <div class="ae-carousel__buttons">
+              <button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" type="button" data-ae-carousel-prev aria-label="Previous slide"><i class="ae-i ae-i-chevron-left" aria-hidden="true"></i></button>
+              <button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" type="button" data-ae-carousel-next aria-label="Next slide"><i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="media-card">
+      <h2 id="media-card">Image card</h2>
+      <p>Media on top, one title and one line of text. The image is edge to edge inside the card; the border under it separates it from the text.</p>
+      <div class="sg-example">
+        <article class="ae-card ae-media-card" style="width:min(100%,340px)">
+          <img class="ae-media-card__media" src="../assets/demo/art-9.svg" alt="Placeholder 09">
+          <div class="ae-media-card__body">
+            <h3 class="ae-media-card__title">Severn LAN 2026</h3>
+            <p class="ae-media-card__text">Placeholder album for event images.</p>
+          </div>
+          <div class="ae-card__footer"><a class="ae-btn ae-btn--ghost ae-btn--sm" href="#">Open album</a><span class="ae-badge">24 images</span></div>
+        </article>
+        <article class="ae-card ae-media-card" style="width:min(100%,340px)">
+          <img class="ae-media-card__media" src="../assets/demo/art-10.svg" alt="Placeholder 10">
+          <div class="ae-media-card__body">
+            <h3 class="ae-media-card__title">Trainboard 2026</h3>
+            <p class="ae-media-card__text">Second placeholder album.</p>
+          </div>
+          <div class="ae-card__footer"><a class="ae-btn ae-btn--ghost ae-btn--sm" href="#">Open album</a><span class="ae-badge">9 images</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="video">
+      <h2 id="video">Video player</h2>
+      <p>A title bar around a native <code>&lt;video controls&gt;</code>. The browser keeps the transport controls, so keyboard, captions and fullscreen come for free. Always give the video a poster. This demo has no source file, so the controls are inert.</p>
+      <div class="sg-example">
+        <div class="ae-card ae-player" style="width:min(100%,640px)">
+          <div class="ae-player__bar">
+            <h3 class="ae-player__title">Aperture walkthrough: setting up a crew view</h3>
+            <span class="ae-player__meta">6:12</span>
+            <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download video"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+          </div>
+          <video class="ae-player__video" controls preload="none" poster="../assets/demo/art-11.svg" aria-label="Aperture walkthrough"></video>
+          <div class="ae-player__foot">Recorded at Severn LAN, Saturday.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="tracks">
+      <h2 id="tracks">Audio track list</h2>
+      <p>A musicparty-style queue. One row per track: artwork, title, artist and duration. The now-playing row shows level bars and a bold title; no tint, so hover stays distinct. Add <code>data-ae-queue</code> to let rows be chosen, and <code>data-paused</code> to freeze the bars.</p>
+      <div class="sg-example">
+        <ol class="ae-tracks" data-ae-queue style="width:min(100%,520px)">
+      <li class="ae-track">
+        <button class="ae-track__row" type="button" aria-label="Play Static Between Stations by Mintopia">
+          <span class="ae-track__index" aria-hidden="true"><span class="ae-track__bars"><i></i><i></i><i></i></span></span>
+          <img class="ae-track__art" src="../assets/demo/cover-1.svg" alt="">
+          <span class="ae-track__text"><span class="ae-track__title">Static Between Stations</span><span class="ae-track__artist">Mintopia</span></span>
+          <span class="ae-track__time">3:42</span>
+        </button>
+      </li>
+      <li class="ae-track" aria-current="true">
+        <button class="ae-track__row" type="button" aria-label="Play Cache Hit by The Severn Collective">
+          <span class="ae-track__index" aria-hidden="true"><span class="ae-track__bars"><i></i><i></i><i></i></span></span>
+          <img class="ae-track__art" src="../assets/demo/cover-2.svg" alt="">
+          <span class="ae-track__text"><span class="ae-track__title">Cache Hit</span><span class="ae-track__artist">The Severn Collective</span></span>
+          <span class="ae-track__time">4:08</span>
+        </button>
+      </li>
+      <li class="ae-track">
+        <button class="ae-track__row" type="button" aria-label="Play Longest Prefix Match by Packet Loss Ensemble">
+          <span class="ae-track__index" aria-hidden="true"><span class="ae-track__bars"><i></i><i></i><i></i></span></span>
+          <img class="ae-track__art" src="../assets/demo/cover-3.svg" alt="">
+          <span class="ae-track__text"><span class="ae-track__title">Longest Prefix Match</span><span class="ae-track__artist">Packet Loss Ensemble</span></span>
+          <span class="ae-track__time">2:56</span>
+        </button>
+      </li>
+      <li class="ae-track">
+        <button class="ae-track__row" type="button" aria-label="Play Departures, Platform 4 by Trainboard">
+          <span class="ae-track__index" aria-hidden="true"><span class="ae-track__bars"><i></i><i></i><i></i></span></span>
+          <img class="ae-track__art" src="../assets/demo/cover-4.svg" alt="">
+          <span class="ae-track__text"><span class="ae-track__title">Departures, Platform 4</span><span class="ae-track__artist">Trainboard</span></span>
+          <span class="ae-track__time">5:21</span>
+        </button>
+      </li>
+      <li class="ae-track">
+        <button class="ae-track__row" type="button" aria-label="Play Warm Reload by Mintopia">
+          <span class="ae-track__index" aria-hidden="true"><span class="ae-track__bars"><i></i><i></i><i></i></span></span>
+          <img class="ae-track__art" src="../assets/demo/cover-1.svg" alt="">
+          <span class="ae-track__text"><span class="ae-track__title">Warm Reload</span><span class="ae-track__artist">Mintopia</span></span>
+          <span class="ae-track__time">3:15</span>
+        </button>
+      </li>
+      
+        </ol>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="files">
+      <h2 id="files">File attachments</h2>
+      <p>Icon by type, name, size, download. The name truncates; the size stays on its own line.</p>
+      <div class="sg-example">
+        <ul class="ae-files" style="width:min(100%,520px)">
+      <li class="ae-file">
+        <span class="ae-file__icon"><i class="ae-i ae-i-file-text" aria-hidden="true"></i></span>
+        <span class="ae-file__text"><span class="ae-file__name">aperture-install-guide.pdf</span><span class="ae-file__size">PDF, 2.4 MB</span></span>
+        <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download aperture-install-guide.pdf"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+      </li>
+      <li class="ae-file">
+        <span class="ae-file__icon"><i class="ae-i ae-i-package" aria-hidden="true"></i></span>
+        <span class="ae-file__text"><span class="ae-file__name">atemlib-1.8.0.zip</span><span class="ae-file__size">ZIP, 612 KB</span></span>
+        <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download atemlib-1.8.0.zip"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+      </li>
+      <li class="ae-file">
+        <span class="ae-file__icon"><i class="ae-i ae-i-photo" aria-hidden="true"></i></span>
+        <span class="ae-file__text"><span class="ae-file__name">stage-plan-saturday.svg</span><span class="ae-file__size">SVG, 48 KB</span></span>
+        <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download stage-plan-saturday.svg"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+      </li>
+      <li class="ae-file">
+        <span class="ae-file__icon"><i class="ae-i ae-i-code" aria-hidden="true"></i></span>
+        <span class="ae-file__text"><span class="ae-file__name">lancache-nodes.yaml</span><span class="ae-file__size">YAML, 3 KB</span></span>
+        <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download lancache-nodes.yaml"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+      </li>
+      <li class="ae-file">
+        <span class="ae-file__icon"><i class="ae-i ae-i-file" aria-hidden="true"></i></span>
+        <span class="ae-file__text"><span class="ae-file__name">as204776-peering.csv</span><span class="ae-file__size">CSV, 14 KB</span></span>
+        <a class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm" href="#" aria-label="Download as204776-peering.csv"><i class="ae-i ae-i-download" aria-hidden="true"></i></a>
+      </li>
+      
+        </ul>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="avatars">
+      <h2 id="avatars">Avatar wall</h2>
+      <p>People as a grid for team and attendee pages. Initials only; accent marks people to call out, not a status. Use the dense form for large groups.</p>
+      <div class="sg-example">
+        <ul class="ae-avatar-wall" style="width:100%">
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg ae-avatar--accent" aria-hidden="true">JS</span><span><span class="ae-avatar-wall__name">Jessica Smith</span><br><span class="ae-avatar-wall__role">Platform</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">AK</span><span><span class="ae-avatar-wall__name">Amir Khan</span><br><span class="ae-avatar-wall__role">Network</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">RO</span><span><span class="ae-avatar-wall__name">Rhian Owen</span><br><span class="ae-avatar-wall__role">Events</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg ae-avatar--accent" aria-hidden="true">TP</span><span><span class="ae-avatar-wall__name">Tom Price</span><br><span class="ae-avatar-wall__role">Streaming</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">LM</span><span><span class="ae-avatar-wall__name">Lena Moore</span><br><span class="ae-avatar-wall__role">Design</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">DH</span><span><span class="ae-avatar-wall__name">Dev Hughes</span><br><span class="ae-avatar-wall__role">Audio</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">CB</span><span><span class="ae-avatar-wall__name">Carys Bevan</span><br><span class="ae-avatar-wall__role">Support</span></span></li>
+      <li class="ae-avatar-wall__item"><span class="ae-avatar ae-avatar--lg ae-avatar--accent" aria-hidden="true">NE</span><span><span class="ae-avatar-wall__name">Noah Evans</span><br><span class="ae-avatar-wall__role">Games</span></span></li>
+      
+        </ul>
+      </div>
+      <div class="sg-example">
+        <ul class="ae-avatar-wall ae-avatar-wall--dense" style="width:100%">
+      <li><span class="ae-avatar ae-avatar--accent" role="img" aria-label="Jessica Smith">JS</span></li>
+      <li><span class="ae-avatar" role="img" aria-label="Amir Khan">AK</span></li>
+      <li><span class="ae-avatar" role="img" aria-label="Rhian Owen">RO</span></li>
+      <li><span class="ae-avatar ae-avatar--accent" role="img" aria-label="Tom Price">TP</span></li>
+      <li><span class="ae-avatar" role="img" aria-label="Lena Moore">LM</span></li>
+      <li><span class="ae-avatar" role="img" aria-label="Dev Hughes">DH</span></li>
+      <li><span class="ae-avatar" role="img" aria-label="Carys Bevan">CB</span></li>
+      <li><span class="ae-avatar ae-avatar--accent" role="img" aria-label="Noah Evans">NE</span></li>
+      <li><span class="ae-avatar ae-avatar--more" role="img" aria-label="12 more">+12</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="uploads">
+      <h2 id="uploads">Upload preview grid</h2>
+      <p>Thumbnails of files before and during upload. State is <code>data-state</code> on each item: <code>uploading</code> shows a progress line, <code>error</code> a danger border and message, <code>done</code> nothing extra. Remove uses <code>data-ae-dismiss</code>.</p>
+      <div class="sg-example">
+        <ul class="ae-uploads" style="width:100%">
+      <li class="ae-upload" data-state="done">
+        <img class="ae-upload__thumb" src="../assets/demo/art-12.svg" alt="">
+        <button class="ae-btn ae-btn--icon ae-btn--sm ae-upload__remove" type="button" data-ae-dismiss=".ae-upload" aria-label="Remove stage-front.jpg"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+        <div class="ae-upload__meta"><span class="ae-upload__name">stage-front.jpg</span><span class="ae-upload__state">1.8 MB · uploaded</span></div>
+      </li>
+      <li class="ae-upload" data-state="uploading">
+        <img class="ae-upload__thumb" src="../assets/demo/art-1.svg" alt="">
+        <button class="ae-btn ae-btn--icon ae-btn--sm ae-upload__remove" type="button" data-ae-dismiss=".ae-upload" aria-label="Remove rack-2.jpg"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+        <div class="ae-upload__meta"><span class="ae-upload__name">rack-2.jpg</span><span class="ae-upload__state">2.2 MB · uploading</span><span class="ae-upload__bar" role="progressbar" aria-label="Uploading" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span style="--ae-progress:64%"></span></span></div>
+      </li>
+      <li class="ae-upload" data-state="error">
+        <img class="ae-upload__thumb" src="../assets/demo/art-2.svg" alt="">
+        <button class="ae-btn ae-btn--icon ae-btn--sm ae-upload__remove" type="button" data-ae-dismiss=".ae-upload" aria-label="Remove oled-closeup.png"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+        <div class="ae-upload__meta"><span class="ae-upload__name">oled-closeup.png</span><span class="ae-upload__state">Over the 5 MB limit</span></div>
+      </li>
+      <li><button class="ae-upload ae-upload--add" type="button" style="width:100%;height:100%"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add images</button></li>
+        </ul>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-carousel</code></td><td>Wrapper. <code>__track</code>, <code>__slide</code>, <code>__footer</code>, <code>__dots</code>; <code>--multi</code> shows three slides.</td></tr>
+          <tr><td><code>.ae-media-card</code></td><td>Card with media on top.</td></tr>
+          <tr><td><code>.ae-player</code></td><td>Title bar plus native video.</td></tr>
+          <tr><td><code>.ae-tracks</code> / <code>.ae-track</code></td><td>Queue; <code>aria-current="true"</code> marks now playing.</td></tr>
+          <tr><td><code>.ae-files</code> / <code>.ae-file</code></td><td>Attachment rows.</td></tr>
+          <tr><td><code>.ae-avatar-wall</code></td><td>Avatar grid; <code>--dense</code> for large groups.</td></tr>
+          <tr><td><code>.ae-uploads</code> / <code>.ae-upload</code></td><td>Preview grid; <code>--add</code> is the add tile.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

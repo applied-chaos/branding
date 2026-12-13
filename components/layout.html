@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html" aria-current="page">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -62,28 +95,103 @@
   <main class="sg-main" id="main">
     <header class="sg-intro">
       <h1>Layout and feedback</h1>
-      <p class="ae-lead">Cards, page headers, accordions, dividers, banners, alerts and spinners. The rule that matters most: containers never nest. One card per surface, and anything inside it is separated by rules, spacing or a sunken area, not another box.</p>
+      <p class="ae-lead">Cards, page headers, accordions, dividers, banners, alerts and spinners. The rule that matters most: containers are mixed. Page structure sits open on the page; data objects sit in cards; and a card never holds another card.</p>
     </header>
+
+    <section class="sg-section" aria-labelledby="anatomy">
+      <h2 id="anatomy">Page anatomy and the mixed container rule</h2>
+      <p>Two kinds of thing live on a page and they are contained differently. <strong>Page structure</strong> (the page header, the stats strip, form sections and their headings) sits open on the page background, divided by space and 1px rules. <strong>Data objects</strong> (tables, charts, lists, alerts, choice cards) sit in a card: white panel, 1px border, 10px radius. Never put a card inside a card, and never box the structure.</p>
+      <div class="sg-example">
+        <div style="width:100%;min-width:0">
+          <header class="ae-page-header" style="padding-top:0">
+            <nav class="ae-breadcrumb" aria-label="Breadcrumb">
+              <ol class="ae-breadcrumb__list">
+                <li class="ae-breadcrumb__item"><a href="#anatomy"><span class="ae-breadcrumb__text">Events</span></a></li>
+                <li class="ae-breadcrumb__item"><a href="#anatomy"><span class="ae-breadcrumb__text">Severn LAN 12</span></a></li>
+                <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">Overview</span></span></li>
+              </ol>
+            </nav>
+            <div class="ae-page-header__main">
+              <div class="ae-page-header__heading">
+                <h1 class="ae-page-header__title">Severn LAN 12</h1>
+                <div class="ae-page-header__meta">
+                  <span class="ae-status ae-status--online">Live</span>
+                  <span>Fri 11 to Sun 13 December, updated 2 minutes ago</span>
+                </div>
+              </div>
+              <div class="ae-page-header__actions">
+                <button class="ae-btn ae-btn--ghost" type="button"><i class="ae-i ae-i-download" aria-hidden="true"></i>Export</button>
+                <button class="ae-btn ae-btn--primary" type="button"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add node</button>
+              </div>
+            </div>
+          </header>
+
+          <dl class="ae-stats" style="margin-block:var(--ae-space-5)">
+            <div class="ae-stat"><dt class="ae-stat__label">Cache hit rate</dt><dd class="ae-stat__value">87<span class="ae-stat__unit">%</span></dd><dd class="ae-stat__trend ae-stat__trend--good"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-up" aria-hidden="true"></i><span class="ae-visually-hidden">Up </span>2.1 pts</span> vs Friday</dd></div>
+            <div class="ae-stat"><dt class="ae-stat__label">Served today</dt><dd class="ae-stat__value">1.24<span class="ae-stat__unit">TB</span></dd></div>
+            <div class="ae-stat"><dt class="ae-stat__label">Clients</dt><dd class="ae-stat__value">412</dd></div>
+            <div class="ae-stat"><dt class="ae-stat__label">Disk used</dt><dd class="ae-stat__value">8.0<span class="ae-stat__unit">of 16 TB</span></dd></div>
+          </dl>
+
+          <div class="ae-grid--split">
+            <article class="ae-card ae-card--flush">
+              <header class="ae-card__header"><h2 class="ae-card__title">Cache nodes</h2></header>
+              <div class="ae-card__body">
+                <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Cache nodes" tabindex="0">
+                  <table class="ae-table">
+                    <caption class="ae-visually-hidden">Cache nodes</caption>
+                    <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col" class="ae-table__num">Disk</th><th scope="col" class="ae-table__num">Hit rate</th><th scope="col" class="ae-table__num">Served</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">lan-cache-01</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-table__num">48%</td><td class="ae-table__num">93%</td><td class="ae-table__num">640 GB</td></tr>
+                      <tr><th scope="row">lan-cache-03</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-table__num">61%</td><td class="ae-table__num">89%</td><td class="ae-table__num">390 GB</td></tr>
+                      <tr><th scope="row">lan-cache-02</th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td class="ae-table__num">94%</td><td class="ae-table__num">64%</td><td class="ae-table__num">210 GB</td></tr>
+                      <tr><th scope="row">lan-cache-04</th><td><span class="ae-status ae-status--unknown">Offline</span></td><td class="ae-table__num">12%</td><td class="ae-table__num">n/a</td><td class="ae-table__num">0 GB</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            <div style="display:grid;gap:var(--ae-space-4);min-width:0">
+              <div class="ae-alert ae-alert--warning" role="status">
+                <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
+                <div class="ae-alert__body"><strong>lan-cache-02 is degraded</strong><p>Disk is 94% full; eviction starts at 95%.</p></div>
+                <a class="ae-alert__link" href="#anatomy">Drain clients</a>
+              </div>
+              <article class="ae-card">
+                <header class="ae-card__header"><h2 class="ae-card__title">Disk by node</h2></header>
+                <div class="ae-card__body" style="display:grid;gap:var(--ae-space-3)">
+                  <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="an-1">lan-cache-01</span><span class="ae-gauge__value">48%</span></div><meter class="ae-meter" aria-labelledby="an-1" min="0" max="100" low="70" high="90" optimum="0" value="48">48%</meter></div>
+                  <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="an-2">lan-cache-03</span><span class="ae-gauge__value">61%</span></div><meter class="ae-meter" aria-labelledby="an-2" min="0" max="100" low="70" high="90" optimum="0" value="61">61%</meter></div>
+                  <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="an-3">lan-cache-02</span><span class="ae-gauge__value">94%</span></div><meter class="ae-meter" aria-labelledby="an-3" min="0" max="100" low="70" high="90" optimum="0" value="94">94%</meter></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 id="anatomy-rule">What goes where</h3>
+      <dl class="ae-dl ae-dl--cols" style="max-width:720px">
+        <div><dt>Open on the page</dt><dd>Page header (breadcrumbs, title, one meta line, actions), the stats strip, form sections and their headings, tabs, section headings. Separated by 24 to 32px of space and, where a division helps, a 1px rule.</dd></div>
+        <div><dt>In a card</dt><dd>Tables, charts, lists, code, choice cards, grouped settings that behave as one object. Titles are Display 800 at 17px; a subtitle is optional and usually unnecessary.</dd></div>
+        <div><dt>Never</dt><dd>A card inside a card, a card around the page header or stats, a shadow on a card, or two container styles competing in one row.</dd></div>
+      </dl>
+    </section>
 
     <section class="sg-section" aria-labelledby="cards">
       <h2 id="cards">Cards</h2>
-      <p>A card groups one subject in app UI: a service, a settings group, a table. Cards are flat (a 1px border, no shadow) with a 12px radius. They never nest. To split a card, use <code>.ae-card__header</code> and <code>.ae-card__footer</code>, a divider, or a list. Brand tiles (<code>.ae-tile</code>, 16px, fluid padding) are for marketing and brand pages; app screens use cards. Pick one container family per page and do not put either inside the other.</p>
+      <p>A card groups one subject in app UI: a service, a settings group, a table. Cards are flat (a 1px border, no shadow) with a 10px radius. They never nest. To split a card, use <code>.ae-card__header</code> and <code>.ae-card__footer</code>, a divider, or a list. The header holds a Display 800 title at 17px and, only when the title cannot say it, a muted subtitle. Brand tiles (<code>.ae-tile</code>, 16px, fluid padding) are for marketing and brand pages; app screens use cards.</p>
 
       <h3 id="cards-anatomy">Header, body and footer</h3>
       <div class="sg-example sg-example--sunken">
         <article class="ae-card" style="max-width:560px;width:100%">
           <header class="ae-card__header">
-            <div>
-              <h3 class="ae-card__title">Cache storage</h3>
-              <p class="ae-card__subtitle">lancache on mum-01, last scanned 4 minutes ago</p>
-            </div>
+            <h3 class="ae-card__title">Cache storage</h3>
             <div class="ae-card__actions">
               <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Rescan</button>
-              <button class="ae-btn ae-btn--primary ae-btn--sm" type="button">Add disk</button>
             </div>
           </header>
           <div class="ae-card__body">
-            <p>3.8 TB of 8 TB used across 2 disks. Steam holds 2.1 TB, Epic 900 GB and Battle.net 800 GB. The oldest chunk was last requested 41 days ago.</p>
+            <p>3.8 TB of 8 TB used across 2 disks. Steam holds 2.1 TB, Epic 900 GB and Battle.net 800 GB.</p>
             <p class="ae-muted">Eviction starts at 90% and removes the least recently used chunks first.</p>
           </div>
           <footer class="ae-card__footer">
@@ -96,27 +204,25 @@
       </div>
 
       <h3 id="cards-flush">Flush cards</h3>
-      <p>Use <code>.ae-card--flush</code> when the body is a table or list. The body padding is removed so rows run edge to edge; the first and last cells keep the card padding so text still lines up with the header.</p>
+      <p>Use <code>.ae-card--flush</code> when the body is a table or list. The body padding is removed so rows run edge to edge, and the table's band head divides it from the title; the first and last cells keep the card padding so text still lines up with the title.</p>
       <div class="sg-example sg-example--sunken">
         <article class="ae-card ae-card--flush" style="width:100%">
           <header class="ae-card__header">
-            <div>
-              <h3 class="ae-card__title">Clients</h3>
-              <p class="ae-card__subtitle">412 seen in the last hour</p>
-            </div>
+            <h3 class="ae-card__title">Clients</h3>
             <div class="ae-card__actions">
               <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Export CSV</button>
             </div>
           </header>
           <div class="ae-card__body">
-            <div class="ae-table">
-              <table>
-                <thead><tr><th scope="col">Client</th><th scope="col">Zone</th><th scope="col" style="text-align:right">Served</th></tr></thead>
+            <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Clients" tabindex="0">
+              <table class="ae-table">
+                <caption class="ae-visually-hidden">Clients</caption>
+                <thead><tr><th scope="col">Client</th><th scope="col">Zone</th><th scope="col" class="ae-table__num">Served</th></tr></thead>
                 <tbody>
-                  <tr><td>lan-0142</td><td>Main hall</td><td style="text-align:right">18.4 GB</td></tr>
-                  <tr><td>lan-0278</td><td>Main hall</td><td style="text-align:right">12.9 GB</td></tr>
-                  <tr><td>lan-0031</td><td>Console corner</td><td style="text-align:right">9.6 GB</td></tr>
-                  <tr><td>lan-0355</td><td>Overflow</td><td style="text-align:right">4.1 GB</td></tr>
+                  <tr><td>lan-0142</td><td>Main hall</td><td class="ae-table__num">18.4 GB</td></tr>
+                  <tr><td>lan-0278</td><td>Main hall</td><td class="ae-table__num">12.9 GB</td></tr>
+                  <tr><td>lan-0031</td><td>Console corner</td><td class="ae-table__num">9.6 GB</td></tr>
+                  <tr><td>lan-0355</td><td>Overflow</td><td class="ae-table__num">4.1 GB</td></tr>
                 </tbody>
               </table>
             </div>
@@ -217,13 +323,13 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-card</code></td><td>Flat panel, 1px border, 12px radius. Flex column so bodies fill equal-height rows. Use on <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> or <code>&lt;a&gt;</code>.</td></tr>
-          <tr><td><code>.ae-card__header</code></td><td>Title block plus actions, with a bottom rule. Wraps on narrow screens.</td></tr>
-          <tr><td><code>.ae-card__title</code></td><td>Heading, Red Hat Display 18px. Pick the heading level for the page outline.</td></tr>
-          <tr><td><code>.ae-card__subtitle</code></td><td>Muted supporting line under the title.</td></tr>
+          <tr><td><code>.ae-card</code></td><td>Flat panel, 1px border, 10px radius. Flex column so bodies fill equal-height rows. Use on <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code> or <code>&lt;a&gt;</code>.</td></tr>
+          <tr><td><code>.ae-card__header</code></td><td>Title plus actions. No rule: a table's band head or the body spacing divides it. Wraps on narrow screens.</td></tr>
+          <tr><td><code>.ae-card__title</code></td><td>Heading, Red Hat Display 800 at 17px. Pick the heading level for the page outline.</td></tr>
+          <tr><td><code>.ae-card__subtitle</code></td><td>Optional muted line under the title. Leave it out unless the title cannot say it.</td></tr>
           <tr><td><code>.ae-card__actions</code></td><td>Right-aligned button group in a header or footer.</td></tr>
           <tr><td><code>.ae-card__body</code></td><td>Padded content area; grows to fill the card.</td></tr>
-          <tr><td><code>.ae-card__footer</code></td><td>Sunken strip with a top rule for metadata and secondary links.</td></tr>
+          <tr><td><code>.ae-card__footer</code></td><td>Strip on the page background with a top rule, for metadata and secondary links.</td></tr>
           <tr><td><code>.ae-card--flush</code></td><td>Removes body padding for tables and lists; first and last cells keep card padding.</td></tr>
           <tr><td><code>a.ae-card</code></td><td>Linkable card: cyan border and hover fill, focus ring, active state.</td></tr>
           <tr><td><code>.ae-card__arrow</code></td><td>Trailing icon that nudges on hover inside a linkable card.</td></tr>
@@ -234,30 +340,27 @@
 
     <section class="sg-section" aria-labelledby="page-header">
       <h2 id="page-header">Page header</h2>
-      <p>One per page, directly under the navbar. Breadcrumb first, then the title with its meta row, then the actions; tabs sit under all of it. Exactly one primary action. Below 720px the actions drop under the title and wrap.</p>
+      <p>One per page, directly under the navbar, open on the page with no box. Breadcrumbs sit above a 28px Display 800 title (<code>--ae-text-page</code>), then one meta line, with the actions on the right. Tabs sit under all of it. Exactly one primary action. Below 720px the actions drop under the title and wrap. A description line is available but should be the exception: the title and meta line usually say enough.</p>
       <div class="sg-example">
         <header class="ae-page-header" style="width:100%">
           <nav class="ae-breadcrumb" aria-label="Breadcrumb">
-            <ol>
-              <li><a href="#page-header">Projects</a></li>
-              <li><a href="#page-header">Events</a></li>
-              <li><span aria-current="page">lancache</span></li>
+            <ol class="ae-breadcrumb__list">
+              <li class="ae-breadcrumb__item"><a href="#page-header"><span class="ae-breadcrumb__text">Projects</span></a></li>
+              <li class="ae-breadcrumb__item"><a href="#page-header"><span class="ae-breadcrumb__text">Events</span></a></li>
+              <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">lancache</span></span></li>
             </ol>
           </nav>
           <div class="ae-page-header__main">
             <div class="ae-page-header__heading">
               <h1 class="ae-page-header__title">lancache</h1>
-              <p class="ae-page-header__desc">LAN game-download cache for the main hall. Steam, Epic and Battle.net downloads are stored once and served locally.</p>
               <div class="ae-page-header__meta">
-                <span class="ae-badge ae-badge--success">Healthy</span>
-                <span>412 clients</span>
-                <span>1.2 TB served today</span>
-                <span>Updated 4 minutes ago</span>
+                <span class="ae-status ae-status--online">Healthy</span>
+                <span>412 clients, 1.2 TB served today, updated 4 minutes ago</span>
               </div>
             </div>
             <div class="ae-page-header__actions">
               <button class="ae-btn ae-btn--ghost" type="button">Purge cache</button>
-              <button class="ae-btn ae-btn--primary" type="button">Add disk</button>
+              <button class="ae-btn ae-btn--primary" type="button"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add disk</button>
             </div>
           </div>
           <div class="ae-page-header__tabs">
@@ -271,17 +374,17 @@
         </header>
       </div>
 
-      <h3 id="page-header-simple">Without tabs</h3>
-      <p>With no tabs the header closes with a 1px rule. Skip the breadcrumb on top-level pages.</p>
+      <h3 id="page-header-simple">Without breadcrumbs or tabs</h3>
+      <p>Skip the breadcrumbs on top-level pages. With no tabs the header has no rule of its own: the next section (a stats strip, a table card) starts after the space.</p>
       <div class="sg-example">
-        <header class="ae-page-header" style="width:100%">
+        <header class="ae-page-header" style="width:100%;padding-top:0">
           <div class="ae-page-header__main">
             <div class="ae-page-header__heading">
               <h1 class="ae-page-header__title">Queue</h1>
-              <p class="ae-page-header__desc">37 songs waiting. Votes reset when a song starts.</p>
+              <div class="ae-page-header__meta"><span>37 songs waiting, votes reset when a song starts</span></div>
             </div>
             <div class="ae-page-header__actions">
-              <button class="ae-btn ae-btn--primary" type="button">Add song</button>
+              <button class="ae-btn ae-btn--primary" type="button"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Add song</button>
             </div>
           </div>
         </header>
@@ -290,14 +393,14 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-page-header</code></td><td>Container. Closes with a 1px rule unless it holds tabs, which draw their own.</td></tr>
+          <tr><td><code>.ae-page-header</code></td><td>Open container, no border. Holds breadcrumbs, the main row and optional tabs.</td></tr>
           <tr><td><code>.ae-page-header__main</code></td><td>Row of heading and actions; wraps on narrow screens.</td></tr>
-          <tr><td><code>.ae-page-header__heading</code></td><td>Holds title, description and meta.</td></tr>
-          <tr><td><code>.ae-page-header__title</code></td><td>The page's <code>&lt;h1&gt;</code>, Red Hat Display, 26 to 34px.</td></tr>
-          <tr><td><code>.ae-page-header__desc</code></td><td>One muted sentence, 65ch max.</td></tr>
-          <tr><td><code>.ae-page-header__meta</code></td><td>Wrapping row for badges, counts and timestamps.</td></tr>
-          <tr><td><code>.ae-page-header__actions</code></td><td>Buttons. Full width under the title below 720px.</td></tr>
-          <tr><td><code>.ae-page-header__tabs</code></td><td>Slot for an <code>.ae-tabs</code> list; removes the header's bottom padding and rule.</td></tr>
+          <tr><td><code>.ae-page-header__heading</code></td><td>Holds title, meta and (rarely) a description.</td></tr>
+          <tr><td><code>.ae-page-header__title</code></td><td>The page's <code>&lt;h1&gt;</code>, Red Hat Display 800 at 28px.</td></tr>
+          <tr><td><code>.ae-page-header__meta</code></td><td>One wrapping meta line: a status, counts, a timestamp. A status inside it is tinted.</td></tr>
+          <tr><td><code>.ae-page-header__desc</code></td><td>Optional muted sentence, 65ch max.</td></tr>
+          <tr><td><code>.ae-page-header__actions</code></td><td>Buttons, right-aligned. Full width under the title below 720px.</td></tr>
+          <tr><td><code>.ae-page-header__tabs</code></td><td>Slot for an <code>.ae-tabs</code> list; removes the header's bottom padding.</td></tr>
         </tbody>
       </table>
     </section>
@@ -401,7 +504,7 @@
 
     <section class="sg-section" aria-labelledby="banners">
       <h2 id="banners">Banners</h2>
-      <p>A full-width strip above the navbar for things that affect the whole site: an announcement, a degraded service, planned maintenance. One at a time. Keep it to one line with one link. Dismissible banners must remember the choice in your app; the library does not store it.</p>
+      <p>A full-width strip above the navbar for things that affect the whole site: an announcement, a degraded service, planned maintenance. One at a time. Keep it to one line with one link. It is a compact strip with a tone-coloured bottom rule. Dismissible banners must remember the choice in your app; the library does not store it.</p>
       <div class="sg-example sg-example--flush" id="banner-demo">
         <div class="ae-banner ae-banner--info" role="region" aria-label="Announcement">
           <div class="ae-banner__inner">
@@ -431,10 +534,10 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-banner</code></td><td>Full-width strip with a 1px bottom rule. Give it <code>role="region"</code> and a label.</td></tr>
+          <tr><td><code>.ae-banner</code></td><td>Full-width strip with a 1px tone-coloured bottom rule. Give it <code>role="region"</code> and a label.</td></tr>
           <tr><td><code>.ae-banner__inner</code></td><td>Centred row capped at the container width.</td></tr>
           <tr><td><code>.ae-banner__icon</code>, <code>__text</code>, <code>__link</code></td><td>Leading icon, message, and one trailing link.</td></tr>
-          <tr><td><code>.ae-banner__close</code></td><td>36px dismiss button. Needs an <code>aria-label</code>.</td></tr>
+          <tr><td><code>.ae-banner__close</code></td><td>30px dismiss button. Needs an <code>aria-label</code>.</td></tr>
           <tr><td><code>.ae-banner--info / --warning / --maintenance</code></td><td>Tones. Maintenance is inverted ink so it cannot be mistaken for an error.</td></tr>
         </tbody>
       </table>
@@ -442,13 +545,14 @@
 
     <section class="sg-section" aria-labelledby="alerts">
       <h2 id="alerts">Alerts</h2>
-      <p>Alerts sit inside the page and explain something about the content next to them. The base <code>.ae-alert</code> from core still works; add a leading icon, a dismiss button and actions when the message needs them. Say what happened and what to do next. Use <code>role="alert"</code> only for messages that appear after an action, and <code>role="status"</code> for the rest.</p>
+      <p>An alert is a data object that explains something about the content next to it: bordered in its tone colour at about 55%, lightly tinted, with a leading icon. It reads as one line where it can: a bold lead, a muted message and an inline link action on the right. Say what happened and what to do next. Use <code>role="alert"</code> only for messages that appear after an action, and <code>role="status"</code> for the rest.</p>
 
-      <h3 id="alerts-icons">Leading icon</h3>
+      <h3 id="alerts-icons">Tones</h3>
       <div class="sg-example sg-example--stack">
         <div class="ae-alert ae-alert--info" role="status">
           <i class="ae-i ae-i-info-circle ae-alert__icon" aria-hidden="true"></i>
-          <div class="ae-alert__body"><strong>Cache warming</strong><p>mum-04 is syncing the top 200 titles. It will start serving in about 10 minutes.</p></div>
+          <div class="ae-alert__body"><strong>Cache warming</strong><p>mum-04 is syncing the top 200 titles and starts serving in about 10 minutes.</p></div>
+          <a class="ae-alert__link" href="#alerts-icons">Watch progress</a>
         </div>
         <div class="ae-alert ae-alert--success" role="status">
           <i class="ae-i ae-i-circle-check ae-alert__icon" aria-hidden="true"></i>
@@ -456,25 +560,24 @@
         </div>
         <div class="ae-alert ae-alert--warning" role="status">
           <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
-          <div class="ae-alert__body"><strong>Disk nearly full</strong><p>mum-02 is at 91%. Eviction will start at 95% and may slow downloads.</p></div>
+          <div class="ae-alert__body"><strong>Disk nearly full</strong><p>mum-02 is at 91%; eviction starts at 95%.</p></div>
+          <a class="ae-alert__link" href="#alerts-icons">Add a disk</a>
         </div>
         <div class="ae-alert ae-alert--danger" role="alert">
           <i class="ae-i ae-i-alert-circle ae-alert__icon" aria-hidden="true"></i>
           <div class="ae-alert__body"><strong>Upstream unreachable</strong><p>The cache could not reach Steam for 6 minutes. Clients are downloading direct.</p></div>
+          <a class="ae-alert__link" href="#alerts-icons">View log</a>
         </div>
       </div>
 
-      <h3 id="alerts-actions">Dismiss and actions</h3>
-      <p>Put one or two buttons in <code>.ae-alert__actions</code>: the fix first, then a secondary. Add <code>.ae-alert__close</code> only when the message is safe to ignore.</p>
+      <h3 id="alerts-actions">Dismiss and buttons</h3>
+      <p>Prefer the inline link: it is quieter and keeps the alert on one line. When the fix is the main thing on the screen, <code>.ae-alert__actions</code> takes a small button in the same slot. Add <code>.ae-alert__close</code> only when the message is safe to ignore.</p>
       <div class="sg-example sg-example--stack" id="alert-demo">
         <div class="ae-alert ae-alert--warning" role="status">
           <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
-          <div class="ae-alert__body"><strong>Certificate expires in 6 days</strong><p>The portal's certificate renews automatically, but the last two attempts failed.</p></div>
+          <div class="ae-alert__body"><strong>Certificate expires in 6 days</strong><p>The last two renewals failed.</p></div>
+          <a class="ae-alert__link" href="#alerts-actions">Renew now</a>
           <button class="ae-alert__close" type="button" data-ae-dismiss=".ae-alert" aria-label="Dismiss"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
-          <div class="ae-alert__actions">
-            <button class="ae-btn ae-btn--primary ae-btn--sm" type="button">Renew now</button>
-            <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">View log</button>
-          </div>
         </div>
         <div class="ae-alert ae-alert--danger" role="alert">
           <i class="ae-i ae-i-alert-circle ae-alert__icon" aria-hidden="true"></i>
@@ -485,13 +588,13 @@
         </div>
         <div class="ae-alert ae-alert--info" role="status">
           <i class="ae-i ae-i-info-circle ae-alert__icon" aria-hidden="true"></i>
-          <div class="ae-alert__body"><p>New client count includes 38 guests from the overflow room.</p></div>
+          <div class="ae-alert__body"><p>The client count includes 38 guests from the overflow room.</p></div>
           <button class="ae-alert__close" type="button" data-ae-dismiss=".ae-alert" aria-label="Dismiss"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
         </div>
       </div>
 
-      <h3 id="alerts-compact">Compact inline</h3>
-      <p><code>.ae-alert--compact</code> is for one line next to a field or inside a card: no title, small type.</p>
+      <h3 id="alerts-compact">Compact</h3>
+      <p><code>.ae-alert--compact</code> is a strictly one-line variant for next to a field or inside a card: no title, 13.5px, 6px radius.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-alert ae-alert--info ae-alert--compact" role="status" style="max-width:480px">
           <i class="ae-i ae-i-info-circle ae-alert__icon" aria-hidden="true"></i>
@@ -500,6 +603,7 @@
         <div class="ae-alert ae-alert--danger ae-alert--compact" role="alert" style="max-width:480px">
           <i class="ae-i ae-i-alert-circle ae-alert__icon" aria-hidden="true"></i>
           <div class="ae-alert__body"><p>That subnet overlaps 10.20.0.0/16.</p></div>
+          <a class="ae-alert__link" href="#alerts-compact">Show</a>
         </div>
         <div class="ae-alert ae-alert--success ae-alert--compact" role="status" style="max-width:480px">
           <i class="ae-i ae-i-circle-check ae-alert__icon" aria-hidden="true"></i>
@@ -511,11 +615,13 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-alert__icon</code></td><td>Leading icon in the tone colour. Switches the alert to a three-column layout.</td></tr>
-          <tr><td><code>.ae-alert__body</code></td><td>Title (<code>&lt;strong&gt;</code>) and message (<code>&lt;p&gt;</code>).</td></tr>
-          <tr><td><code>.ae-alert__close</code></td><td>36px dismiss button, top right. Needs an <code>aria-label</code>.</td></tr>
-          <tr><td><code>.ae-alert__actions</code></td><td>Button row under the body, aligned with the text.</td></tr>
-          <tr><td><code>.ae-alert--compact</code></td><td>Tight padding, 14px text, 10px radius.</td></tr>
+          <tr><td><code>.ae-alert</code></td><td>From core: tone border at about 55%, tinted fill, 10px radius.</td></tr>
+          <tr><td><code>.ae-alert__icon</code></td><td>Leading icon in the tone colour. Switches the alert to the icon, body, link, close layout.</td></tr>
+          <tr><td><code>.ae-alert__body</code></td><td>Bold lead (<code>&lt;strong&gt;</code>) and muted message (<code>&lt;p&gt;</code>) running on one line, wrapping when they must.</td></tr>
+          <tr><td><code>.ae-alert__link</code></td><td>Inline action on the right: link colour, semibold, never wraps. Drops under the text on phones.</td></tr>
+          <tr><td><code>.ae-alert__actions</code></td><td>Same slot as the link, for a small button or two.</td></tr>
+          <tr><td><code>.ae-alert__close</code></td><td>30px dismiss button on the far right. Needs an <code>aria-label</code>.</td></tr>
+          <tr><td><code>.ae-alert--compact</code></td><td>Tight padding, 13.5px, 6px radius, one line.</td></tr>
         </tbody>
       </table>
     </section>
@@ -587,6 +693,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-row</code></td><td>Flex row, centred, space-between, wraps.</td></tr>
+          <tr><td><code>.ae-grid--split</code></td><td>A main column and a narrower side column (1.55fr to 1fr from 1040px, one column below). Top-aligned, so a table card and a stack of side cards can differ in height.</td></tr>
           <tr><td><code>.ae-grid--2 / --3 / --4</code></td><td>Fixed column counts with a 24px gap, collapsing to 1 column under 720px (2 columns for <code>--3</code> and <code>--4</code> until 1040px).</td></tr>
           <tr><td><code>.ae-truncate</code></td><td>One line with an ellipsis. The parent flex or grid item needs <code>min-width: 0</code>; the class sets it.</td></tr>
           <tr><td><code>.ae-nowrap</code></td><td>Never wraps.</td></tr>
@@ -595,59 +702,6 @@
       </table>
     </section>
 
-    <section class="sg-section" aria-labelledby="anatomy">
-      <h2 id="anatomy">Page anatomy</h2>
-      <p>A page header, then cards in a grid. One header, one level of cards, and spacing or rules for everything else.</p>
-      <div class="sg-example sg-example--sunken" style="display:block">
-        <header class="ae-page-header" style="padding-top:0">
-          <nav class="ae-breadcrumb" aria-label="Breadcrumb">
-            <ol>
-              <li><a href="#anatomy">Events</a></li>
-              <li><span aria-current="page">Spring LAN</span></li>
-            </ol>
-          </nav>
-          <div class="ae-page-header__main">
-            <div class="ae-page-header__heading">
-              <h1 class="ae-page-header__title">Spring LAN</h1>
-              <div class="ae-page-header__meta">
-                <span class="ae-badge ae-badge--success">Live</span>
-                <span>Fri 12 to Sun 14 June</span>
-                <span>AS204776</span>
-              </div>
-            </div>
-            <div class="ae-page-header__actions">
-              <button class="ae-btn ae-btn--ghost" type="button">Export</button>
-              <button class="ae-btn ae-btn--primary" type="button">Open portal</button>
-            </div>
-          </div>
-        </header>
-
-        <div class="ae-alert ae-alert--warning ae-alert--compact" role="status" style="margin-block:var(--ae-space-5)">
-          <i class="ae-i ae-i-alert-triangle ae-alert__icon" aria-hidden="true"></i>
-          <div class="ae-alert__body"><p>mum-02 is at 91% disk. Eviction starts at 95%.</p></div>
-        </div>
-
-        <div class="ae-grid--3">
-          <article class="ae-card ae-card--success" style="grid-column:span 2">
-            <header class="ae-card__header">
-              <div><h2 class="ae-card__title">Throughput</h2><p class="ae-card__subtitle">Served from cache, last 24 hours</p></div>
-            </header>
-            <div class="ae-card__body">
-              <p style="margin:0">1.2 TB went out from cache and 87% of requests were hits. 412 clients, 38 of them guests.</p>
-            </div>
-            <footer class="ae-card__footer"><p>Peak 3.4 Gbit/s at 21:40</p></footer>
-          </article>
-          <article class="ae-card">
-            <header class="ae-card__header"><h2 class="ae-card__title">Nodes</h2></header>
-            <div class="ae-card__body">
-              <p class="ae-row" style="margin:0"><span>mum-01</span><span class="ae-badge ae-badge--success">Healthy</span></p>
-              <hr class="ae-divider" style="margin-block:var(--ae-space-3)">
-              <p class="ae-row" style="margin:0"><span>mum-02</span><span class="ae-badge">Evicting</span></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 </div>
 <script>

@@ -215,6 +215,96 @@
         ],
         "createdAt": "2026-12-13T14:10:59.780Z",
         "reason": "Claude triage: same static false positive as the component pages (table wraps, stats strip); screenshots at 1440/390 show proper insets"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/parts/00-core.css"
+        ],
+        "createdAt": "2026-12-13T15:38:09.303Z",
+        "reason": "Claude triage: only hit is the core blockquote quote rule (neutral 2px, not a card), unchanged since v1"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/applied-entropy.css"
+        ],
+        "createdAt": "2026-12-13T16:01:52.505Z",
+        "reason": "Claude triage: the 2px left rules are the blockquote quote rule and the approved 2px cyan current-nav line (user decision 2026-12-13), not card accents"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "components/overlays.html"
+        ],
+        "createdAt": "2026-12-13T16:01:52.519Z",
+        "reason": "Claude triage: 2px bottom border is the kbd keycap inside tooltips"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "components/**/*.html"
+        ],
+        "createdAt": "2026-12-13T16:01:56.716Z",
+        "reason": "Claude triage: only animations are the chat typing indicator and now-playing bars, tied to live state, stopped under reduced motion"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "styleguide.html"
+        ],
+        "createdAt": "2026-12-13T16:01:56.736Z",
+        "reason": "Claude triage: same library CSS as components; typing indicator and now-playing bars only"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "guidelines.html"
+        ],
+        "createdAt": "2026-12-13T16:30:28.388Z",
+        "reason": "Claude triage: hits are ink sidebar/navbar demos; computed text sits on #0B0D17 ink, checked in Chrome"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "guidelines.html"
+        ],
+        "createdAt": "2026-12-13T16:30:28.408Z",
+        "reason": "Claude triage: gl-stage/gl-frame/gl-ui are demo frames whose children carry their own padding"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "guidelines.html"
+        ],
+        "createdAt": "2026-12-13T16:30:28.424Z",
+        "reason": "Claude triage: the phrase is the 'Don't' column of the voice table, quoted as a bad example"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "guidelines.html"
+        ],
+        "createdAt": "2026-12-13T16:30:28.439Z",
+        "reason": "Claude triage: hatching marks the clear-space zone in the logo clear-space diagram, a measuring drawing"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "guidelines.html"
+        ],
+        "createdAt": "2026-12-13T16:30:28.453Z",
+        "reason": "Claude triage: chat typing indicator from the shared library, live state only"
       }
     ]
   }

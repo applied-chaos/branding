@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Applied Entropy hosted lancache</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+<style>
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  .intro { max-width: 40rem; margin-inline: auto; text-align: center; padding-block: var(--ae-space-7) var(--ae-space-5); }
+  .intro h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(34px, 6vw, 48px); }
+  .intro .ae-alert { margin: var(--ae-space-4) auto 0; width: fit-content; max-width: 100%; text-align: left; }
+  .faq { max-width: 44rem; margin: var(--ae-space-8) auto var(--ae-space-7); }
+  .faq h2 { margin: 0 0 var(--ae-space-4); font-size: 24px; }
+</style>
+</head>
+<body>
+<a class="ae-skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="ae-container">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="#">
+        <img class="ae-logo--light" src="../../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links">
+        <li><a href="#">Docs</a></li>
+        <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+        <li><a href="https://github.com/mintopia">GitHub</a></li>
+        <li><a href="sign-in.html">Sign in</a></li>
+      </ul>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<main id="main">
+  <div class="ae-container">
+    <div class="intro">
+      <h1>Hosted lancache</h1>
+      <p class="ae-lead">A game-download cache for your LAN, run for you. Pay per event, or by the month if you never switch off.</p>
+      <div class="ae-alert ae-alert--info ae-alert--compact" role="note">
+        <i class="ae-i ae-i-info-circle ae-alert__icon" aria-hidden="true"></i>
+        <div class="ae-alert__body"><p>Illustrative pricing. These tiers are not on sale.</p></div>
+      </div>
+    </div>
+
+    <div class="ae-pricing" style="max-width:62rem;margin-inline:auto">
+      <section class="ae-plan" aria-labelledby="plan-pop">
+  <h2 class="ae-plan__name" id="plan-pop">Pop-up</h2>
+  <p class="ae-plan__price">&pound;19 <small>per event</small></p>
+  <p class="ae-plan__desc">A one-night meetup of up to 100 clients.</p>
+  <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i>1 cache node, 1 TB</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Steam and Epic</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Hit rate dashboard</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Community support</li></ul>
+  <div class="ae-plan__action"><a class="ae-btn ae-btn--ghost" href="sign-in.html">Start a pop-up</a></div>
+</section>
+      <section class="ae-plan ae-plan--featured" aria-labelledby="plan-event">
+  <h2 class="ae-plan__name" id="plan-event">Event</h2>
+  <p class="ae-plan__price">&pound;49 <small>per event</small></p>
+  <p class="ae-plan__desc">A weekend LAN of up to 400 clients.</p>
+  <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i>3 cache nodes, 4 TB</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Every supported service</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Cache warming the night before</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Email support in 4 hours</li></ul>
+  <div class="ae-plan__action"><a class="ae-btn ae-btn--primary" href="sign-in.html">Choose Event</a></div>
+</section>
+      <section class="ae-plan" aria-labelledby="plan-league">
+  <h2 class="ae-plan__name" id="plan-league">League</h2>
+  <p class="ae-plan__price">&pound;199 <small>per month</small></p>
+  <p class="ae-plan__desc">A venue or league that runs all year.</p>
+  <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Unlimited events, 16 TB</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Your own lancache-dns address</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>90 days of logs</li><li><i class="ae-i ae-i-check" aria-hidden="true"></i>Named engineer on call</li></ul>
+  <div class="ae-plan__action"><a class="ae-btn ae-btn--ghost" href="sign-in.html">Talk to us</a></div>
+</section>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="ae-accordion"><details open><summary>Where do the nodes run?<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary><div class="ae-accordion__body"><p>On our own hardware at two UK sites, announced from AS204776. Your clients resolve game CDNs through a lancache-dns address we give you, so nothing runs on your network except the resolver.</p></div></details><details><summary>How much disk does an event get?<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary><div class="ae-accordion__body"><p>Pop-up events get 1 TB, Event gets 4 TB and League gets 16 TB per site. Eviction starts at 95%, and the least recently used depots go first.</p></div></details><details><summary>Which services are cached?<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary><div class="ae-accordion__body"><p>Steam, Epic Games, Battle.net, Riot and the EA app. Anything we do not cache passes straight through to the upstream CDN.</p></div></details><details><summary>What happens if the hosted cache goes down?<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary><div class="ae-accordion__body"><p>Clients fall back to the upstream CDN within a few seconds, so downloads slow down but never stop. You get an alert in the event channel as well.</p></div></details><details><summary>Can I run my own nodes as well?<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary><div class="ae-accordion__body"><p>Yes. Self-hosted nodes join the same event and show up in the same dashboard. The open-source lancache setup stays free.</p></div></details></div>
+    </section>
+  </div>
+</main>
+
+<footer class="ae-footer"><div class="ae-container ae-footer__row">
+  <a class="ae-footer__credit" href="https://appliedentropy.dev"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="20" height="24"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+  <ul class="ae-footer__links"><li><a href="#">Docs</a></li><li><a href="../../styleguide.html">Style guide</a></li></ul>
+</div></footer>
+</body>
+</html>

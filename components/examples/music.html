@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue · musicparty</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+</head>
+<body>
+<style>.q{display:flex;align-items:center;gap:var(--ae-space-3);min-width:0}.q .ae-track__artist{font-weight:400}.ae-media-card__media{aspect-ratio:21/9}@media(max-width:560px){#queue :is(th,td):nth-child(2){display:none}}</style>
+<div class="ae-app ae-app--navbar">
+<hr class="ae-spectrum-rule">
+  <header class="ae-navbar ae-navbar--ink">
+    <div class="ae-navbar__inner">
+      <a class="ae-navbar__brand ae-navbar__brand--mark" href="music.html"><img src="../../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>musicparty</span></a>
+      <nav class="ae-navbar__collapse" id="nb" aria-label="Primary"><ul class="ae-navbar__links"><li><a href="music.html" aria-current="page"><i class="ae-i ae-i-music" aria-hidden="true"></i>Queue</a></li><li><a href="#"><i class="ae-i ae-i-clock" aria-hidden="true"></i>History</a></li><li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Guests</a></li></ul></nav>
+      <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+        <button class="ae-usermenu" type="button" popovertarget="um1" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+      <div class="ae-menu ae-menu--end" id="um1" popover role="menu" aria-label="Account">
+        <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+        <div class="ae-menu__divider" role="separator"></div>
+        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+        <button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
+        <a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-arrow-left ae-menu__icon" aria-hidden="true"></i>Style guide</a>
+        <div class="ae-menu__divider" role="separator"></div>
+        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Sign out is not wired up","message":"This is an example page, so you stay signed in.","tone":"info"}'><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</button>
+      </div>
+      </div>
+      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb" aria-controls="nb" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <main class="ae-app__main" id="main">
+    <div class="ae-stack">
+      <header class="ae-page-header">
+        <div class="ae-page-header__main">
+          <div class="ae-page-header__heading">
+            <h1 class="ae-page-header__title">Saturday night</h1>
+            <p class="ae-page-header__desc">The top voted track plays next. Request something and the room decides.</p>
+            <div class="ae-page-header__meta"><span class="ae-badge ae-badge--success">Live</span><span>Main hall</span><span>38 listening</span></div>
+          </div>
+        </div>
+      </header>
+      <div class="ae-grid--split">
+        <article class="ae-card ae-card--flush">
+          <header class="ae-card__header"><div><h2 class="ae-card__title">Up next</h2><p class="ae-card__subtitle">One vote each. Tap again to take it back.</p></div></header>
+          <div class="ae-card__body">
+            <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="Queue" tabindex="0">
+              <table class="ae-table ae-table--hover" id="queue">
+                <caption class="ae-visually-hidden">Queue, ordered by votes</caption>
+                <thead><tr><th scope="col">Track</th><th scope="col">Requested by</th><th scope="col" class="ae-table__num">Votes</th></tr></thead>
+                <tbody>
+            <tr>
+              <th scope="row"><div class="q"><img class="ae-track__art" src="../../assets/demo/cover-1.svg" alt=""><span class="ae-track__text"><span class="ae-track__title">Static Between Stations</span><span class="ae-track__artist">Mintopia · 3:42</span></span></div></th>
+              <td>Priya</td>
+              <td class="ae-table__num"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press data-vote="31" aria-pressed="false" aria-label="Vote for Static Between Stations"><i class="ae-i ae-i-thumb-up" aria-hidden="true"></i><span>31</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="q"><img class="ae-track__art" src="../../assets/demo/cover-3.svg" alt=""><span class="ae-track__text"><span class="ae-track__title">Longest Prefix Match</span><span class="ae-track__artist">Packet Loss Ensemble · 2:56</span></span></div></th>
+              <td>Tom</td>
+              <td class="ae-table__num"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press data-vote="27" aria-pressed="false" aria-label="Vote for Longest Prefix Match"><i class="ae-i ae-i-thumb-up" aria-hidden="true"></i><span>27</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="q"><img class="ae-track__art" src="../../assets/demo/cover-4.svg" alt=""><span class="ae-track__text"><span class="ae-track__title">Departures, Platform 4</span><span class="ae-track__artist">Trainboard · 5:21</span></span></div></th>
+              <td>Aoife</td>
+              <td class="ae-table__num"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press data-vote="18" aria-pressed="true" aria-label="Vote for Departures, Platform 4"><i class="ae-i ae-i-thumb-up" aria-hidden="true"></i><span>19</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="q"><img class="ae-track__art" src="../../assets/demo/cover-1.svg" alt=""><span class="ae-track__text"><span class="ae-track__title">Eviction Policy</span><span class="ae-track__artist">The Severn Collective · 3:15</span></span></div></th>
+              <td>Sam</td>
+              <td class="ae-table__num"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press data-vote="11" aria-pressed="false" aria-label="Vote for Eviction Policy"><i class="ae-i ae-i-thumb-up" aria-hidden="true"></i><span>11</span></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="q"><img class="ae-track__art" src="../../assets/demo/cover-3.svg" alt=""><span class="ae-track__text"><span class="ae-track__title">Origin Pull</span><span class="ae-track__artist">Packet Loss Ensemble · 4:47</span></span></div></th>
+              <td>Jess</td>
+              <td class="ae-table__num"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press data-vote="6" aria-pressed="false" aria-label="Vote for Origin Pull"><i class="ae-i ae-i-thumb-up" aria-hidden="true"></i><span>6</span></button></td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+        <div class="ae-stack">
+          <article class="ae-card ae-media-card">
+            <img class="ae-media-card__media" src="../../assets/demo/cover-2.svg" alt="Cover art for Cache Hit">
+            <div class="ae-media-card__body">
+              <h2 class="ae-media-card__title">Cache Hit</h2>
+              <p class="ae-media-card__text">The Severn Collective · requested by Dan</p>
+              <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="np">Now playing</span><span class="ae-gauge__value">1:52 / 4:08</span></div><progress class="ae-progress" aria-labelledby="np" max="248" value="112">1:52</progress></div>
+            </div>
+            <div class="ae-card__footer">
+              <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-press aria-pressed="false"><i class="ae-i ae-i-volume" aria-hidden="true"></i>Mute here</button>
+              <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-toast='{"title":"Skip requested","message":"It skips once 20 listeners agree. 3 of 20 so far.","tone":"info"}'><i class="ae-i ae-i-player-skip-forward" aria-hidden="true"></i>Vote to skip</button>
+            </div>
+          </article>
+          <article class="ae-card">
+            <header class="ae-card__header"><div><h2 class="ae-card__title">Request a track</h2></div></header>
+            <div class="ae-card__body ae-stack">
+              <div class="ae-field"><label class="ae-label" for="req">Song or artist</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="req" type="search" placeholder="Search the library" autocomplete="off"></div></div>
+              <button class="ae-btn ae-btn--primary" type="button" data-ae-toast='{"title":"Requested","message":"It joins the queue with zero votes.","tone":"success"}'><i class="ae-i ae-i-plus" aria-hidden="true"></i>Request</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(b)setTimeout(()=>b.querySelector("span").textContent=+b.dataset.vote+(b.getAttribute("aria-pressed")==="true"))});
+</script>
+</body>
+</html>

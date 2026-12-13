@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support inbox · Applied Entropy</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+<style>
+.ae-split .ae-chat{border:0;border-radius:0;height:100%}
+.chat-head{display:flex;align-items:center;gap:var(--ae-space-3);padding:var(--ae-space-3) var(--ae-space-4);border-bottom:1px solid var(--ae-border)} .chat-head p,.details p{margin:0;font-size:13px}
+.thread-title{margin:0;font:var(--ae-weight-display) 17px/1.3 var(--ae-font-display)} .details{display:grid;gap:var(--ae-space-5);align-content:start;padding:var(--ae-space-5)}
+.back{display:none} @media(max-width:720px){.back{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="ae-app ae-app--navbar">
+  <hr class="ae-spectrum-rule">
+  <header class="ae-navbar">
+    <div class="ae-navbar__inner">
+      <a class="ae-navbar__brand ae-navbar__brand--mark" href="dashboard.html"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>Support</span></a>
+      <nav class="ae-navbar__collapse" id="nb-chat" aria-label="Primary">
+        <ul class="ae-navbar__links">
+          <li><a href="chat.html" aria-current="page"><i class="ae-i ae-i-inbox" aria-hidden="true"></i>Inbox</a></li>
+          <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Customers</a></li>
+          <li><a href="settings.html"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
+        </ul>
+      </nav>
+      <div class="ae-navbar__actions">
+      <button class="ae-usermenu" type="button" popovertarget="um2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+      <div class="ae-menu ae-menu--end" id="um2" popover role="menu" aria-label="Account">
+        <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+        <div class="ae-menu__divider" role="separator"></div>
+        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+        <button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
+        <a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-arrow-left ae-menu__icon" aria-hidden="true"></i>Back to the style guide</a>
+        <div class="ae-menu__divider" role="separator"></div>
+        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Sign out is not wired up","message":"This is an example page, so you stay signed in.","tone":"info"}'><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</button>
+      </div>
+      </div>
+      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-chat" aria-controls="nb-chat" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <main class="ae-app__main" id="main">
+    <div class="ae-split ae-split--aside inbox">
+      <aside class="ae-split__pane ae-split__pane--list" data-active aria-label="Conversations">
+        <ul class="ae-list">
+<li><button class="ae-list__item ae-list__item--tall" type="button" data-conv="c0" aria-current="true"><span class="ae-list__lead"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">MW</span></span><span class="ae-list__body"><span class="ae-list__title">Marcus Webb</span><span class="ae-list__meta">Cache stuck at 0% hit rate after DNS change</span></span><span class="ae-list__trail"><span class="ae-badge ae-badge--accent">New</span>14:08</span></button></li>
+<li><button class="ae-list__item ae-list__item--tall" type="button" data-conv="c1"><span class="ae-list__lead"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">PK</span></span><span class="ae-list__body"><span class="ae-list__title">Priya Kaur</span><span class="ae-list__meta">Prefill window moved to 18:00</span></span><span class="ae-list__trail">12:41</span></button></li>
+<li><button class="ae-list__item ae-list__item--tall" type="button" data-conv="c2"><span class="ae-list__lead"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">SO</span></span><span class="ae-list__body"><span class="ae-list__title">Sam Ortega</span><span class="ae-list__meta">Captive portal shows the wrong logo</span></span><span class="ae-list__trail">Yesterday</span></button></li>
+        </ul>
+      </aside>
+<div class="ae-split__pane" id="thread">
+<section class="ae-chat" id="c0" aria-label="Conversation with Marcus Webb">
+    <div class="chat-head"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm back" type="button" data-back aria-label="Back to inbox"><i class="ae-i ae-i-arrow-left" aria-hidden="true"></i></button><div><h2 class="thread-title">Cache stuck at 0% hit rate after DNS change</h2><p class="ae-muted">Marcus Webb, Severn LAN</p></div></div>
+    <ol class="ae-chat__thread" id="th0" aria-live="polite">
+<li><span class="ae-chat__day">Today</span></li>
+<li><article class="ae-chat__msg"><span class="ae-chat__who">Marcus</span><p class="ae-chat__bubble">Hi, we switched the lancache DNS over this morning but every download still goes to the internet. Hit rate is 0%.</p><span class="ae-chat__time">13:52</span></article></li>
+<li><article class="ae-chat__msg ae-chat__msg--cont"><p class="ae-chat__bubble">Clients are on 10.20.4.0/24 and the cache node is 10.20.0.14.</p><span class="ae-chat__time">13:52</span></article></li>
+<li><article class="ae-chat__msg ae-chat__msg--out"><p class="ae-chat__bubble">Thanks Marcus. Can you run nslookup lancache.steamcontent.com from a client and send me the answer?</p><span class="ae-chat__time">13:58</span></article></li>
+<li><article class="ae-chat__msg"><span class="ae-chat__who">Marcus</span><p class="ae-chat__bubble">It returns 1.1.1.1's answer, not 10.20.0.14. So the clients are not using our DNS?</p><span class="ae-chat__time">14:08</span></article></li>
+<li><div class="ae-chat__typing" role="status" aria-label="Marcus is typing"><i></i><i></i><i></i></div></li>
+    </ol>
+    <form class="ae-chat__composer" data-ae-chat="th0">
+      <label class="ae-visually-hidden" for="in0">Reply to Marcus Webb</label>
+      <textarea class="ae-textarea" id="in0" rows="1" placeholder="Reply to Marcus"></textarea>
+      <button class="ae-btn ae-btn--primary" type="submit"><i class="ae-i ae-i-send" aria-hidden="true"></i>Send</button>
+    </form>
+  </section>
+<section class="ae-chat" id="c1" hidden aria-label="Conversation with Priya Kaur">
+    <div class="chat-head"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm back" type="button" data-back aria-label="Back to inbox"><i class="ae-i ae-i-arrow-left" aria-hidden="true"></i></button><div><h2 class="thread-title">Prefill window moved to 18:00</h2><p class="ae-muted">Priya Kaur, Northern LAN Collective</p></div></div>
+    <ol class="ae-chat__thread" id="th1" aria-live="polite">
+<li><span class="ae-chat__day">Today</span></li>
+<li><article class="ae-chat__msg"><span class="ae-chat__who">Priya</span><p class="ae-chat__bubble">Could we get the Friday prefill window moved to 18:00? Doors open at 16:00 now.</p><span class="ae-chat__time">12:30</span></article></li>
+<li><article class="ae-chat__msg ae-chat__msg--out"><p class="ae-chat__bubble">Done. Prefill now runs 18:00 to 22:00 and I have updated the event calendar.</p><span class="ae-chat__time">12:41</span></article></li>
+
+    </ol>
+    <form class="ae-chat__composer" data-ae-chat="th1">
+      <label class="ae-visually-hidden" for="in1">Reply to Priya Kaur</label>
+      <textarea class="ae-textarea" id="in1" rows="1" placeholder="Reply to Priya"></textarea>
+      <button class="ae-btn ae-btn--primary" type="submit"><i class="ae-i ae-i-send" aria-hidden="true"></i>Send</button>
+    </form>
+  </section>
+<section class="ae-chat" id="c2" hidden aria-label="Conversation with Sam Ortega">
+    <div class="chat-head"><button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm back" type="button" data-back aria-label="Back to inbox"><i class="ae-i ae-i-arrow-left" aria-hidden="true"></i></button><div><h2 class="thread-title">Captive portal shows the wrong logo</h2><p class="ae-muted">Sam Ortega, Harbour Gaming Weekender</p></div></div>
+    <ol class="ae-chat__thread" id="th2" aria-live="polite">
+<li><span class="ae-chat__day">Today</span></li>
+<li><article class="ae-chat__msg"><span class="ae-chat__who">Sam</span><p class="ae-chat__bubble">The aperture splash page still has last year's logo.</p><span class="ae-chat__time">Yesterday</span></article></li>
+<li><article class="ae-chat__msg ae-chat__msg--out"><p class="ae-chat__bubble">Replaced the asset and cleared the portal cache. Please refresh a client and check.</p><span class="ae-chat__time">Yesterday</span></article></li>
+<li><article class="ae-chat__msg"><span class="ae-chat__who">Sam</span><p class="ae-chat__bubble">Looks right now, thank you.</p><span class="ae-chat__time">Yesterday</span></article></li>
+
+    </ol>
+    <form class="ae-chat__composer" data-ae-chat="th2">
+      <label class="ae-visually-hidden" for="in2">Reply to Sam Ortega</label>
+      <textarea class="ae-textarea" id="in2" rows="1" placeholder="Reply to Sam"></textarea>
+      <button class="ae-btn ae-btn--primary" type="submit"><i class="ae-i ae-i-send" aria-hidden="true"></i>Send</button>
+    </form>
+  </section>
+</div>
+<aside class="ae-split__pane" aria-label="Customer details">
+<div class="details" id="d-c0">
+    <div class="ae-cluster"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">MW</span><div><h2 class="thread-title">Marcus Webb</h2><p class="ae-muted">Severn LAN</p></div></div>
+    <dl class="ae-dl">
+      <div><dt>Status</dt><dd>Open</dd></div>
+      <div><dt>Email</dt><dd>marcus@example.net</dd></div>
+      <div><dt>Services</dt><dd>Steam, Epic</dd></div>
+      <div><dt>Deployment</dt><dd>4 nodes</dd></div>
+      <div><dt>Cache node</dt><dd><code>10.20.0.14</code></dd></div>
+      <div><dt>Last activity</dt><dd>14 minutes ago</dd></div>
+    </dl>
+    <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Marked as resolved","message":"Marcus Webb is told the conversation is closed.","tone":"success"}'><i class="ae-i ae-i-circle-check" aria-hidden="true"></i>Mark resolved</button>
+  </div>
+<div class="details" id="d-c1" hidden>
+    <div class="ae-cluster"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">PK</span><div><h2 class="thread-title">Priya Kaur</h2><p class="ae-muted">Northern LAN Collective</p></div></div>
+    <dl class="ae-dl">
+      <div><dt>Status</dt><dd>Waiting on customer</dd></div>
+      <div><dt>Email</dt><dd>priya@example.net</dd></div>
+      <div><dt>Services</dt><dd>Steam</dd></div>
+      <div><dt>Deployment</dt><dd>2 nodes</dd></div>
+      <div><dt>Cache node</dt><dd><code>10.30.1.8</code></dd></div>
+      <div><dt>Last activity</dt><dd>2 hours ago</dd></div>
+    </dl>
+    <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Marked as resolved","message":"Priya Kaur is told the conversation is closed.","tone":"success"}'><i class="ae-i ae-i-circle-check" aria-hidden="true"></i>Mark resolved</button>
+  </div>
+<div class="details" id="d-c2" hidden>
+    <div class="ae-cluster"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">SO</span><div><h2 class="thread-title">Sam Ortega</h2><p class="ae-muted">Harbour Gaming Weekender</p></div></div>
+    <dl class="ae-dl">
+      <div><dt>Status</dt><dd>Resolved</dd></div>
+      <div><dt>Email</dt><dd>sam@example.net</dd></div>
+      <div><dt>Services</dt><dd>aperture</dd></div>
+      <div><dt>Deployment</dt><dd>1 portal</dd></div>
+      <div><dt>Cache node</dt><dd><code>10.40.0.2</code></dd></div>
+      <div><dt>Last activity</dt><dd>Yesterday</dd></div>
+    </dl>
+    <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Marked as resolved","message":"Sam Ortega is told the conversation is closed.","tone":"success"}'><i class="ae-i ae-i-circle-check" aria-hidden="true"></i>Mark resolved</button>
+  </div>
+</aside>
+    </div>
+  </main>
+</div>
+<script>
+{const box=document.querySelector(".inbox"),list=box.firstElementChild,thread=document.getElementById("thread");
+const show=el=>{list.toggleAttribute("data-active",el===list);thread.toggleAttribute("data-active",el===thread)};
+box.addEventListener("click",e=>{
+  const b=e.target.closest("[data-conv]");
+  if(b){box.querySelectorAll("[data-conv]").forEach(x=>x.toggleAttribute("aria-current",x===b));box.querySelectorAll("[id^=c]:is(section),[id^=d-c]").forEach(c=>c.hidden=c.id.replace("d-","")!==b.dataset.conv);show(thread);}
+  else if(e.target.closest("[data-back]"))show(list);
+});}
+</script>
+</body>
+</html>

@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -61,12 +94,12 @@
   <main class="sg-main" id="main">
     <header class="sg-intro">
       <h1>Menus</h1>
-      <p class="ae-lead">Dropdowns, account and notification menus, context menus and the command palette. All of them are native popovers or dialogs, so they escape clipped containers and close with Esc.</p>
+      <p class="ae-lead">Dropdowns, account and notification menus, context menus and the command palette. All of them are native popovers or dialogs, so they escape clipped containers and close with Esc. Items are 14px with a 6px radius, and the hover and keyboard highlight is a soft ink tint, never cyan: a cyan line is reserved for the current page in navigation.</p>
     </header>
 
     <section class="sg-section" aria-labelledby="anatomy">
       <h2 id="anatomy">Anatomy</h2>
-      <p>The three floating layers you will use most, shown open and in flow so you can see the surface, border and overlay shadow. These are static copies for reference; the live, interactive versions follow.</p>
+      <p>The three floating layers you will use most, shown open and in flow so you can see the surface, border and overlay shadow. The command palette is the compact form: one 48px search row, 34px results, one hint line. These are static copies for reference; the live, interactive versions follow.</p>
       <div class="sg-example sg-example--sunken sg-anatomy" data-no-code inert>
         <div>
           <div class="ae-menu sg-static" role="presentation">
@@ -83,13 +116,12 @@
         <div>
           <div class="ae-menu sg-static" role="presentation">
             <div class="ae-usermenu__identity">
-              <span class="ae-avatar ae-avatar--lg" aria-hidden="true">PN</span>
+              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">PN</span>
               <div class="ae-usermenu__text">
-                <span class="ae-usermenu__identity-name">Priya Nair <span class="ae-badge ae-badge--accent">Studio plan</span></span>
+                <span class="ae-usermenu__identity-name">Priya Nair</span>
                 <span class="ae-usermenu__handle">priya@lan-events.example</span>
               </div>
             </div>
-            <div class="ae-menu__divider"></div>
             <div class="ae-menu__item"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</div>
             <div class="ae-menu__item"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</div>
             <div class="ae-menu__item"><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</div>
@@ -106,16 +138,13 @@
             </div>
             <ul class="ae-notifications__list">
               <li><span class="ae-notifications__item" data-unread>
-                <span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span>
-                <span class="ae-notifications__text"><strong>Cache warm finished on lan-cache-02</strong><span>412 clients, 1.2 TB served overnight</span><span>8 min ago</span></span>
+              <span class="ae-notifications__text"><strong>Cache warm finished on lan-cache-02</strong><span>8 min ago</span></span>
               </span></li>
               <li><span class="ae-notifications__item" data-unread>
-                <span class="ae-notifications__icon"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span>
-                <span class="ae-notifications__text"><strong>Disk at 91% on lan-cache-01</strong><span>/srv/cache has about 180 GB free</span><span>1 hour ago</span></span>
+              <span class="ae-notifications__text"><strong>Disk at 91% on lan-cache-01</strong><span>1 hour ago</span></span>
               </span></li>
               <li><span class="ae-notifications__item">
-                <span class="ae-notifications__icon"><i class="ae-i ae-i-music" aria-hidden="true"></i></span>
-                <span class="ae-notifications__text"><strong>Kofi joined your musicparty</strong><span>Friday listening session, 14 people</span><span>Yesterday</span></span>
+              <span class="ae-notifications__text"><strong>Kofi joined your musicparty</strong><span>Yesterday</span></span>
               </span></li>
             </ul>
             <div class="ae-notifications__footer"><span style="display:flex;justify-content:center;padding:6px">View all activity</span></div>
@@ -185,7 +214,7 @@
         <tbody>
           <tr><td><code>.ae-menu</code></td><td>Popover surface. Put <code>popover role="menu"</code> and an <code>aria-label</code> on it.</td></tr>
           <tr><td><code>.ae-menu--end</code></td><td>Aligns the menu's right edge to the trigger. Use when the trigger sits at the right of the screen.</td></tr>
-          <tr><td><code>.ae-menu__item</code></td><td>A <code>button</code> or <code>a</code> with <code>role="menuitem"</code>. Hover, focus and active states built in.</td></tr>
+          <tr><td><code>.ae-menu__item</code></td><td>A <code>button</code> or <code>a</code> with <code>role="menuitem"</code>, 14px, 6px radius. Hover and focus take the ink tint.</td></tr>
           <tr><td><code>.ae-menu__item--danger</code></td><td>Destructive item. Danger text, danger tint on hover.</td></tr>
           <tr><td><code>.ae-menu__icon</code></td><td>Leading icon, muted. Add to the <code>.ae-i</code>.</td></tr>
           <tr><td><code>.ae-menu__shortcut</code></td><td>Trailing keyboard hint in mono. Use a <code>kbd</code>.</td></tr>
@@ -249,7 +278,7 @@
 
     <section class="sg-section" aria-labelledby="user-menu">
       <h2 id="user-menu">User menu</h2>
-      <p>The account menu lives at the right of the navbar, so it is end-aligned. The trigger shows the avatar, the person's name and a chevron; the compact trigger drops the text for tight toolbars and must carry an <code>aria-label</code>. The menu opens with an identity block so people can see which account they are in before they sign out.</p>
+      <p>The account menu lives at the right of the navbar or in the sidebar footer, so it is end-aligned. The trigger shows the avatar, the person's name and a chevron; the compact trigger drops the text for tight toolbars and must carry an <code>aria-label</code>. The menu opens with an identity block (avatar, name, email) separated by its own rule, so people can see which account they are in before they sign out. Keep it to name and email: a plan or role badge repeats what the page already says.</p>
       <div class="sg-example" style="justify-content:flex-end">
         <button class="ae-usermenu" type="button" popovertarget="um-full" aria-haspopup="menu" aria-expanded="false">
           <span class="ae-avatar ae-avatar--sm" aria-hidden="true">PN</span>
@@ -258,13 +287,12 @@
         </button>
         <div class="ae-menu ae-menu--end" id="um-full" popover role="menu" aria-label="Account">
           <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Priya Nair">
-            <span class="ae-avatar ae-avatar--lg" aria-hidden="true">PN</span>
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">PN</span>
             <div class="ae-usermenu__text">
-              <span class="ae-usermenu__identity-name">Priya Nair <span class="ae-badge ae-badge--accent">Studio plan</span></span>
+              <span class="ae-usermenu__identity-name">Priya Nair</span>
               <span class="ae-usermenu__handle">priya@lan-events.example</span>
             </div>
           </div>
-          <div class="ae-menu__divider" role="separator"></div>
           <a class="ae-menu__item" role="menuitem" href="#user-menu"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
           <a class="ae-menu__item" role="menuitem" href="#user-menu"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
           <button class="ae-menu__item" role="menuitem" type="button" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
@@ -281,13 +309,12 @@
         </button>
         <div class="ae-menu ae-menu--end" id="um-compact" popover role="menu" aria-label="Account">
           <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Tomasz Kowalski">
-            <span class="ae-avatar ae-avatar--lg" aria-hidden="true">TK</span>
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">TK</span>
             <div class="ae-usermenu__text">
-              <span class="ae-usermenu__identity-name">Tomasz Kowalski <span class="ae-badge">Viewer</span></span>
+              <span class="ae-usermenu__identity-name">Tomasz Kowalski</span>
               <span class="ae-usermenu__handle">tomasz@trainboard.example</span>
             </div>
           </div>
-          <div class="ae-menu__divider" role="separator"></div>
           <a class="ae-menu__item" role="menuitem" href="#user-menu"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
           <a class="ae-menu__item" role="menuitem" href="#user-menu"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
           <div class="ae-menu__divider" role="separator"></div>
@@ -301,17 +328,17 @@
           <tr><td><code>.ae-usermenu--compact</code></td><td>Avatar only, round focus ring. Needs an <code>aria-label</code> because the name is hidden.</td></tr>
           <tr><td><code>.ae-usermenu__name</code></td><td>The person's name inside the trigger.</td></tr>
           <tr><td><code>.ae-usermenu__chevron</code></td><td>Muted chevron icon.</td></tr>
-          <tr><td><code>.ae-usermenu__identity</code></td><td>Identity block at the top of the menu: avatar plus text. Use <code>role="group"</code> with an <code>aria-label</code>.</td></tr>
-          <tr><td><code>.ae-usermenu__text</code></td><td>Stacked name row and handle in the identity block.</td></tr>
-          <tr><td><code>.ae-usermenu__identity-name</code></td><td>Name plus plan or role badge.</td></tr>
-          <tr><td><code>.ae-usermenu__handle</code></td><td>Email-like handle, muted, truncates.</td></tr>
+          <tr><td><code>.ae-usermenu__identity</code></td><td>Identity block at the top of the menu: 32px avatar plus text, with a bottom rule. Use <code>role="group"</code> with an <code>aria-label</code>.</td></tr>
+          <tr><td><code>.ae-usermenu__text</code></td><td>Stacked name and handle in the identity block.</td></tr>
+          <tr><td><code>.ae-usermenu__identity-name</code></td><td>The name, bold.</td></tr>
+          <tr><td><code>.ae-usermenu__handle</code></td><td>Email address, muted, truncates. Use <code>example.net</code> or a project domain in docs.</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="sg-section" aria-labelledby="notifications">
       <h2 id="notifications">Notifications</h2>
-      <p>A bell with a count opens a panel of recent events, newest first. Unread items get a cyan dot and a bolder title; the dot is also exposed to screen readers as "Unread". Update the trigger's <code>aria-label</code> with the count (the number badge itself is hidden from assistive tech) and offer one clear way to mark everything read. When there is nothing, say so and point to where notifications are configured.</p>
+      <p>A bell with a count opens a panel of recent events, newest first. Each row is a title and a time, nothing else: put the detail in the title if it matters. Unread rows get a cyan dot and a bolder title; the dot is also exposed to screen readers as "Unread". Update the trigger's <code>aria-label</code> with the count (the number badge itself is hidden from assistive tech) and offer one clear way to mark everything read. When there is nothing, say so and point to where notifications are configured.</p>
       <div class="sg-example" style="justify-content:flex-end">
         <button class="ae-btn ae-btn--ghost ae-btn--icon ae-notifications__bell" type="button" popovertarget="n-panel" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
           <i class="ae-i ae-i-bell" aria-hidden="true"></i>
@@ -324,24 +351,19 @@
           </div>
           <ul class="ae-notifications__list">
             <li><a class="ae-notifications__item" href="#notifications" data-unread>
-              <span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span>
-              <span class="ae-notifications__text"><strong>Cache warm finished on lan-cache-02</strong><span>412 clients, 1.2 TB served overnight</span><span>8 min ago</span></span>
+              <span class="ae-notifications__text"><strong>Cache warm finished on lan-cache-02</strong><span>8 min ago</span></span>
             </a></li>
             <li><a class="ae-notifications__item" href="#notifications" data-unread>
-              <span class="ae-notifications__icon"><i class="ae-i ae-i-git-pull-request" aria-hidden="true"></i></span>
-              <span class="ae-notifications__text"><strong>harmonic opened a pull request</strong><span>Bump php-base-images to 8.4.2</span><span>42 min ago</span></span>
+              <span class="ae-notifications__text"><strong>harmonic opened: Bump php-base-images to 8.4.2</strong><span>42 min ago</span></span>
             </a></li>
             <li><a class="ae-notifications__item" href="#notifications" data-unread>
-              <span class="ae-notifications__icon"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span>
-              <span class="ae-notifications__text"><strong>Disk at 91% on lan-cache-01</strong><span>/srv/cache has about 180 GB free</span><span>1 hour ago</span></span>
+              <span class="ae-notifications__text"><strong>Disk at 91% on lan-cache-01</strong><span>1 hour ago</span></span>
             </a></li>
             <li><a class="ae-notifications__item" href="#notifications">
-              <span class="ae-notifications__icon"><i class="ae-i ae-i-music" aria-hidden="true"></i></span>
-              <span class="ae-notifications__text"><strong>Kofi joined your musicparty</strong><span>Friday listening session, 14 people</span><span>Yesterday</span></span>
+              <span class="ae-notifications__text"><strong>Kofi joined your musicparty</strong><span>Yesterday</span></span>
             </a></li>
             <li><a class="ae-notifications__item" href="#notifications">
-              <span class="ae-notifications__icon"><i class="ae-i ae-i-wifi" aria-hidden="true"></i></span>
-              <span class="ae-notifications__text"><strong>aperture portal reloaded</strong><span>Config reload, 0 sessions dropped</span><span>Monday</span></span>
+              <span class="ae-notifications__text"><strong>aperture portal reloaded</strong><span>Monday</span></span>
             </a></li>
           </ul>
           <div class="ae-notifications__footer"><a href="#notifications">View all activity</a></div>
@@ -372,9 +394,8 @@
           <tr><td><code>.ae-notifications__count</code></td><td>Unread count badge on the bell. Hide it from assistive tech and put the count in the trigger's label.</td></tr>
           <tr><td><code>.ae-notifications__header</code>, <code>__title</code></td><td>Header row with the title and the mark-all-read button.</td></tr>
           <tr><td><code>.ae-notifications__list</code></td><td>Scrolling <code>ul</code> of items.</td></tr>
-          <tr><td><code>.ae-notifications__item</code></td><td>One link row. Add <code>data-unread</code> for the dot and bolder title.</td></tr>
-          <tr><td><code>.ae-notifications__icon</code></td><td>Square icon holder. Cyan tint when unread.</td></tr>
-          <tr><td><code>.ae-notifications__text</code></td><td>Title, detail and time, stacked.</td></tr>
+          <tr><td><code>.ae-notifications__item</code></td><td>One link row with a leading dot slot. Add <code>data-unread</code> to fill the dot and embolden the title.</td></tr>
+          <tr><td><code>.ae-notifications__text</code></td><td>Title over a muted time.</td></tr>
           <tr><td><code>.ae-notifications__empty</code></td><td>Empty state that says what lands here and where to configure it.</td></tr>
           <tr><td><code>.ae-notifications__footer</code></td><td>Link to the full activity page.</td></tr>
         </tbody>

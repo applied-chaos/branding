@@ -16,7 +16,8 @@
   .demo-col > .ae-field { max-width: none; }
   .demo-wide { width: 100%; max-width: 760px; }
   .demo-hover { border-color: var(--ae-muted); }
-  .demo-focus { outline: 3px solid var(--ae-focus); outline-offset: 1px; border-color: var(--ae-focus); }
+  .demo-focus { outline: none; border-color: var(--ae-accent); box-shadow: var(--ae-ring); }
+  .demo-static-bar .ae-savebar { position: static; animation: none; }
   .demo-form { width: 100%; max-width: 780px; }
 </style>
 <script src="sg.js" defer></script>
@@ -57,13 +58,46 @@
       <li><a href="forms.html" aria-current="page">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -77,20 +111,20 @@
 
     <section class="sg-section" aria-labelledby="text-inputs">
       <h2 id="text-inputs">Text inputs</h2>
-      <p>Three heights: 36px for dense toolbars and tables, 44px by default, 56px for the one field a page is about. Pair every input with an <code>.ae-label</code> through <code>for</code>/<code>id</code>. Placeholders show an example value, not an instruction.</p>
+      <p>Three heights: 30px for dense toolbars and tables, 36px by default, 44px for the one field a page is about. Pair every input with an <code>.ae-label</code> through <code>for</code>/<code>id</code>. Placeholders show an example value, not an instruction.</p>
 
       <div class="sg-example sg-example--stack">
         <div class="demo-grid">
           <div class="ae-field">
-            <label class="ae-label" for="sz-sm">Small, 36px</label>
+            <label class="ae-label" for="sz-sm">Small, 30px</label>
             <input class="ae-input ae-input--sm" id="sz-sm" value="lancache-01">
           </div>
           <div class="ae-field">
-            <label class="ae-label" for="sz-md">Default, 44px</label>
+            <label class="ae-label" for="sz-md">Default, 36px</label>
             <input class="ae-input" id="sz-md" value="lancache-01">
           </div>
           <div class="ae-field">
-            <label class="ae-label" for="sz-lg">Large, 56px</label>
+            <label class="ae-label" for="sz-lg">Large, 44px</label>
             <input class="ae-input ae-input--lg" id="sz-lg" value="lancache-01">
           </div>
         </div>
@@ -173,7 +207,7 @@
         <tbody>
           <tr><td><code>.ae-field</code></td><td>Grid wrapper for label, control, help and error. Max 480px; add <code>.ae-field--wide</code> to remove the cap.</td></tr>
           <tr><td><code>.ae-label</code></td><td>Field label, 600 weight. Holds <code>.ae-label__req</code> or <code>.ae-label__opt</code>.</td></tr>
-          <tr><td><code>.ae-input</code></td><td>Text input. <code>--sm</code> 36px, <code>--lg</code> 56px, <code>--mono</code> for hostnames, paths and hex, <code>--valid</code> for a confirmed value.</td></tr>
+          <tr><td><code>.ae-input</code></td><td>Text input. <code>--sm</code> 30px, <code>--lg</code> 44px, <code>--mono</code> for hostnames, paths and hex, <code>--valid</code> for a confirmed value.</td></tr>
           <tr><td><code>[readonly]</code> <code>:disabled</code></td><td>Sunken background. Read-only stays focusable and submits; disabled does neither.</td></tr>
           <tr><td><code>[aria-invalid="true"]</code></td><td>Danger border. Pair with <code>.ae-error</code>.</td></tr>
           <tr><td><code>.ae-help</code> <code>.ae-error</code> <code>.ae-valid</code></td><td>Messages under the control. Error and valid take an optional leading icon.</td></tr>
@@ -259,7 +293,7 @@ slice 1m;</textarea>
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-select</code></td><td>Native select with a drawn caret. Takes <code>.ae-input--sm</code> and <code>--lg</code>.</td></tr>
-          <tr><td><code>.ae-textarea</code></td><td>Multi-line input, 120px minimum, vertical resize.</td></tr>
+          <tr><td><code>.ae-textarea</code></td><td>Multi-line input, 96px minimum, vertical resize.</td></tr>
           <tr><td><code>.ae-textarea--mono</code></td><td>Red Hat Mono, for config, keys and logs only.</td></tr>
           <tr><td><code>.ae-textarea--auto</code></td><td>Grows with its content where <code>field-sizing</code> is supported; otherwise behaves like a normal textarea.</td></tr>
         </tbody>
@@ -372,7 +406,7 @@ slice 1m;</textarea>
 
     <section class="sg-section" aria-labelledby="search-password">
       <h2 id="search-password">Search and password</h2>
-      <p>Search is an input group with an icon and an optional shortcut hint. The hint hides while the field is focused or filled. Password fields get a reveal button that toggles the input between <code>password</code> and <code>text</code>; the wiring is a few lines of script (see this page's source), not part of <code>ae.js</code> yet.</p>
+      <p>Search is an input group with an icon and an optional shortcut hint. The hint hides while the field is focused or filled. Password fields get a reveal button that toggles the input between <code>password</code> and <code>text</code>; <code>data-ae-reveal</code> in <code>ae.js</code> does the wiring.</p>
       <div class="sg-example sg-example--stack">
         <div class="demo-grid">
           <div class="ae-field">
@@ -419,6 +453,307 @@ slice 1m;</textarea>
           <tr><td><code>.ae-search</code></td><td>Modifier on <code>.ae-input-group</code> that reserves room for the shortcut hint.</td></tr>
           <tr><td><code>.ae-search__kbd</code></td><td>Shortcut hint. Needs a <code>placeholder</code> on the input so it can hide once filled.</td></tr>
           <tr><td><code>.ae-reveal</code></td><td>Reveal button. Holds <code>.ae-reveal__show</code> and <code>.ae-reveal__hide</code> icons; swaps them on <code>aria-pressed</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="date-time">
+      <h2 id="date-time">Date and time</h2>
+      <p>Native <code>date</code>, <code>time</code> and <code>datetime-local</code> inputs, drawn like any other field. The picker is the platform's own, so it is accessible, localised and works on touch. Use <code>min</code> and <code>max</code> rather than validating afterwards. For a start and end, use a date range: it keeps the end from falling before the start.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="dt-date">Doors open</label>
+            <input class="ae-input" id="dt-date" type="date" value="2027-01-22">
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="dt-time">Prefill starts</label>
+            <input class="ae-input" id="dt-time" type="time" value="02:00">
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="dt-both">Backup window</label>
+            <input class="ae-input" id="dt-both" type="datetime-local" value="2027-01-21T23:30">
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="dt-inv">Invoice date</label>
+            <input class="ae-input" id="dt-inv" type="date" value="2026-12-13" min="2027-01-01" aria-invalid="true" aria-describedby="dt-inv-msg">
+            <p class="ae-error" id="dt-inv-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>Pick a date in 2027 or later.</p>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="dt-dis">Disabled</label>
+            <input class="ae-input" id="dt-dis" type="date" value="2027-01-22" disabled>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="dt-sm">Small</label>
+            <input class="ae-input ae-input--sm" id="dt-sm" type="time" value="19:30">
+          </div>
+        </div>
+      </div>
+      <h3>Date range</h3>
+      <p>Two date inputs in one group. Choosing a start moves the end's <code>min</code>, and pulls the end forward if it was earlier. Label the group, and each input gets its own <code>aria-label</code>.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field" style="max-width:480px">
+            <span class="ae-label" id="dr-l">Event dates</span>
+            <div class="ae-input-group" role="group" aria-labelledby="dr-l" data-ae-date-range>
+              <input class="ae-input" type="date" aria-label="Start date" value="2027-01-22">
+              <span class="ae-input-group__addon" aria-hidden="true"><i class="ae-i ae-i-arrow-right"></i></span>
+              <input class="ae-input" type="date" aria-label="End date" value="2027-01-24">
+            </div>
+            <p class="ae-help">Try moving the start past the end.</p>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Hook</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-input[type="date"]</code> <code>time</code> <code>datetime-local</code></td><td>Tabular digits and a quiet picker icon. Everything else is the normal input.</td></tr>
+          <tr><td><code>data-ae-date-range</code></td><td>On an <code>.ae-input-group</code> holding two date inputs. Keeps end on or after start.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="stepper">
+      <h2 id="stepper">Number stepper</h2>
+      <p>For small counts where plus and minus beat typing: seats, ports, retries. The input stays a real <code>type="number"</code>, so keyboard arrows, typing and <code>min</code>/<code>max</code> all work. The buttons disable at the limits. For a large range or a rough value, use a range slider instead.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="sp-1">Seats</label>
+            <div class="ae-stepper">
+              <button type="button" data-ae-step="down" aria-label="Fewer seats"><i class="ae-i ae-i-minus" aria-hidden="true"></i></button>
+              <input id="sp-1" type="number" min="0" max="128" step="8" value="96">
+              <button type="button" data-ae-step="up" aria-label="More seats"><i class="ae-i ae-i-plus" aria-hidden="true"></i></button>
+            </div>
+            <p class="ae-help">In steps of 8, up to 128.</p>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="sp-2">Retries, small</label>
+            <div class="ae-stepper ae-stepper--sm">
+              <button type="button" data-ae-step="down" aria-label="Fewer retries"><i class="ae-i ae-i-minus" aria-hidden="true"></i></button>
+              <input id="sp-2" type="number" min="0" max="5" value="0">
+              <button type="button" data-ae-step="up" aria-label="More retries"><i class="ae-i ae-i-plus" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="sp-3">Disabled</label>
+            <div class="ae-stepper">
+              <button type="button" data-ae-step="down" aria-label="Fewer" disabled><i class="ae-i ae-i-minus" aria-hidden="true"></i></button>
+              <input id="sp-3" type="number" value="4" disabled>
+              <button type="button" data-ae-step="up" aria-label="More" disabled><i class="ae-i ae-i-plus" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-stepper</code></td><td>Bordered strip: minus button, number input, plus button. <code>--sm</code> is 30px. Buttons carry <code>data-ae-step="down"</code> or <code>"up"</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="colour-action">
+      <h2 id="colour-action">Colour and inline actions</h2>
+      <p>A colour field pairs the native picker, shown as a swatch inside the field, with a hex input you can type or paste into. Anything that is not a valid hex is flagged as you type. An inline action puts a small button inside the field's right edge for the one thing that belongs to that value: verify it, apply it, send a code to it.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="co-1">Brand colour</label>
+            <div class="ae-input-group ae-color" data-ae-color>
+              <input class="ae-color__swatch" type="color" value="#06b6d4" aria-label="Pick a colour">
+              <input class="ae-input ae-input--mono" id="co-1" value="#06B6D4" maxlength="7" spellcheck="false" autocomplete="off">
+            </div>
+            <p class="ae-help">Used for the portal's buttons and links.</p>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="co-2">Invalid</label>
+            <div class="ae-input-group ae-color" data-ae-color>
+              <input class="ae-color__swatch" type="color" value="#0b0d17" aria-label="Pick a colour">
+              <input class="ae-input ae-input--mono" id="co-2" value="#0B0D1" maxlength="7" spellcheck="false" autocomplete="off" aria-invalid="true" aria-describedby="co-2-msg">
+            </div>
+            <p class="ae-error" id="co-2-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>A hex colour has six digits, like #0B0D17.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="ia-1">Domain</label>
+            <div class="ae-input-group ae-input-group--inset-action">
+              <input class="ae-input" id="ia-1" value="wifi.winterlan.example">
+              <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Verify</button>
+            </div>
+            <p class="ae-help">Checks the DNS record points at this node.</p>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="ia-2">Email</label>
+            <div class="ae-input-group ae-input-group--inset-action" style="--ae-inset-w:112px">
+              <input class="ae-input" id="ia-2" type="email" value="priya@example.net" autocomplete="email">
+              <button class="ae-btn ae-btn--primary ae-btn--sm" type="button">Send code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-color</code> <code>.ae-color__swatch</code></td><td>On an <code>.ae-input-group</code> with <code>data-ae-color</code>. A native <code>type="color"</code> input styled as a swatch, then a hex field kept in sync.</td></tr>
+          <tr><td><code>.ae-input-group--inset-action</code></td><td>A small <code>.ae-btn</code> inside the right edge. Set <code>--ae-inset-w</code> to the button's width plus 8px when it is not about 80px.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="tags-input">
+      <h2 id="tags-input">Tag input</h2>
+      <p>Free-form lists such as topics, hostnames or allowed origins. Enter or a comma turns the text into a chip, Backspace on an empty field removes the last chip, pasting a comma-separated list adds all of them, and duplicates are ignored. The chips wrap onto new lines as they grow. Each chip submits as its own hidden input named after <code>data-ae-tags</code>.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="tg-1">Topics</label>
+            <div class="ae-tags-input" data-ae-tags="topics">
+              <span class="ae-tag" data-value="lancache">lancache<button class="ae-tag__remove" type="button" aria-label="Remove lancache"><i class="ae-i ae-i-x" aria-hidden="true"></i></button><input type="hidden" name="topics" value="lancache"></span>
+              <span class="ae-tag" data-value="aperture">aperture<button class="ae-tag__remove" type="button" aria-label="Remove aperture"><i class="ae-i ae-i-x" aria-hidden="true"></i></button><input type="hidden" name="topics" value="aperture"></span>
+              <span class="ae-tag" data-value="musicparty">musicparty<button class="ae-tag__remove" type="button" aria-label="Remove musicparty"><i class="ae-i ae-i-x" aria-hidden="true"></i></button><input type="hidden" name="topics" value="musicparty"></span>
+              <input class="ae-tags-input__field" id="tg-1" placeholder="Add a topic" autocomplete="off" aria-describedby="tg-1-help">
+            </div>
+            <p class="ae-help" id="tg-1-help">Enter or comma adds. Backspace removes the last.</p>
+          </div>
+          <div class="ae-field">
+            <label class="ae-label" for="tg-2">Allowed origins</label>
+            <div class="ae-tags-input" data-ae-tags="origins">
+              <input class="ae-tags-input__field" id="tg-2" placeholder="https://trainboard.example" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-tags-input</code></td><td>Input-looking box with <code>data-ae-tags="field-name"</code>. Holds <code>.ae-tag</code> chips (with <code>.ae-tag__remove</code>) and one <code>.ae-tags-input__field</code>. Fires <code>change</code> when the list changes.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="search-results">
+      <h2 id="search-results">Search with results</h2>
+      <p>A combobox: the input stays focused while arrow keys move through the listbox, so typing and choosing never fight. Down opens the list, Up and Down move, Home and End jump, Enter chooses, Escape closes. Matches are underlined, the result count is announced, and choosing fires <code>ae:combobox-select</code>. Use it when there are more than about fifteen options; for fewer, a select.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <label class="ae-label" for="cb-1">Find a node</label>
+            <div class="ae-combo" data-ae-combobox>
+              <div class="ae-input-group ae-search">
+                <i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i>
+                <input class="ae-input" id="cb-1" role="combobox" aria-expanded="false" aria-controls="cb-1-list" aria-autocomplete="list" autocomplete="off" placeholder="Name, IP or role">
+              </div>
+              <ul class="ae-combo__list" id="cb-1-list" role="listbox" aria-label="Nodes" hidden>
+                <li class="ae-combo__option" role="option" id="cb-1-o1" data-keywords="cache dns"><i class="ae-i ae-i-server" aria-hidden="true"></i><span class="ae-combo__label">lancache-01</span><span class="ae-combo__meta">10.20.0.14</span></li>
+                <li class="ae-combo__option" role="option" id="cb-1-o2" data-keywords="cache"><i class="ae-i ae-i-server" aria-hidden="true"></i><span class="ae-combo__label">lancache-02</span><span class="ae-combo__meta">10.20.0.15</span></li>
+                <li class="ae-combo__option" role="option" id="cb-1-o3" data-keywords="gateway wifi"><i class="ae-i ae-i-router" aria-hidden="true"></i><span class="ae-combo__label">aperture-gw-01</span><span class="ae-combo__meta">10.20.1.1</span></li>
+                <li class="ae-combo__option" role="option" id="cb-1-o4" data-keywords="gateway wifi"><i class="ae-i ae-i-router" aria-hidden="true"></i><span class="ae-combo__label">aperture-gw-02</span><span class="ae-combo__meta">10.20.1.2</span></li>
+                <li class="ae-combo__option" role="option" id="cb-1-o5" data-keywords="display pi"><i class="ae-i ae-i-device-desktop" aria-hidden="true"></i><span class="ae-combo__label">trainboard-pi</span><span class="ae-combo__meta">10.20.2.20</span></li>
+                <li class="ae-combo__option" role="option" id="cb-1-o6" data-keywords="audio pi"><i class="ae-i ae-i-music" aria-hidden="true"></i><span class="ae-combo__label">pirate-audio</span><span class="ae-combo__meta">10.20.2.31</span></li>
+                <li class="ae-combo__empty" role="presentation" hidden>No node matches that.</li>
+              </ul>
+            </div>
+            <p class="ae-help">Try "gw", "cache" or "pi".</p>
+          </div>
+          <div class="ae-field">
+            <span class="ae-label">Open state</span>
+            <div class="ae-combo">
+              <div class="ae-input-group ae-search">
+                <i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i>
+                <input class="ae-input" value="cache" readonly aria-label="Find a node (shown open)" tabindex="-1">
+              </div>
+              <ul class="ae-combo__list sg-static" role="presentation">
+                <li class="ae-combo__option" aria-selected="true"><i class="ae-i ae-i-server" aria-hidden="true"></i><span class="ae-combo__label"><mark>cache</mark>-01</span><span class="ae-combo__meta">10.20.0.14</span></li>
+                <li class="ae-combo__option"><i class="ae-i ae-i-server" aria-hidden="true"></i><span class="ae-combo__label"><mark>cache</mark>-02</span><span class="ae-combo__meta">10.20.0.15</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-combo</code></td><td>Wrapper with <code>data-ae-combobox</code>. Holds an input with <code>role="combobox"</code> and an <code>.ae-combo__list</code> with <code>role="listbox"</code>.</td></tr>
+          <tr><td><code>.ae-combo__option</code></td><td><code>role="option"</code> with a unique id. Parts: icon, <code>__label</code> (required, the text that is matched and underlined), <code>__meta</code> in mono. Optional <code>data-keywords</code> and <code>data-value</code>.</td></tr>
+          <tr><td><code>.ae-combo__empty</code></td><td>Shown when nothing matches.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="otp">
+      <h2 id="otp">Verification code</h2>
+      <p>Six boxes that behave as one field. Typing advances, Backspace on an empty box steps back, arrows move, and pasting a code fills every box. The first box takes <code>autocomplete="one-time-code"</code> so a text-message code can be filled by the browser. When all boxes are full the group gets <code>data-complete</code> and fires <code>ae:otp-complete</code> with the code.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <div class="ae-field">
+            <span class="ae-label" id="otp-l">Verification code</span>
+            <div class="ae-otp" role="group" aria-labelledby="otp-l" data-ae-otp>
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder=" " aria-label="Digit 1 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 2 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 3 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 4 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 5 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 6 of 6">
+            </div>
+            <p class="ae-help">We sent it to p***@example.net. Paste it to fill every box.</p>
+          </div>
+          <div class="ae-field">
+            <span class="ae-label" id="otp2-l">Wrong code</span>
+            <div class="ae-otp" role="group" aria-labelledby="otp2-l" aria-describedby="otp2-msg">
+              <input class="ae-input ae-otp__digit" value="4" aria-invalid="true" aria-label="Digit 1 of 6">
+              <input class="ae-input ae-otp__digit" value="8" aria-invalid="true" aria-label="Digit 2 of 6">
+              <input class="ae-input ae-otp__digit" value="1" aria-invalid="true" aria-label="Digit 3 of 6">
+              <input class="ae-input ae-otp__digit" value="9" aria-invalid="true" aria-label="Digit 4 of 6">
+              <input class="ae-input ae-otp__digit" value="0" aria-invalid="true" aria-label="Digit 5 of 6">
+              <input class="ae-input ae-otp__digit" value="2" aria-invalid="true" aria-label="Digit 6 of 6">
+            </div>
+            <p class="ae-error" id="otp2-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>That code has expired. Ask for a new one.</p>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-otp</code> <code>.ae-otp__digit</code></td><td>Row of numeric boxes with <code>data-ae-otp</code>. Give every box <code>placeholder=" "</code> and its own <code>aria-label</code>; <code>--sm</code> shrinks them.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="rating">
+      <h2 id="rating">Rating</h2>
+      <p>Stars are radios, so the group needs a name, a legend and nothing else: arrow keys, form submit and reset work natively. Hovering previews a value without selecting it. Each radio carries its own <code>aria-label</code>, because the star is only a picture.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-grid">
+          <fieldset class="ae-fieldset">
+            <legend class="ae-legend">How was the LAN?</legend>
+            <div class="ae-rating">
+              <label><input type="radio" name="rt-1" value="1" aria-label="1 star"></label>
+              <label><input type="radio" name="rt-1" value="2" aria-label="2 stars"></label>
+              <label><input type="radio" name="rt-1" value="3" aria-label="3 stars"></label>
+              <label><input type="radio" name="rt-1" value="4" aria-label="4 stars" checked></label>
+              <label><input type="radio" name="rt-1" value="5" aria-label="5 stars"></label>
+            </div>
+          </fieldset>
+          <fieldset class="ae-fieldset" disabled>
+            <legend class="ae-legend">Disabled</legend>
+            <div class="ae-rating">
+              <label><input type="radio" name="rt-2" value="1" aria-label="1 star"></label>
+              <label><input type="radio" name="rt-2" value="2" aria-label="2 stars"></label>
+              <label><input type="radio" name="rt-2" value="3" aria-label="3 stars" checked></label>
+              <label><input type="radio" name="rt-2" value="4" aria-label="4 stars"></label>
+              <label><input type="radio" name="rt-2" value="5" aria-label="5 stars"></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-rating</code></td><td>Row of labels, each wrapping one radio. Stars up to the chosen value fill cyan; no script.</td></tr>
         </tbody>
       </table>
     </section>
@@ -483,7 +818,7 @@ slice 1m;</textarea>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-check</code></td><td>Label wrapping a checkbox. Cyan fill with an ink tick when checked, ink dash when indeterminate.</td></tr>
+          <tr><td><code>.ae-check</code></td><td>Label wrapping a checkbox. 16px box, cyan fill with an ink tick when checked, ink dash when indeterminate.</td></tr>
           <tr><td><code>.ae-radio</code></td><td>Label wrapping a radio. Same states, round.</td></tr>
           <tr><td><code>.ae-check__text</code> <code>.ae-radio__text</code></td><td>Two-line body: label then an <code>.ae-help</code> description.</td></tr>
           <tr><td><code>.ae-check-group</code></td><td>Vertical list of checks or radios. <code>--inline</code> wraps them in a row.</td></tr>
@@ -517,7 +852,7 @@ slice 1m;</textarea>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-switch</code></td><td>Label wrapping <code>&lt;input type="checkbox" role="switch"&gt;</code>. Cyan track with an ink knob when on.</td></tr>
+          <tr><td><code>.ae-switch</code></td><td>Label wrapping <code>&lt;input type="checkbox" role="switch"&gt;</code>. 34 by 20 track with a white knob, cyan when on.</td></tr>
           <tr><td><code>.ae-switch--spread</code></td><td>Full width with the switch on the right, for settings rows. Put description text in <code>.ae-switch__text</code>.</td></tr>
         </tbody>
       </table>
@@ -576,7 +911,7 @@ slice 1m;</textarea>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-choice-card</code></td><td>Label that is the whole target. Selected: info-tint background, cyan border, info-coloured title.</td></tr>
+          <tr><td><code>.ae-choice-card</code></td><td>Label that is the whole target. Selected: cyan border plus a 1px cyan ring. The radio or checkbox sits on the left.</td></tr>
           <tr><td><code>.ae-choice-card__title</code> <code>__desc</code> <code>__meta</code></td><td>Title, one-sentence description, optional figure line.</td></tr>
           <tr><td><code>.ae-choice-grid</code></td><td>Responsive grid for a set of cards.</td></tr>
         </tbody>
@@ -618,7 +953,7 @@ slice 1m;</textarea>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-segmented</code></td><td><code>role="radiogroup"</code> holding labels, each wrapping a radio and its text. Selected: info tint, cyan border.</td></tr>
+          <tr><td><code>.ae-segmented</code></td><td><code>role="radiogroup"</code> holding labels, each wrapping a radio and its text. A sunken track; the selected option is a raised panel.</td></tr>
           <tr><td><code>.ae-segmented--block</code></td><td>Full width, equal-width options.</td></tr>
         </tbody>
       </table>
@@ -727,7 +1062,7 @@ slice 1m;</textarea>
 
     <section class="sg-section" aria-labelledby="fieldsets">
       <h2 id="fieldsets">Fieldset and legend</h2>
-      <p>Group related controls under a legend. Radios and checkbox sets always need one; a long form uses <code>--section</code> to break into titled parts. Use <code>--boxed</code> sparingly, for a self-contained group inside a plain page, never inside a card.</p>
+      <p>Group related controls under a legend. Radios and checkbox sets always need one; a long form breaks into titled parts with <code>.ae-form-section</code> (below). Use <code>--boxed</code> sparingly, for a self-contained group inside a plain page, never inside a card.</p>
       <div class="sg-example sg-example--stack">
         <div class="demo-grid">
           <fieldset class="ae-fieldset">
@@ -758,7 +1093,7 @@ slice 1m;</textarea>
         <tbody>
           <tr><td><code>.ae-fieldset</code></td><td>Resets the native fieldset. Disabling it disables every control inside.</td></tr>
           <tr><td><code>.ae-legend</code></td><td>The question, 600 weight. Must be the first child of the fieldset.</td></tr>
-          <tr><td><code>.ae-fieldset--boxed</code> <code>--section</code></td><td>1px border with 12px radius; or a top rule and a larger legend for form sections.</td></tr>
+          <tr><td><code>.ae-fieldset--boxed</code></td><td>1px border with 10px radius, for one self-contained group.</td></tr>
         </tbody>
       </table>
     </section>
@@ -863,7 +1198,7 @@ slice 1m;</textarea>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-form-grid</code></td><td>Vertical rhythm for fields (20px). <code>--2</code> and <code>--3</code> add columns, collapsing under 640px.</td></tr>
+          <tr><td><code>.ae-form-grid</code></td><td>Vertical rhythm for fields (16px). <code>--2</code> and <code>--3</code> add columns, collapsing under 640px.</td></tr>
           <tr><td><code>.ae-form-grid__wide</code></td><td>Child that spans every column.</td></tr>
           <tr><td><code>.ae-field--inline</code></td><td>Label beside the control from 600px up.</td></tr>
           <tr><td><code>.ae-form-actions</code></td><td>Button row under a top rule. <code>--end</code> right-aligns, <code>--between</code> splits left and right.</td></tr>
@@ -871,128 +1206,197 @@ slice 1m;</textarea>
       </table>
     </section>
 
+    <section class="sg-section" aria-labelledby="form-sections">
+      <h2 id="form-sections">Form sections</h2>
+      <p>The settings-page layout: the title and a sentence of context sit in a column on the left, the fields on the right, and sections are divided by a single rule. Nothing is boxed, because the page is the container. Below 820px the heading stacks above its fields. Keep the description to one line of "what this affects"; do not repeat the labels.</p>
+      <div class="sg-example sg-example--stack">
+        <div>
+          <section class="ae-form-section" aria-labelledby="fs-1-h">
+            <div class="ae-form-section__head"><h3 id="fs-1-h">Event</h3><p>Shown on the captive portal and in the weekly report.</p></div>
+            <div class="ae-form-section__body">
+              <div class="ae-form-grid ae-form-grid--2">
+                <div class="ae-field">
+                  <label class="ae-label" for="fs-name">Event name</label>
+                  <input class="ae-input" id="fs-name" value="Severn LAN 12">
+                </div>
+                <div class="ae-field">
+                  <label class="ae-label" for="fs-org">Organiser</label>
+                  <div class="ae-input-group">
+                    <span class="ae-input-group__addon">github.com/</span>
+                    <input class="ae-input" id="fs-org" value="severn-lan">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ae-form-section" aria-labelledby="fs-2-h">
+            <div class="ae-form-section__head"><h3 id="fs-2-h">Services</h3><p>Which CDNs to cache, and when to warm them.</p></div>
+            <div class="ae-form-section__body">
+              <div class="ae-check-group ae-check-group--inline">
+                <label class="ae-check"><input type="checkbox" checked> Steam</label>
+                <label class="ae-check"><input type="checkbox" checked> Epic Games</label>
+                <label class="ae-check"><input type="checkbox"> Battle.net</label>
+              </div>
+              <div>
+                <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" checked><span class="ae-switch__text">Prefill overnight<span class="ae-help">Queue the top 50 Steam games at 02:00.</span></span></label>
+                <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch"><span class="ae-switch__text">Serve over IPv6<span class="ae-help">Needs AAAA records on the upstream resolver.</span></span></label>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-form-section</code></td><td>Two-column grid, 280px heading and fluid fields, a top rule between sections. Use a <code>section</code> labelled by its heading.</td></tr>
+          <tr><td><code>.ae-form-section__head</code></td><td>Display title (<code>h3</code>) and one muted sentence.</td></tr>
+          <tr><td><code>.ae-form-section__body</code></td><td>The fields, 16px apart, up to 640px wide. Takes <code>.ae-form-grid</code>, check groups and spread switches.</td></tr>
+          <tr><td><code>.ae-switch--spread</code> rows</td><td>Stacked spread switches get a hairline between them, so a run of settings reads as a list.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="savebar">
+      <h2 id="savebar">Save bar</h2>
+      <p>On a settings page there is no Save button until something changes. A dark bar then rises from the bottom of the viewport, says how many things are unsaved, and offers Discard and Save changes. It is always ink, in light and dark themes, so it reads as a different layer; the primary inside is cyan. Add <code>data-ae-dirty</code> to the form and point it at the bar's id. Edit anything below.</p>
+      <div class="sg-example sg-example--stack">
+        <form class="demo-wide demo-static-bar" data-ae-dirty="sb-live" onsubmit="return false">
+          <div class="ae-form-grid ae-form-grid--2" style="margin-bottom:var(--ae-space-4)">
+            <div class="ae-field">
+              <label class="ae-label" for="sb-name">Node name</label>
+              <input class="ae-input" id="sb-name" name="name" value="lancache-01">
+            </div>
+            <div class="ae-field">
+              <label class="ae-label" for="sb-role">Role</label>
+              <select class="ae-select" id="sb-role" name="role"><option>Cache and DNS</option><option>Cache only</option><option>DNS only</option></select>
+            </div>
+          </div>
+          <label class="ae-switch" style="margin-bottom:var(--ae-space-4)"><input type="checkbox" role="switch" name="prefill" checked> Prefill overnight</label>
+          <div class="ae-savebar" id="sb-live" role="region" aria-label="Unsaved changes" hidden>
+            <span class="ae-savebar__text" data-count aria-live="polite">0 unsaved changes</span>
+            <button class="ae-btn ae-btn--ghost" type="button" data-ae-discard>Discard</button>
+            <button class="ae-btn ae-btn--primary" type="button" data-ae-toast='{"title":"Saved","message":"lancache-01 will pick this up within a minute.","tone":"success"}'>Save changes</button>
+          </div>
+        </form>
+      </div>
+      <div class="sg-example sg-example--stack">
+        <div class="demo-wide demo-static-bar">
+          <div class="ae-savebar" role="region" aria-label="Unsaved changes (shown for reference)">
+            <span class="ae-savebar__text">3 unsaved changes</span>
+            <button class="ae-btn ae-btn--ghost" type="button">Discard</button>
+            <button class="ae-btn ae-btn--primary" type="button">Save changes</button>
+          </div>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Hook</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-savebar</code></td><td>Sticky, 16px above the viewport bottom, ink background, white text. Hidden with <code>hidden</code>. Holds <code>.ae-savebar__text</code> and the buttons.</td></tr>
+          <tr><td><code>form[data-ae-dirty="bar-id"]</code></td><td>Shows the bar when any control differs from its default, and writes "N unsaved changes" into <code>[data-count]</code>.</td></tr>
+          <tr><td><code>[data-ae-discard]</code></td><td>On a bar button: resets the form and hides the bar.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section class="sg-section" aria-labelledby="full-form">
       <h2 id="full-form">A complete form</h2>
-      <p>Adding a node to a lancache install, using most of the pieces above. Sections are fieldsets, the one decision with real consequences is a choice card, and the single destructive-looking action is kept off the primary path.</p>
+      <p>An event's cache settings, using the sections above. The one decision with real consequences is a choice card, the invalid path shows an error in place, and saving lives in the save bar, so change anything to see it. A create or sign-in form with no unsaved state uses <code>.ae-form-actions</code> instead.</p>
       <div class="sg-example sg-example--stack" data-no-code>
-        <form class="demo-form" onsubmit="return false" novalidate>
-          <fieldset class="ae-fieldset ae-fieldset--section">
-            <legend class="ae-legend">Node</legend>
-            <div class="ae-form-grid ae-form-grid--2">
-              <div class="ae-field">
-                <label class="ae-label" for="cf-name">Name<span class="ae-label__req" aria-hidden="true">*</span></label>
-                <div class="ae-input-group">
-                  <input class="ae-input" id="cf-name" value="cache-02" required aria-describedby="cf-name-help">
-                  <span class="ae-input-group__addon">.lan</span>
+        <form class="demo-form" data-ae-dirty="cf-bar" onsubmit="return false" novalidate style="max-width:none">
+          <section class="ae-form-section" aria-labelledby="cf-event-h">
+            <div class="ae-form-section__head"><h3 id="cf-event-h">Event</h3><p>Shown on the captive portal and in the weekly report.</p></div>
+            <div class="ae-form-section__body">
+              <div class="ae-form-grid ae-form-grid--2">
+                <div class="ae-field">
+                  <label class="ae-label" for="cf-name">Event name</label>
+                  <input class="ae-input" id="cf-name" name="name" value="Severn LAN 12">
                 </div>
-                <p class="ae-help" id="cf-name-help">Lowercase letters, numbers and hyphens.</p>
-              </div>
-              <div class="ae-field">
-                <label class="ae-label" for="cf-ip">IP address<span class="ae-label__req" aria-hidden="true">*</span></label>
-                <div class="ae-input-group">
-                  <i class="ae-i ae-i-server ae-input-group__icon" aria-hidden="true"></i>
-                  <input class="ae-input ae-input--mono" id="cf-ip" value="10.20.0.999" required aria-invalid="true" aria-describedby="cf-ip-msg" inputmode="decimal">
+                <div class="ae-field">
+                  <label class="ae-label" for="cf-org">Organiser</label>
+                  <div class="ae-input-group">
+                    <span class="ae-input-group__addon">github.com/</span>
+                    <input class="ae-input" id="cf-org" name="org" value="severn-lan">
+                  </div>
                 </div>
-                <p class="ae-error" id="cf-ip-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>Each part must be 255 or less.</p>
-              </div>
-              <div class="ae-field">
-                <label class="ae-label" for="cf-role">Role</label>
-                <select class="ae-select" id="cf-role">
-                  <option>Cache and DNS</option>
-                  <option>Cache only</option>
-                  <option>DNS only</option>
-                </select>
-              </div>
-              <div class="ae-field">
-                <label class="ae-label" for="cf-dns">Upstream DNS</label>
-                <div class="ae-input-group">
-                  <input class="ae-input ae-input--mono" id="cf-dns" value="1.1.1.1">
-                  <span class="ae-input-group__addon">and</span>
-                  <input class="ae-input ae-input--mono" id="cf-dns2" value="9.9.9.9" aria-label="Second upstream DNS">
+                <div class="ae-field ae-form-grid__wide">
+                  <label class="ae-label" for="cf-notes">Notes<span class="ae-label__opt">Optional</span></label>
+                  <textarea class="ae-textarea" id="cf-notes" name="notes" rows="3" data-ae-counter="cf-notes-n" data-max="140">East hall on the 10G switch, port 14.</textarea>
+                  <div class="ae-field__foot">
+                    <p class="ae-help">Only admins see this.</p>
+                    <span class="ae-field__counter" id="cf-notes-n" aria-live="polite"></span>
+                  </div>
                 </div>
               </div>
             </div>
-          </fieldset>
+          </section>
 
-          <fieldset class="ae-fieldset ae-fieldset--section">
-            <legend class="ae-legend">Cache mode</legend>
-            <div class="ae-choice-grid">
-              <label class="ae-choice-card">
-                <input type="radio" name="cf-mode" checked>
-                <span class="ae-choice-card__title">Monolithic</span>
-                <span class="ae-choice-card__desc">One container for every service. Right for almost every LAN.</span>
-              </label>
-              <label class="ae-choice-card">
-                <input type="radio" name="cf-mode">
-                <span class="ae-choice-card__title">Sniproxy</span>
-                <span class="ae-choice-card__desc">Pass HTTPS through for services you do not cache.</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="ae-fieldset ae-fieldset--section">
-            <legend class="ae-legend">Storage</legend>
-            <div class="ae-form-grid">
-              <div class="ae-field ae-field--wide">
-                <label class="ae-label" for="cf-path">Cache path<span class="ae-label__req" aria-hidden="true">*</span></label>
+          <section class="ae-form-section" aria-labelledby="cf-storage-h">
+            <div class="ae-form-section__head"><h3 id="cf-storage-h">Storage</h3><p>Where nodes keep cached games and how much of the disk they may use.</p></div>
+            <div class="ae-form-section__body">
+              <div class="ae-field">
+                <label class="ae-label" for="cf-path">Cache path</label>
                 <div class="ae-input-group">
                   <i class="ae-i ae-i-folder ae-input-group__icon" aria-hidden="true"></i>
-                  <input class="ae-input ae-input--mono" id="cf-path" value="/srv/lancache/data" required>
+                  <input class="ae-input ae-input--mono" id="cf-path" name="path" value="/srv/lancache/date" aria-invalid="true" aria-describedby="cf-path-msg">
                 </div>
+                <p class="ae-error" id="cf-path-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>That folder does not exist on lancache-02.</p>
               </div>
-              <div class="ae-field ae-field--wide">
+              <div class="ae-field">
                 <label class="ae-label" for="cf-size">Cache size</label>
                 <div class="ae-range-row">
-                  <input class="ae-range" id="cf-size" type="range" min="1" max="16" value="8" data-unit="TB">
+                  <input class="ae-range" id="cf-size" name="size" type="range" min="1" max="16" value="8" data-unit="TB">
                   <output class="ae-range__value" for="cf-size"></output>
                 </div>
-                <p class="ae-help">There is 11.4 TB free on this disk.</p>
+                <p class="ae-help">Eviction starts at 95% of this.</p>
               </div>
-              <div class="ae-field ae-field--wide">
+              <div class="ae-field">
                 <span class="ae-label" id="cf-slice-l">Slice size</span>
                 <div class="ae-segmented" role="radiogroup" aria-labelledby="cf-slice-l">
-                  <label><input type="radio" name="cf-slice" checked> 1 MB</label>
-                  <label><input type="radio" name="cf-slice"> 4 MB</label>
-                  <label><input type="radio" name="cf-slice"> 8 MB</label>
+                  <label><input type="radio" name="slice" value="1" checked> 1 MB</label>
+                  <label><input type="radio" name="slice" value="4"> 4 MB</label>
+                  <label><input type="radio" name="slice" value="8"> 8 MB</label>
                 </div>
               </div>
+              <fieldset class="ae-fieldset">
+                <legend class="ae-legend">Cache mode</legend>
+                <div class="ae-choice-grid">
+                  <label class="ae-choice-card">
+                    <input type="radio" name="mode" value="mono" checked>
+                    <span class="ae-choice-card__title">Monolithic</span>
+                    <span class="ae-choice-card__desc">One container for every service. Right for almost every LAN.</span>
+                  </label>
+                  <label class="ae-choice-card">
+                    <input type="radio" name="mode" value="sni">
+                    <span class="ae-choice-card__title">SNI proxy</span>
+                    <span class="ae-choice-card__desc">Pass HTTPS through for services you do not cache.</span>
+                  </label>
+                </div>
+              </fieldset>
             </div>
-          </fieldset>
+          </section>
 
-          <fieldset class="ae-fieldset ae-fieldset--section">
-            <legend class="ae-legend">Services</legend>
-            <div class="ae-check-group ae-check-group--inline" id="cf-services">
-              <label class="ae-check"><input type="checkbox" data-ae-check-all="cf-services" data-ae-indeterminate> All</label>
-              <label class="ae-check"><input type="checkbox" checked> Steam</label>
-              <label class="ae-check"><input type="checkbox" checked> Epic Games</label>
-              <label class="ae-check"><input type="checkbox"> Battle.net</label>
-              <label class="ae-check"><input type="checkbox"> Riot Games</label>
-              <label class="ae-check"><input type="checkbox"> EA app</label>
-            </div>
-            <label class="ae-switch ae-switch--spread">
-              <input type="checkbox" role="switch" checked>
-              <span class="ae-switch__text">Prefill overnight<span class="ae-help">Queue the top 50 Steam games at 02:00.</span></span>
-            </label>
-          </fieldset>
-
-          <fieldset class="ae-fieldset ae-fieldset--section">
-            <legend class="ae-legend">Anything else</legend>
-            <div class="ae-field ae-field--wide">
-              <label class="ae-label" for="cf-notes">Notes<span class="ae-label__opt">Optional</span></label>
-              <textarea class="ae-textarea" id="cf-notes" rows="3" data-ae-counter="cf-notes-n" data-max="140">East hall, 10G port 14.</textarea>
-              <div class="ae-field__foot">
-                <p class="ae-help">Only admins see this.</p>
-                <span class="ae-field__counter" id="cf-notes-n" aria-live="polite"></span>
+          <section class="ae-form-section" aria-labelledby="cf-services-h">
+            <div class="ae-form-section__head"><h3 id="cf-services-h">Services</h3><p>Which CDNs to cache, and when to warm them.</p></div>
+            <div class="ae-form-section__body">
+              <div class="ae-check-group ae-check-group--inline" id="cf-services">
+                <label class="ae-check"><input type="checkbox" name="svc" value="steam" checked> Steam</label>
+                <label class="ae-check"><input type="checkbox" name="svc" value="epic" checked> Epic Games</label>
+                <label class="ae-check"><input type="checkbox" name="svc" value="bnet"> Battle.net</label>
+                <label class="ae-check"><input type="checkbox" name="svc" value="riot" checked> Riot</label>
+                <label class="ae-check"><input type="checkbox" name="svc" value="ea"> EA app</label>
+              </div>
+              <div>
+                <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="prefill" checked><span class="ae-switch__text">Prefill overnight<span class="ae-help">Queue the top 50 Steam games at 02:00.</span></span></label>
+                <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="lowdisk" checked><span class="ae-switch__text">Alert on low disk<span class="ae-help">Post to the event channel when a node passes 90%.</span></span></label>
+                <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="ipv6"><span class="ae-switch__text">Serve over IPv6<span class="ae-help">Needs AAAA records on the upstream resolver.</span></span></label>
               </div>
             </div>
-          </fieldset>
+          </section>
 
-          <div class="ae-form-actions ae-form-actions--between">
-            <button class="ae-btn ae-btn--quiet" type="button"><i class="ae-i ae-i-activity" aria-hidden="true"></i>Test connection</button>
-            <div class="ae-cluster">
-              <button class="ae-btn ae-btn--ghost" type="button">Cancel</button>
-              <button class="ae-btn ae-btn--primary" type="button" data-ae-toast='{"title":"Node added","message":"cache-02.lan is syncing. This takes about ten minutes.","tone":"success"}'>Add node</button>
-            </div>
+          <div class="ae-savebar" id="cf-bar" role="region" aria-label="Unsaved changes" hidden>
+            <span class="ae-savebar__text" data-count aria-live="polite">0 unsaved changes</span>
+            <button class="ae-btn ae-btn--ghost" type="button" data-ae-discard>Discard</button>
+            <button class="ae-btn ae-btn--primary" type="button" data-ae-toast='{"title":"Settings saved","message":"Every node picks these up within a minute.","tone":"success"}'>Save changes</button>
           </div>
         </form>
       </div>

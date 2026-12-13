@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
 <meta charset="utf-8">
@@ -11,508 +11,271 @@
 <script src="../../js/ae.js" defer></script>
 </head>
 <body>
-<div class="ae-app">
-  <aside class="ae-app__sidebar" id="app-nav">
-    <nav class="ae-sidebar" aria-label="Main">
-      <a class="ae-sidebar__brand" href="dashboard.html"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">lancache</span></a>
-      <div class="ae-sidebar__body">
-        <div>
-          <p class="ae-sidebar__heading">Cache</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="dashboard.html"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-            <li><a class="ae-sidebar__link" href="dashboard.html#nodes"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span><span class="ae-sidebar__badge">4</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-            <li>
-              <details class="ae-sidebar__group">
-                <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-                <ul class="ae-sidebar__list ae-sidebar__sub">
-                  <li><a class="ae-sidebar__link" href="dashboard.html#disk"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                  <li><a class="ae-sidebar__link" href="dashboard.html#prefills"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefill</span></a></li>
-                </ul>
-              </details>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="ae-sidebar__heading">Network</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="ae-sidebar__heading">System</p>
-          <ul class="ae-sidebar__list">
-            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
-            <li><a class="ae-sidebar__link" href="settings.html" aria-current="page"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="ae-sidebar__footer">
-        <a class="ae-sidebar__user" href="settings.html">
-          <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-          <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-        </a>
-      </div>
-    </nav>
-  </aside>
-
-  <header class="ae-app__header">
-    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav" aria-controls="app-nav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-    <a class="ae-app__brand" href="dashboard.html" aria-label="lancache"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="28" height="28"></a>
-    <p class="ae-app__title">Severn LAN 12</p>
-    <div class="ae-navbar__search" role="search">
-      <label class="ae-visually-hidden" for="app-search">Search or jump to</label>
-      <div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="app-search" type="search" placeholder="Search or jump to" autocomplete="off" readonly aria-haspopup="dialog" aria-keyshortcuts="/"><kbd class="ae-search__kbd">/</kbd></div>
+<a class="ae-skip-link" href="#main">Skip to content</a>
+<div class="ae-app ae-app--frame">
+<hr class="ae-spectrum-rule">
+<aside class="ae-app__sidebar" id="sidenav">
+<nav class="ae-sidebar" aria-label="Main">
+  <div class="ae-sidebar__top">
+    <button class="ae-sidebar__switcher" type="button" popovertarget="ps-side" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+      <img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+    </button>
+    <div class="ae-menu" id="ps-side" popover role="menu" aria-label="Products">
+      <p class="ae-menu__header">Products</p>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="dashboard.html"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+      <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
     </div>
-    <div class="ae-navbar__actions">
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-app__optional" type="button" command="show-modal" commandfor="cmd" aria-keyshortcuts="Control+K Meta+K" aria-label="Command palette"><i class="ae-i ae-i-command" aria-hidden="true"></i></button>
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-app__optional" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
-      <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-        <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-      </button>
-      <div class="ae-notifications ae-popover--end" id="nt" popover role="dialog" aria-label="Notifications">
-        <div class="ae-notifications__header"><h2 class="ae-notifications__title">Notifications</h2><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" data-mark-read autofocus>Mark all as read</button></div>
-        <ul class="ae-notifications__list">
-          <li><a class="ae-notifications__item" href="dashboard.html#disk" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%</span><span>12 minutes ago</span></span></a></li>
-          <li><a class="ae-notifications__item" href="dashboard.html#activity" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB, first hit from 10.20.4.31</span><span>1 hour ago</span></span></a></li>
-          <li><a class="ae-notifications__item" href="dashboard.html#activity" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-player-pause" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-04 is in maintenance</strong><span>Moved out of rotation for a firmware update</span><span>Yesterday</span></span></a></li>
-          <li><a class="ae-notifications__item" href="dashboard.html#activity"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Friday prefill finished</strong><span>62 Steam titles, 1.4 TB in 3 h 12 min</span><span>Friday</span></span></a></li>
-        </ul>
-        <div class="ae-notifications__footer"><a href="dashboard.html#activity">View all activity</a></div>
-      </div>
-      <button class="ae-usermenu" type="button" popovertarget="um" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-        <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-      </button>
-      <div class="ae-menu ae-menu--end" id="um" popover role="menu" aria-label="Account">
-        <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
-        <div class="ae-menu__divider" role="separator"></div>
-        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
-        <a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
-        <button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
-        <button class="ae-menu__item" type="button" role="menuitem" command="show-modal" commandfor="cmd"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl+K</kbd></button>
-        <a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-arrow-left ae-menu__icon" aria-hidden="true"></i>Back to the style guide</a>
-        <div class="ae-menu__divider" role="separator"></div>
-        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Sign out is not wired up","message":"This is an example page, so you stay signed in.","tone":"info"}'><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</button>
+  </div>
+  <div class="ae-sidebar__body">
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">Cache</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="dashboard.html"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+        <li>
+          <details class="ae-sidebar__group">
+            <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+            <ul class="ae-sidebar__list ae-sidebar__sub">
+              <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </details>
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">Network</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+        <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+      </ul>
+    </details>
+    <details class="ae-sidebar__section" open>
+      <summary class="ae-sidebar__heading">System</summary>
+      <ul class="ae-sidebar__list">
+        <li><a class="ae-sidebar__link" href="search.html"><i class="ae-i ae-i-search ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Search</span></a></li>
+        <li><a class="ae-sidebar__link" href="settings.html" aria-current="page"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+      </ul>
+    </details>
+  </div>
+  
+</nav>
+</aside>
+<header class="ae-app__header">
+  <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="sidenav" aria-controls="sidenav" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="dashboard.html" aria-label="lancache"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+  <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="dashboard.html">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Settings</span></li></ol></nav></div>
+  <form class="ae-navbar__search" role="search" action="search.html" method="get"><label class="ae-visually-hidden" for="s-set">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-set" name="q" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></form>
+  <div class="ae-navbar__actions">
+  <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-set" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+<div class="ae-notifications ae-popover--end" id="nt-set" popover role="dialog" aria-label="Notifications">
+  <div class="ae-notifications__header"><h2 class="ae-notifications__title">Notifications</h2><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+  <ul class="ae-notifications__list">
+    <li><a class="ae-notifications__item" href="dashboard.html" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li>
+    <li><a class="ae-notifications__item" href="dashboard.html" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li>
+  </ul>
+  <div class="ae-notifications__footer"><a href="dashboard.html">View all activity</a></div>
+</div>
+  <button class="ae-usermenu" type="button" popovertarget="um-set" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+<div class="ae-menu ae-menu--end" id="um-set" popover role="menu" aria-label="Account">
+<div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+<div class="ae-menu__divider" role="separator"></div>
+<a class="ae-menu__item" role="menuitem" href="profile.html"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+<a class="ae-menu__item" role="menuitem" href="settings.html"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+<a class="ae-menu__item" role="menuitem" href="invoice.html"><i class="ae-i ae-i-receipt ae-menu__icon" aria-hidden="true"></i>Invoices</a>
+<div class="ae-menu__divider" role="separator"></div>
+<button class="ae-menu__item" type="button" role="menuitem" data-ae-theme-toggle><i class="ae-i ae-i-moon ae-menu__icon" aria-hidden="true"></i>Switch theme</button>
+<a class="ae-menu__item" role="menuitem" href="../../styleguide.html"><i class="ae-i ae-i-book ae-menu__icon" aria-hidden="true"></i>Style guide</a>
+<div class="ae-menu__divider" role="separator"></div>
+<a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="sign-in.html"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+</div>
+  </div>
+</header>
+<main class="ae-app__main" id="main">
+<div class="ae-container" style="padding-inline:0">
+  <header class="ae-page-header">
+    <div class="ae-page-header__main">
+      <div class="ae-page-header__heading">
+        <h1 class="ae-page-header__title">Settings</h1>
+        <p class="ae-page-header__desc">How this event's cache behaves. Changes apply to every node within a minute.</p>
       </div>
     </div>
   </header>
 
-  <main class="ae-app__main" id="main">
-    <div class="ae-stack">
-      <header class="ae-page-header">
-        <nav class="ae-breadcrumb" aria-label="Breadcrumb">
-          <ol class="ae-breadcrumb__list">
-            <li class="ae-breadcrumb__item"><a href="dashboard.html"><span class="ae-breadcrumb__text">Severn LAN 12</span></a></li>
-            <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">Settings</span></span></li>
-          </ol>
-        </nav>
-        <div class="ae-page-header__main">
-          <div class="ae-page-header__heading">
-            <h1 class="ae-page-header__title">Settings</h1>
-            <p class="ae-page-header__desc">Your profile, how the cache behaves, who hears about problems, and the keys other tools use to reach it.</p>
-          </div>
-        </div>
-      </header>
+  <div class="ae-tabs">
+    <div class="ae-tabs__list" role="tablist" aria-label="Settings sections">
+      <button class="ae-tabs__tab" type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true">General</button>
+      <button class="ae-tabs__tab" type="button" role="tab" id="tab-keys" aria-controls="panel-keys" aria-selected="false" tabindex="-1">API keys</button>
+    </div>
 
-      <div class="ae-tabs ae-tabs--vertical">
-        <div class="ae-tabs__list" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
-          <button class="ae-tabs__tab" type="button" role="tab" id="t-profile" aria-controls="profile" aria-selected="true">Profile</button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="t-nodes" aria-controls="nodes" aria-selected="false" tabindex="-1">Nodes</button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="t-notifications" aria-controls="notifications" aria-selected="false" tabindex="-1">Notifications</button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="t-api-keys" aria-controls="api-keys" aria-selected="false" tabindex="-1">API keys<span class="ae-tabs__count">3</span></button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="t-danger" aria-controls="danger" aria-selected="false" tabindex="-1">Danger zone</button>
-        </div>
-
-        <div class="ae-tabs__panel" role="tabpanel" id="profile" aria-labelledby="t-profile">
-          <form class="ae-stack" onsubmit="return false" novalidate>
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">Profile</legend>
-              <div class="ae-form-grid ae-form-grid--2">
-                <div class="ae-field">
-                  <label class="ae-label" for="pf-name">Display name</label>
-                  <input class="ae-input" id="pf-name" value="Jess Smith" autocomplete="name">
-                </div>
-                <div class="ae-field">
-                  <label class="ae-label" for="pf-handle">Username</label>
-                  <div class="ae-input-group">
-                    <span class="ae-input-group__addon">github.com/</span>
-                    <input class="ae-input" id="pf-handle" value="mintopia" autocomplete="username" spellcheck="false">
-                  </div>
-                </div>
-                <div class="ae-field">
-                  <label class="ae-label" for="pf-email">Email</label>
-                  <div class="ae-input-group">
-                    <i class="ae-i ae-i-mail ae-input-group__icon" aria-hidden="true"></i>
-                    <input class="ae-input" id="pf-email" type="email" value="jess@example.net" autocomplete="email" aria-describedby="pf-email-help">
-                  </div>
-                  <p class="ae-help" id="pf-email-help">Alerts and the weekly report go here.</p>
-                </div>
-                <div class="ae-field">
-                  <label class="ae-label" for="pf-tz">Time zone</label>
-                  <select class="ae-select" id="pf-tz">
-                    <option selected>Europe/London (GMT)</option>
-                    <option>Europe/Dublin (GMT)</option>
-                    <option>Europe/Amsterdam (CET)</option>
-                    <option>America/New_York (EST)</option>
-                    <option>UTC</option>
-                  </select>
-                </div>
-                <div class="ae-field ae-form-grid__wide">
-                  <label class="ae-label" for="pf-bio">Bio<span class="ae-label__opt">Optional</span></label>
-                  <textarea class="ae-textarea" id="pf-bio" rows="3" data-ae-counter="pf-bio-n" data-max="160">I build things, break things, and run the LAN downloads.</textarea>
-                  <div class="ae-field__foot">
-                    <p class="ae-help">Shown to other admins on the event.</p>
-                    <span class="ae-field__counter" id="pf-bio-n" aria-live="polite"></span>
-                  </div>
-                </div>
-              </div>
-            </fieldset>
-            <div class="ae-form-actions ae-form-actions--end">
-              <button class="ae-btn ae-btn--ghost" type="reset">Discard changes</button>
-              <button class="ae-btn ae-btn--primary" type="submit" data-ae-toast='{"title":"Profile saved","message":"Your changes are live.","tone":"success"}'>Save profile</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="ae-tabs__panel" role="tabpanel" id="nodes" aria-labelledby="t-nodes" hidden>
-          <form class="ae-stack" onsubmit="return false" novalidate>
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">Default cache mode</legend>
-              <div class="ae-choice-grid">
-                <label class="ae-choice-card">
-                  <input type="radio" name="st-mode" checked>
-                  <span class="ae-choice-card__title">Monolithic</span>
-                  <span class="ae-choice-card__desc">One container for every service. The right answer for almost every LAN.</span>
-                  <span class="ae-choice-card__meta">Up to 2 Gbit/s on a Pi 5</span>
-                </label>
-                <label class="ae-choice-card">
-                  <input type="radio" name="st-mode">
-                  <span class="ae-choice-card__title">Sniproxy</span>
-                  <span class="ae-choice-card__desc">Passes HTTPS through untouched for services you do not want to cache.</span>
-                  <span class="ae-choice-card__meta">No disk needed</span>
-                </label>
-                <label class="ae-choice-card">
-                  <input type="radio" name="st-mode">
-                  <span class="ae-choice-card__title">Cluster</span>
-                  <span class="ae-choice-card__desc">Several caches behind one DNS name, so a failed node never takes downloads with it.</span>
-                  <span class="ae-choice-card__meta">Uses all 4 nodes</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">Storage and DNS</legend>
-              <div class="ae-form-grid ae-form-grid--2">
-                <div class="ae-field">
-                  <label class="ae-label" for="st-evict">Eviction policy</label>
-                  <select class="ae-select" id="st-evict">
-                    <option selected>Least recently used</option>
-                    <option>Oldest first</option>
-                    <option>Largest first</option>
-                  </select>
-                  <p class="ae-help">Eviction starts at 95% disk, whichever you choose.</p>
-                </div>
-                <div class="ae-field">
-                  <label class="ae-label" for="st-dns">Upstream DNS</label>
-                  <div class="ae-input-group">
-                    <input class="ae-input ae-input--mono" id="st-dns" value="1.1.1.1">
-                    <span class="ae-input-group__addon">and</span>
-                    <input class="ae-input ae-input--mono" id="st-dns2" value="9.9.9.9" aria-label="Second upstream DNS">
-                  </div>
-                </div>
-                <div class="ae-field ae-form-grid__wide">
-                  <label class="ae-label" for="st-size">Cache size per node</label>
-                  <div class="ae-range-row">
-                    <input class="ae-range" id="st-size" type="range" min="1" max="16" value="8" data-unit="TB">
-                    <output class="ae-range__value" for="st-size"></output>
-                  </div>
-                  <p class="ae-help">A node with a smaller disk uses what it has.</p>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">Services</legend>
-              <div class="ae-check-group ae-check-group--inline">
-                <label class="ae-check"><input type="checkbox" checked> Steam</label>
-                <label class="ae-check"><input type="checkbox" checked> Epic Games</label>
-                <label class="ae-check"><input type="checkbox" checked> Battle.net</label>
-                <label class="ae-check"><input type="checkbox"> Riot Games</label>
-                <label class="ae-check"><input type="checkbox"> EA app</label>
-              </div>
-              <label class="ae-switch ae-switch--spread">
-                <input type="checkbox" role="switch" checked>
-                <span class="ae-switch__text">Prefill overnight<span class="ae-help">Queue the top 50 Steam titles at 02:00.</span></span>
-              </label>
-              <label class="ae-switch ae-switch--spread">
-                <input type="checkbox" role="switch">
-                <span class="ae-switch__text">Throttle during events<span class="ae-help">Cap each client at 100 Mbit/s while doors are open.</span></span>
-              </label>
-            </fieldset>
-            <div class="ae-form-actions ae-form-actions--end">
-              <button class="ae-btn ae-btn--ghost" type="reset">Discard changes</button>
-              <button class="ae-btn ae-btn--primary" type="submit" data-ae-toast='{"title":"Node settings saved","message":"All 4 nodes pick this up on their next health check.","tone":"success"}'>Save node settings</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="ae-tabs__panel" role="tabpanel" id="notifications" aria-labelledby="t-notifications" hidden>
-          <form class="ae-stack" onsubmit="return false" novalidate>
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">Tell me about</legend>
-              <div class="ae-choice-grid">
-                <label class="ae-choice-card">
-                  <input type="checkbox" checked>
-                  <span class="ae-choice-card__title">Disk space</span>
-                  <span class="ae-choice-card__desc">Warn at 80% and 90% full.</span>
-                </label>
-                <label class="ae-choice-card">
-                  <input type="checkbox" checked>
-                  <span class="ae-choice-card__title">Hit rate drops</span>
-                  <span class="ae-choice-card__desc">Under 60% for ten minutes.</span>
-                </label>
-                <label class="ae-choice-card">
-                  <input type="checkbox">
-                  <span class="ae-choice-card__title">New clients</span>
-                  <span class="ae-choice-card__desc">Every device that joins the network. Noisy.</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset class="ae-fieldset ae-fieldset--section">
-              <legend class="ae-legend">How</legend>
-              <label class="ae-switch ae-switch--spread">
-                <input type="checkbox" role="switch" checked>
-                <span class="ae-switch__text">Email me<span class="ae-help">At jess@example.net. Disk warnings are sent once a day, not once a minute.</span></span>
-              </label>
-              <label class="ae-switch ae-switch--spread">
-                <input type="checkbox" role="switch">
-                <span class="ae-switch__text">Push to my phone<span class="ae-help">Only when a node leaves rotation.</span></span>
-              </label>
-              <label class="ae-switch ae-switch--spread">
-                <input type="checkbox" role="switch" checked>
-                <span class="ae-switch__text">Weekly report<span class="ae-help">Hit rate and data served, every Monday at 08:00.</span></span>
-              </label>
+    <div class="ae-tabs__panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">
+      <form data-ae-dirty="savebar" id="settings-form" novalidate>
+        <section class="ae-form-section" aria-labelledby="fs-event">
+          <div class="ae-form-section__head"><h2 id="fs-event">Event</h2><p>Shown on the captive portal and in the weekly report.</p></div>
+          <div class="ae-form-section__body">
+            <div class="ae-form-grid ae-form-grid--2">
               <div class="ae-field">
-                <label class="ae-label" for="nt-quiet">Quiet hours</label>
-                <select class="ae-select" id="nt-quiet">
-                  <option>Off</option>
-                  <option selected>23:00 to 07:00</option>
-                  <option>00:00 to 08:00</option>
-                </select>
-                <p class="ae-help">Alerts wait until the morning, unless a node goes down.</p>
+                <label class="ae-label" for="f-name">Event name</label>
+                <input class="ae-input" id="f-name" name="name" value="Severn LAN 12" autocomplete="off">
               </div>
-            </fieldset>
-            <div class="ae-form-actions ae-form-actions--end">
-              <button class="ae-btn ae-btn--ghost" type="reset">Discard changes</button>
-              <button class="ae-btn ae-btn--primary" type="submit" data-ae-toast='{"title":"Notification settings saved","tone":"success"}'>Save notifications</button>
+              <div class="ae-field">
+                <label class="ae-label" for="f-org">Organiser</label>
+                <div class="ae-input-group"><span class="ae-input-group__addon">github.com/</span><input class="ae-input" id="f-org" name="org" value="severn-lan" autocomplete="off"></div>
+              </div>
             </div>
-          </form>
-        </div>
+            <div class="ae-field">
+              <label class="ae-label" for="f-notes">Notes <span class="ae-label__opt">Optional</span></label>
+              <textarea class="ae-textarea" id="f-notes" name="notes" rows="3">East hall on the 10G switch, port 14.</textarea>
+            </div>
+          </div>
+        </section>
 
-        <div class="ae-tabs__panel" role="tabpanel" id="api-keys" aria-labelledby="t-api-keys" hidden>
-          <div class="ae-stack">
-            <div class="ae-row">
-              <p class="ae-muted" style="margin:0">Keys let scripts and other tools talk to lancache. A secret is shown once, when you create the key.</p>
-              <button class="ae-btn ae-btn--primary" type="button" command="show-modal" commandfor="dlg-key"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Create key</button>
+        <section class="ae-form-section" aria-labelledby="fs-storage">
+          <div class="ae-form-section__head"><h2 id="fs-storage">Storage</h2><p>Where nodes keep cached games and how much of the disk they may use.</p></div>
+          <div class="ae-form-section__body">
+            <div class="ae-field">
+              <label class="ae-label" for="f-path">Cache path</label>
+              <div class="ae-input-group"><i class="ae-i ae-i-folder ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--mono" id="f-path" name="path" value="/srv/lancache/data" autocomplete="off" spellcheck="false" aria-describedby="f-path-err"></div>
+              <p class="ae-error" id="f-path-err" hidden><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i> That folder does not exist on lan-cache-02.</p>
             </div>
-            <div class="ae-table-wrap" role="region" aria-label="API keys" tabindex="0">
-              <table class="ae-table">
+            <div class="ae-field">
+              <label class="ae-label" for="f-size">Cache size</label>
+              <div class="ae-range-row">
+                <input class="ae-range" id="f-size" name="size" type="range" min="1" max="16" value="8" data-unit="TB">
+                <output class="ae-range__value" for="f-size"></output>
+              </div>
+              <span class="ae-help">Eviction starts at 95% of the cache size.</span>
+            </div>
+            <div class="ae-field">
+              <span class="ae-label" id="f-slice-l">Slice size</span>
+              <div class="ae-segmented" role="radiogroup" aria-labelledby="f-slice-l">
+                <label><input type="radio" name="slice" value="1" checked> 1 MB</label>
+                <label><input type="radio" name="slice" value="4"> 4 MB</label>
+                <label><input type="radio" name="slice" value="8"> 8 MB</label>
+              </div>
+            </div>
+            <div class="ae-field">
+              <span class="ae-label" id="f-mode-l">Cache mode</span>
+              <div class="ae-choice-grid" role="radiogroup" aria-labelledby="f-mode-l">
+                <label class="ae-choice-card"><input type="radio" name="mode" value="mono" checked><span class="ae-choice-card__title">Monolithic</span></label>
+                <label class="ae-choice-card"><input type="radio" name="mode" value="sni"><span class="ae-choice-card__title">SNI proxy</span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ae-form-section" aria-labelledby="fs-services">
+          <div class="ae-form-section__head"><h2 id="fs-services">Services</h2><p>Which CDNs to cache, and when to warm them.</p></div>
+          <div class="ae-form-section__body">
+            <div class="ae-check-group ae-check-group--inline">
+              <label class="ae-check"><input type="checkbox" name="svc" value="steam" checked> Steam</label>
+              <label class="ae-check"><input type="checkbox" name="svc" value="epic" checked> Epic Games</label>
+              <label class="ae-check"><input type="checkbox" name="svc" value="bnet"> Battle.net</label>
+              <label class="ae-check"><input type="checkbox" name="svc" value="riot" checked> Riot</label>
+              <label class="ae-check"><input type="checkbox" name="svc" value="ea"> EA app</label>
+            </div>
+            <div>
+              <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="prefill" checked><span class="ae-switch__text">Prefill overnight<span class="ae-help">Queue the top 50 Steam games at 02:00.</span></span></label>
+              <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="lowdisk" checked><span class="ae-switch__text">Alert on low disk<span class="ae-help">Post to the event channel when a node passes 90%.</span></span></label>
+              <label class="ae-switch ae-switch--spread"><input type="checkbox" role="switch" name="ipv6"><span class="ae-switch__text">Serve over IPv6<span class="ae-help">Needs AAAA records on the upstream resolver.</span></span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="ae-form-section" aria-labelledby="fs-danger">
+          <div class="ae-form-section__head"><h2 id="fs-danger">Danger zone</h2><p>Hard to undo. Read twice.</p></div>
+          <div class="ae-form-section__body">
+            <div class="ae-alert ae-alert--danger" role="group" aria-label="Delete this event">
+              <div class="ae-alert__body"><strong>Delete this event</strong><p>Removes 4 nodes' settings and 3 API keys. Clients fall back to the upstream CDN.</p></div>
+              <div class="ae-alert__actions"><button class="ae-btn ae-btn--danger" type="button" command="show-modal" commandfor="delete-event">Delete event</button></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ae-savebar" id="savebar" role="region" aria-label="Unsaved changes" hidden>
+          <span class="ae-savebar__text" data-count aria-live="polite">0 unsaved changes</span>
+          <button class="ae-btn ae-btn--ghost" type="button" data-ae-discard>Discard</button>
+          <button class="ae-btn ae-btn--primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="ae-tabs__panel" role="tabpanel" id="panel-keys" aria-labelledby="tab-keys" tabindex="0" hidden>
+      <section class="ae-form-section" aria-labelledby="fs-keys" style="border-top:0">
+        <div class="ae-form-section__head"><h2 id="fs-keys">API keys</h2><p>Used by the prefill bot, aperture and Grafana to talk to this event.</p><button class="ae-btn ae-btn--primary" type="button" id="new-key" style="margin-top:var(--ae-space-3)"><i class="ae-i ae-i-plus" aria-hidden="true"></i>Create key</button></div>
+        <div class="ae-form-section__body" style="max-width:none">
+          <article class="ae-card ae-card--flush">
+            <div class="ae-table-wrap ae-table-wrap--flush" role="region" aria-label="API keys" tabindex="0">
+              <table class="ae-table" id="keys">
                 <caption class="ae-visually-hidden">API keys</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Key ID</th>
-                    <th scope="col">Scope</th>
-                    <th scope="col">Last used</th>
-                    <th scope="col"><span class="ae-visually-hidden">Actions</span></th>
-                  </tr>
-                </thead>
+                <thead><tr><th scope="col">Name</th><th scope="col">Key</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col"><span class="ae-visually-hidden">Actions</span></th></tr></thead>
                 <tbody>
-                  <tr>
-                    <th scope="row">grafana-exporter</th>
-                    <td><span class="ae-cluster" style="flex-wrap:nowrap;gap:var(--ae-space-1)"><code id="key-1">key_7hq2xfn4</code><button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm ae-code__copy" type="button" data-ae-copy="key-1" aria-label="Copy key ID for grafana-exporter"><i class="ae-i ae-code__idle ae-i-copy" aria-hidden="true"></i><i class="ae-i ae-code__done ae-i-check" aria-hidden="true"></i></button></span></td>
-                    <td><span class="ae-badge">Read only</span></td>
-                    <td>2 minutes ago</td>
-                    <td class="ae-table__actions">
-                      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="km-1" aria-label="Actions for grafana-exporter"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                      <div class="ae-menu ae-menu--end" id="km-1" popover role="menu" aria-label="grafana-exporter actions">
-                        <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Key rotated","message":"The new secret for grafana-exporter was copied to your clipboard.","tone":"success"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Rotate</button>
-                        <hr class="ae-menu__divider">
-                        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Key revoked","message":"grafana-exporter can no longer reach the API.","tone":"warning"}'><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Revoke</button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">ci-deploy</th>
-                    <td><span class="ae-cluster" style="flex-wrap:nowrap;gap:var(--ae-space-1)"><code id="key-2">key_c91mwa02</code><button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm ae-code__copy" type="button" data-ae-copy="key-2" aria-label="Copy key ID for ci-deploy"><i class="ae-i ae-code__idle ae-i-copy" aria-hidden="true"></i><i class="ae-i ae-code__done ae-i-check" aria-hidden="true"></i></button></span></td>
-                    <td><span class="ae-badge ae-badge--warning">Read and write</span></td>
-                    <td>Yesterday, 22:41</td>
-                    <td class="ae-table__actions">
-                      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="km-2" aria-label="Actions for ci-deploy"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                      <div class="ae-menu ae-menu--end" id="km-2" popover role="menu" aria-label="ci-deploy actions">
-                        <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Key rotated","message":"The new secret for ci-deploy was copied to your clipboard.","tone":"success"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Rotate</button>
-                        <hr class="ae-menu__divider">
-                        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Key revoked","message":"ci-deploy can no longer reach the API.","tone":"warning"}'><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Revoke</button>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">trainboard-pi</th>
-                    <td><span class="ae-cluster" style="flex-wrap:nowrap;gap:var(--ae-space-1)"><code id="key-3">key_t5d8ke91</code><button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm ae-code__copy" type="button" data-ae-copy="key-3" aria-label="Copy key ID for trainboard-pi"><i class="ae-i ae-code__idle ae-i-copy" aria-hidden="true"></i><i class="ae-i ae-code__done ae-i-check" aria-hidden="true"></i></button></span></td>
-                    <td><span class="ae-badge">Read only</span></td>
-                    <td>Never</td>
-                    <td class="ae-table__actions">
-                      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" popovertarget="km-3" aria-label="Actions for trainboard-pi"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>
-                      <div class="ae-menu ae-menu--end" id="km-3" popover role="menu" aria-label="trainboard-pi actions">
-                        <button class="ae-menu__item" type="button" role="menuitem" data-ae-toast='{"title":"Key rotated","message":"The new secret for trainboard-pi was copied to your clipboard.","tone":"success"}'><i class="ae-i ae-i-refresh ae-menu__icon" aria-hidden="true"></i>Rotate</button>
-                        <hr class="ae-menu__divider">
-                        <button class="ae-menu__item ae-menu__item--danger" type="button" role="menuitem" data-ae-toast='{"title":"Key revoked","message":"trainboard-pi can no longer reach the API.","tone":"warning"}'><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Revoke</button>
-                      </div>
-                    </td>
-                  </tr>
+<tr><th scope="row">prefill-bot</th><td><code>ae_live_3f9c…4b60</code></td><td>3 Nov 2026</td><td class="ae-muted">12 minutes ago</td><td class="ae-table__actions"><div class="ae-cluster" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm ae-copy" type="button" data-ae-copy="ae_live_3f9c1d27a85e4b60" aria-label="Copy key prefill-bot"><span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span><span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span></button><button class="ae-btn ae-btn--danger-ghost ae-btn--sm" type="button" data-revoke>Revoke</button></div></td></tr>
+<tr><th scope="row">portal-sync</th><td><code>ae_live_b71e…a681</code></td><td>19 Oct 2026</td><td class="ae-muted">Today, 09:14</td><td class="ae-table__actions"><div class="ae-cluster" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm ae-copy" type="button" data-ae-copy="ae_live_b71e90c4d2f3a681" aria-label="Copy key portal-sync"><span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span><span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span></button><button class="ae-btn ae-btn--danger-ghost ae-btn--sm" type="button" data-revoke>Revoke</button></div></td></tr>
+<tr><th scope="row">grafana</th><td><code>ae_live_0a64…72d3</code></td><td>2 Sep 2026</td><td class="ae-muted">Yesterday</td><td class="ae-table__actions"><div class="ae-cluster" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm ae-copy" type="button" data-ae-copy="ae_live_0a64e8f95c1b72d3" aria-label="Copy key grafana"><span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span><span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span></button><button class="ae-btn ae-btn--danger-ghost ae-btn--sm" type="button" data-revoke>Revoke</button></div></td></tr>
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-
-        <div class="ae-tabs__panel" role="tabpanel" id="danger" aria-labelledby="t-danger" hidden>
-          <article class="ae-card ae-card--danger">
-            <header class="ae-card__header">
-              <div>
-                <h2 class="ae-card__title">Danger zone</h2>
-                <p class="ae-card__subtitle">These cannot be undone, so they ask twice.</p>
-              </div>
-            </header>
-            <div class="ae-card__body ae-stack">
-              <div class="ae-row">
-                <div>
-                  <strong>Transfer ownership</strong>
-                  <p class="ae-muted" style="margin:0">Hand Severn LAN 12 to another admin. You stay on as a viewer.</p>
-                </div>
-                <button class="ae-btn ae-btn--ghost" type="button" data-ae-toast='{"title":"Transfer is not wired up","message":"This is an example page, so ownership stays with you.","tone":"info"}'>Transfer</button>
-              </div>
-              <hr class="ae-divider">
-              <div class="ae-row">
-                <div>
-                  <strong>Delete this project</strong>
-                  <p class="ae-muted" style="margin:0">Removes the project, its node settings and its activity history. Cached game files stay on the disks.</p>
-                </div>
-                <button class="ae-btn ae-btn--danger" type="button" command="show-modal" commandfor="dlg-delete"><i class="ae-i ae-i-trash" aria-hidden="true"></i>Delete project</button>
-              </div>
-            </div>
           </article>
         </div>
-      </div>
+      </section>
     </div>
-  </main>
+  </div>
+</div>
+</main>
 </div>
 
-<dialog class="ae-modal ae-modal--sm" id="dlg-delete" role="alertdialog" aria-labelledby="dlg-delete-t" aria-describedby="dlg-delete-d">
+<dialog class="ae-modal ae-modal--sm" id="delete-event" role="alertdialog" aria-labelledby="del-t" aria-describedby="del-d">
   <form method="dialog">
     <div class="ae-modal__header">
-      <span class="ae-modal__icon ae-modal__icon--danger"><i class="ae-i ae-i-alert-triangle ae-i--lg" aria-hidden="true"></i></span>
-      <h2 class="ae-modal__title" id="dlg-delete-t">Delete Severn LAN 12?</h2>
+      <span class="ae-modal__icon ae-modal__icon--danger"><i class="ae-i ae-i-alert-triangle" aria-hidden="true"></i></span>
+      <div class="ae-modal__heading">
+        <h2 class="ae-modal__title" id="del-t">Delete Severn LAN 12?</h2>
+        <p class="ae-modal__desc" id="del-d">The settings for 4 nodes and 3 API keys go with it. The 412 clients fall back to the upstream CDN.</p>
+      </div>
     </div>
     <div class="ae-modal__body">
-      <p id="dlg-delete-d">This permanently deletes the project, its 4 nodes' settings and 3 API keys. Anything using those keys stops working, and 412 clients fall back to the upstream CDN. This cannot be undone.</p>
       <div class="ae-field">
-        <label class="ae-label" for="confirm-name">Type <strong>severn-lan-12</strong> to confirm</label>
-        <input class="ae-input ae-input--mono" id="confirm-name" type="text" autocomplete="off" spellcheck="false" data-ae-confirm="severn-lan-12">
+        <label class="ae-label" for="del-confirm">Type <strong>severn-lan-12</strong> to confirm</label>
+        <input class="ae-input" id="del-confirm" type="text" autocomplete="off" spellcheck="false" data-ae-confirm="severn-lan-12">
       </div>
     </div>
     <div class="ae-modal__footer">
       <button class="ae-btn ae-btn--ghost" type="submit" value="cancel" formnovalidate autofocus>Cancel</button>
-      <button class="ae-btn ae-btn--danger" type="submit" value="delete" data-ae-confirm-action disabled data-ae-toast='{"title":"Nothing was deleted","message":"This is an example page. In the real thing, the project would be gone.","tone":"info"}'>Delete project</button>
+      <button class="ae-btn ae-btn--danger" type="submit" value="delete" data-ae-confirm-action disabled>Delete event</button>
     </div>
   </form>
-</dialog>
-
-<dialog class="ae-modal" id="dlg-key" aria-labelledby="dlg-key-t">
-  <form method="dialog">
-    <div class="ae-modal__header">
-      <h2 class="ae-modal__title" id="dlg-key-t">Create API key</h2>
-      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-key"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
-    </div>
-    <div class="ae-modal__body">
-      <div class="ae-field">
-        <label class="ae-label" for="key-name">Name</label>
-        <input class="ae-input" id="key-name" type="text" value="atemlib-bridge" autocomplete="off" spellcheck="false">
-        <span class="ae-help">Something that says what uses it, so you know what breaks when you revoke it.</span>
-      </div>
-      <div class="ae-field">
-        <span class="ae-label" id="key-scope-l">Scope</span>
-        <div class="ae-segmented" role="radiogroup" aria-labelledby="key-scope-l">
-          <label><input type="radio" name="key-scope" checked> Read only</label>
-          <label><input type="radio" name="key-scope"> Read and write</label>
-        </div>
-      </div>
-    </div>
-    <div class="ae-modal__footer">
-      <button class="ae-btn ae-btn--ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
-      <button class="ae-btn ae-btn--primary" type="submit" value="create" data-ae-toast='{"title":"Key created","message":"atemlib-bridge is ready. Copy the secret now: it is not shown again.","tone":"success","timeout":8000}'>Create key</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="ae-command" id="cmd" aria-label="Command palette" data-ae-light-dismiss data-ae-hotkey="k">
-  <div class="ae-command__search">
-    <i class="ae-i ae-i-search" aria-hidden="true"></i>
-    <input class="ae-command__input" type="search" placeholder="Search settings and pages" aria-label="Search settings and pages" autocomplete="off" data-ae-filter="cmd-list" autofocus>
-    <kbd>Esc</kbd>
-  </div>
-  <div class="ae-command__list" id="cmd-list">
-    <div class="ae-command__group" role="group" aria-labelledby="cg-settings">
-      <div class="ae-command__heading" id="cg-settings">Settings</div>
-      <a class="ae-command__item" href="#profile" data-ae-filter-item><i class="ae-i ae-i-user ae-command__icon" aria-hidden="true"></i>Profile</a>
-      <a class="ae-command__item" href="#nodes" data-ae-filter-item><i class="ae-i ae-i-server ae-command__icon" aria-hidden="true"></i>Nodes</a>
-      <a class="ae-command__item" href="#notifications" data-ae-filter-item><i class="ae-i ae-i-bell ae-command__icon" aria-hidden="true"></i>Notifications</a>
-      <a class="ae-command__item" href="#api-keys" data-ae-filter-item><i class="ae-i ae-i-key ae-command__icon" aria-hidden="true"></i>API keys</a>
-      <a class="ae-command__item" href="#danger" data-ae-filter-item><i class="ae-i ae-i-alert-triangle ae-command__icon" aria-hidden="true"></i>Danger zone</a>
-    </div>
-    <div class="ae-command__group" role="group" aria-labelledby="cg-go">
-      <div class="ae-command__heading" id="cg-go">Go to</div>
-      <a class="ae-command__item" href="dashboard.html" data-ae-filter-item><i class="ae-i ae-i-layout-dashboard ae-command__icon" aria-hidden="true"></i>Overview<span class="ae-command__detail">lancache</span></a>
-      <a class="ae-command__item" href="dashboard.html#nodes" data-ae-filter-item><i class="ae-i ae-i-server ae-command__icon" aria-hidden="true"></i>Cache nodes<span class="ae-command__detail">lancache</span></a>
-    </div>
-    <div class="ae-command__group" role="group" aria-labelledby="cg-prefs">
-      <div class="ae-command__heading" id="cg-prefs">Preferences</div>
-      <button class="ae-command__item" type="button" data-ae-filter-item data-ae-theme-toggle command="close" commandfor="cmd"><i class="ae-i ae-i-moon ae-command__icon" aria-hidden="true"></i>Switch theme</button>
-    </div>
-    <div class="ae-command__empty" data-ae-filter-empty hidden role="status">
-      <strong>Nothing matches that</strong>
-      Try profile, keys or notifications.
-    </div>
-  </div>
-  <div class="ae-command__footer"><span><kbd>Up</kbd> <kbd>Down</kbd> to move</span><span><kbd>Enter</kbd> to run</span><span><kbd>Esc</kbd> to close</span></div>
 </dialog>
 
 <script>
-const cmd = document.getElementById("cmd"), search = document.getElementById("app-search");
-const showTab = () => document.querySelector(`[role="tab"][aria-controls="${location.hash.slice(1)}"]`)?.click();
-addEventListener("hashchange", showTab);
-addEventListener("load", showTab);
-search.addEventListener("click", () => cmd.showModal());
-document.addEventListener("keydown", e => {
-  if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]")) { e.preventDefault(); cmd.showModal(); }
-});
-document.addEventListener("click", e => {
-  const mark = e.target.closest("[data-mark-read]");
-  if (mark) {
-    const panel = mark.closest(".ae-notifications");
-    panel.querySelectorAll("[data-unread]").forEach(i => i.removeAttribute("data-unread"));
-    const bell = document.querySelector(`[popovertarget="${panel.id}"]`);
-    bell.querySelector(".ae-notifications__count")?.remove();
-    bell.setAttribute("aria-label", "Notifications, none unread");
-    mark.disabled = true;
-  }
-  if (e.target.closest("a.ae-command__item")) cmd.close();
-});
+{
+  const form = document.getElementById("settings-form"), path = document.getElementById("f-path"), err = document.getElementById("f-path-err");
+  const badPath = () => !/^\/srv\/lancache\//.test(path.value.trim());
+  path.addEventListener("input", () => { err.hidden = !badPath(); path.setAttribute("aria-invalid", String(badPath())); });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (badPath()) { err.hidden = false; path.setAttribute("aria-invalid", "true"); path.focus(); return; }
+    form.querySelectorAll("input,select,textarea").forEach(c => { c.defaultChecked = c.checked; c.defaultValue = c.value; });
+    form.dispatchEvent(new Event("input", { bubbles: true }));
+    AE.toast({ title: "Settings saved", message: "Every node picks this up within a minute.", tone: "success" });
+  });
+  document.getElementById("delete-event").addEventListener("close", e => {
+    if (e.target.returnValue === "delete") AE.toast({ title: "Event deleted", message: "Severn LAN 12 is gone. This is a demo, so nothing was removed.", tone: "danger" });
+  });
+  const keys = document.querySelector("#keys tbody");
+  document.addEventListener("click", e => {
+    const rev = e.target.closest("[data-revoke]");
+    if (rev) { const tr = rev.closest("tr"); AE.toast({ title: `${tr.cells[0].textContent} revoked`, tone: "info" }); tr.remove(); }
+    if (e.target.closest("#new-key")) {
+      const k = "ae_live_" + [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
+      const tr = keys.insertRow(0);
+      tr.innerHTML = `<th scope="row">new-key</th><td><code>${k.slice(0, 12)}…${k.slice(-4)}</code></td><td>Today</td><td class="ae-muted">Never</td><td class="ae-table__actions"><div class="ae-cluster" style="justify-content:flex-end;flex-wrap:nowrap"><button class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm ae-copy" type="button" data-ae-copy="${k}" aria-label="Copy key new-key"><span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span><span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span></button><button class="ae-btn ae-btn--danger-ghost ae-btn--sm" type="button" data-revoke>Revoke</button></div></td>`;
+      AE.toast({ title: "Key created", message: "Copy it now. It is only shown in full once.", tone: "success" });
+    }
+  });
+}
 </script>
 </body>
 </html>

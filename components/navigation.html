@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -61,44 +94,41 @@
   <main class="sg-main" id="main">
     <header class="sg-intro">
       <h1>Navigation</h1>
-      <p class="ae-lead">Navbars, subnavs, tabs, breadcrumbs, sidebars, the app shell, pagination, steps and the small things that get people around. Mark where you are with <code>aria-current</code>, never with colour alone.</p>
+      <p class="ae-lead">Navbars, sidebars, app frames, subnavs, tabs, breadcrumbs, pagination, steps and the small things that get people around. The current place is always a 2px cyan line (left edge in a vertical list, underline in a horizontal one), never a tint, and it is always set with <code>aria-current</code>.</p>
     </header>
 
 
     <section class="sg-section" aria-labelledby="navbar">
       <h2 id="navbar">Navbar</h2>
-      <p>The app top bar: brand on the left, four or five primary destinations, a search slot and the account on the right. Anything beyond five destinations belongs in a sidebar or a menu. The current page is marked with <code>aria-current="page"</code>, so it is never colour alone.</p>
-      <p>The bar collapses by its own width (a container query), not the device, so it behaves the same inside a docs page, a split view or a phone. Below 1040px the links and search fold into a panel opened by a real <code>&lt;button&gt;</code> with <code>data-ae-toggle</code>, <code>aria-controls</code> and <code>aria-expanded</code>. Search, notifications and the user menu come from the forms and menus pages.</p>
+      <p>The top bar: brand on the left, four or five section links, search, notifications and the user menu at the top right (avatar, name, chevron, opening an <code>.ae-menu</code> with an identity block). The current section is a 2px cyan underline with a cyan icon and 600 text, set with <code>aria-current="page"</code>. Hover is a quiet grey underline, never a tint.</p>
+      <p>The bar collapses by its own width (a container query), not the device. Below 1040px the links and search fold into a panel opened by a real <code>&lt;button&gt;</code> with <code>data-ae-toggle</code>, <code>aria-controls</code> and <code>aria-expanded</code>; the current link then gets the line on its left edge.</p>
       <div class="sg-example sg-example--flush sg-example--sunken">
       <header class="ae-navbar">
         <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
           <nav class="ae-navbar__collapse" id="nb-1" aria-label="Primary">
             <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
               <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
             </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-1">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-1" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-1">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-1" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
           </nav>
           <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-1" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-1" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
             <div class="ae-notifications ae-popover--end" id="nt-1" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-1" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
+            <button class="ae-usermenu" type="button" popovertarget="um-1" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
             <div class="ae-menu ae-menu--end" id="um-1" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
@@ -107,40 +137,72 @@
         </div>
       </header>
       </div>
-      <h3>Always dark</h3>
-      <p><code>--ink</code> keeps the bar dark in both themes, like the hero. Use the reversed lockup, and note that menus opened from it stay dark too. A product name sits beside the lockup behind a 1px divider.</p>
+      <h3>Ink</h3>
+      <p><code>--ink</code> keeps the bar dark in both themes. The dark tokens are re-declared on the element, so menus opened from it stay dark too. Use the reversed mark.</p>
       <div class="sg-example sg-example--flush sg-example--sunken">
       <header class="ae-navbar ae-navbar--ink">
         <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand" href="#"><img src="../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32"><span class="ae-navbar__product">Aperture</span></a>
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
           <nav class="ae-navbar__collapse" id="nb-2" aria-label="Primary">
             <ul class="ae-navbar__links">
-              <li><a href="#"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Portals</a></li><li><a href="#" aria-current="page"><i class="ae-i ae-i-users" aria-hidden="true"></i>Sessions</a></li><li><a href="#"><i class="ae-i ae-i-tag" aria-hidden="true"></i>Vouchers</a></li>
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
+              <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
             </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-2">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-2" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-2">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-2" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
           </nav>
           <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-2" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-2" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
             <div class="ae-notifications ae-popover--end" id="nt-2" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
+            <button class="ae-usermenu" type="button" popovertarget="um-2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
             <div class="ae-menu ae-menu--end" id="um-2" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
           </div>
           <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-2" aria-controls="nb-2" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+        </div>
+      </header>
+      </div>
+      <h3>Breadcrumbs in the bar</h3>
+      <p>Where the product has no section links, put the breadcrumb in <code>ae-navbar__crumbs</code> and let search sit beside the actions. See Breadcrumbs below for the trail itself.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <header class="ae-navbar">
+        <div class="ae-navbar__inner">
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" id="nb-3" aria-label="Breadcrumb and search">
+            <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-3">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-3" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+          </nav>
+          <div class="ae-navbar__actions">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-3" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-3" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+            <button class="ae-usermenu" type="button" popovertarget="um-3" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-3" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+          </div>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-3" aria-controls="nb-3" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
         </div>
       </header>
       </div>
@@ -150,76 +212,70 @@
         <div style="width:390px;max-width:100%;border:1px solid var(--ae-border)">
       <header class="ae-navbar">
         <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
-          <nav class="ae-navbar__collapse" id="nb-3" aria-label="Primary">
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" id="nb-4" aria-label="Primary">
             <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
               <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
             </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-3">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-3" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-4">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-4" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
           </nav>
           <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-3" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-3" popover role="dialog" aria-label="Notifications">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-4" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-4" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-3" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-3" popover role="menu" aria-label="Account">
+            <button class="ae-usermenu" type="button" popovertarget="um-4" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-4" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
           </div>
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-3" aria-controls="nb-3" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-4" aria-controls="nb-4" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
         </div>
       </header>
         </div>
         <div style="width:390px;max-width:100%;border:1px solid var(--ae-border)">
       <header class="ae-navbar">
         <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
-          <nav class="ae-navbar__collapse" id="nb-4" aria-label="Primary" data-open>
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" data-open id="nb-5" aria-label="Primary">
             <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
               <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
             </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-4">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-4" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-5">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-5" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
           </nav>
           <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-4" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-4" popover role="dialog" aria-label="Notifications">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-5" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-5" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-4" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-4" popover role="menu" aria-label="Account">
+            <button class="ae-usermenu" type="button" popovertarget="um-5" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-5" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
           </div>
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-4" aria-controls="nb-4" aria-expanded="true" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-5" aria-controls="nb-5" aria-expanded="true" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
         </div>
       </header>
         </div>
@@ -227,63 +283,62 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>ae-navbar</code></td><td>Bar. Also the container for its own responsive rules.</td></tr>
-          <tr><td><code>ae-navbar--ink</code></td><td>Always dark, in either theme.</td></tr>
+          <tr><td><code>ae-navbar</code></td><td>The bar. Light by default. Container for its own collapse query.</td></tr>
+          <tr><td><code>ae-navbar--ink</code></td><td>Always dark. Re-declares the dark tokens locally.</td></tr>
           <tr><td><code>ae-navbar--sticky</code></td><td>Sticks to the top of the viewport.</td></tr>
-          <tr><td><code>ae-navbar__inner</code></td><td>Row: brand, collapse, actions, toggle.</td></tr>
-          <tr><td><code>ae-navbar__brand</code></td><td>Logo link. <code>--mark</code> sets a 28px mark; otherwise a 32px lockup.</td></tr>
-          <tr><td><code>ae-navbar__product</code></td><td>Product name after a lockup, behind a 1px divider.</td></tr>
-          <tr><td><code>ae-navbar__collapse</code></td><td>Holds links and search. Folds into a panel when narrow; opened by <code>[data-open]</code>.</td></tr>
-          <tr><td><code>ae-navbar__links</code></td><td>List of primary destinations. Mark the current one with <code>aria-current="page"</code>.</td></tr>
-          <tr><td><code>ae-navbar__search</code></td><td>Slot for an <code>.ae-search</code>. Fills the free space up to 280px.</td></tr>
-          <tr><td><code>ae-navbar__actions</code></td><td>Icon buttons, notifications and the user menu.</td></tr>
-          <tr><td><code>ae-navbar__toggle</code></td><td>Menu button. Visible only when collapsed.</td></tr>
+          <tr><td><code>ae-navbar__inner</code></td><td>Row, as tall as <code>--ae-navbar-height</code> (56px).</td></tr>
+          <tr><td><code>ae-navbar__brand</code></td><td>Mark or lockup. <code>--mark</code> for the 26px mark with a name beside it.</td></tr>
+          <tr><td><code>ae-navbar__product</code></td><td>Product name behind a 1px divider, beside a lockup.</td></tr>
+          <tr><td><code>ae-navbar__collapse</code></td><td>Links and search. Becomes the panel below 1040px.</td></tr>
+          <tr><td><code>ae-navbar__links</code></td><td>Section links. Current: <code>aria-current="page"</code>.</td></tr>
+          <tr><td><code>ae-navbar__crumbs</code></td><td>Slot for a breadcrumb in place of the links.</td></tr>
+          <tr><td><code>ae-navbar__search</code></td><td>Search slot, flexible width.</td></tr>
+          <tr><td><code>ae-navbar__actions</code></td><td>Notifications and user menu, pinned right.</td></tr>
+          <tr><td><code>ae-navbar__toggle</code></td><td>Menu button, shown only when collapsed.</td></tr>
         </tbody>
       </table>
     </section>
 
+
     <section class="sg-section" aria-labelledby="header-stack">
       <h2 id="header-stack">Header with secondary navigation</h2>
-      <p>A navbar answers "which part of the product", the subnav answers "which page in this part". Stack them in one <code>&lt;header&gt;</code>. The subnav uses a cyan underline for the current page so the two levels never read as the same control; it scrolls sideways rather than wrapping when it runs out of room.</p>
+      <p>A navbar answers "which part of the product", the subnav answers "which page in this part". Stack them in one <code>&lt;header&gt;</code>. The subnav shares the underline: 2px cyan for the current page, 600 text. Put one quiet action at the end; it hides under 600px.</p>
       <div class="sg-example sg-example--flush sg-example--sunken">
         <header>
       <header class="ae-navbar">
         <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
-          <nav class="ae-navbar__collapse" id="nb-5" aria-label="Primary">
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" id="nb-6" aria-label="Primary">
             <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
               <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
             </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-5">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-5" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-6">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-6" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
           </nav>
           <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-5" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-5" popover role="dialog" aria-label="Notifications">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-6" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-6" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-5" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-5" popover role="menu" aria-label="Account">
+            <button class="ae-usermenu" type="button" popovertarget="um-6" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-6" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
           </div>
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-5" aria-controls="nb-5" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-6" aria-controls="nb-6" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
         </div>
       </header>
-      <nav class="ae-subnav" aria-label="Lancache sections">
+      <nav class="ae-subnav" aria-label="lancache sections">
         <div class="ae-subnav__inner">
           <ul class="ae-subnav__list">
           <li><a href="#">Overview</a></li>
@@ -296,131 +351,26 @@
         </div>
       </nav>
         </header>
-        <div style="padding:24px"><h3 style="margin:0 0 4px">Games</h3><p class="ae-muted" style="margin:0">86 games cached, 2.4 TB on disk. Helldivers 2 landed an hour ago.</p></div>
-      </div>
-      <div class="sg-example sg-example--flush sg-example--sunken">
-        <header>
-      <header class="ae-navbar ae-navbar--ink">
-        <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
-          <nav class="ae-navbar__collapse" id="nb-6" aria-label="Primary">
-            <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
-              <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
-            </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-6">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-6" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
-          </nav>
-          <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-6" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-6" popover role="dialog" aria-label="Notifications">
-              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
-              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
-            </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-6" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-6" popover role="menu" aria-label="Account">
-              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
-            </div>
-          </div>
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-6" aria-controls="nb-6" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-        </div>
-      </header>
-      <nav class="ae-subnav" aria-label="Lancache sections">
-        <div class="ae-subnav__inner">
-          <ul class="ae-subnav__list">
-          <li><a href="#" aria-current="page">Overview</a></li>
-          <li><a href="#">Games</a></li>
-          <li><a href="#">Storage</a></li>
-          <li><a href="#">Upstreams</a></li>
-          <li><a href="#">Settings</a></li>
-          </ul>
-        </div>
-      </nav>
-        </header>
-        <div style="padding:24px"><h3 style="margin:0 0 4px">Overview</h3><p class="ae-muted" style="margin:0">87% hit rate, 1.2 TB served today across 412 clients.</p></div>
-      </div>
-      <div class="sg-example sg-example--sunken">
-        <div style="width:390px;max-width:100%;border:1px solid var(--ae-border)">
-          <header>
-      <header class="ae-navbar">
-        <div class="ae-navbar__inner">
-          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span>Lancache</span></a>
-          <nav class="ae-navbar__collapse" id="nb-7" aria-label="Primary">
-            <ul class="ae-navbar__links">
-              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Dashboard</a></li>
-              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Cache nodes</a></li>
-              <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
-              <li><a href="#"><i class="ae-i ae-i-terminal-2" aria-hidden="true"></i>Logs</a></li>
-            </ul>
-            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="nbs-7">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="nbs-7" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
-          </nav>
-          <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-7" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-7" popover role="dialog" aria-label="Notifications">
-              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
-              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
-            </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-7" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-7" popover role="menu" aria-label="Account">
-              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
-            </div>
-          </div>
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-7" aria-controls="nb-7" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-        </div>
-      </header>
-      <nav class="ae-subnav" aria-label="Lancache sections">
-        <div class="ae-subnav__inner">
-          <ul class="ae-subnav__list">
-          <li><a href="#">Overview</a></li>
-          <li><a href="#">Games</a></li>
-          <li><a href="#" aria-current="page">Storage</a></li>
-          <li><a href="#">Upstreams</a></li>
-          <li><a href="#">Settings</a></li>
-          </ul>
-        <div class="ae-subnav__end"><button class="ae-btn ae-btn--sm ae-btn--ghost" type="button">Purge cache</button></div>
-        </div>
-      </nav>
-          </header>
-        </div>
+        <div style="padding:24px"><h3 style="margin:0 0 4px;font-size:17px">Games</h3><p class="ae-muted" style="margin:0">86 games cached, 2.4 TB on disk.</p></div>
       </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>ae-subnav</code></td><td>Strip under a navbar. Wrap it in <code>&lt;nav aria-label&gt;</code>.</td></tr>
-          <tr><td><code>ae-subnav__inner</code></td><td>Row: list and optional end slot.</td></tr>
-          <tr><td><code>ae-subnav__list</code></td><td>Links. Scrolls horizontally when it overflows. Current page: <code>aria-current="page"</code> (cyan underline).</td></tr>
-          <tr><td><code>ae-subnav__end</code></td><td>Actions on the right. Hidden under 600px.</td></tr>
+          <tr><td><code>ae-subnav</code></td><td>Second row under a navbar. Use <code>&lt;nav aria-label&gt;</code>.</td></tr>
+          <tr><td><code>ae-subnav__inner</code></td><td>Row with the list and an optional end slot.</td></tr>
+          <tr><td><code>ae-subnav__list</code></td><td>The links. Scrolls sideways on overflow. Current: <code>aria-current="page"</code>.</td></tr>
+          <tr><td><code>ae-subnav__end</code></td><td>One quiet action, hidden under 600px.</td></tr>
         </tbody>
       </table>
     </section>
 
+
     <section class="sg-section" aria-labelledby="tabs">
       <h2 id="tabs">Tabs</h2>
-      <p>Tabs switch between views of the same thing without leaving the page. If each one is a URL, use a subnav instead. The markup is a <code>tablist</code> of <code>tab</code> buttons, each with <code>aria-controls</code> pointing at a <code>tabpanel</code>; <code>ae.js</code> handles selection, roving focus and the arrow, Home and End keys. Hide the inactive panels with <code>hidden</code>.</p>
+      <p>Tabs switch between views of the same thing without leaving the page. The selected tab has the same 2px cyan underline as the navbar, with 600 text. If each one is a URL, use a subnav instead. The markup is a <code>tablist</code> of <code>tab</code> buttons, each with <code>aria-controls</code> pointing at a <code>tabpanel</code>; <code>ae.js</code> handles selection, roving focus and the arrow, Home and End keys. Hide the inactive panels with <code>hidden</code>.</p>
       <div class="sg-example sg-example--stack">
       <div class="ae-tabs">
-        <div class="ae-tabs__list" role="tablist" aria-label="Lancache sections">
+        <div class="ae-tabs__list" role="tablist" aria-label="lancache sections">
           <button class="ae-tabs__tab" type="button" role="tab" id="tab-a-t0" aria-controls="tab-a-p0" aria-selected="true">Overview</button>
           <button class="ae-tabs__tab" type="button" role="tab" id="tab-a-t1" aria-controls="tab-a-p1" aria-selected="false" tabindex="-1">Clients<span class="ae-tabs__count">412</span></button>
           <button class="ae-tabs__tab" type="button" role="tab" id="tab-a-t2" aria-controls="tab-a-p2" aria-selected="false" tabindex="-1">Games<span class="ae-tabs__count">86</span></button>
@@ -432,22 +382,8 @@
         <div class="ae-tabs__panel" role="tabpanel" id="tab-a-p3" aria-labelledby="tab-a-t3" tabindex="0" hidden><p style="margin:0">Nothing alarming in the last hour. Tail <code>access.log</code> on lan-cache-01 for the full story.</p></div>
       </div>
       </div>
-      <h3>Pills</h3>
-      <p>For a small number of views inside a card or panel, where an underline would clash with the panel edge.</p>
-      <div class="sg-example sg-example--stack">
-      <div class="ae-tabs ae-tabs--pills">
-        <div class="ae-tabs__list" role="tablist" aria-label="Party views">
-          <button class="ae-tabs__tab" type="button" role="tab" id="tab-b-t0" aria-controls="tab-b-p0" aria-selected="true">Queue<span class="ae-tabs__count">12</span></button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="tab-b-t1" aria-controls="tab-b-p1" aria-selected="false" tabindex="-1">History</button>
-          <button class="ae-tabs__tab" type="button" role="tab" id="tab-b-t2" aria-controls="tab-b-p2" aria-selected="false" tabindex="-1">Members<span class="ae-tabs__count">4</span></button>
-        </div>
-        <div class="ae-tabs__panel" role="tabpanel" id="tab-b-p0" aria-labelledby="tab-b-t0" tabindex="0"><p style="margin:0">12 tracks queued. Next up is Stay by Zedd, added by Priya.</p></div>
-        <div class="ae-tabs__panel" role="tabpanel" id="tab-b-p1" aria-labelledby="tab-b-t1" tabindex="0" hidden><p style="margin:0">48 tracks played tonight, 11 of them skipped by popular vote.</p></div>
-        <div class="ae-tabs__panel" role="tabpanel" id="tab-b-p2" aria-labelledby="tab-b-t2" tabindex="0" hidden><p style="margin:0">Four people are in the room. Everyone can add; only the host can skip.</p></div>
-      </div>
-      </div>
       <h3>Vertical, with a disabled tab</h3>
-      <p>Settings pages. The list stacks and the panel sits beside it; under 600px it falls back to the underline row. Disabled tabs use <code>aria-disabled="true"</code> so they stay discoverable and are skipped by the arrow keys.</p>
+      <p>Settings pages. The list stacks, the selected tab gets the line on its left edge, and the panel sits beside it; under 600px it falls back to the underline row. Disabled tabs use <code>aria-disabled="true"</code> so they stay discoverable and are skipped by the arrow keys.</p>
       <div class="sg-example sg-example--stack">
       <div class="ae-tabs ae-tabs--vertical">
         <div class="ae-tabs__list" role="tablist" aria-label="Portal settings" aria-orientation="vertical">
@@ -494,11 +430,10 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>ae-tabs</code></td><td>Wrapper for a tablist and its panels.</td></tr>
-          <tr><td><code>ae-tabs--pills</code></td><td>Selected tab is a filled rounded block, no underline.</td></tr>
           <tr><td><code>ae-tabs--vertical</code></td><td>List on the left, panel on the right. Set <code>aria-orientation="vertical"</code> on the tablist.</td></tr>
           <tr><td><code>ae-tabs__list</code></td><td>The <code>role="tablist"</code>. Scrolls sideways on overflow.</td></tr>
           <tr><td><code>ae-tabs__tab</code></td><td>A <code>&lt;button role="tab"&gt;</code>. Selected: <code>aria-selected="true"</code>. Disabled: <code>aria-disabled="true"</code>.</td></tr>
-          <tr><td><code>ae-tabs__count</code></td><td>Small count after the label.</td></tr>
+          <tr><td><code>ae-tabs__count</code></td><td>Quiet count after the label.</td></tr>
           <tr><td><code>ae-tabs__panel</code></td><td>The <code>role="tabpanel"</code>. Give it <code>tabindex="0"</code> when it has no focusable content.</td></tr>
         </tbody>
       </table>
@@ -506,14 +441,14 @@
 
     <section class="sg-section" aria-labelledby="breadcrumb">
       <h2 id="breadcrumb">Breadcrumbs</h2>
-      <p>Show where the page sits in a hierarchy, not where the user has been. The last item is the current page: plain text with <code>aria-current="page"</code>, not a link. Icons are optional and only on the levels that gain from them; a home icon needs a visually hidden label.</p>
+      <p>Show where the page sits in a hierarchy, not where the user has been. The last item is the current page: plain text with <code>aria-current="page"</code>, not a link. Slashes between levels, no icons, muted medium links that tint on hover, and a bold current page. The same trail sits in the page header or inside the navbar.</p>
       <div class="sg-example sg-example--stack">
       <nav class="ae-breadcrumb" aria-label="Breadcrumb">
         <ol class="ae-breadcrumb__list">
-          <li class="ae-breadcrumb__item"><a href="#"><i class="ae-i ae-i-home ae-i--sm" aria-hidden="true"></i><span class="ae-visually-hidden">Home</span></a></li>
-          <li class="ae-breadcrumb__item"><a href="#"><i class="ae-i ae-i-server ae-i--sm" aria-hidden="true"></i><span class="ae-breadcrumb__text">Cache nodes</span></a></li>
-          <li class="ae-breadcrumb__item"><a href="#"><i class="ae-i ae-i-database ae-i--sm" aria-hidden="true"></i><span class="ae-breadcrumb__text">lan-cache-01</span></a></li>
-          <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><i class="ae-i ae-i-folder ae-i--sm" aria-hidden="true"></i><span class="ae-breadcrumb__text">Disks</span></span></li>
+          <li class="ae-breadcrumb__item"><a href="#">Events</a></li>
+          <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text">Severn LAN 12</span></a></li>
+          <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text">Cache nodes</span></a></li>
+          <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">lan-cache-01</span></span></li>
         </ol>
       </nav>
       </div>
@@ -522,7 +457,7 @@
       <div class="sg-example sg-example--stack">
       <nav class="ae-breadcrumb" aria-label="Breadcrumb">
         <ol class="ae-breadcrumb__list">
-          <li class="ae-breadcrumb__item"><a href="#"><i class="ae-i ae-i-home ae-i--sm" aria-hidden="true"></i><span class="ae-visually-hidden">Home</span></a></li>
+          <li class="ae-breadcrumb__item"><a href="#">Events</a></li>
           <li class="ae-breadcrumb__item"><button class="ae-breadcrumb__more" type="button" aria-label="Show 2 hidden levels"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button></li>
           <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text">Steam</span></a></li>
           <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">Helldivers 2</span></span></li>
@@ -535,7 +470,7 @@
         <div style="max-width:420px">
       <nav class="ae-breadcrumb" aria-label="Breadcrumb">
         <ol class="ae-breadcrumb__list">
-          <li class="ae-breadcrumb__item"><a href="#"><i class="ae-i ae-i-folder ae-i--sm" aria-hidden="true"></i><span class="ae-breadcrumb__text" title="networking-fundamentals-2026">networking-fundamentals-2026</span></a></li>
+          <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text" title="networking-fundamentals-2026">networking-fundamentals-2026</span></a></li>
           <li class="ae-breadcrumb__item"><a href="#"><span class="ae-breadcrumb__text" title="Slides for the long version of the BGP talk">Slides for the long version of the BGP talk</span></a></li>
           <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text" title="Appendix B: reading a full routing table without crying">Appendix B: reading a full routing table without crying</span></span></li>
         </ol>
@@ -547,7 +482,7 @@
         <tbody>
           <tr><td><code>ae-breadcrumb</code></td><td>Wrapper. Use <code>&lt;nav aria-label="Breadcrumb"&gt;</code>.</td></tr>
           <tr><td><code>ae-breadcrumb__list</code></td><td>The <code>&lt;ol&gt;</code>.</td></tr>
-          <tr><td><code>ae-breadcrumb__item</code></td><td>A level. The chevron separator is drawn by CSS, so there is nothing for screen readers to skip.</td></tr>
+          <tr><td><code>ae-breadcrumb__item</code></td><td>A level. The slash separator is drawn by CSS, so there is nothing for screen readers to skip.</td></tr>
           <tr><td><code>ae-breadcrumb__current</code></td><td>The current page, as text.</td></tr>
           <tr><td><code>ae-breadcrumb__text</code></td><td>Wraps a label so it can truncate.</td></tr>
           <tr><td><code>ae-breadcrumb__more</code></td><td>Button that stands in for collapsed levels.</td></tr>
@@ -556,370 +491,734 @@
     </section>
 
     <section class="sg-section" aria-labelledby="sidebar">
-      <h2 id="sidebar">Sidebar navigation</h2>
-      <p>For products with more than five destinations. Group links under short headings, keep one level of nesting at most, and mark the current page with <code>aria-current="page"</code>. Nested groups are native <code>&lt;details&gt;</code>, so they work without script. Counts go in a badge; the footer slot holds the signed-in user.</p>
-      <div class="sg-example sg-example--sunken" style="gap:32px">
-        <div style="height:780px;display:flex">
+      <h2 id="sidebar">Sidebar</h2>
+      <p>For products with more than five destinations. Light by default, or <code>ae-sidebar--ink</code> for an always-dark rail (tokens re-declared, so its menus are dark too). From the top: a product switcher (mark, product, context, chevron) that opens an <code>.ae-menu</code>; sections with quiet headings that collapse (native <code>&lt;details&gt;</code>, no script); links with an icon; one level of sub-links as text only; and a user block in the footer that opens the user menu.</p>
+      <p>The current link has a 2px cyan line on its left edge, a cyan icon and 600 text, set with <code>aria-current="page"</code>. Counts appear only where they flag something that needs attention, as a cyan pill (<code>ae-sidebar__badge--accent</code>); a plain count is muted text. Left to right below: light, ink, and the 72px rail.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken" style="display:flex;gap:24px;padding:24px;height:700px">
       <nav class="ae-sidebar" aria-label="Main">
-        <a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">Lancache</span></a>
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-11" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-11" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+          </div>
+        </div>
         <div class="ae-sidebar__body">
-          <div>
-            <p class="ae-sidebar__heading">Cache</p>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
             <ul class="ae-sidebar__list">
               <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-          <li>
-            <details class="ae-sidebar__group" open>
-              <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-              <ul class="ae-sidebar__list ae-sidebar__sub">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefetch</span></a></li>
-              </ul>
-            </details>
-          </li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
             </ul>
-          </div>
-          <div>
-            <p class="ae-sidebar__heading">Network</p>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
             <ul class="ae-sidebar__list">
               <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
             </ul>
-          </div>
-          <div>
-            <p class="ae-sidebar__heading">System</p>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
             <ul class="ae-sidebar__list">
-              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge">3</span></a></li>
               <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
             </ul>
-          </div>
+          </details>
         </div>
         <div class="ae-sidebar__footer">
-          <a class="ae-sidebar__user" href="#">
-            <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-          </a>
+          <button class="ae-sidebar__user" type="button" popovertarget="um-11" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess Smith">
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span>
+            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess</span><span class="ae-sidebar__user-meta">Admin</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu ae-popover--top" id="um-11" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
         </div>
       </nav>
+      <nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-12" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-12" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+          </div>
         </div>
-        <div style="height:780px;display:flex">
-      <nav class="ae-sidebar ae-sidebar--rail" aria-label="Main">
-        <a class="ae-sidebar__brand" href="#" title="Lancache" aria-label="Lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">Lancache</span></a>
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="ae-sidebar__footer">
+          <button class="ae-sidebar__user" type="button" popovertarget="um-12" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess Smith">
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span>
+            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess</span><span class="ae-sidebar__user-meta">Admin</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu ae-popover--top" id="um-12" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+        </div>
+      </nav>
+      <nav class="ae-sidebar ae-sidebar--rail " aria-label="Main">
+        <div class="ae-sidebar__top"><a class="ae-sidebar__brand" href="#" title="lancache" aria-label="lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__brand-name">lancache</span></a></div>
         <div class="ae-sidebar__body">
           <div>
             <p class="ae-sidebar__heading">Cache</p>
             <ul class="ae-sidebar__list">
               <li><a class="ae-sidebar__link" href="#" aria-current="page" title="Overview" aria-label="Overview"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-              <li><a class="ae-sidebar__link" href="#" title="Games" aria-label="Games"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-              <li><a class="ae-sidebar__link" href="#" title="Clients" aria-label="Clients"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
+              <li><a class="ae-sidebar__link" href="#" title="Cache nodes" aria-label="Cache nodes"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#" title="Clients" aria-label="Clients"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
             </ul>
           </div>
           <div>
             <p class="ae-sidebar__heading">Network</p>
             <ul class="ae-sidebar__list">
               <li><a class="ae-sidebar__link" href="#" title="Upstream DNS" aria-label="Upstream DNS"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-              <li><a class="ae-sidebar__link" href="#" title="Certificates" aria-label="Certificates"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-              <li><a class="ae-sidebar__link" href="#" title="Firewall" aria-label="Firewall"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#" title="Firewall" aria-label="Firewall"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#" title="Logs" aria-label="Logs"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
             </ul>
           </div>
           <div>
             <p class="ae-sidebar__heading">System</p>
             <ul class="ae-sidebar__list">
-              <li><a class="ae-sidebar__link" href="#" title="Logs" aria-label="Logs"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge">3</span></a></li>
               <li><a class="ae-sidebar__link" href="#" title="Settings" aria-label="Settings"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
             </ul>
           </div>
         </div>
         <div class="ae-sidebar__footer">
-          <a class="ae-sidebar__user" href="#" title="Jess Smith" aria-label="Jess Smith, account">
-            <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-          </a>
+          <button class="ae-sidebar__user" type="button" title="Jess Smith, account" popovertarget="um-13" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess Smith">
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span>
+            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess</span><span class="ae-sidebar__user-meta">Admin</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu ae-popover--top" id="um-13" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
         </div>
       </nav>
-        </div>
       </div>
       <h3>Rail</h3>
-      <p>The right-hand sidebar above is <code>--rail</code>: icons only at 72px, for people who want the room back. Labels are visually hidden, so every link still needs a name. Add <code>title</code> for the hover tooltip and <code>aria-label</code> for assistive tech. Badges collapse to a dot and nested groups are not supported, so flatten them.</p>
+      <p>The third sidebar is <code>--rail</code>: icons only at 72px. Labels are visually hidden, so every link still needs a name: add <code>title</code> for the hover tooltip and <code>aria-label</code> for assistive tech. Badges collapse to a dot and nested groups are not supported.</p>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>ae-sidebar</code></td><td>Panel, 264px (<code>--ae-sidebar</code>). Fills its parent's height. Use on a <code>&lt;nav aria-label&gt;</code>.</td></tr>
-          <tr><td><code>ae-sidebar--rail</code></td><td>72px, icon-only.</td></tr>
-          <tr><td><code>ae-sidebar__brand</code></td><td>Logo row, as tall as the navbar.</td></tr>
+          <tr><td><code>ae-sidebar</code></td><td>Panel, 248px (<code>--ae-sidebar</code>). Fills its parent height. Use on a <code>&lt;nav aria-label&gt;</code>.</td></tr>
+          <tr><td><code>ae-sidebar--ink</code></td><td>Always dark.</td></tr>
+          <tr><td><code>ae-sidebar--rail</code></td><td>72px, icon only.</td></tr>
+          <tr><td><code>ae-sidebar__top</code></td><td>Holds the product switcher.</td></tr>
+          <tr><td><code>ae-sidebar__switcher</code></td><td>Button: mark, <code>__product</code> (<code>-name</code>, <code>-context</code>) and a chevron. Opens an <code>.ae-menu</code> via <code>popovertarget</code>.</td></tr>
+          <tr><td><code>ae-sidebar__brand</code></td><td>Plain logo row where there is only one product.</td></tr>
           <tr><td><code>ae-sidebar__body</code></td><td>Scrolling middle region.</td></tr>
-          <tr><td><code>ae-sidebar__heading</code></td><td>Section heading, sentence case.</td></tr>
-          <tr><td><code>ae-sidebar__list</code></td><td>A list of links; also the nested sub-list (with <code>ae-sidebar__sub</code>).</td></tr>
+          <tr><td><code>ae-sidebar__section</code></td><td>A <code>&lt;details&gt;</code> wrapping a heading and a list, so sections collapse.</td></tr>
+          <tr><td><code>ae-sidebar__heading</code></td><td>Section heading: a <code>&lt;summary&gt;</code> in a collapsible section, or a <code>&lt;p&gt;</code>.</td></tr>
+          <tr><td><code>ae-sidebar__list</code></td><td>A list of links; also the nested list with <code>ae-sidebar__sub</code>.</td></tr>
           <tr><td><code>ae-sidebar__link</code></td><td>Row, for <code>&lt;a&gt;</code> or <code>&lt;summary&gt;</code>. Current: <code>aria-current="page"</code>.</td></tr>
           <tr><td><code>ae-sidebar__icon</code></td><td>Leading icon.</td></tr>
           <tr><td><code>ae-sidebar__label</code></td><td>Text that truncates.</td></tr>
-          <tr><td><code>ae-sidebar__badge</code></td><td>Count. <code>--accent</code> for something that needs attention.</td></tr>
+          <tr><td><code>ae-sidebar__badge</code></td><td>Muted count. <code>--accent</code> is a cyan pill for something that needs attention.</td></tr>
           <tr><td><code>ae-sidebar__group</code></td><td>A <code>&lt;details&gt;</code> wrapping a summary link and a <code>ae-sidebar__sub</code> list.</td></tr>
           <tr><td><code>ae-sidebar__footer</code></td><td>Pinned to the bottom.</td></tr>
-          <tr><td><code>ae-sidebar__user</code></td><td>User block: avatar plus <code>ae-sidebar__user-text</code> (<code>-name</code>, <code>-meta</code>).</td></tr>
+          <tr><td><code>ae-sidebar__user</code></td><td>Button: avatar, <code>__user-text</code> (<code>-name</code>, <code>-meta</code>) and a chevron, opening the user menu.</td></tr>
         </tbody>
       </table>
     </section>
 
+
     <section class="sg-section" aria-labelledby="app-shell">
-      <h2 id="app-shell">App shell</h2>
-      <p>Sidebar, top bar and a scrolling main region, filling the viewport. Under 860px of width the sidebar leaves the layout and slides in beneath the top bar when the menu button is pressed, so the same button closes it. Press it in the narrow copy below to try it. <code>ae.js</code> has no scrim click or Escape handling for this yet, so keep the toggle reachable.</p>
-      <div class="sg-example sg-example--flush">
-      <div class="ae-app" style="height:760px">
-        <aside class="ae-app__sidebar" id="app-nav-1">
-          <nav class="ae-sidebar" aria-label="Main">
-          <a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">Lancache</span></a>
-          <div class="ae-sidebar__body">
-            <div>
-              <p class="ae-sidebar__heading">Cache</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-            <li>
-              <details class="ae-sidebar__group" open>
-                <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-                <ul class="ae-sidebar__list ae-sidebar__sub">
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefetch</span></a></li>
-                </ul>
-              </details>
-            </li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">Network</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">System</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge">3</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
-              </ul>
-            </div>
+      <h2 id="app-shell">App frames</h2>
+      <p>Three frames inside <code>.ae-app</code>, which fills its container (the viewport in a real app; a fixed height here). The 3px <code>ae-spectrum-rule</code> runs across the very top of every frame, as its first child, and is the only place the spectrum appears in the chrome. Content below is distilled to the essentials.</p>
+      <h3>Sidebar</h3>
+      <p><code>.ae-app</code> (or <code>--sidebar</code>): a full-height sidebar and a light top bar holding breadcrumbs, search and notifications. The user lives in the sidebar footer.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app" style="height:620px">
+      <hr class="ae-spectrum-rule">
+      <aside class="ae-app__sidebar" id="an-21">
+      <nav class="ae-sidebar" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-21" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-21" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
           </div>
-          <div class="ae-sidebar__footer">
-            <a class="ae-sidebar__user" href="#">
-              <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-              <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-            </a>
-          </div>
-        </nav>
-        </aside>
-        <header class="ae-app__header">
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav-1" aria-controls="app-nav-1" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-          <a class="ae-app__brand" href="#" aria-label="Lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"></a>
-          <h1 class="ae-app__title">Overview</h1>
-          <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="as-1">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="as-1" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
-          <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-a1" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-a1" popover role="dialog" aria-label="Notifications">
-              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
-              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
-            </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-a1" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-a1" popover role="menu" aria-label="Account">
+        </div>
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="ae-sidebar__footer">
+          <button class="ae-sidebar__user" type="button" popovertarget="um-21" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess Smith">
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span>
+            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess</span><span class="ae-sidebar__user-meta">Admin</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu ae-popover--top" id="um-21" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-21" aria-controls="an-21" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="#" aria-label="lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+        <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+        <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-h21">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-h21" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+        <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-h21" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-h21" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+      </div>
+      <h3>Sidebar, ink</h3>
+      <p>The same frame with <code>ae-sidebar--ink</code>. The top bar stays light.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app" style="height:620px">
+      <hr class="ae-spectrum-rule">
+      <aside class="ae-app__sidebar" id="an-22">
+      <nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-22" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-22" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="ae-sidebar__footer">
+          <button class="ae-sidebar__user" type="button" popovertarget="um-22" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess Smith">
+            <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span>
+            <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess</span><span class="ae-sidebar__user-meta">Admin</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu ae-popover--top" id="um-22" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-22" aria-controls="an-22" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="#" aria-label="lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+        <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+        <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-h22">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-h22" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+        <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-h22" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-h22" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+      </div>
+      <h3>Frame: sidebar with a navbar to its right</h3>
+      <p><code>ae-app--frame</code>: the bar carries section links (or the breadcrumb), search, notifications and the user menu at the top right, so the sidebar footer user is hidden.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--frame" style="height:600px">
+      <hr class="ae-spectrum-rule">
+      <aside class="ae-app__sidebar" id="an-23">
+      <nav class="ae-sidebar" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-23" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-23" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-23" aria-controls="an-23" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="#" aria-label="lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+        <ul class="ae-navbar__links">
+          <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
+              <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
+        </ul>
+        <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-h23">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-h23" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+        <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-h23" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-h23" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+        <button class="ae-usermenu" type="button" popovertarget="um-h23" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-h23" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+      </div>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--frame" style="height:600px">
+      <hr class="ae-spectrum-rule">
+      <aside class="ae-app__sidebar" id="an-24">
+      <nav class="ae-sidebar ae-sidebar--ink" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-24" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-24" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header ae-navbar--ink">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-24" aria-controls="an-24" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="#" aria-label="lancache"><img src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+        <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+        <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-h24">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-h24" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+        <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-h24" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-h24" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+        <button class="ae-usermenu" type="button" popovertarget="um-h24" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-h24" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+      </div>
+      <h3>Navbar only</h3>
+      <p><code>ae-app--navbar</code>: no sidebar. Light or <code>ae-navbar--ink</code>.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--navbar" style="height:360px">
+      <hr class="ae-spectrum-rule">
+      <header class="ae-navbar">
+        <div class="ae-navbar__inner">
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" id="nb-25" aria-label="Primary">
+            <ul class="ae-navbar__links">
+              <li><a href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard" aria-hidden="true"></i>Overview</a></li>
+              <li><a href="#"><i class="ae-i ae-i-server" aria-hidden="true"></i>Nodes</a></li>
+              <li><a href="#"><i class="ae-i ae-i-users" aria-hidden="true"></i>Clients</a></li>
+              <li><a href="#"><i class="ae-i ae-i-settings" aria-hidden="true"></i>Settings</a></li>
+            </ul>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-25">Search</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-25" type="search" placeholder="Search" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+          </nav>
+          <div class="ae-navbar__actions">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-25" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-25" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+            <button class="ae-usermenu" type="button" popovertarget="um-25" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-25" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
           </div>
-        </header>
-        <main class="ae-app__main">
-          <h3 style="margin-top:0">Cache nodes</h3>
-          <p class="ae-muted">3 nodes, 1,106 clients, 3.9 TB served this week. lan-cache-02 is still warming, so its hit rate will climb.</p>
-          <div style="overflow-x:auto"><table style="min-width:480px">
-            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Hit rate</th><th scope="col">Served</th><th scope="col">Clients</th></tr></thead>
-            <tbody><tr><td>lan-cache-01</td><td><span class="ae-badge ae-badge--success">online</span></td><td>87%</td><td>1.2 TB</td><td>412</td></tr><tr><td>lan-cache-02</td><td><span class="ae-badge ae-badge--accent">warming</span></td><td>62%</td><td>640 GB</td><td>188</td></tr><tr><td>lan-cache-03</td><td><span class="ae-badge ae-badge--success">online</span></td><td>91%</td><td>2.1 TB</td><td>506</td></tr></tbody>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-25" aria-controls="nb-25" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
+          </table></div>
+        </main>
+      </div>
+      </div>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--navbar" style="height:360px">
+      <hr class="ae-spectrum-rule">
+      <header class="ae-navbar ae-navbar--ink">
+        <div class="ae-navbar__inner">
+          <a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+          <nav class="ae-navbar__collapse" id="nb-26" aria-label="Breadcrumb and search">
+            <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+            <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-26">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-26" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+          </nav>
+          <div class="ae-navbar__actions">
+            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-26" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-26" popover role="dialog" aria-label="Notifications">
+              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
+              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
+            </div>
+            <button class="ae-usermenu" type="button" popovertarget="um-26" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-26" popover role="menu" aria-label="Account">
+              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
+              <div class="ae-menu__divider" role="separator"></div>
+              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
+            </div>
+          </div>
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-navbar__toggle" type="button" data-ae-toggle="nb-26" aria-controls="nb-26" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
           </table></div>
         </main>
       </div>
       </div>
       <h3>Narrow, with the sidebar open</h3>
+      <p>Under 860px of frame width the sidebar leaves the layout and slides in beneath the bar when the menu button is pressed; the same button closes it. <code>ae.js</code> has no script for this beyond <code>data-ae-toggle</code>.</p>
       <div class="sg-example sg-example--sunken">
         <div style="width:390px;max-width:100%;border:1px solid var(--ae-border)">
-      <div class="ae-app" style="height:760px">
-        <aside class="ae-app__sidebar" id="app-nav-2" data-open>
-          <nav class="ae-sidebar" aria-label="Main">
-          <a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">Lancache</span></a>
-          <div class="ae-sidebar__body">
-            <div>
-              <p class="ae-sidebar__heading">Cache</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-            <li>
-              <details class="ae-sidebar__group" open>
-                <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-                <ul class="ae-sidebar__list ae-sidebar__sub">
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefetch</span></a></li>
-                </ul>
-              </details>
-            </li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">Network</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">System</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge">3</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
-              </ul>
-            </div>
+      <div class="ae-app ae-app--frame" style="height:640px">
+      <hr class="ae-spectrum-rule">
+      <aside class="ae-app__sidebar" id="an-27" data-open>
+      <nav class="ae-sidebar" aria-label="Main">
+        <div class="ae-sidebar__top">
+          <button class="ae-sidebar__switcher" type="button" popovertarget="ps-27" aria-haspopup="menu" aria-expanded="false" aria-label="Switch product, lancache, Severn LAN 12">
+            <img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="32" height="32"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="32" height="32"><span class="ae-sidebar__product"><span class="ae-sidebar__product-name">lancache</span><span class="ae-sidebar__product-context">Severn LAN 12</span></span><i class="ae-i ae-i-selector ae-sidebar__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="ae-menu" id="ps-27" popover role="menu" aria-label="Products">
+            <p class="ae-menu__header">Products</p>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="true" href="#"><i class="ae-i ae-i-flask ae-menu__icon" aria-hidden="true"></i>lancache<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-wifi ae-menu__icon" aria-hidden="true"></i>aperture<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
+            <a class="ae-menu__item" role="menuitemradio" aria-checked="false" href="#"><i class="ae-i ae-i-music ae-menu__icon" aria-hidden="true"></i>musicparty<i class="ae-i ae-i-check ae-menu__check" aria-hidden="true"></i></a>
           </div>
-          <div class="ae-sidebar__footer">
-            <a class="ae-sidebar__user" href="#">
-              <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-              <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-            </a>
-          </div>
-        </nav>
-        </aside>
-        <header class="ae-app__header">
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav-2" aria-controls="app-nav-2" aria-expanded="true" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-          <a class="ae-app__brand" href="#" aria-label="Lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"></a>
-          <h1 class="ae-app__title">Overview</h1>
-          <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="as-2">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="as-2" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
-          <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-a2" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-a2" popover role="dialog" aria-label="Notifications">
-              <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
-              <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
-            </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-a2" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-a2" popover role="menu" aria-label="Account">
-              <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
-              <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
-            </div>
-          </div>
-        </header>
-        <main class="ae-app__main">
-          <h3 style="margin-top:0">Cache nodes</h3>
-          <p class="ae-muted">3 nodes, 1,106 clients, 3.9 TB served this week. lan-cache-02 is still warming, so its hit rate will climb.</p>
-          <div style="overflow-x:auto"><table style="min-width:480px">
-            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Hit rate</th><th scope="col">Served</th><th scope="col">Clients</th></tr></thead>
-            <tbody><tr><td>lan-cache-01</td><td><span class="ae-badge ae-badge--success">online</span></td><td>87%</td><td>1.2 TB</td><td>412</td></tr><tr><td>lan-cache-02</td><td><span class="ae-badge ae-badge--accent">warming</span></td><td>62%</td><td>640 GB</td><td>188</td></tr><tr><td>lan-cache-03</td><td><span class="ae-badge ae-badge--success">online</span></td><td>91%</td><td>2.1 TB</td><td>506</td></tr></tbody>
-          </table></div>
-        </main>
-      </div>
         </div>
-        <div style="width:390px;max-width:100%;border:1px solid var(--ae-border)">
-      <div class="ae-app" style="height:760px">
-        <aside class="ae-app__sidebar" id="app-nav-3">
-          <nav class="ae-sidebar" aria-label="Main">
-          <a class="ae-sidebar__brand" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"><span class="ae-sidebar__brand-name">Lancache</span></a>
-          <div class="ae-sidebar__body">
-            <div>
-              <p class="ae-sidebar__heading">Cache</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-cloud-download ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Games</span><span class="ae-sidebar__badge">86</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span><span class="ae-sidebar__badge">412</span></a></li>
-            <li>
-              <details class="ae-sidebar__group" open>
-                <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
-                <ul class="ae-sidebar__list ae-sidebar__sub">
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-box ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Disks</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-refresh ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Eviction</span></a></li>
-                  <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-bolt ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Prefetch</span></a></li>
-                </ul>
-              </details>
-            </li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">Network</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield-check ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Certificates</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-router ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="ae-sidebar__heading">System</p>
-              <ul class="ae-sidebar__list">
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge">3</span></a></li>
-                <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="ae-sidebar__footer">
-            <a class="ae-sidebar__user" href="#">
-              <span class="ae-avatar ae-avatar--sm">JS<span class="ae-avatar__status ae-avatar__status--online"></span></span>
-              <span class="ae-sidebar__user-text"><span class="ae-sidebar__user-name">Jess Smith</span><span class="ae-sidebar__user-meta">jess@example.net</span></span>
-            </a>
-          </div>
-        </nav>
-        </aside>
-        <header class="ae-app__header">
-          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="app-nav-3" aria-controls="app-nav-3" aria-expanded="false" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
-          <a class="ae-app__brand" href="#" aria-label="Lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="28" height="28"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="28" height="28"></a>
-          <h1 class="ae-app__title">Overview</h1>
-          <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="as-3">Search nodes</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input ae-input--sm" id="as-3" type="search" placeholder="Search nodes" autocomplete="off"><kbd class="ae-search__kbd">/</kbd></div></div>
-          <div class="ae-navbar__actions">
-            <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-a3" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 3 unread">
-              <i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">3</span>
-            </button>
-            <div class="ae-notifications ae-popover--end" id="nt-a3" popover role="dialog" aria-label="Notifications">
+        <div class="ae-sidebar__body">
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Cache</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li>
+                <details class="ae-sidebar__group" open>
+                  <summary class="ae-sidebar__link"><i class="ae-i ae-i-database ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Storage</span></summary>
+                  <ul class="ae-sidebar__list ae-sidebar__sub">
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Disks</span></a></li>
+                    <li><a class="ae-sidebar__link" href="#"><span class="ae-sidebar__label">Eviction</span></a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">Network</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-world ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Upstream DNS</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-shield ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Firewall</span></a></li>
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-terminal-2 ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Logs</span><span class="ae-sidebar__badge ae-sidebar__badge--accent">3</span></a></li>
+            </ul>
+          </details>
+          <details class="ae-sidebar__section" open>
+            <summary class="ae-sidebar__heading">System</summary>
+            <ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-27" aria-controls="an-27" aria-expanded="true" aria-label="Navigation"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button><a class="ae-app__brand" href="#" aria-label="lancache"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"></a>
+        <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#">Events</a></li><li class="ae-breadcrumb__item"><a href="#">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+        <div class="ae-navbar__search" role="search"><label class="ae-visually-hidden" for="s-h27">Search or jump to</label><div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="s-h27" type="search" placeholder="Search or jump to" autocomplete="off"><kbd class="ae-search__kbd">Ctrl K</kbd></div></div>
+        <div class="ae-navbar__actions">
+        <button class="ae-btn ae-btn--quiet ae-btn--icon ae-notifications__bell" type="button" popovertarget="nt-h27" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications, 2 unread"><i class="ae-i ae-i-bell" aria-hidden="true"></i><span class="ae-notifications__count" aria-hidden="true">2</span></button>
+            <div class="ae-notifications ae-popover--end" id="nt-h27" popover role="dialog" aria-label="Notifications">
               <div class="ae-notifications__header"><h3 class="ae-notifications__title">Notifications</h3><button class="ae-btn ae-btn--quiet ae-btn--sm" type="button" autofocus>Mark all as read</button></div>
-              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Steam update cached</strong><span>Helldivers 2, 38 GB. 1 hour ago</span></span></a></li><li><a class="ae-notifications__item" href="#"><span class="ae-notifications__icon"><i class="ae-i ae-i-circle-check" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Weekly report is ready</strong><span>87% hit rate, 1.2 TB served. Yesterday</span></span></a></li></ul>
+              <ul class="ae-notifications__list"><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>lan-cache-02 is at 94% disk</strong><span>Eviction starts at 95%. 12 minutes ago</span></span></a></li><li><a class="ae-notifications__item" href="#" data-unread><span class="ae-notifications__icon"><i class="ae-i ae-i-cloud-download" aria-hidden="true"></i></span><span class="ae-notifications__text"><strong>Helldivers 2 cached</strong><span>38 GB, 1 hour ago</span></span></a></li></ul>
               <div class="ae-notifications__footer"><a href="#">View all activity</a></div>
             </div>
-            <button class="ae-usermenu" type="button" popovertarget="um-a3" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess">
-              <span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i>
-            </button>
-            <div class="ae-menu ae-menu--end" id="um-a3" popover role="menu" aria-label="Account">
+        <button class="ae-usermenu" type="button" popovertarget="um-h27" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span><i class="ae-i ae-i-chevron-down ae-usermenu__chevron" aria-hidden="true"></i></button>
+            <div class="ae-menu ae-menu--end" id="um-h27" popover role="menu" aria-label="Account">
               <div class="ae-usermenu__identity" role="group" aria-label="Signed in as Jess Smith"><span class="ae-avatar ae-avatar--lg" aria-hidden="true">JS</span><div class="ae-usermenu__text"><span class="ae-usermenu__identity-name">Jess Smith</span><span class="ae-usermenu__handle">jess@example.net</span></div></div>
               <div class="ae-menu__divider" role="separator"></div>
-              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Your profile</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-user ae-menu__icon" aria-hidden="true"></i>Profile</a>
               <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-settings ae-menu__icon" aria-hidden="true"></i>Settings</a>
+              <a class="ae-menu__item" role="menuitem" href="#"><i class="ae-i ae-i-command ae-menu__icon" aria-hidden="true"></i>Command palette<kbd class="ae-menu__shortcut">Ctrl K</kbd></a>
               <div class="ae-menu__divider" role="separator"></div>
               <a class="ae-menu__item ae-menu__item--danger" role="menuitem" href="#"><i class="ae-i ae-i-logout ae-menu__icon" aria-hidden="true"></i>Sign out</a>
             </div>
-          </div>
-        </header>
-        <main class="ae-app__main">
-          <h3 style="margin-top:0">Cache nodes</h3>
-          <p class="ae-muted">3 nodes, 1,106 clients, 3.9 TB served this week. lan-cache-02 is still warming, so its hit rate will climb.</p>
-          <div style="overflow-x:auto"><table style="min-width:480px">
-            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Hit rate</th><th scope="col">Served</th><th scope="col">Clients</th></tr></thead>
-            <tbody><tr><td>lan-cache-01</td><td><span class="ae-badge ae-badge--success">online</span></td><td>87%</td><td>1.2 TB</td><td>412</td></tr><tr><td>lan-cache-02</td><td><span class="ae-badge ae-badge--accent">warming</span></td><td>62%</td><td>640 GB</td><td>188</td></tr><tr><td>lan-cache-03</td><td><span class="ae-badge ae-badge--success">online</span></td><td>91%</td><td>2.1 TB</td><td>506</td></tr></tbody>
+        </div>
+      </header>
+      <main class="ae-app__main">
+          <h1 style="margin:0 0 4px;font:var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display);letter-spacing:-0.02em">Severn LAN 12</h1>
+          <p class="ae-muted" style="margin:0 0 20px;font-size:var(--ae-text-ui)">Live. Updated 2 minutes ago.</p>
+          <div class="ae-card ae-card--flush"><table class="ae-table">
+            <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead>
+            <tbody><tr><td>lan-cache-01</td><td>Online</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>Degraded</td><td>94%</td><td>64%</td></tr><tr><td>lan-cache-03</td><td>Online</td><td>61%</td><td>89%</td></tr></tbody>
           </table></div>
         </main>
       </div>
@@ -928,17 +1227,19 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>ae-app</code></td><td>Grid shell, 100dvh by default (set a height to contain it). Container for its responsive rules.</td></tr>
-          <tr><td><code>ae-app__sidebar</code></td><td>Grid cell for an <code>.ae-sidebar</code>. Off-canvas when narrow; opened by <code>[data-open]</code>.</td></tr>
-          <tr><td><code>ae-app__header</code></td><td>Top bar: toggle, brand mark, title, search and actions.</td></tr>
-          <tr><td><code>ae-app__toggle</code></td><td>Menu button. Visible only when narrow.</td></tr>
-          <tr><td><code>ae-app__brand</code></td><td>Mark shown in the header when the sidebar brand is hidden.</td></tr>
-          <tr><td><code>ae-app__title</code></td><td>Page title in the header.</td></tr>
-          <tr><td><code>ae-app__optional</code></td><td>Header action that hides under 480px so the title keeps its room. Keep it reachable elsewhere, such as the user menu or command palette.</td></tr>
-          <tr><td><code>ae-app__main</code></td><td>Scrolling content.</td></tr>
+          <tr><td><code>ae-app</code></td><td>Frame, <code>--sidebar</code> by default: <code>__sidebar</code> column plus <code>__header</code> and <code>__main</code>. Collapses by its own width (860px).</td></tr>
+          <tr><td><code>ae-app--frame</code></td><td>Same grid; the header holds the user menu and the sidebar footer is hidden.</td></tr>
+          <tr><td><code>ae-app--navbar</code></td><td>No sidebar column; use an <code>ae-navbar</code> as the header.</td></tr>
+          <tr><td><code>ae-app__sidebar</code></td><td>Wrapper for the <code>ae-sidebar</code>. Off-canvas when narrow; <code>data-open</code> shows it.</td></tr>
+          <tr><td><code>ae-app__header</code></td><td>Light top bar (add <code>ae-navbar--ink</code> for dark). Holds <code>ae-navbar__crumbs</code> or <code>ae-navbar__links</code>, search and <code>ae-navbar__actions</code>.</td></tr>
+          <tr><td><code>ae-app__toggle</code></td><td>Menu button, shown when narrow. Use <code>data-ae-toggle</code> pointing at the sidebar wrapper.</td></tr>
+          <tr><td><code>ae-app__brand</code></td><td>Mark shown in the bar when narrow.</td></tr>
+          <tr><td><code>ae-app__main</code></td><td>Scrolling content region.</td></tr>
+          <tr><td><code>ae-app__optional</code></td><td>Hidden at the narrowest width; keep it reachable elsewhere.</td></tr>
         </tbody>
       </table>
     </section>
+
 
     <section class="sg-section" aria-labelledby="pagination">
       <h2 id="pagination">Pagination</h2>
@@ -1023,7 +1324,7 @@
           <tr><td><code>ae-pagination--compact</code></td><td>Centred previous, status, next.</td></tr>
           <tr><td><code>ae-pagination__list</code></td><td>The <code>&lt;ul&gt;</code> of links.</td></tr>
           <tr><td><code>ae-pagination__link</code></td><td>A page, previous or next. Current: <code>aria-current="page"</code>. Disabled: <code>aria-disabled="true"</code>.</td></tr>
-          <tr><td><code>ae-pagination__link--edge</code></td><td>Outlined previous or next.</td></tr>
+          <tr><td><code>ae-pagination__link--edge</code></td><td>Previous or next, drawn as a ghost button.</td></tr>
           <tr><td><code>ae-pagination__link--optional</code></td><td>Hidden under 600px.</td></tr>
           <tr><td><code>ae-pagination__label</code></td><td>Text of an edge link. Hidden under 600px (keep <code>aria-label</code>).</td></tr>
           <tr><td><code>ae-pagination__gap</code></td><td>Ellipsis between page groups.</td></tr>
@@ -1108,7 +1409,7 @@
           <tr><td><code>ae-steps__item</code></td><td>A step. Current: <code>aria-current="step"</code>. Upcoming is the default.</td></tr>
           <tr><td><code>ae-steps__item--complete</code></td><td>Finished. Put a check icon in the marker.</td></tr>
           <tr><td><code>ae-steps__item--error</code></td><td>Failed. Put an x icon in the marker and say why in the description.</td></tr>
-          <tr><td><code>ae-steps__marker</code></td><td>Square marker holding a number or icon.</td></tr>
+          <tr><td><code>ae-steps__marker</code></td><td>Round marker holding a number or icon.</td></tr>
           <tr><td><code>ae-steps__text</code></td><td>Title and description.</td></tr>
           <tr><td><code>ae-steps__title / __desc</code></td><td>Step name and supporting line.</td></tr>
         </tbody>
@@ -1136,7 +1437,7 @@
 
     <section class="sg-section" aria-labelledby="anchor-nav">
       <h2 id="anchor-nav">Anchor nav</h2>
-      <p>An "on this page" list for long documents. Links are plain in-page anchors; mark the section in view with <code>aria-current="location"</code>. <code>ae.js</code> does not track scroll for you, so the docs page uses a small <code>IntersectionObserver</code> to move the mark; scroll the box to see it. Nest one level at most.</p>
+      <p>An "on this page" list for long documents, on a 1px rule with a 2px cyan line on the current entry. Links are plain in-page anchors; mark the section in view with <code>aria-current="location"</code>. <code>ae.js</code> does not track scroll for you, so the docs page uses a small <code>IntersectionObserver</code> to move the mark; scroll the box to see it. Nest one level at most.</p>
       <div class="sg-example sg-example--sunken" style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:24px;align-items:start">
         <nav class="ae-anchor-nav" aria-label="On this page" data-ae-spy="an-pane">
           <p class="ae-anchor-nav__title">On this page</p>
@@ -1147,7 +1448,7 @@
             <li><a href="#an-fix">Troubleshooting</a></li>
           </ul>
         </nav>
-        <div id="an-pane" tabindex="0" aria-label="Lancache setup guide" style="height:260px;overflow:auto;background:var(--ae-panel);border:1px solid var(--ae-border);border-radius:var(--ae-radius-card);padding:20px">
+        <div id="an-pane" tabindex="0" aria-label="lancache setup guide" style="height:260px;overflow:auto;background:var(--ae-panel);border:1px solid var(--ae-border);border-radius:var(--ae-radius-card);padding:20px">
           <section id="an-install" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Install</h4><p class="ae-muted" style="margin:0">Run the container with a data volume mounted at <code>/data</code>. Give it a disk you do not mind filling; a 1 TB NVMe is plenty for a mid-sized LAN.</p></section><section id="an-dns" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Point your DNS</h4><p class="ae-muted" style="margin:0">Set the lancache-dns container as the resolver for your DHCP clients. It answers for 214 CDN hostnames and forwards everything else upstream.</p></section><section id="an-warm" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Warm the cache</h4><p class="ae-muted" style="margin:0">Prefill the games people will actually play. A full Steam library for 40 people is about 1.8 TB, so pick the top ten.</p></section><section id="an-fix" style="min-height:150px;padding-bottom:12px"><h4 style="margin:0 0 4px">Troubleshooting</h4><p class="ae-muted" style="margin:0">If the hit rate stays at 0%, a client is probably using DNS-over-HTTPS and skipping your resolver. Turn it off in the browser or block 443 to the usual providers.</p></section>
         </div>
       </div>

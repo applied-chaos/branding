@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ICONS = """
+video checkbox bold italic arrow-back-up arrow-forward-up
 activity adjustments adjustments-horizontal alert-circle alert-triangle api arrow-down arrow-left arrow-right
 arrow-up arrow-up-right arrows-sort bell bell-off bolt book bookmark books box brand-github broadcast
 building-store calendar chart-bar chart-line check checks chevron-down chevron-left chevron-right chevron-up
@@ -23,6 +24,7 @@ mail menu-2 message message-circle minus moon music network package paperclip pe
 player-play player-stop plus point question-mark receipt refresh rocket router search selector send server
 settings share shield shield-check sort-ascending sort-descending sparkles star sun tag tags terminal-2 trash
 unlink upload user user-circle user-plus users volume wifi world x
+checklist trophy list-check thumb-up player-skip-forward player-skip-back
 """.split()
 
 ROOT = Path(__file__).resolve().parent.parent

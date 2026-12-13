@@ -46,13 +46,46 @@
       <li><a href="forms.html">Forms</a></li>
       <li><a href="data.html">Data display</a></li>
       <li><a href="layout.html">Layout and feedback</a></li>
+      <li><a href="charts.html">Charts</a></li>
+      <li><a href="logs.html">Logs</a></li>
+      <li><a href="media.html">Media and galleries</a></li>
+      <li><a href="content.html">Content</a></li>
+      <li><a href="wizard.html">Wizards</a></li>
+      <li><a href="planning.html">Planning and files</a></li>
     </ul>
-    <h2>Examples</h2>
+    <h2>Examples: apps</h2>
     <ul>
       <li><a href="examples/dashboard.html">Dashboard</a></li>
       <li><a href="examples/settings.html">Settings</a></li>
+      <li><a href="examples/profile.html">Profile</a></li>
+      <li><a href="examples/search.html">Search results</a></li>
+      <li><a href="examples/logs.html">Live logs</a></li>
+      <li><a href="examples/tasks.html">Tasks board</a></li>
+      <li><a href="examples/calendar.html">Calendar</a></li>
+      <li><a href="examples/chat.html">Support inbox</a></li>
+      <li><a href="examples/files.html">Files</a></li>
+      <li><a href="examples/gallery.html">Gallery</a></li>
+      <li><a href="examples/music.html">Music queue</a></li>
+      <li><a href="examples/invoice.html">Invoice</a></li>
+      <li><a href="examples/empty.html">Empty project</a></li>
+      <li><a href="examples/onboarding.html">Onboarding wizard</a></li>
+    </ul>
+    <h2>Examples: sign in</h2>
+    <ul>
       <li><a href="examples/sign-in.html">Sign in</a></li>
+      <li><a href="examples/sign-in-cover.html">Sign in, cover</a></li>
+      <li><a href="examples/sign-up.html">Sign up</a></li>
+      <li><a href="examples/forgot-password.html">Forgotten password</a></li>
+      <li><a href="examples/reset-password.html">Reset password</a></li>
+      <li><a href="examples/verify.html">Two-step code</a></li>
+      <li><a href="examples/lock-screen.html">Lock screen</a></li>
+    </ul>
+    <h2>Examples: pages</h2>
+    <ul>
+      <li><a href="examples/pricing.html">Pricing</a></li>
       <li><a href="examples/not-found.html">Not found</a></li>
+      <li><a href="examples/server-error.html">Server error</a></li>
+      <li><a href="examples/maintenance.html">Maintenance</a></li>
     </ul>
     <h2>On this page</h2>
     <ul class="sg-toc"></ul>
@@ -78,11 +111,11 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-btn</code></td><td>Base button, 44px tall. Works on <code>button</code> and <code>a</code>.</td></tr>
-          <tr><td><code>.ae-btn--primary</code></td><td>Cyan fill, ink text. The next step. One per view.</td></tr>
-          <tr><td><code>.ae-btn--secondary</code></td><td>Solid neutral fill. Alternatives that still deserve weight.</td></tr>
-          <tr><td><code>.ae-btn--ghost</code></td><td>Outline only. Cancel, view, and anything beside a primary.</td></tr>
-          <tr><td><code>.ae-btn--quiet</code></td><td>No fill or border, link colour. Low-stakes and inline actions.</td></tr>
+          <tr><td><code>.ae-btn</code></td><td>Base button, 36px tall, 6px radius. Works on <code>button</code> and <code>a</code>.</td></tr>
+          <tr><td><code>.ae-btn--primary</code></td><td>Cyan fill, ink text, darker 1px edge and a faint top highlight. The next step. One per view.</td></tr>
+          <tr><td><code>.ae-btn--secondary</code></td><td>Sunken neutral fill, hairline border. Alternatives that still deserve weight.</td></tr>
+          <tr><td><code>.ae-btn--ghost</code></td><td>Panel fill, 1px strong border. Cancel, view, and anything beside a primary.</td></tr>
+          <tr><td><code>.ae-btn--quiet</code></td><td>No fill or border, tints on hover. Low-stakes and inline actions.</td></tr>
           <tr><td><code>.ae-btn--danger</code></td><td>Solid red. Irreversible actions, usually inside a confirm dialog.</td></tr>
           <tr><td><code>.ae-btn--danger-ghost</code></td><td>Red outline. Destructive but recoverable, such as removing a row.</td></tr>
         </tbody>
@@ -91,7 +124,7 @@
 
     <section class="sg-section" aria-labelledby="sizes">
       <h2 id="sizes">Sizes</h2>
-      <p>Default is 44px, which is the touch target. Use small (36px) in dense toolbars and table rows, large (56px) for one hero action per page. Never go below 36px.</p>
+      <p>Default is 36px, the density of the whole library. Use small (30px) in toolbars and table rows, large (44px) for the one action a page is about and wherever touch is the main input.</p>
       <div class="sg-example" style="align-items:center">
         <button class="ae-btn ae-btn--primary ae-btn--sm" type="button">Small</button>
         <button class="ae-btn ae-btn--primary" type="button">Default</button>
@@ -105,8 +138,8 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-btn--sm</code></td><td>36px tall, 14px text.</td></tr>
-          <tr><td><code>.ae-btn--lg</code></td><td>56px tall, 18px text.</td></tr>
+          <tr><td><code>.ae-btn--sm</code></td><td>30px tall, 13.5px text.</td></tr>
+          <tr><td><code>.ae-btn--lg</code></td><td>44px tall, 16px text.</td></tr>
         </tbody>
       </table>
     </section>
@@ -179,7 +212,46 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-btn--icon</code></td><td>Square, icon only. Follows <code>--sm</code> (36px) and <code>--lg</code> (56px). Quiet icon buttons use muted text until hover.</td></tr>
+          <tr><td><code>.ae-btn--icon</code></td><td>Square, icon only. Follows <code>--sm</code> (30px) and <code>--lg</code> (44px). Quiet icon buttons use muted text until hover.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sg-section" aria-labelledby="count-copy">
+      <h2 id="count-copy">Count and copy</h2>
+      <p>A count belongs inside the button it qualifies, as a quiet tabular chip with <code>.ae-btn__count</code>. Use it for a number the user can act on (open items, selected rows), and leave it off when the page already shows the number. Copy buttons confirm in place: the label and icon swap for a green "Copied" for a moment, then go back.</p>
+      <div class="sg-example" style="align-items:center">
+        <button class="ae-btn ae-btn--ghost" type="button"><i class="ae-i ae-i-git-pull-request" aria-hidden="true"></i>Pull requests<span class="ae-btn__count">12</span></button>
+        <button class="ae-btn ae-btn--ghost" type="button"><i class="ae-i ae-i-bell" aria-hidden="true"></i>Alerts<span class="ae-btn__count">3</span></button>
+        <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Clients<span class="ae-btn__count">412</span></button>
+        <button class="ae-btn ae-btn--primary" type="button">Review<span class="ae-btn__count">3</span></button>
+        <button class="ae-btn ae-btn--secondary" type="button"><i class="ae-i ae-i-filter" aria-hidden="true"></i>Filters<span class="ae-btn__count">2</span></button>
+      </div>
+      <h3 id="copy-state">Copy</h3>
+      <p>The wiring is <code>data-ae-copy</code> from <code>ae.js</code>; the button sets <code>data-copied</code> for 1.5 seconds. Put both faces in the markup, <code>.ae-copy__idle</code> and <code>.ae-copy__done</code>. The last two examples show the confirmed state.</p>
+      <div class="sg-example" style="align-items:center">
+        <button class="ae-btn ae-btn--ghost ae-copy" type="button" data-ae-copy="docker pull ghcr.io/appliedentropy/php-base-images:8.4-fpm">
+          <span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i>Copy command</span>
+          <span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i>Copied</span>
+        </button>
+        <button class="ae-btn ae-btn--ghost ae-btn--icon ae-copy" type="button" data-ae-copy="10.20.0.14" aria-label="Copy IP address">
+          <span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span>
+          <span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span>
+        </button>
+        <button class="ae-btn ae-btn--ghost ae-copy" type="button" data-copied aria-label="Copied">
+          <span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i>Copy command</span>
+          <span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i>Copied</span>
+        </button>
+        <button class="ae-btn ae-btn--ghost ae-btn--icon ae-copy" type="button" data-copied aria-label="Copied">
+          <span class="ae-copy__idle"><i class="ae-i ae-i-copy" aria-hidden="true"></i></span>
+          <span class="ae-copy__done"><i class="ae-i ae-i-check" aria-hidden="true"></i></span>
+        </button>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-btn__count</code></td><td>Muted tabular chip at the end of a button. Adapts to primary and danger fills.</td></tr>
+          <tr><td><code>.ae-copy</code></td><td>On a button with <code>data-ae-copy</code>. Shows <code>.ae-copy__idle</code> until <code>[data-copied]</code>, then <code>.ae-copy__done</code> in success colour.</td></tr>
         </tbody>
       </table>
     </section>
@@ -330,6 +402,21 @@
           <span class="ae-badge ae-badge--dot ae-badge--danger">On air</span>
         </div>
       </div>
+      <h3 id="toolbar-icons">Icon buttons</h3>
+      <p>Quiet icon buttons at 30px sit tight in a toolbar. Every one needs an <code>aria-label</code>; toggles carry <code>aria-pressed</code> and take the selected tint.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-toolbar" role="group" aria-label="Text formatting" style="width:max-content;max-width:100%">
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Bold" data-ae-press aria-pressed="true"><i class="ae-i ae-i-bold" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Italic" data-ae-press aria-pressed="false"><i class="ae-i ae-i-italic" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Code" data-ae-press aria-pressed="false"><i class="ae-i ae-i-code" aria-hidden="true"></i></button>
+          <span class="ae-toolbar__sep" role="separator"></span>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Link"><i class="ae-i ae-i-link" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Attach file"><i class="ae-i ae-i-paperclip" aria-hidden="true"></i></button>
+          <span class="ae-toolbar__sep" role="separator"></span>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Undo" disabled><i class="ae-i ae-i-arrow-back-up" aria-hidden="true"></i></button>
+          <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Redo" disabled><i class="ae-i ae-i-arrow-forward-up" aria-hidden="true"></i></button>
+        </div>
+      </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
@@ -421,20 +508,20 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-badge</code></td><td>Neutral pill, 14px semibold.</td></tr>
+          <tr><td><code>.ae-badge</code></td><td>Neutral pill, 12px semibold, muted text.</td></tr>
           <tr><td><code>.ae-badge--accent</code></td><td>Cyan tint. Emphasis, "new".</td></tr>
           <tr><td><code>.ae-badge--info</code></td><td>Same cyan tint as accent, for neutral information.</td></tr>
           <tr><td><code>.ae-badge--success</code> <code>--warning</code> <code>--danger</code></td><td>Status tints. State only, never decoration.</td></tr>
           <tr><td><code>.ae-badge--outline</code></td><td>Transparent with a border. Combine with any tone.</td></tr>
-          <tr><td><code>.ae-badge--dot</code></td><td>Leading status dot. Empty element makes a bare 10px dot.</td></tr>
-          <tr><td><code>.ae-badge--count</code></td><td>Tabular number in a 22px pill. With <code>--accent</code> or <code>--danger</code> it fills solid.</td></tr>
+          <tr><td><code>.ae-badge--dot</code></td><td>Leading status dot, no halo. Empty element makes a bare 8px dot.</td></tr>
+          <tr><td><code>.ae-badge--count</code></td><td>Tabular number in an 18px pill. With <code>--accent</code> or <code>--danger</code> it fills solid.</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="sg-section" aria-labelledby="tags">
       <h2 id="tags">Tags</h2>
-      <p>Tags are chips for categories, filters and selections. Plain tags label; links, toggles and removable tags are interactive and grow to 36px. If a tag is a filter, use <code>aria-pressed</code> and show the check, so selection is not only a colour change.</p>
+      <p>Tags are chips for categories, filters and selections. Plain tags label at 24px; links and toggles are interactive and grow to 28px. If a tag is a filter, use <code>aria-pressed</code> and show the check, so selection is not only a colour change.</p>
       <h3 id="tags-static">Static and with an icon</h3>
       <div class="sg-example">
         <span class="ae-tag">php</span>
@@ -470,7 +557,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-tag</code></td><td>Pill chip. On <code>button</code> or <code>a</code> it is interactive with hover and focus.</td></tr>
-          <tr><td><code>.ae-tag__remove</code></td><td>Round remove button inside a tag. Hit area is 36px.</td></tr>
+          <tr><td><code>.ae-tag__remove</code></td><td>Small remove button inside a tag. The hit area is larger than it looks.</td></tr>
           <tr><td><code>.ae-tag__check</code></td><td>Icon that only shows when the tag is <code>aria-pressed="true"</code>.</td></tr>
         </tbody>
       </table>
@@ -548,8 +635,8 @@
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>.ae-avatar</code></td><td>40px circle. Holds initials or an <code>img</code>; also works directly on an <code>img</code>.</td></tr>
-          <tr><td><code>.ae-avatar--xs</code> <code>--sm</code> <code>--lg</code> <code>--xl</code></td><td>24, 32, 56 and 80px.</td></tr>
+          <tr><td><code>.ae-avatar</code></td><td>32px circle with a hairline edge. Holds initials or an <code>img</code>; also works directly on an <code>img</code>.</td></tr>
+          <tr><td><code>.ae-avatar--xs</code> <code>--sm</code> <code>--lg</code> <code>--xl</code></td><td>20, 26, 44 and 64px.</td></tr>
           <tr><td><code>.ae-avatar--accent</code></td><td>Cyan-tinted initials, for "you" or the current owner.</td></tr>
           <tr><td><code>.ae-avatar--more</code></td><td>The "+N" overflow face in a stack.</td></tr>
           <tr><td><code>.ae-avatar__status</code></td><td>Status dot, neutral by default (offline).</td></tr>

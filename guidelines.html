@@ -7,6 +7,9 @@
 <meta name="description" content="Brand guidelines for Applied Entropy: logo, colour, typography, voice and applications.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/applied-entropy.css">
+<link rel="stylesheet" href="css/applied-entropy-icons.css">
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<script src="js/ae.js" defer></script>
 <style>
   .gl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ae-space-7); padding-block: var(--ae-space-7) var(--ae-space-9); }
   @media (min-width: 1000px) { .gl { grid-template-columns: 220px minmax(0, 1fr); } }
@@ -81,6 +84,17 @@
   .gl-phone .ae-footer__row { flex-direction: column; align-items: flex-start; }
   .gl-phone .ae-footer__brand img { height: 28px; }
   .gl-fdont .gl-stage { flex-direction: column; align-items: flex-start; gap: 2px; }
+
+  .gl-ui { border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); overflow: hidden; background: var(--ae-bg); color: var(--ae-fg); }
+  .gl-ui--tall { display: flex; height: 230px; }
+  .gl-ui--tall .ae-sidebar { width: 100%; }
+  .gl-ui--pad { padding: var(--ae-space-4); }
+  .gl-ui--page { padding: var(--ae-space-5); border-color: transparent; }
+  .gl-ui-pair { display: grid; gap: var(--ae-space-4); margin-block: var(--ae-space-4); }
+  @media (min-width: 720px) { .gl-ui-pair { grid-template-columns: 1fr 1fr; } }
+  .gl-ui-title { margin: 0 0 4px; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.02em; }
+  .gl .ae-card__title { margin: 0; }
+  .gl-static { position: static !important; inset: auto !important; margin: 0 !important; opacity: 1 !important; scale: 1 !important; translate: none !important; transform: none !important; visibility: visible !important; display: block; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -96,6 +110,7 @@
       <li><a href="guidelines.html" aria-current="page">Guidelines</a></li>
       <li><a href="styleguide.html">Style guide</a></li>
     </ul>
+    <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
   </nav>
 </div>
 <hr class="ae-spectrum-rule">
@@ -116,6 +131,7 @@
         <li><a href="#footers">Footers</a></li>
         <li><a href="#colour">Colour</a></li>
         <li><a href="#typography">Typography</a></li>
+        <li><a href="#interface">Interface</a></li>
         <li><a href="#voice">Voice and tone</a></li>
         <li><a href="#applications">Applications</a></li>
         <li><a href="#assets">Assets and resources</a></li>
@@ -248,7 +264,7 @@
           <figure>
             <div class="gl-frame">
               <footer class="ae-footer gl-light"><div class="ae-container ae-footer__row">
-                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <a class="ae-footer__credit" href="https://appliedentropy.dev"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
                 <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
                 <span>© 2026 · MIT licence</span>
               </div></footer>
@@ -258,7 +274,7 @@
           <figure>
             <div class="gl-frame" style="border-color:var(--ae-slate)">
               <footer class="ae-footer ae-footer--ink"><div class="ae-container ae-footer__row">
-                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <a class="ae-footer__credit" href="https://appliedentropy.dev"><img src="assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
                 <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
                 <span>© 2026 · MIT licence</span>
               </div></footer>
@@ -275,7 +291,7 @@
               <footer class="ae-footer gl-light"><div class="ae-container">
                 <div class="ae-footer__main">
                   <div class="ae-footer__brand">
-                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a>
+                    <a href="https://appliedentropy.dev"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a>
                     <p class="ae-footer__tagline">Making something useful out of chaos.</p>
                   </div>
                   <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
@@ -290,7 +306,7 @@
               <footer class="ae-footer ae-footer--ink"><div class="ae-container">
                 <div class="ae-footer__main">
                   <div class="ae-footer__brand">
-                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"></a>
+                    <a href="https://appliedentropy.dev"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"></a>
                     <p class="ae-footer__tagline">Making something useful out of chaos.</p>
                   </div>
                   <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
@@ -308,7 +324,7 @@
           <div class="gl-frame">
             <footer class="ae-footer gl-light"><div class="ae-container">
               <div class="ae-footer__main">
-                <div class="ae-footer__brand"><a href="https://mintopia.net"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a></div>
+                <div class="ae-footer__brand"><a href="https://appliedentropy.dev"><img src="assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="217" height="32"></a></div>
                 <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
               </div>
               <div class="ae-footer__row"><span class="ae-footer__credit">© 2026 Applied Entropy</span><ul class="ae-footer__links"><li><a href="https://github.com/mintopia">GitHub</a></li><li><a href="#footers">Licences</a></li></ul></div>
@@ -323,7 +339,7 @@
           <figure class="gl-phone">
             <div class="gl-frame">
               <footer class="ae-footer gl-light"><div class="ae-container ae-footer__row">
-                <a class="ae-footer__credit" href="https://mintopia.net"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+                <a class="ae-footer__credit" href="https://appliedentropy.dev"><img src="assets/mark-small.svg" alt="" width="20" height="24">An Applied Entropy project</a>
                 <ul class="ae-footer__links"><li><a href="#footers">Docs</a></li><li><a href="#footers">Source</a></li><li><a href="#footers">Issues</a></li></ul>
                 <span>© 2026 · MIT licence</span>
               </div></footer>
@@ -335,7 +351,7 @@
               <footer class="ae-footer ae-footer--ink"><div class="ae-container">
                 <div class="ae-footer__main">
                   <div class="ae-footer__brand">
-                    <a href="https://mintopia.net"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="190" height="28"></a>
+                    <a href="https://appliedentropy.dev"><img src="assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="190" height="28"></a>
                     <p class="ae-footer__tagline">Making something useful out of chaos.</p>
                   </div>
                   <ul class="ae-footer__links"><li><a href="https://github.com/mintopia">Projects</a></li><li><a href="#footers">Writing</a></li><li><a href="#footers">About</a></li><li><a href="https://mintopia.net">Contact</a></li></ul>
@@ -355,7 +371,7 @@
               <tr><td>Logo</td><td>Small mark, 24px tall (20px minimum)</td><td>Horizontal lockup, 32px tall; 28px under 720px</td></tr>
               <tr><td>Files</td><td><code>mark-small.svg</code>; <code>mark-small-reversed.svg</code> on dark</td><td><code>lockup-horizontal-light.svg</code>; <code>-dark.svg</code> on dark</td></tr>
               <tr><td>Name</td><td>"An Applied Entropy project", Red Hat Text 500, 14px, muted, 8px after the mark</td><td>The lockup carries it</td></tr>
-              <tr><td>Tagline</td><td>Never</td><td>Optional. Red Hat Display 800 (740 on dark), 20px, line height 1.3, foreground colour, at most 22ch wide, 16px below the lockup, left edge aligned with the flask</td></tr>
+              <tr><td>Tagline</td><td>Never</td><td>Optional. Red Hat Display 800 (740 on dark), 20px, line height 1.3, foreground colour, on one line (it wraps, balanced, only on narrow screens), 16px below the lockup, left edge aligned with the flask</td></tr>
               <tr><td>Links</td><td colspan="2">Red Hat Text 500, 14px, muted. On hover they take the foreground colour and an underline. 16px apart</td></tr>
               <tr><td>Padding</td><td>32px top and bottom</td><td>48px above, 32px below the main block, 24px around the bottom row</td></tr>
               <tr><td>Dividers</td><td>1px border on top only</td><td>1px border on top, and 1px above the bottom row</td></tr>
@@ -381,8 +397,8 @@
           <li><strong>Match the background.</strong> On footers that follow the theme, pair <code>.ae-logo--light</code> and <code>.ae-logo--dark</code> images. On <code>.ae-footer--ink</code>, use the dark files alone.</li>
           <li><strong>The name is a sentence, not a wordmark.</strong> In the compact footer, "An Applied Entropy project" is set in Red Hat Text like the links. Never set it in Display 800 to look like the logo.</li>
           <li><strong>No spectrum in footers.</strong> The spectrum rule belongs under the nav, and the flask is already the colourful thing at the bottom of the page. Footers use plain 1px borders.</li>
-          <li><strong>Link it to the studio.</strong> The lockup or credit links to <a href="https://mintopia.net">mintopia.net</a>. Give the lockup <code>alt="Applied Entropy"</code>. Give the small mark <code>alt=""</code>, because the words next to it already say the name.</li>
-          <li><strong>Accessible by default:</strong> muted text passes AAA on both Canvas (7.2:1) and Ink (7.6:1). Use a <code>&lt;footer&gt;</code> element so it's announced as the page footer.</li>
+          <li><strong>Link it to the studio.</strong> The lockup or credit links to <a href="https://appliedentropy.dev">appliedentropy.dev</a>. Give the lockup <code>alt="Applied Entropy"</code>. Give the small mark <code>alt=""</code>, because the words next to it already say the name.</li>
+          <li><strong>Accessible by default:</strong> muted text passes AA on both themes (5.8:1 light, 6.4:1 on Ink). Use a <code>&lt;footer&gt;</code> element so it's announced as the page footer.</li>
         </ul>
 
         <h3>Don't</h3>
@@ -399,7 +415,7 @@
         <p>Compact footer, following the page theme:</p>
         <pre>&lt;footer class="ae-footer"&gt;
   &lt;div class="ae-container ae-footer__row"&gt;
-    &lt;a class="ae-footer__credit" href="https://mintopia.net"&gt;
+    &lt;a class="ae-footer__credit" href="https://appliedentropy.dev"&gt;
       &lt;img class="ae-logo--light" src="mark-small.svg" alt="" width="20" height="24"&gt;
       &lt;img class="ae-logo--dark" src="mark-small-reversed.svg" alt="" width="20" height="24"&gt;
       An Applied Entropy project
@@ -415,7 +431,7 @@
   &lt;div class="ae-container"&gt;
     &lt;div class="ae-footer__main"&gt;
       &lt;div class="ae-footer__brand"&gt;
-        &lt;a href="https://mintopia.net"&gt;&lt;img src="lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"&gt;&lt;/a&gt;
+        &lt;a href="https://appliedentropy.dev"&gt;&lt;img src="lockup-horizontal-dark.svg" alt="Applied Entropy" width="217" height="32"&gt;&lt;/a&gt;
         &lt;p class="ae-footer__tagline"&gt;Making something useful out of chaos.&lt;/p&gt;
       &lt;/div&gt;
       &lt;ul class="ae-footer__links"&gt;…&lt;/ul&gt;
@@ -430,10 +446,10 @@
 
       <section id="colour" aria-labelledby="h-colour">
         <h2 id="h-colour">Colour</h2>
-        <p>The full spectrum is the brand colour, neutrals carry every surface, and cyan is the only colour that means "do this".</p>
+        <p>The full spectrum is the brand colour, neutrals carry every surface, and cyan is the only colour that means "do this". The spectrum is a gradient only in the flask, brand artwork and the 3px <code>.ae-spectrum-rule</code> across the top of an app or site.</p>
 
         <h3>Full spectrum</h3>
-        <p>Always a left-to-right sweep, violet first.</p>
+        <p>Always a left-to-right sweep, violet first. As a gradient it appears in the flask, the generated artwork and the 3px rule across the top of an app or site, nowhere else.</p>
         <div class="ae-spectrum-bar" role="presentation" style="height:56px;border-radius:var(--ae-radius-tile);margin-bottom:var(--ae-space-4)"></div>
         <div class="gl-swatches">
           <div class="gl-sw"><i style="background:#C21CF0"></i><div><b>Violet</b><code>#C21CF0</code></div></div>
@@ -447,6 +463,19 @@
           <div class="gl-sw"><i style="background:#8E2DE2"></i><div><b>Purple</b><code>#8E2DE2</code></div></div>
         </div>
 
+        <h3>Series colours</h3>
+        <p><strong>The Series Rule.</strong> Where data has genuinely different categories (services in a traffic mix, calendar categories), use the spectrum hues one at a time as separate colours, <code>--ae-cat-1</code> to <code>--ae-cat-8</code>. They are ordered so neighbours stay distinct under colour blindness. Always label them with a legend or direct labels, and never draw a gradient in data.</p>
+        <div class="gl-swatches">
+          <div class="gl-sw"><i style="background:var(--ae-cat-1)"></i><div><b>cat-1</b><code>Sky</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-2)"></i><div><b>cat-2</b><code>Violet</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-3)"></i><div><b>cat-3</b><code>Orange</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-4)"></i><div><b>cat-4</b><code>Blue</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-5)"></i><div><b>cat-5</b><code>Pink</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-6)"></i><div><b>cat-6</b><code>Green</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-7)"></i><div><b>cat-7</b><code>Yellow</code></div></div>
+          <div class="gl-sw"><i style="background:var(--ae-cat-8)"></i><div><b>cat-8</b><code>Red-orange</code></div></div>
+        </div>
+
         <h3>Neutrals and cyan</h3>
         <div class="gl-swatches">
           <div class="gl-sw"><i style="background:#0B0D17"></i><div><b>Ink</b><code>#0B0D17</code><br>Text on light, dark background, outline</div></div>
@@ -454,11 +483,22 @@
           <div class="gl-sw"><i style="background:#6B7280"></i><div><b>Neutral</b><code>#6B7280</code><br>Non-text UI greys</div></div>
           <div class="gl-sw"><i style="background:#4B5563"></i><div><b>Muted text</b><code>#4B5563</code> / <code>#9CA3AF</code><br>Captions, light / dark</div></div>
           <div class="gl-sw"><i style="background:#E5E7EB"></i><div><b>Surface</b><code>#E5E7EB</code><br>Borders on light</div></div>
-          <div class="gl-sw"><i style="background:#F8FAFC"></i><div><b>Canvas</b><code>#F8FAFC</code><br>Light background</div></div>
+          <div class="gl-sw"><i style="background:#F8FAFC"></i><div><b>Canvas</b><code>#F8FAFC</code><br>Brand page ground</div></div>
           <div class="gl-sw"><i style="background:#06B6D4"></i><div><b>Cyan</b><code>#06B6D4</code><br>Buttons on light</div></div>
           <div class="gl-sw"><i style="background:#22D3EE"></i><div><b>Cyan bright</b><code>#22D3EE</code><br>Buttons on dark</div></div>
           <div class="gl-sw"><i style="background:#0E7490"></i><div><b>Cyan deep</b><code>#0E7490</code><br>Links on light</div></div>
           <div class="gl-sw"><i style="background:#67E8F9"></i><div><b>Cyan light</b><code>#67E8F9</code><br>Links on dark</div></div>
+        </div>
+
+        <h3>App UI neutrals</h3>
+        <p>App UI uses an ink-tinted set so greys sit in the same family as Ink. Use the tokens, never the raw values.</p>
+        <div class="gl-swatches">
+          <div class="gl-sw"><i style="background:#F6F7F9"></i><div><b>Background</b><code>#F6F7F9</code><br><code>--ae-bg</code></div></div>
+          <div class="gl-sw"><i style="background:#FFFFFF"></i><div><b>Panel</b><code>#FFFFFF</code><br><code>--ae-panel</code>, cards</div></div>
+          <div class="gl-sw"><i style="background:linear-gradient(rgb(11 13 23 / .08),rgb(11 13 23 / .08)),#FFFFFF"></i><div><b>Border</b><code>8% Ink</code><br><code>--ae-border</code></div></div>
+          <div class="gl-sw"><i style="background:linear-gradient(rgb(11 13 23 / .15),rgb(11 13 23 / .15)),#FFFFFF"></i><div><b>Border strong</b><code>15% Ink</code><br><code>--ae-border-strong</code>, controls</div></div>
+          <div class="gl-sw"><i style="background:linear-gradient(rgb(11 13 23 / .045),rgb(11 13 23 / .045)),#FFFFFF"></i><div><b>Hover</b><code>4.5% Ink</code><br><code>--ae-hover</code></div></div>
+          <div class="gl-sw"><i style="background:#5B6072"></i><div><b>Muted text</b><code>#5B6072</code> / <code>#8E94A6</code><br>In app UI, light / dark</div></div>
         </div>
 
         <h3>Contrast (WCAG 2.1)</h3>
@@ -471,16 +511,19 @@
               <tr><td>White on Cyan</td><td>2.4:1</td><td><span class="ae-badge" style="color:var(--ae-danger)">Fail: never use</span></td></tr>
               <tr><td>Cyan deep on Canvas (link)</td><td>5.1:1</td><td><span class="ae-badge ae-badge--success">Pass AA</span></td></tr>
               <tr><td>Cyan light on Ink (link)</td><td>13.4:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
-              <tr><td>Muted text on Canvas</td><td>7.2:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
-              <tr><td>Muted text on Ink</td><td>7.6:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>Ink on app background (#F6F7F9)</td><td>18.1:1</td><td><span class="ae-badge ae-badge--success">Pass AAA</span></td></tr>
+              <tr><td>Cyan deep on app background</td><td>5.0:1</td><td><span class="ae-badge ae-badge--success">Pass AA</span></td></tr>
+              <tr><td>UI muted text on app background (#5B6072 on #F6F7F9)</td><td>5.8:1</td><td><span class="ae-badge ae-badge--success">Pass AA</span></td></tr>
+              <tr><td>UI muted text on Ink (#8E94A6 on #0B0D17)</td><td>6.4:1</td><td><span class="ae-badge ae-badge--success">Pass AA</span></td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>Rules</h3>
         <ul>
-          <li>The spectrum lives in the flask, thin accent bars and swatches only. Never put it behind text or use it as gradient text.</li>
-          <li>Cyan is the only interactive colour. Spectrum hues never colour buttons or links.</li>
+          <li>The spectrum gradient lives in the flask, brand artwork and the 3px <code>.ae-spectrum-rule</code> only. Never put it behind text, use it as gradient text, put it inside a component or draw it in data.</li>
+          <li>For categorical data, use <code>--ae-cat-1</code> to <code>--ae-cat-8</code> one at a time, and always label them.</li>
+          <li>Cyan is the only interactive colour, and the primary action colour: one cyan button per view. Spectrum hues never colour buttons or links.</li>
           <li>Cyan buttons always carry Ink text, in both light and dark themes.</li>
         </ul>
         <div class="ae-cluster">
@@ -512,6 +555,22 @@
           </table>
         </div>
 
+        <h3>UI ramp</h3>
+        <p>Application screens use a tighter ramp beside the brand scale. Nothing goes below 12px.</p>
+        <div class="gl-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Role</th><th scope="col">Font</th><th scope="col">Size</th><th scope="col">Token</th></tr></thead>
+            <tbody>
+              <tr><td>Page title</td><td>Display 800</td><td>28px</td><td><code>--ae-text-page</code></td></tr>
+              <tr><td>Stat number</td><td>Display 800</td><td>30px</td><td><code>--ae-text-stat</code></td></tr>
+              <tr><td>UI text</td><td>Text 400</td><td>15px</td><td><code>--ae-text-ui</code></td></tr>
+              <tr><td>Label</td><td>Text 600</td><td>13.5px</td><td></td></tr>
+              <tr><td>Meta and help</td><td>Text 400</td><td>13px</td><td></td></tr>
+              <tr><td>Caption, counts, key caps</td><td>Text 600</td><td>12px (the minimum)</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3>Rules</h3>
         <ul>
           <li>Keep body text to 60–75 characters per line.</li>
@@ -520,6 +579,146 @@
           <li>When Red Hat isn't available (for example, in a third-party tool), fall back to the system sans-serif rather than another display face.</li>
         </ul>
         <p><strong>Licensing:</strong> all three families are under the SIL Open Font License 1.1. They're free for commercial use, can be embedded and self-hosted, and ship in <code>fonts/</code> with <code>OFL.txt</code>.</p>
+      </section>
+
+      <section id="interface" aria-labelledby="h-interface">
+        <h2 id="h-interface">Interface</h2>
+        <p>Rules for application screens: dashboards, settings, sign-in. The brand stays quiet here. Ink-tinted neutrals do the work, cyan marks the one thing to do, and the spectrum shrinks to a 3px rule. Every component is in the <a href="styleguide.html">style guide</a> and <a href="components/navigation.html">components/</a>; full pages are in <a href="components/examples/dashboard.html">dashboard</a>, <a href="components/examples/settings.html">settings</a> and <a href="components/examples/sign-in-cover.html">sign-in cover</a>.</p>
+
+        <h3>App frames</h3>
+        <p>Three frames, all inside <code>.ae-app</code>, with the 3px <code>.ae-spectrum-rule</code> as its first child. Sidebars and navbars come light or ink (<code>--ink</code>). Markup and the responsive behaviour are on <a href="components/navigation.html">the navigation page</a>.</p>
+        <ul>
+          <li><strong>Sidebar:</strong> full height, light or ink, holding the sections and the user in its footer.</li>
+          <li><strong>Navbar:</strong> a top bar only, light or ink, for small products and marketing-adjacent apps.</li>
+          <li><strong>App frame (<code>.ae-app--frame</code>):</strong> a full-height sidebar with the navbar to its right. The navbar holds breadcrumbs or section links, search, notifications and the user menu at top right.</li>
+        </ul>
+        <div class="gl-ui-pair">
+          <figure>
+            <div class="gl-ui gl-ui--tall"><nav class="ae-sidebar" aria-label="Light sidebar example"><div class="ae-sidebar__body"><ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#interface" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul></div></nav></div>
+            <figcaption><b>Sidebar</b>, light</figcaption>
+          </figure>
+          <figure>
+            <div class="gl-ui gl-ui--tall"><nav class="ae-sidebar ae-sidebar--ink" aria-label="Ink sidebar example"><div class="ae-sidebar__body"><ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#interface" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-settings ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Settings</span></a></li>
+            </ul></div></nav></div>
+            <figcaption><b>Sidebar</b>, ink (<code>.ae-sidebar--ink</code>)</figcaption>
+          </figure>
+        </div>
+        <div class="gl-ui-pair">
+          <figure>
+            <div class="gl-ui"><header class="ae-navbar"><div class="ae-navbar__inner">
+              <a class="ae-navbar__brand ae-navbar__brand--mark" href="#interface"><img class="ae-logo--light" src="assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+              <div class="ae-navbar__actions"><button class="ae-usermenu" type="button" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span></button></div>
+            </div></header></div>
+            <figcaption><b>Navbar</b>, light</figcaption>
+          </figure>
+          <figure>
+            <div class="gl-ui"><header class="ae-navbar ae-navbar--ink"><div class="ae-navbar__inner">
+              <a class="ae-navbar__brand ae-navbar__brand--mark" href="#interface"><img class="ae-logo--light" src="assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a>
+              <div class="ae-navbar__actions"><button class="ae-usermenu" type="button" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span></button></div>
+            </div></header></div>
+            <figcaption><b>Navbar</b>, ink (<code>.ae-navbar--ink</code>)</figcaption>
+          </figure>
+        </div>
+        <figure>
+          <div class="gl-ui"><div class="ae-app ae-app--frame" style="height:300px">
+            <hr class="ae-spectrum-rule">
+            <aside class="ae-app__sidebar"><nav class="ae-sidebar" aria-label="Frame example"><div class="ae-sidebar__top"><a class="ae-sidebar__brand" href="#interface"><img class="ae-logo--light" src="assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="assets/mark-small-reversed.svg" alt="" width="26" height="26"><span class="ae-sidebar__brand-name">lancache</span></a></div><div class="ae-sidebar__body"><ul class="ae-sidebar__list">
+              <li><a class="ae-sidebar__link" href="#interface" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Overview</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-server ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Cache nodes</span></a></li>
+              <li><a class="ae-sidebar__link" href="#interface"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Clients</span></a></li>
+            </ul></div></nav></aside>
+            <header class="ae-app__header">
+              <div class="ae-navbar__crumbs"><nav class="ae-breadcrumb" aria-label="Breadcrumb"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#interface">Events</a></li><li class="ae-breadcrumb__item"><a href="#interface">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+              <div class="ae-navbar__actions"><button class="ae-usermenu" type="button" aria-label="Account menu for Jess"><span class="ae-avatar ae-avatar--sm" aria-hidden="true">JS</span><span class="ae-usermenu__name">Jess</span></button></div>
+            </header>
+            <main class="ae-app__main"><h4 class="gl-ui-title">Severn LAN 12</h4><p class="ae-muted" style="margin:0">Live. Updated 2 minutes ago.</p></main>
+          </div></div>
+          <figcaption><b>App frame</b>: sidebar, then the navbar with breadcrumbs and the user menu at top right (<code>.ae-app--frame</code>)</figcaption>
+        </figure>
+
+        <h3>Current item is a line, a menu highlight is a tint</h3>
+        <p>The <strong>current</strong> item in navigation (sidebar links, navbar links, tabs, subnav) is a 2px cyan line: on the left edge in vertical nav, as an underline in horizontal nav. The text goes to weight 600 and the icon to cyan. Never a filled tint. A <strong>menu highlight</strong> (hover or keyboard focus in dropdowns, the user menu, the command palette, context menus) is a tint, <code>--ae-overlay-hover</code>. The line says where you are; the tint says where you are about to click. Always pair the line with <code>aria-current</code>.</p>
+        <div class="gl-ui-pair">
+          <figure>
+            <div class="gl-ui gl-ui--pad"><nav class="ae-subnav" aria-label="Current item example" style="border:0"><div class="ae-subnav__inner"><ul class="ae-subnav__list">
+              <li><a href="#interface" aria-current="page">Overview</a></li><li><a href="#interface">Games</a></li><li><a href="#interface">Storage</a></li>
+            </ul></div></nav></div>
+            <figcaption><b>Current item</b>: a line (<code>aria-current="page"</code>)</figcaption>
+          </figure>
+          <figure>
+            <div class="gl-ui gl-ui--pad"><div class="ae-menu gl-static" role="presentation">
+              <div class="ae-menu__item"><i class="ae-i ae-i-edit ae-menu__icon" aria-hidden="true"></i>Rename</div>
+              <div class="ae-menu__item" style="background:var(--ae-overlay-hover)"><i class="ae-i ae-i-copy ae-menu__icon" aria-hidden="true"></i>Duplicate config</div>
+              <div class="ae-menu__item"><i class="ae-i ae-i-cloud-download ae-menu__icon" aria-hidden="true"></i>Warm cache</div>
+            </div></div>
+            <figcaption><b>Menu highlight</b>: a tint (second item)</figcaption>
+          </figure>
+        </div>
+
+        <h3>Breadcrumbs</h3>
+        <p>Slashes between items, no icons. Links are muted and medium weight and tint on hover; the current page is bold. Put them in the page header or in the navbar, not both.</p>
+        <div class="gl-ui gl-ui--pad"><nav class="ae-breadcrumb" aria-label="Breadcrumb example"><ol class="ae-breadcrumb__list"><li class="ae-breadcrumb__item"><a href="#interface">Events</a></li><li class="ae-breadcrumb__item"><a href="#interface">Severn LAN 12</a></li><li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Overview</span></li></ol></nav></div>
+
+        <h3>Mixed containers</h3>
+        <p>Page structure (the page header, a stats strip, form sections) sits <strong>open</strong> on the page, divided by rules and space. Data objects (tables, charts, lists, alerts, choice cards) sit in <strong>cards</strong>. Never put a card inside a card. Tiles stay the stage for logos and brand assets. Live version on <a href="components/layout.html">the layout page</a>.</p>
+        <div class="gl-ui gl-ui--pad gl-ui--page">
+          <header class="ae-page-header" style="padding-top:0"><h4 class="gl-ui-title">Severn LAN 12</h4></header>
+          <dl class="ae-stats" style="margin-block:var(--ae-space-4)">
+            <div class="ae-stat"><dt class="ae-stat__label">Cache hit rate</dt><dd class="ae-stat__value">87<span class="ae-stat__unit">%</span></dd></div>
+            <div class="ae-stat"><dt class="ae-stat__label">Served today</dt><dd class="ae-stat__value">1.24<span class="ae-stat__unit">TB</span></dd></div>
+            <div class="ae-stat"><dt class="ae-stat__label">Clients</dt><dd class="ae-stat__value">412</dd></div>
+          </dl>
+          <article class="ae-card ae-card--flush">
+            <header class="ae-card__header"><h5 class="ae-card__title">Cache nodes</h5></header>
+            <div class="ae-card__body"><table class="ae-table"><thead><tr><th scope="col">Node</th><th scope="col">Disk</th><th scope="col">Hit rate</th></tr></thead><tbody><tr><td>lan-cache-01</td><td>48%</td><td>93%</td></tr><tr><td>lan-cache-02</td><td>94%</td><td>64%</td></tr></tbody></table></div>
+          </article>
+        </div>
+
+        <h3>Density</h3>
+        <div class="gl-table-wrap">
+          <table style="min-width:560px">
+            <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">Token</th></tr></thead>
+            <tbody>
+              <tr><td>Control height</td><td>36px default, 30px small, 44px large</td><td><code>--ae-control-md</code>, <code>-sm</code>, <code>-lg</code></td></tr>
+              <tr><td>Borders</td><td>1px everywhere</td><td><code>--ae-control-border</code></td></tr>
+              <tr><td>Radius</td><td>6px controls, 10px cards, 12px modals</td><td><code>--ae-radius-control</code>, <code>--ae-radius-card</code></td></tr>
+              <tr><td>Finish</td><td>Subtle, on controls only: a 1px soft shadow, and on the cyan primary a 1px inset highlight and darker border</td><td><code>--ae-shadow-control</code>, <code>--ae-highlight</code></td></tr>
+              <tr><td>Shadows</td><td>Only on floating layers (menus, popovers, tooltips, modals, drawers, toasts). Cards, navbars and tables stay flat</td><td><code>--ae-shadow-overlay</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gl-ui gl-ui--pad"><div class="ae-cluster">
+          <button class="ae-btn ae-btn--primary" type="button">Save changes</button>
+          <button class="ae-btn ae-btn--ghost" type="button">Cancel</button>
+          <input class="ae-input" type="text" value="lan-cache-02" aria-label="Node name" style="max-width:220px">
+        </div></div>
+
+        <h3>Distilled</h3>
+        <p>One line of text per object. No decoration that repeats information: no counts the page already shows, no halo rings on status dots, no subtitle that restates the title. One primary action per view, and it is cyan.</p>
+
+        <h3>Do and don't</h3>
+        <div class="gl-table-wrap">
+          <table class="gl-voice">
+            <thead><tr><th scope="col">Do</th><th scope="col">Don't</th></tr></thead>
+            <tbody>
+              <tr><td>Mark the current nav item with a 2px cyan line and <code>aria-current</code>.</td><td>Fill the current nav item with a tint, or rely on colour alone.</td></tr>
+              <tr><td>Put page structure open on the page; put tables and charts in cards.</td><td>Nest a card inside a card, or box a page header.</td></tr>
+              <tr><td>Use one cyan primary button per view.</td><td>Show two cyan buttons, or colour a link with a spectrum hue.</td></tr>
+              <tr><td>Float menus and modals with <code>--ae-shadow-overlay</code>.</td><td>Add shadows to cards, tiles, navbars or tables.</td></tr>
+              <tr><td>Use the tokens: 36px controls, 6px and 10px radii, 1px borders.</td><td>Hand-pick control heights, 2px borders or one-off radii.</td></tr>
+              <tr><td>Show the spectrum only as the 3px rule and as separate series colours.</td><td>Use the gradient in a chart, on text or inside a component.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="voice" aria-labelledby="h-voice">
@@ -605,8 +804,12 @@
             <tbody>
               <tr><td><code>assets/</code></td><td>Every logo, lockup, icon, header and sticker as SVG</td></tr>
               <tr><td><code>assets/mark.svg</code></td><td>The master flask; all variants are generated from it</td></tr>
-              <tr><td><a href="css/applied-entropy.css"><code>css/applied-entropy.css</code></a></td><td>Web stylesheet with design tokens, light/dark themes and base components</td></tr>
-              <tr><td><a href="styleguide.html"><code>styleguide.html</code></a></td><td>Live examples of every token and component in the stylesheet</td></tr>
+              <tr><td><a href="css/applied-entropy.css"><code>css/applied-entropy.css</code></a></td><td>Web stylesheet with design tokens, light/dark themes and components</td></tr>
+              <tr><td><a href="css/applied-entropy-icons.css"><code>css/applied-entropy-icons.css</code></a></td><td>Tabler outline icons as CSS masks (<code>.ae-i-*</code>), generated by <code>tools/build_icons.py</code></td></tr>
+              <tr><td><code>js/ae.js</code></td><td>Optional behaviour: keyboard support, popover anchoring and <code>data-ae-*</code> hooks. Native elements work without it</td></tr>
+              <tr><td><a href="styleguide.html"><code>styleguide.html</code></a></td><td>The index: tokens, brand components and links to every component page</td></tr>
+              <tr><td><a href="components/navigation.html"><code>components/</code></a></td><td>13 component pages for application UI, each with live examples and code</td></tr>
+              <tr><td><a href="components/examples/dashboard.html"><code>components/examples/</code></a></td><td>25 full pages: app screens, sign-in flows and error pages</td></tr>
               <tr><td><a href="index.html"><code>index.html</code></a></td><td>Brand board with downloads for every asset</td></tr>
               <tr><td><code>fonts/</code></td><td>Red Hat Display, Text and Mono (OFL)</td></tr>
               <tr><td><code>tools/build_assets.py</code></td><td>Rebuilds every SVG from <code>mark.svg</code> and the fonts</td></tr>
