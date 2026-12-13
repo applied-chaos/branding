@@ -262,7 +262,7 @@
     AE.toast({ title: "Settings saved", message: "Every node picks this up within a minute.", tone: "success" });
   });
   document.getElementById("delete-event").addEventListener("close", e => {
-    if (e.target.returnValue === "delete") AE.toast({ title: "Event deleted", message: "Severn LAN 12 is gone. This is a demo, so nothing was removed.", tone: "danger" });
+    if (e.target.returnValue === "delete") AE.toast({ title: "Event deleted", message: "Severn LAN 12 is gone. This is a demo, so nothing was removed.", tone: "info" });
   });
   const keys = document.querySelector("#keys tbody");
   document.addEventListener("click", e => {

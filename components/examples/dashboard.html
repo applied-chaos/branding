@@ -272,7 +272,7 @@
   });
   document.addEventListener("click", e => {
     const rm = e.target.closest("[data-remove]");
-    if (rm) { const tr = rm.closest("tr") ?? document.querySelector(`[popovertarget="${rm.closest("[popover]").id}"]`).closest("tr"); const name = tr.cells[0].textContent; tr.remove(); AE.toast({ title: `${name} removed`, tone: "info" }); }
+    if (rm) { const tr = rm.closest("tr") ?? document.querySelector(`[popovertarget="${rm.closest("[popover]").id}"]`).closest("tr"); const name = tr.cells[0].textContent; tr.remove(); AE.toast({ title: `${name} removed`, message: "Add it again with Add node.", tone: "info" }); }
     if (e.target.closest("[data-open-add]")) { cmd.close(); add.showModal(); }
   });
   $("[data-palette]").addEventListener("focus", e => { e.target.blur(); cmd.showModal(); });

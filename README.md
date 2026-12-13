@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.svg">
-  <img alt="Applied Entropy — Making something useful out of chaos." src="assets/readme-header-light.svg" width="100%">
+  <img alt="Applied Entropy: Making something useful out of chaos." src="assets/readme-header-light.svg" width="100%">
 </picture>
 
 Brand assets, web stylesheet and guidelines for **Applied Entropy**, the software studio behind [mintopia](https://github.com/mintopia)'s open source and commercial work.

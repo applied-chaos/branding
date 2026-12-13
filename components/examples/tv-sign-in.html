@@ -87,8 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     AETV.focus.refresh();
   }
 
-  $("code").addEventListener("click", () => { newCode(); AETV.toast("New code"); });
-  document.addEventListener("ae-tv:back", () => AETV.toast("Leaving the app (demo)"));
+  $("code").addEventListener("click", () => { newCode(); AETV.toast("New code shown"); });
+  document.addEventListener("ae-tv:back", () => AETV.toast("Left the app (demo)"));
 
   setInterval(() => {
     if (state !== "waiting") return;
