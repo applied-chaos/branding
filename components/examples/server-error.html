@@ -13,7 +13,6 @@
   body { min-height: 100dvh; display: flex; flex-direction: column; }
   main { flex: 1; display: grid; align-content: center; justify-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
   .err { width: 100%; max-width: 480px; }
-  .err > .ae-badge { margin-bottom: var(--ae-space-3); }
   .err h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(32px, 6vw, 44px); }
   .err p { margin: 0 0 var(--ae-space-4); }
   .err > img { height: 120px; width: auto; margin-bottom: var(--ae-space-4); }
@@ -38,7 +37,6 @@
 
 <main id="main">
   <div class="err">
-    <span class="ae-badge ae-badge--danger ae-badge--dot">500</span>
     <h1>We broke something.</h1>
     <p class="ae-muted">The portal hit an error it didn't expect and gave up. That's on us, not you. Your vouchers and sessions are safe, and someone has been paged.</p>
     <p>Quote this reference if you get in touch: <code class="err__ref">INC-20261213-7F3A</code> <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-copy="INC-20261213-7F3A"><i class="ae-i ae-i-copy" aria-hidden="true"></i>Copy</button></p>
