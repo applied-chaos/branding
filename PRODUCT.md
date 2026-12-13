@@ -30,7 +30,7 @@ The name means harnessing chaos in a playful, experimental way: taking messy rea
 The body of work is varied, for example:
 - LAN-party game-download caching (lancache, the flagship project)
 - broadcast hardware libraries (atemlib, a Blackmagic ATEM switcher library)
-- collaborative music apps (musicparty)
+- collaborative music apps (Music Party)
 - captive portals and networking (aperture, AS204776)
 - Raspberry Pi and OLED hardware builds (trainboard, pirate-audio)
 - coding-agent tooling (harmonic)

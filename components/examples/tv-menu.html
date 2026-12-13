@@ -26,7 +26,7 @@
     </section>
 
     <section id="single" aria-label="Friday LAN party" hidden>
-      <div class="ae-tv-header"><img src="../../assets/mark-small-reversed.svg" alt=""><b>Musicparty</b></div>
+      <div class="ae-tv-header"><img src="../../assets/mark-small-reversed.svg" alt=""><b>Music Party</b></div>
       <div class="ae-tv-region" style="top:160px">
         <h1 class="ae-tv-title ae-tv-title--md">Friday LAN party</h1>
         <div class="ae-tv-muted" style="font-size:26px;margin-top:14px">Room K7Q2 · 38 guests · join at the bar QR code</div>
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { h: "Up next", cards: [["music", "Midnight City", "M83"], ["music", "Digital Love", "Daft Punk"], ["music", "Intro", "The xx"], ["music", "Teardrop", "Massive Attack"], ["music", "Kids", "MGMT"], ["music", "Strobe", "deadmau5"]] },
     { h: "Playlists", cards: [["playlist", "Friday mix", "42 tracks"], ["playlist", "Boss fight", "18 tracks"], ["playlist", "Chill room", "60 tracks"], ["playlist", "Requests", "9 tracks"], ["playlist", "Late night", "31 tracks"]] },
   ];
-  const OPTIONS = [["settings", "Settings"], ["user-circle", "Profile"], ["info-circle", "About Musicparty"], ["layout-dashboard", "Cross bar shell"], ["logout", "Exit"]];
+  const OPTIONS = [["settings", "Settings"], ["user-circle", "Profile"], ["info-circle", "About Music Party"], ["layout-dashboard", "Cross bar shell"], ["logout", "Exit"]];
   $("shelves").innerHTML = SHELVES.map(s => `<div class="ae-tv-shelf"><h2 class="ae-tv-shelf__title">${s.h}</h2><div class="ae-tv-shelf__row" data-ae-tv-scroll data-ae-tv-zone>${
     s.cards.map(([i, t, sub]) => `<div class="ae-tv-card" data-ae-tv-focus><div class="ae-tv-card__art">${icon(i)}</div><div class="ae-tv-card__title">${t}</div><div class="ae-tv-card__sub">${sub}</div></div>`).join("")}</div></div>`).join("");
   $("options").innerHTML = OPTIONS.map(([i, t]) => `<div class="ae-tv-item ae-tv-item--option" data-ae-tv-focus>${icon(i)}<div class="ae-tv-item__title">${t}</div></div>`).join("");
