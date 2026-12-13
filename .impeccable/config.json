@@ -416,6 +416,42 @@
         ],
         "createdAt": "2026-12-13T18:03:58.410Z",
         "reason": "TV list focus: 4px cyan left-edge line per DESIGN.md TV focus rule (current-nav-item pattern)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/79494-1797195401/content/broadcast-designer.html"
+        ],
+        "createdAt": "2026-12-13T21:00:41.981Z",
+        "reason": "Placeholder programme-feed backdrop simulating camera video, not decoration"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".visual-companion/brainstorm/79494-1797195401/content/broadcast-designer.html"
+        ],
+        "createdAt": "2026-12-13T21:00:42.004Z",
+        "reason": "4px cyan left edge is the documented TV list focus/current-item rule in DESIGN.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/applied-entropy-broadcast.css"
+        ],
+        "createdAt": "2026-12-13T21:23:08.431Z",
+        "reason": "Lower third A spectrum edge: the variant the user picked in review"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "css/applied-entropy-broadcast.css"
+        ],
+        "createdAt": "2026-12-13T21:23:08.449Z",
+        "reason": "Lower third B cyan rule sits on the subtitle block's square top edge; only its bottom corners are rounded"
       }
     ]
   }

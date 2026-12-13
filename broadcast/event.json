@@ -1,0 +1,35 @@
+{
+  "event": {
+    "title": "Winter LAN 2026",
+    "subtitle": "Saturday 19 December · Leeds",
+    "start": "2026-12-19T10:00"
+  },
+  "scheduleTitle": "Today",
+  "schedule": [
+    { "start": "2026-12-19T10:00", "title": "Doors and registration", "subtitle": "Main hall" },
+    { "start": "2026-12-19T11:00", "title": "Opening: making something useful out of chaos", "subtitle": "Main hall" },
+    { "start": "2026-12-19T12:30", "title": "Blur tournament: group stage", "subtitle": "Stage 2 · live on stream" },
+    { "start": "2026-12-19T14:00", "title": "Lunch", "subtitle": "Food hall" },
+    { "start": "2026-12-19T15:00", "title": "Music Party: the quiz", "subtitle": "Main hall" },
+    { "start": "2026-12-19T17:30", "title": "Blur tournament: finals", "subtitle": "Stage 2 · live on stream" },
+    { "start": "2026-12-19T19:00", "title": "Close and thanks", "subtitle": "Main hall" }
+  ],
+  "holding": {
+    "message": "We'll be right back"
+  },
+  "people": {
+    "host": { "title": "Alex Morgan", "subtitle": "Organiser, Applied Entropy" },
+    "producer": { "title": "Sam Okafor", "subtitle": "Production" },
+    "caster": { "title": "Priya Raman", "subtitle": "Tournament caster" }
+  },
+  "credits": {
+    "roll": [
+      { "role": "Organised by", "names": ["Applied Entropy"] },
+      { "role": "Production", "names": ["Alex Morgan", "Sam Okafor"] },
+      { "role": "Network and infrastructure", "names": ["Priya Raman", "Tom Becker", "Ana Ruiz"] },
+      { "role": "Music", "names": ["Music Party"] },
+      { "role": "Thanks to", "names": ["Everyone who came", "Our volunteers", "The venue team"] }
+    ],
+    "end": "Thanks for watching"
+  }
+}
