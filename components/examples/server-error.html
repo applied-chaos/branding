@@ -11,19 +11,12 @@
 <link rel="stylesheet" href="../../css/applied-entropy-icons.css">
 <script src="../../js/ae.js" defer></script>
 <style>
-  body { min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1; display: grid; align-content: center; justify-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
-  .err { width: 100%; max-width: 480px; }
-  .err h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(32px, 6vw, 44px); }
-  .err p { margin: 0 0 var(--ae-space-4); }
-  .err > img { height: 120px; width: auto; margin-bottom: var(--ae-space-4); }
-  .err__actions { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); margin-top: var(--ae-space-5); }
   .err__ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-2); }
   .err__ref-row > span { flex-basis: 100%; }
   .err__ref { white-space: nowrap; }
 </style>
 </head>
-<body>
+<body class="ae-screen">
 <header>
   <div class="ae-container">
     <nav class="ae-nav" aria-label="Site">
@@ -39,11 +32,11 @@
 </header>
 
 <main id="main">
-  <div class="err">
+  <div class="ae-error-page">
     <h1>We broke something.</h1>
     <p class="ae-muted">The portal hit an error it didn't expect and gave up. That's on us, not you. Your vouchers and sessions are safe, and someone has been paged.</p>
     <p class="err__ref-row"><span>Quote this reference if you get in touch:</span> <code class="err__ref">INC-20261213-7F3A</code> <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-ae-copy="INC-20261213-7F3A"><i class="ae-i ae-i-copy" aria-hidden="true"></i>Copy</button></p>
-    <div class="err__actions"><button class="ae-btn ae-btn--primary" type="button" onclick="location.reload()"><i class="ae-i ae-i-refresh" aria-hidden="true"></i>Try again</button><a class="ae-btn ae-btn--ghost" href="maintenance.html">Check status</a></div>
+    <div class="ae-error-page__actions"><button class="ae-btn ae-btn--primary" type="button" onclick="location.reload()"><i class="ae-i ae-i-refresh" aria-hidden="true"></i>Try again</button><a class="ae-btn ae-btn--ghost" href="maintenance.html">Check status</a></div>
   </div>
 </main>
 

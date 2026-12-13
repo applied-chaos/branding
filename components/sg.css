@@ -100,3 +100,6 @@
 .sg-width__page--narrow { max-width: calc(720 / 1920 * 100cqw); }
 .sg-width__page--full { max-width: none; }
 .sg-example[data-no-code] { border-radius: var(--ae-radius-card); }
+/* Stand-in page title and subtitle inside navigation demos. */
+.sg-mock-title { margin: 0 0 4px; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.02em; }
+.sg-mock-sub { margin: 0 0 20px; font-size: var(--ae-text-ui); }

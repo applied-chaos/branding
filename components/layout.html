@@ -734,6 +734,32 @@
       </table>
     </section>
 
+    <section class="sg-section" aria-labelledby="screens">
+      <h2 id="screens">Standalone screens</h2>
+      <p>Sign in, lock screen, 404, 500 and maintenance have no navbar or sidebar. Put <code>ae-screen</code> on <code>&lt;body&gt;</code> to centre one column in the viewport, then use <code>.ae-auth</code> for account forms or <code>.ae-error-page</code> for status pages. Full pages: <a href="examples/sign-in.html">sign in</a>, <a href="examples/not-found.html">not found</a>.</p>
+      <pre tabindex="0"><code>&lt;body class="ae-screen"&gt;
+  &lt;main id="main"&gt;
+    &lt;div class="ae-auth"&gt;
+      &lt;a class="ae-auth__brand" href="/"&gt;&lt;img src="mark.svg" alt=""&gt;&lt;span&gt;aperture&lt;/span&gt;&lt;/a&gt;
+      &lt;section class="ae-card"&gt;&lt;div class="ae-card__body"&gt;
+        &lt;form&gt;&lt;div&gt;&lt;h1&gt;Sign in&lt;/h1&gt;&lt;p class="ae-help"&gt;…&lt;/p&gt;&lt;/div&gt; … &lt;/form&gt;
+      &lt;/div&gt;&lt;/section&gt;
+      &lt;p class="ae-auth__foot"&gt;…&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-screen</code></td><td>On <code>body</code>. Full-height column; its <code>main</code> fills the rest and centres its child with <code>--ae-space-7</code> padding.</td></tr>
+          <tr><td><code>.ae-auth</code></td><td>400px column. Direct <code>form</code> children are spaced <code>--ae-space-4</code> apart; its <code>h1</code> uses <code>--ae-text-heading</code>.</td></tr>
+          <tr><td><code>.ae-auth__brand</code>, <code>__foot</code></td><td>Centred logo and wordmark above the card; small centred line below it (switch to sign up, back to sign in).</td></tr>
+          <tr><td><code>.ae-error-page</code></td><td>480px column for a status page: optional illustration (<code>&gt; img</code>, 120px), <code>h1</code>, paragraphs.</td></tr>
+          <tr><td><code>.ae-error-page__actions</code></td><td>Wrapping row of buttons under the copy.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section class="sg-section" aria-labelledby="utilities">
       <h2 id="utilities">Layout utilities</h2>
       <p>Small helpers for the arrangements that come up everywhere. Reach for these before writing page-specific CSS.</p>

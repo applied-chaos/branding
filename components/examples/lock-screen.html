@@ -11,23 +11,15 @@
 <link rel="stylesheet" href="../../css/applied-entropy-icons.css">
 <script src="../../js/ae.js" defer></script>
 <style>
-  body { min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1; display: grid; place-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
-  .auth { width: 100%; max-width: 400px; }
-  .auth__brand { display: flex; align-items: center; justify-content: center; gap: var(--ae-space-3); margin-bottom: var(--ae-space-5); text-decoration: none; color: var(--ae-fg); }
-  .auth__brand img { height: 60px; width: auto; }
-  .auth__brand span { font: var(--ae-weight-display) 26px/1 var(--ae-font-display); letter-spacing: -0.02em; }
-  .auth form > * + * { margin-top: var(--ae-space-4); }
-  .auth h1 { font-size: 24px; margin: 0 0 var(--ae-space-1); }
-  .auth__foot { margin: var(--ae-space-4) 0 0; text-align: center; font-size: var(--ae-text-small); }
   .lock { display: grid; justify-items: center; text-align: center; gap: var(--ae-space-4); }
   .lock > * { margin: 0; } .lock > div:not(.ae-field), .lock .ae-field, .lock .ae-alert { width: 100%; } .lock .ae-field { text-align: left; }
+  .ae-auth__brand img { height: 60px; }
 </style>
 </head>
-<body>
+<body class="ae-screen">
 <main id="main">
-  <div class="auth">
-    <a class="auth__brand" href="#" aria-label="aperture"><img class="ae-logo--light" src="../../assets/mark.svg" alt="" width="50" height="60"><img class="ae-logo--dark" src="../../assets/mark-reversed.svg" alt="" width="50" height="60"><span>aperture</span></a>
+  <div class="ae-auth">
+    <a class="ae-auth__brand" href="#" aria-label="aperture"><img class="ae-logo--light" src="../../assets/mark.svg" alt="" width="50" height="60"><img class="ae-logo--dark" src="../../assets/mark-reversed.svg" alt="" width="50" height="60"><span>aperture</span></a>
     <section class="ae-card" aria-labelledby="lock-title">
       <div class="ae-card__body">
         <form id="lock-form" class="lock" novalidate>
@@ -55,7 +47,7 @@
         </form>
       </div>
     </section>
-    <p class="auth__foot">Not Sam? <a href="sign-in.html">Sign in as someone else</a></p>
+    <p class="ae-auth__foot">Not Sam? <a href="sign-in.html">Sign in as someone else</a></p>
   </div>
 </main>
 

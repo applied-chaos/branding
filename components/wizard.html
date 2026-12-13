@@ -129,9 +129,9 @@
             <h3 class="ae-wizard__title" id="wc-h1" tabindex="-1">Network</h3>
             <p class="ae-wizard__intro">Clients are pointed at this address through DNS.</p>
             <div class="ae-wizard__fields">
-              <div class="ae-field"><label class="ae-label" for="wc-ip">IPv4 address</label><input class="ae-input" id="wc-ip" name="ip" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.14." placeholder="10.20.0.14" inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
-              <div class="ae-field"><label class="ae-label" for="wc-gw">Gateway</label><input class="ae-input" id="wc-gw" name="gw" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.1." placeholder="10.20.0.1" inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
-              <div class="ae-field"><label class="ae-label" for="wc-dns">Upstream DNS</label><input class="ae-input" id="wc-dns" name="dns" value="1.1.1.1" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 1.1.1.1." inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
+              <div class="ae-field"><label class="ae-label" for="wc-ip">IPv4 address</label><input class="ae-input ae-input--mono" id="wc-ip" name="ip" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.14." placeholder="10.20.0.14" inputmode="decimal"></div>
+              <div class="ae-field"><label class="ae-label" for="wc-gw">Gateway</label><input class="ae-input ae-input--mono" id="wc-gw" name="gw" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.1." placeholder="10.20.0.1" inputmode="decimal"></div>
+              <div class="ae-field"><label class="ae-label" for="wc-dns">Upstream DNS</label><input class="ae-input ae-input--mono" id="wc-dns" name="dns" value="1.1.1.1" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 1.1.1.1." inputmode="decimal"></div>
               <div class="ae-field"><label class="ae-label" for="wc-link">Uplink speed</label><select class="ae-select" id="wc-link" name="link"><option>1 GbE</option><option selected>10 GbE</option><option>25 GbE</option></select></div>
             </div>
           </section>
@@ -139,7 +139,7 @@
             <h3 class="ae-wizard__title" id="wc-h2" tabindex="-1">Storage</h3>
             <p class="ae-wizard__intro">Where cached game files are kept.</p>
             <div class="ae-wizard__fields">
-              <div class="ae-field"><label class="ae-label" for="wc-path">Cache path</label><input class="ae-input" id="wc-path" name="path" value="/srv/lancache/disk1" required pattern="/[^\s]+" data-error="Use an absolute path with no spaces." style="font-family:var(--ae-font-mono)"></div>
+              <div class="ae-field"><label class="ae-label" for="wc-path">Cache path</label><input class="ae-input ae-input--mono" id="wc-path" name="path" value="/srv/lancache/disk1" required pattern="/[^\s]+" data-error="Use an absolute path with no spaces."></div>
               <div class="ae-field"><label class="ae-label" for="wc-size">Cache size (TB)</label><input class="ae-input" id="wc-size" name="size" type="number" inputmode="decimal" step="0.5" min="1" max="200" required data-error="Choose between 1 and 200 TB." data-review-suffix="TB" placeholder="4"><p class="ae-help">About 4 TB per 100 players.</p></div>
               <fieldset><legend>Slice size</legend>
                 <div class="ae-check-group ae-check-group--inline">
@@ -211,9 +211,9 @@
             <h3 class="ae-wizard__title" id="wp-h1" tabindex="-1">Network</h3>
             <p class="ae-wizard__intro">Clients are pointed at this address through DNS.</p>
             <div class="ae-wizard__fields">
-              <div class="ae-field"><label class="ae-label" for="wp-ip">IPv4 address</label><input class="ae-input" id="wp-ip" name="ip" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.14." placeholder="10.20.0.14" inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
-              <div class="ae-field"><label class="ae-label" for="wp-gw">Gateway</label><input class="ae-input" id="wp-gw" name="gw" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.1." placeholder="10.20.0.1" inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
-              <div class="ae-field"><label class="ae-label" for="wp-dns">Upstream DNS</label><input class="ae-input" id="wp-dns" name="dns" value="1.1.1.1" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 1.1.1.1." inputmode="decimal" style="font-family:var(--ae-font-mono)"></div>
+              <div class="ae-field"><label class="ae-label" for="wp-ip">IPv4 address</label><input class="ae-input ae-input--mono" id="wp-ip" name="ip" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.14." placeholder="10.20.0.14" inputmode="decimal"></div>
+              <div class="ae-field"><label class="ae-label" for="wp-gw">Gateway</label><input class="ae-input ae-input--mono" id="wp-gw" name="gw" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 10.20.0.1." placeholder="10.20.0.1" inputmode="decimal"></div>
+              <div class="ae-field"><label class="ae-label" for="wp-dns">Upstream DNS</label><input class="ae-input ae-input--mono" id="wp-dns" name="dns" value="1.1.1.1" required pattern="((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)" data-error="Enter an address like 1.1.1.1." inputmode="decimal"></div>
               <div class="ae-field"><label class="ae-label" for="wp-link">Uplink speed</label><select class="ae-select" id="wp-link" name="link"><option>1 GbE</option><option selected>10 GbE</option><option>25 GbE</option></select></div>
             </div>
           </section>
@@ -221,7 +221,7 @@
             <h3 class="ae-wizard__title" id="wp-h2" tabindex="-1">Storage</h3>
             <p class="ae-wizard__intro">Where cached game files are kept.</p>
             <div class="ae-wizard__fields">
-              <div class="ae-field"><label class="ae-label" for="wp-path">Cache path</label><input class="ae-input" id="wp-path" name="path" value="/srv/lancache/disk1" required pattern="/[^\s]+" data-error="Use an absolute path with no spaces." style="font-family:var(--ae-font-mono)"></div>
+              <div class="ae-field"><label class="ae-label" for="wp-path">Cache path</label><input class="ae-input ae-input--mono" id="wp-path" name="path" value="/srv/lancache/disk1" required pattern="/[^\s]+" data-error="Use an absolute path with no spaces."></div>
               <div class="ae-field"><label class="ae-label" for="wp-size">Cache size (TB)</label><input class="ae-input" id="wp-size" name="size" type="number" inputmode="decimal" step="0.5" min="1" max="200" required data-error="Choose between 1 and 200 TB." data-review-suffix="TB" placeholder="4"><p class="ae-help">About 4 TB per 100 players.</p></div>
               <fieldset><legend>Slice size</legend>
                 <div class="ae-check-group ae-check-group--inline">

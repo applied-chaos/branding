@@ -212,12 +212,8 @@ server {
   </form>
 </dialog>
 <script>
-document.querySelectorAll("[data-demo-empty]").forEach(b=>b.addEventListener("click",()=>{
-  const on=b.getAttribute("aria-pressed")!=="true",id=b.dataset.demoEmpty.slice(1);
-  b.setAttribute("aria-pressed",on);document.getElementById(id).hidden=on;document.getElementById(id+"-empty").hidden=!on;
-  b.querySelector("span").textContent=on?"Show sample data":"Preview empty state";
-}));
 document.querySelector("[data-clear-filter]").addEventListener("click",()=>{const i=document.querySelector("[data-ae-filter]");i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()});
 </script>
+<script src="demo.js"></script>
 </body>
 </html>

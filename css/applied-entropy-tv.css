@@ -35,7 +35,7 @@
 .ae-tv-stage {
   position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
   color-scheme: dark;
-  --ae-bg: var(--ae-ink); --ae-fg: #EEF1F6; --ae-muted: #9CA3AF; --ae-border: rgb(255 255 255 / 0.07); --ae-border-strong: rgb(255 255 255 / 0.13);
+  --ae-bg: var(--ae-ink); --ae-fg: var(--ae-fg-on-ink); --ae-muted: #9CA3AF; --ae-border: rgb(255 255 255 / 0.07); --ae-border-strong: rgb(255 255 255 / 0.13);
   --ae-panel: #11141F; --ae-panel-sunken: #0E1019; --ae-overlay: #151925;
   --ae-accent: var(--ae-cyan-bright); --ae-accent-fg: var(--ae-ink); --ae-focus: var(--ae-cyan-bright);
   --ae-success: #4ADE80; --ae-warning: #FBBF24; --ae-danger: #F87171;

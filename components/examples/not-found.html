@@ -10,17 +10,8 @@
 <link rel="stylesheet" href="../../css/applied-entropy.css">
 <link rel="stylesheet" href="../../css/applied-entropy-icons.css">
 <script src="../../js/ae.js" defer></script>
-<style>
-  body { min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1; display: grid; align-content: center; justify-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
-  .err { width: 100%; max-width: 480px; }
-  .err h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(32px, 6vw, 44px); }
-  .err p { margin: 0 0 var(--ae-space-4); }
-  .err > img { height: 120px; width: auto; margin-bottom: var(--ae-space-4); }
-  .err__actions { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); margin-top: var(--ae-space-5); }
-</style>
 </head>
-<body>
+<body class="ae-screen">
 <header>
   <div class="ae-container">
     <nav class="ae-nav" aria-label="Site">
@@ -36,7 +27,7 @@
 </header>
 
 <main id="main">
-  <div class="err">
+  <div class="ae-error-page">
     <img class="ae-logo--light" src="../../assets/mark.svg" alt="" width="100" height="120">
     <img class="ae-logo--dark" src="../../assets/mark-reversed.svg" alt="" width="100" height="120">
     <h1>This page wandered off.</h1>
@@ -48,7 +39,7 @@
         <input class="ae-input ae-input--lg" id="nf-search" type="search" placeholder="Search the docs" autocomplete="off">
       </div>
     </form>
-    <div class="err__actions"><a class="ae-btn ae-btn--primary" href="#">Back to the start</a><a class="ae-btn ae-btn--ghost" href="#"><i class="ae-i ae-i-brand-github" aria-hidden="true"></i>Report a broken link</a></div>
+    <div class="ae-error-page__actions"><a class="ae-btn ae-btn--primary" href="#">Back to the start</a><a class="ae-btn ae-btn--ghost" href="#"><i class="ae-i ae-i-brand-github" aria-hidden="true"></i>Report a broken link</a></div>
   </div>
 </main>
 

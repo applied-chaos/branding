@@ -12,15 +12,15 @@
 <script src="../../js/ae.js" defer></script>
 <style>
   body { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ae-space-6); background: var(--ae-ink); color: #EEF1F6; overflow: hidden; }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ae-space-6); background: var(--ae-ink); color: var(--ae-fg-on-ink); overflow: hidden; }
   .cover__top { flex: 1; padding: var(--ae-space-7) var(--ae-space-7) var(--ae-space-6); display: flex; flex-direction: column; justify-content: space-between; gap: var(--ae-space-6); }
-  .cover__ctx { margin: var(--ae-space-3) 0 0; max-width: 36ch; color: color-mix(in srgb, #EEF1F6 72%, transparent); font-size: var(--ae-text-ui); line-height: 1.5; }
+  .cover__ctx { margin: var(--ae-space-3) 0 0; max-width: 36ch; color: color-mix(in srgb, var(--ae-fg-on-ink) 72%, transparent); font-size: var(--ae-text-ui); line-height: 1.5; }
   .cover__top img { height: 32px; width: auto; align-self: flex-start; }
   .cover__tag { margin: 0; max-width: 14ch; font: var(--ae-weight-display) clamp(32px, 3.6vw, 52px)/1.08 var(--ae-font-display); letter-spacing: -0.02em; }
   .cover__art { display: block; width: 100%; height: auto; }
   main { display: grid; place-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
-  .auth { width: 100%; max-width: 380px; } .auth form > * + * { margin-top: var(--ae-space-4); } .auth h1 { font-size: 24px; margin: 0 0 var(--ae-space-1); }
-  .auth__foot { margin: var(--ae-space-5) 0 0; font-size: var(--ae-text-small); display: flex; justify-content: space-between; align-items: center; } .auth__foot > span { display: inline-flex; align-items: center; gap: var(--ae-space-2); }
+  .ae-auth { max-width: 380px; }
+  .ae-auth__foot { margin: var(--ae-space-5) 0 0; text-align: start; display: flex; justify-content: space-between; align-items: center; } .ae-auth__foot > span { display: inline-flex; align-items: center; gap: var(--ae-space-2); }
   @media (max-width: 800px) { body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .cover__top { padding: var(--ae-space-5) var(--ae-gutter); } .cover__top > div, .cover__art { display: none; } main { padding-block: var(--ae-space-6); } }
 </style>
 </head>
@@ -33,7 +33,7 @@
   <img class="cover__art" src="../../assets/web-hero.svg" alt="" width="1600" height="600">
 </aside>
 <main id="main">
-  <div class="auth">
+  <div class="ae-auth">
     <section aria-labelledby="signin-title">
       <form id="signin-form" novalidate>
         <div>
@@ -66,7 +66,7 @@
         <a class="ae-btn ae-btn--ghost ae-btn--lg ae-btn--block" href="#"><i class="ae-i ae-i-brand-github" aria-hidden="true"></i>Sign in with GitHub</a>
       </form>
     </section>
-    <p class="auth__foot"><a href="sign-up.html">Create an account</a><span><a href="../../styleguide.html">Style guide</a> · <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button></span></p>
+    <p class="ae-auth__foot"><a href="sign-up.html">Create an account</a><span><a href="../../styleguide.html">Style guide</a> · <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button></span></p>
   </div>
 </main>
 <script>

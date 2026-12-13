@@ -101,12 +101,6 @@
     <div class="ae-modal__footer"><button class="ae-btn ae-btn--ghost" type="submit" value="cancel" formnovalidate>Cancel</button><button class="ae-btn ae-btn--primary" type="submit" value="ok" data-ae-toast='{"title":"Photos added","message":"2 photos are now in the gallery.","tone":"success"}'>Done</button></div>
   </form>
 </dialog>
-<script>
-document.querySelectorAll("[data-demo-empty]").forEach(b=>b.addEventListener("click",()=>{
-  const on=b.getAttribute("aria-pressed")!=="true",id=b.dataset.demoEmpty.slice(1);
-  b.setAttribute("aria-pressed",on);document.getElementById(id).hidden=on;document.getElementById(id+"-empty").hidden=!on;
-  b.querySelector("span").textContent=on?"Show sample data":"Preview empty state";
-}));
-</script>
+<script src="demo.js"></script>
 </body>
 </html>

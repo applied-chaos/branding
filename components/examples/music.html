@@ -120,12 +120,6 @@
 <script>
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(b)setTimeout(()=>b.querySelector("span").textContent=+b.dataset.vote+(b.getAttribute("aria-pressed")==="true"))});
 </script>
-<script>
-document.querySelectorAll("[data-demo-empty]").forEach(b=>b.addEventListener("click",()=>{
-  const on=b.getAttribute("aria-pressed")!=="true",id=b.dataset.demoEmpty.slice(1);
-  b.setAttribute("aria-pressed",on);document.getElementById(id).hidden=on;document.getElementById(id+"-empty").hidden=!on;
-  b.querySelector("span").textContent=on?"Show sample data":"Preview empty state";
-}));
-</script>
+<script src="demo.js"></script>
 </body>
 </html>

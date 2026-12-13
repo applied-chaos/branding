@@ -11,16 +11,11 @@
 <link rel="stylesheet" href="../../css/applied-entropy-icons.css">
 <script src="../../js/ae.js" defer></script>
 <style>
-  body { min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1; display: grid; align-content: center; justify-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
-  .err { width: 100%; max-width: 480px; }
-  .err h1 { margin: 0 0 var(--ae-space-3); font-size: clamp(32px, 6vw, 44px); }
-  .err p { margin: 0 0 var(--ae-space-4); }
-  .err > img { height: 80px; width: auto; margin-bottom: var(--ae-space-4); }
-  .err .ae-card { margin-bottom: var(--ae-space-4); }
+  .ae-error-page .ae-card { margin-bottom: var(--ae-space-4); }
+  .ae-error-page > img { height: 80px; }
 </style>
 </head>
-<body>
+<body class="ae-screen">
 <header>
   <div class="ae-container">
     <nav class="ae-nav" aria-label="Site">
@@ -36,7 +31,7 @@
 </header>
 
 <main id="main">
-  <div class="err">
+  <div class="ae-error-page">
     <img class="ae-logo--light" src="../../assets/mark.svg" alt="" width="67" height="80">
     <img class="ae-logo--dark" src="../../assets/mark-reversed.svg" alt="" width="67" height="80">
     <h1>Back in a bit.</h1>
