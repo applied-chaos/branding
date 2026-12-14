@@ -3,3 +3,9 @@
 .impeccable/review/
 __pycache__/
 .visual-companion/
+# NodeCG runtime
+broadcast/node_modules/
+broadcast/db/
+broadcast/logs/
+broadcast/cfg/
+broadcast/assets/

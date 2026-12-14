@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["event", "schedule"],
+  "definitions": {
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}" },
+    "text": { "type": "string" }
+  },
+  "properties": {
+    "event": {
+      "type": "object",
+      "required": ["title"],
+      "properties": { "title": { "$ref": "#/definitions/text" }, "subtitle": { "$ref": "#/definitions/text" }, "start": { "$ref": "#/definitions/time" } }
+    },
+    "scheduleTitle": { "$ref": "#/definitions/text" },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "title"],
+        "properties": { "start": { "$ref": "#/definitions/time" }, "title": { "$ref": "#/definitions/text" }, "subtitle": { "$ref": "#/definitions/text" } }
+      }
+    },
+    "holding": { "type": "object", "properties": { "message": { "$ref": "#/definitions/text" } } },
+    "people": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title"],
+        "properties": { "title": { "$ref": "#/definitions/text" }, "subtitle": { "$ref": "#/definitions/text" } }
+      }
+    },
+    "credits": {
+      "type": "object",
+      "properties": {
+        "roll": {
+          "type": "array",
+          "items": { "type": "object", "required": ["role", "names"], "properties": { "role": { "$ref": "#/definitions/text" }, "names": { "type": "array", "items": { "$ref": "#/definitions/text" } } } }
+        },
+        "end": { "$ref": "#/definitions/text" }
+      }
+    }
+  }
+}

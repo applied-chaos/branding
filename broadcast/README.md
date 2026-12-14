@@ -1,8 +1,8 @@
 # Broadcast graphics
 
-OBS browser sources for streams: a title card, schedule, holding frame, lower thirds and end credits. Each page draws on a 1920 × 1080 stage and takes its words from [`event.json`](event.json).
+A [NodeCG](https://www.nodecg.dev) bundle of stream graphics: a title card, schedule, holding frame, lower thirds and end credits. Each graphic draws on a 1920 × 1080 stage. The dashboard picks every graphic's variant and options, plays them in and out, takes lower thirds and edits the event data.
 
-| Page | Variants | Background |
+| Graphic | Variants | Background |
 |---|---|---|
 | `title.html` | `a` centred lockup, `b` left editorial, `c` spectrum line | Ink |
 | `schedule.html` | `a` timeline list, `b` now and the day | Ink |
@@ -10,33 +10,35 @@ OBS browser sources for streams: a title card, schedule, holding frame, lower th
 | `lower-third.html` | `a` panel, `b` two-tier | Transparent |
 | `credits.html` | `a` centred roll, `b` two-column roll | Ink |
 
+## Run it
+
+Needs Node.js and npm. This folder is both the bundle and the NodeCG project (NodeCG installed as a dependency).
+
+```sh
+broadcast/demo.sh
+```
+
+The script installs NodeCG on first run, starts it with the rehearsal clock at 13:10 on the event day (mid-schedule) and prints the URLs. The dashboard is at <http://localhost:9090/>; the Graphics tab there lists each graphic's URL. `AE_BC_NOW=2026-12-19T09:55 broadcast/demo.sh` starts at another time; `AE_BC_NOW= broadcast/demo.sh` uses the real time. For a show, run `npm start` in this folder instead: it keeps the last rehearsal time, which the Event data panel can clear.
+
+## Dashboard
+
+- **Graphics:** per graphic, the variant, its options (clock, seconds, waves, countdown, up-next line, credits roll speed) and Play in / Take out. A change to the variant or options redraws the graphic straight away; one that's on air plays in again.
+- **Lower third:** up to two people from the event data, or a name and role typed in, the style (`a` or `b`) and side. Take puts it on air, Clear takes it off.
+- **Event data:** the rehearsal time, which clocks, countdowns and the schedule run from, and the event data as JSON. Save checks it against `schemas/event.json` and rejects bad data with the reason. Reset to event.json reloads the file.
+
+NodeCG keeps all of this in replicants (`event`, `layout`, `lowerThird`, `rehearsal`) in `db/`, so it survives restarts. `event.json` only seeds the first run and the reset.
+
 ## In OBS
 
-1. Serve this repo over HTTP on the streaming machine, for example `python3 -m http.server 8080` from the repo root. Pages read `event.json` with `fetch`, which browsers block from disk, and options go in the URL, which OBS's **Local file** mode doesn't take.
-2. Add a **Browser** source with the page's URL and options, such as `http://localhost:8080/broadcast/lower-third.html?id=host`. Set **Width** 1920 and **Height** 1080.
-3. Untick **Shutdown source when not visible**, so the page keeps its state and animates in each time the source is shown.
-4. For lower thirds, set a **Hide transition** (Fade, 300 ms) on the source in the scene. OBS hides a browser source instantly, so the animation out comes from OBS.
+1. Add a **Browser** source with the graphic's URL, such as `http://localhost:9090/bundles/ae-broadcast/graphics/lower-third.html`. Set **Width** 1920 and **Height** 1080.
+2. Untick **Shutdown source when not visible**, so the page keeps its state and animates in each time the source is shown.
+3. For lower thirds, set a **Hide transition** (Fade, 300 ms) on the source in the scene if you show and hide it from OBS. Taken out from the dashboard, graphics animate out themselves.
 
-Holding frame `a` leaves a 1376 × 774 window at 96, 152 for the programme feed: put the feed source beneath it in the scene and size it to the window.
+Showing a source in OBS plays it in, as Play in does. Holding frame `a` leaves a 1376 × 774 window at 96, 152 for the programme feed: put the feed source beneath it in the scene and size it to the window.
 
-## Options
+Outside OBS, press Space on a graphic to replay the animation in.
 
-| Option | Pages | Default | |
-|---|---|---|---|
-| `variant` | all | `a` | Which design. |
-| `data` | all | `event.json` | Path or URL of the JSON. |
-| `clock` | schedule, holding | `1` | `0` hides the clock. |
-| `seconds` | schedule, holding | `0` | `1` adds seconds to the clock. |
-| `countdown` | title | `1` | `0` hides the countdown to `event.start`. |
-| `waves` | schedule, credits | `1` | `0` turns the waves off. |
-| `next` | holding | `1` | `0` hides the up-next line. |
-| `id` | lower third | | A key from `people`; two keys, comma-separated, for a double. |
-| `title`, `subtitle` | lower third | | Text straight from the URL instead of `people`. |
-| `side` | lower third | `left` | `right` mirrors it. |
-| `speed` | credits | `60` | Roll speed in pixels a second. |
-| `now` | all | | A fake time for rehearsals, such as `2026-12-19T13:10`. |
-
-## event.json
+## Event data
 
 - `event`: `title`, `subtitle` and `start` (local time, `2026-12-19T10:00`). The countdown runs to `start`.
 - `schedule`: items with `start`, `title` and an optional `subtitle`, in order. The current item is the last one that has started; it ends when the next starts.
@@ -45,6 +47,12 @@ Holding frame `a` leaves a 1376 × 774 window at 96, 152 for the programme feed:
 - `people`: lower thirds by key, each a `title` and optional `subtitle`.
 - `credits.roll`: groups of `role` and `names`; `credits.end`: the closing line under the lockup.
 
-The title card, schedule and holding frame re-read the file every 30 seconds, so schedule changes go to air without touching OBS. Every page re-reads it when shown. If a re-read fails, the last good version stays on screen.
+The title card, schedule and holding frame redraw as soon as the data changes. Lower thirds and credits pick it up the next time they play in, so an edit never jumps them on air.
 
-Outside OBS, press Space to replay the animation in.
+## Files
+
+- `package.json`: the bundle manifest. It mounts the library's `css/`, `js/`, `assets/` and `fonts/` into the bundle, so graphics use the same files as the rest of the brand.
+- `graphics/`: the five graphics; `js/ae-broadcast.js` draws them.
+- `dashboard/`: the three panels.
+- `extension/index.js`: seeds the replicants and handles the reset.
+- `schemas/`: replicant schemas; NodeCG rejects writes that don't match.

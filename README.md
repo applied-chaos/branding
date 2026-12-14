@@ -154,7 +154,7 @@ Icons need `css/applied-entropy-icons.css`; keyboard support and the `data-ae-*`
 
 TV (10-foot) apps add `css/applied-entropy-tv.css` (`ae-tv-` prefix, a 1920 × 1080 stage that is always dark) and `js/ae-tv.js` (stage scaling, remote focus, waves). See [`components/tv.html`](components/tv.html) and the five `components/examples/tv-*.html` screens.
 
-Stream graphics (title card, schedule, holding frame, lower thirds, end credits) are OBS browser sources in [`broadcast/`](broadcast/), driven by `broadcast/event.json`. They need serving over HTTP; [`broadcast/README.md`](broadcast/README.md) has the setup.
+Stream graphics (title card, schedule, holding frame, lower thirds, end credits) are a NodeCG bundle in [`broadcast/`](broadcast/): OBS browser sources run from the NodeCG dashboard. `broadcast/demo.sh` starts a demo; [`broadcast/README.md`](broadcast/README.md) has the setup.
 
 ### Footer
 

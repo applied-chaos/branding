@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<link rel="stylesheet" href="../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="list" class="p-list"></div>
+<p class="ae-help">Lower thirds go in and out from their own panel. In OBS, showing and hiding the source does the same.</p>
+<script>
+const SPEC = {
+  title: { name: "Title card", variants: { a: "Centred lockup", b: "Left editorial", c: "Spectrum line" }, opts: { countdown: "Countdown to the start" } },
+  schedule: { name: "Schedule", variants: { a: "Timeline list", b: "Now and the day" }, opts: { clock: "Clock", seconds: "Seconds", waves: "Waves" } },
+  holding: { name: "Holding frame", variants: { a: "Feed in a frame", b: "Full-bleed overlay", c: "Be right back" }, opts: { clock: "Clock", seconds: "Seconds", next: "Up next line" } },
+  credits: { name: "Credits", variants: { a: "Centred roll", b: "Two-column roll" }, opts: { waves: "Waves" }, speed: true },
+};
+const layout = nodecg.Replicant("layout");
+const list = document.getElementById("list");
+
+list.innerHTML = Object.entries(SPEC).map(([g, s]) => `<fieldset class="ae-fieldset ae-fieldset--boxed" data-g="${g}">
+  <legend class="ae-label">${s.name}</legend>
+  <div class="ae-segmented ae-segmented--block" role="radiogroup" aria-label="${s.name} variant">
+    ${Object.entries(s.variants).map(([v, label]) => `<label><input type="radio" name="${g}-variant" value="${v}"> ${label}</label>`).join("")}
+  </div>
+  <div class="ae-check-group ae-check-group--inline">
+    ${Object.entries(s.opts).map(([k, label]) => `<label class="ae-check"><input type="checkbox" data-opt="${k}"> ${label}</label>`).join("")}
+  </div>
+  ${s.speed ? `<div class="ae-field ae-field--inline"><label class="ae-label" for="${g}-speed">Roll speed, px a second</label><input class="ae-input ae-input--sm" type="number" min="10" max="400" step="10" id="${g}-speed" data-opt="speed"></div>` : ""}
+  <div class="p-row"><button class="ae-btn ae-btn--primary ae-btn--sm" type="button" data-show>Play in</button><button class="ae-btn ae-btn--secondary ae-btn--sm" type="button" data-hide>Take out</button></div>
+</fieldset>`).join("");
+
+layout.on("change", v => {
+  for (const [g, o] of Object.entries(v)) {
+    const box = list.querySelector(`[data-g="${g}"]`);
+    if (!box) continue;
+    box.querySelector(`input[value="${o.variant}"]`).checked = true;
+    box.querySelectorAll("[data-opt]").forEach(i => { i.type === "checkbox" ? i.checked = o[i.dataset.opt] : i.value = o[i.dataset.opt]; });
+  }
+});
+list.addEventListener("change", e => {
+  const g = e.target.closest("[data-g]").dataset.g, i = e.target;
+  if (i.type === "radio") layout.value[g].variant = i.value;
+  else if (i.type === "checkbox") layout.value[g][i.dataset.opt] = i.checked;
+  else if (i.validity.valid && i.value) layout.value[g][i.dataset.opt] = +i.value;
+});
+list.addEventListener("click", e => {
+  const b = e.target.closest("button"), g = b?.closest("[data-g]")?.dataset.g;
+  if (!g) return;
+  nodecg.sendMessage(b.hasAttribute("data-show") ? "show" : "hide", g);
+});
+</script>
+</body>
+</html>

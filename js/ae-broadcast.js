@@ -1,16 +1,15 @@
-/* Applied Entropy broadcast graphics. Needs js/ae-tv.js (stage scaling, waves). Exposes window.AEBC.
+/* Applied Entropy broadcast graphics, run as NodeCG graphics. Needs js/ae-tv.js (stage scaling, waves). Exposes window.AEBC.
    Markup: <body data-ae-bc="title|schedule|holding|lower-third|credits"> holding .ae-bc-viewport > .ae-bc-stage[data-ae-tv-fit].
-   Content comes from a JSON file (?data=, default event.json beside the page); options come from the URL. */
+   Content comes from the replicants event, lowerThird and rehearsal; variant and options from layout[name]. */
 (() => {
   const ROOT = new URL("..", document.currentScript.src);
   const asset = name => new URL("assets/" + name, ROOT).href;
-  const Q = new URLSearchParams(location.search);
-  const flag = (k, d) => Q.has(k) ? !/^(0|false|no|off)$/i.test(Q.get(k)) : d;
-  const variant = (Q.get("variant") || "a").toLowerCase();
-  const dataUrl = Q.get("data") || "event.json";
-  const offset = Q.get("now") ? Date.parse(Q.get("now")) - Date.now() : 0;
+  const NAME = document.body.dataset.aeBc;
+  const replicants = { event: nodecg.Replicant("event"), lowerThird: nodecg.Replicant("lowerThird"), rehearsal: nodecg.Replicant("rehearsal"), layout: nodecg.Replicant("layout") };
+  let opts = {}, variant = "a";
+  const flag = (k, d) => opts[k] ?? d;
+  let offset = 0;
   const now = () => new Date(Date.now() + offset);
-  const REFRESH_MS = 30000;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const hhmm = d => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -79,11 +78,11 @@
       bg: () => "overlay",
       waveLift: () => null,
       html: d => {
-        const people = Q.has("title") ? [{ title: Q.get("title"), subtitle: Q.get("subtitle") }]
-          : (Q.get("id") || "").split(",").filter(Boolean).slice(0, 2).map(id => d.people?.[id] || { missing: id });
+        const lt = replicants.lowerThird.value;
+        const people = lt.title ? [{ title: lt.title, subtitle: lt.subtitle }] : lt.ids.map(id => d.people?.[id] || { missing: id });
         const missing = people.find(p => p.missing);
-        if (!people.length || missing) return error(missing ? `No person "${missing.missing}" in ${dataUrl}` : "No lower third chosen", `Add ?id= with a key from "people" in ${dataUrl}, or ?title= and ?subtitle=.`);
-        return `<div class="ae-bc-lt ae-bc-lt--${variant} ae-bc-lt--${Q.get("side") === "right" ? "right" : "left"}">${people.map(p =>
+        if (!people.length || missing) return error(missing ? `No person "${missing.missing}" in the event data` : "No lower third chosen", "Pick people or type a name in the Lower third panel.");
+        return `<div class="ae-bc-lt ae-bc-lt--${variant} ae-bc-lt--${lt.side}">${people.map(p =>
           `<div class="ae-bc-lt__item"><div class="ae-bc-lt__title">${esc(p.title)}</div>${p.subtitle ? `<div class="ae-bc-lt__sub">${esc(p.subtitle)}</div>` : ""}</div>`).join("")}</div>`;
       },
     },
@@ -103,9 +102,10 @@
     },
   };
 
-  const piece = PIECES[document.body.dataset.aeBc];
+  const piece = PIECES[NAME];
   const stage = document.querySelector(".ae-bc-stage");
-  let data = null, content, rollRaf = 0;
+  let data = null, backdrop, waves, content, rollRaf = 0;
+  const redrawOnDataChange = piece !== PIECES["lower-third"] && piece !== PIECES.credits;
 
   function hasCountdown() { return flag("countdown", true) && !!data?.event?.start; }
   function error(title, detail) { return `<div class="ae-bc-error" role="alert"><strong>${esc(title)}</strong>${esc(detail)}</div>`; }
@@ -128,25 +128,12 @@
     tick();
   }
 
-  async function load() {
-    try {
-      const res = await fetch(dataUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      data = await res.json();
-      render();
-    } catch (e) {
-      console.error("ae-broadcast:", e);
-      if (!data) content.innerHTML = error(`Couldn't load ${dataUrl}`, location.protocol === "file:"
-        ? "Browsers block reading files from disk. Serve the repo over HTTP and load the page from there; broadcast/README.md has the steps."
-        : String(e.message || e));
-    }
-  }
 
   function roll() {
     cancelAnimationFrame(rollRaf);
     const el = stage.querySelector("[data-ae-bc-roll]"), end = stage.querySelector("[data-ae-bc-roll-end]");
     if (!el) return;
-    const speed = +Q.get("speed") || 60;
+    const speed = flag("speed", 60);
     let y = 0, last = performance.now();
     const step = t => {
       const stop = end.offsetTop + (end.offsetHeight - 300) / 2 - 540;
@@ -158,8 +145,8 @@
     rollRaf = requestAnimationFrame(step);
   }
 
-  async function show() {
-    await load();
+  function show() {
+    render();
     stage.classList.remove("ae-bc-in");
     void stage.offsetWidth;
     stage.classList.add("ae-bc-in");
@@ -171,30 +158,46 @@
     cancelAnimationFrame(rollRaf);
   }
 
+  function applyLayout(v) {
+    opts = v?.[NAME] ?? {};
+    variant = piece.variants.includes(opts.variant) ? opts.variant : "a";
+    stage.classList.toggle("ae-bc-stage--overlay", piece.bg() === "overlay");
+    backdrop.innerHTML = piece.backdrop?.() ?? "";
+    const lift = piece.waveLift();
+    waves.style.display = lift === null ? "none" : "";
+    if (lift !== null) window.AETV.lift(waves, lift);
+  }
+
   function boot() {
     if (!piece || !stage) return;
-    if (!piece.variants.includes(variant)) console.warn(`ae-broadcast: no variant "${variant}"`);
-    stage.classList.toggle("ae-bc-stage--overlay", piece.bg() === "overlay");
-    if (piece.backdrop) stage.insertAdjacentHTML("beforeend", piece.backdrop());
-    const lift = piece.waveLift();
-    if (lift !== null) {
-      const w = document.createElement("div");
-      w.className = "ae-tv-waves";
-      w.dataset.aeTvLift = lift;
-      stage.append(w);
-      window.AETV?.waves(w);
-    }
+    backdrop = document.createElement("div");
+    backdrop.style.display = "contents";
+    waves = document.createElement("div");
+    waves.className = "ae-tv-waves";
     content = document.createElement("div");
     content.className = "ae-bc-content";
-    stage.append(content);
+    stage.append(backdrop, waves, content);
+    applyLayout(replicants.layout.value);
+    waves.dataset.aeTvLift = piece.waveLift() ?? 0;
+    window.AETV.waves(waves);
     setInterval(tick, 1000);
-    if (piece !== PIECES["lower-third"] && piece !== PIECES.credits) setInterval(() => data && load(), REFRESH_MS);
+    replicants.layout.on("change", (v, old) => {
+      if (!old) return;
+      applyLayout(v);
+      stage.classList.contains("ae-bc-in") ? show() : render();
+    });
+    replicants.event.on("change", v => { data = v; if (redrawOnDataChange) render(); });
+    replicants.rehearsal.on("change", v => { offset = v ? Date.parse(v) - Date.now() : 0; if (redrawOnDataChange) render(); });
+    if (piece === PIECES["lower-third"]) replicants.lowerThird.on("change", (v, old) => { if (old) v.shown ? show() : hide(); });
+    nodecg.listenFor("show", name => name === NAME && show());
+    nodecg.listenFor("hide", name => name === NAME && hide());
 
     if (window.obsstudio) addEventListener("obsSourceVisibleChanged", e => e.detail.visible ? show() : hide());
     else addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); stage.classList.contains("ae-bc-in") ? hide() : show(); } });
-    show();
+    piece === PIECES["lower-third"] && !replicants.lowerThird.value.shown ? render() : show();
   }
 
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
-  window.AEBC = { show, hide, reload: load };
+  const ready = new Promise(res => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", res) : res());
+  Promise.all([ready, NodeCG.waitForReplicants(...Object.values(replicants))]).then(boot);
+  window.AEBC = { show, hide };
 })();

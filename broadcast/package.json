@@ -1,0 +1,35 @@
+{
+  "name": "ae-broadcast",
+  "version": "1.0.0",
+  "description": "Applied Entropy broadcast graphics for NodeCG",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "nodecg start",
+    "demo": "./demo.sh"
+  },
+  "dependencies": {
+    "nodecg": "2.8.2"
+  },
+  "nodecg": {
+    "compatibleRange": "^2.0.0",
+    "mount": [
+      { "directory": "../css", "endpoint": "css" },
+      { "directory": "../js", "endpoint": "js" },
+      { "directory": "../assets", "endpoint": "assets" },
+      { "directory": "../fonts", "endpoint": "fonts" }
+    ],
+    "graphics": [
+      { "file": "title.html", "width": 1920, "height": 1080 },
+      { "file": "schedule.html", "width": 1920, "height": 1080 },
+      { "file": "holding.html", "width": 1920, "height": 1080 },
+      { "file": "lower-third.html", "width": 1920, "height": 1080 },
+      { "file": "credits.html", "width": 1920, "height": 1080 }
+    ],
+    "dashboardPanels": [
+      { "name": "graphics", "title": "Graphics", "file": "graphics.html", "width": 4 },
+      { "name": "lower-third", "title": "Lower third", "file": "lower-third.html", "width": 3 },
+      { "name": "event", "title": "Event data", "file": "event.html", "width": 4 }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<link rel="stylesheet" href="../css/applied-entropy-icons.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<fieldset class="ae-fieldset">
+  <legend class="ae-label">People</legend>
+  <p class="ae-help">Up to two, from the event data.</p>
+  <div class="ae-check-group" id="people"></div>
+</fieldset>
+<div class="ae-field">
+  <label class="ae-label" for="title">Or a name</label>
+  <input class="ae-input" id="title" placeholder="Takes the place of people">
+</div>
+<div class="ae-field">
+  <label class="ae-label" for="subtitle">Role</label>
+  <input class="ae-input" id="subtitle">
+</div>
+<div class="ae-field">
+  <span class="ae-label" id="variant-l">Style</span>
+  <div class="ae-segmented" role="radiogroup" aria-labelledby="variant-l">
+    <label><input type="radio" name="variant" value="a"> Panel</label>
+    <label><input type="radio" name="variant" value="b"> Two-tier</label>
+  </div>
+</div>
+<div class="ae-field">
+  <span class="ae-label" id="side-l">Side</span>
+  <div class="ae-segmented" role="radiogroup" aria-labelledby="side-l">
+    <label><input type="radio" name="side" value="left"> Left</label>
+    <label><input type="radio" name="side" value="right"> Right</label>
+  </div>
+</div>
+<div class="p-row">
+  <button class="ae-btn ae-btn--primary" type="button" id="take">Take</button>
+  <button class="ae-btn ae-btn--secondary" type="button" id="clear">Clear</button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const event = nodecg.Replicant("event"), lt = nodecg.Replicant("lowerThird"), layout = nodecg.Replicant("layout");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const picked = () => [...document.querySelectorAll("#people input:checked")].map(i => i.value);
+
+function draw() {
+  if (!event.value || !lt.value) return;
+  $("people").innerHTML = Object.entries(event.value.people || {}).map(([id, p]) =>
+    `<label class="ae-check"><input type="checkbox" value="${esc(id)}" ${lt.value.ids.includes(id) ? "checked" : ""}><span class="ae-check__text">${esc(p.title)}<span class="ae-help">${esc(p.subtitle)}</span></span></label>`).join("");
+  $("title").value = lt.value.title;
+  $("subtitle").value = lt.value.subtitle;
+  document.querySelector(`input[name=side][value=${lt.value.side}]`).checked = true;
+  limit();
+}
+function limit() {
+  const full = picked().length >= 2;
+  document.querySelectorAll("#people input").forEach(i => { i.disabled = full && !i.checked; });
+}
+event.on("change", draw);
+lt.on("change", draw);
+$("people").addEventListener("change", limit);
+layout.on("change", v => { document.querySelector(`input[name=variant][value=${v["lower-third"].variant}]`).checked = true; });
+document.querySelectorAll("input[name=variant]").forEach(i => i.addEventListener("change", () => { layout.value["lower-third"].variant = i.value; }));
+$("take").addEventListener("click", () => {
+  lt.value = { ids: picked(), title: $("title").value.trim(), subtitle: $("subtitle").value.trim(), side: document.querySelector("input[name=side]:checked").value, shown: true };
+});
+$("clear").addEventListener("click", () => { lt.value.shown = false; });
+</script>
+</body>
+</html>
