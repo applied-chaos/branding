@@ -17,6 +17,8 @@
 .sg-side a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--ae-accent); }
 .sg-side .sg-toc a { padding-inline-start: 22px; color: var(--ae-muted); font-weight: 400; }
 .sg-side .sg-toc a:hover { color: var(--ae-fg); }
+.sg-side .sg-toc a[aria-current="location"] { color: var(--ae-fg); font-weight: 600; }
+.sg-side .sg-toc a[aria-current="location"]::before { content: ""; position: absolute; left: 12px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--ae-accent); }
 @media (max-width: 999px) { .sg-side { border-bottom: 1px solid var(--ae-border); } .sg-side .sg-toc { display: none; } .sg-side > ul { display: flex; flex-wrap: wrap; gap: 4px; } }
 @media (scripting: enabled) { html:not([data-sg-ready]) body { visibility: hidden; animation: sg-failsafe-reveal 0s 1.5s forwards; } }
 @keyframes sg-failsafe-reveal { to { visibility: visible; } }
