@@ -190,7 +190,7 @@ small { font-size: var(--ae-text-small); }
 strong, b { font-weight: 700; }
 hr { border: 0; border-top: var(--ae-border-width) solid var(--ae-border); margin: var(--ae-space-7) 0; }
 
-a { color: var(--ae-link); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color var(--ae-duration-fast) var(--ae-ease); }
+a { color: var(--ae-link); text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--ae-duration-fast) var(--ae-ease); }
 a:hover { text-decoration-color: currentColor; }
 a:not(.ae-btn):focus-visible { border-radius: var(--ae-radius-xs); }
 
