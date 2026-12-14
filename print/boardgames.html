@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Mintopia's Games</title>
+<link rel="stylesheet" href="../css/applied-entropy.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body { margin: 0; background: #fff; color: var(--ae-ink); }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 297mm; height: 210mm; box-sizing: border-box; padding: 16mm 18mm 14mm; display: flex; flex-direction: column; overflow: hidden; }
+  .body { flex: 1; display: grid; grid-template-columns: 92mm 1fr; gap: 12mm; min-height: 0; }
+  header { display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; font-size: 54pt; line-height: 0.95; letter-spacing: -0.03em; margin: 0; }
+  .lead { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; font-size: 26pt; line-height: 1.05; letter-spacing: -0.025em; margin: 6mm 0 0; }
+  .sub { font-family: "Red Hat Text", system-ui, sans-serif; font-size: 14pt; line-height: 1.5; color: var(--ae-muted-text); margin: 3mm 0 0; }
+  header img { height: 50mm; align-self: flex-start; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  li { flex: 1; display: flex; align-items: center; gap: 7mm; border-bottom: 0.3mm solid var(--ae-surface); }
+  li:last-child { border-bottom: 0; }
+  li span { font-family: "Red Hat Text", system-ui, sans-serif; font-weight: 600; font-size: 11pt; line-height: 1.4; color: var(--ae-muted-text); width: 9mm; }
+  li strong { font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 800; font-size: 23pt; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; }
+  .ae-spectrum-rule { height: 3mm; border-radius: 999px; margin: 8mm 0 0; }
+  footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8mm; font-family: "Red Hat Text", system-ui, sans-serif; font-size: 10.5pt; color: var(--ae-muted-text); }
+  footer img { height: 8mm; }
+  @media screen { body { background: var(--ae-surface); } .sheet { margin: 10mm auto; background: #fff; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="body">
+  <header>
+    <div>
+      <h1>Mintopia's<br>Games</h1>
+      <p class="lead">Help yourself.</p>
+      <p class="sub">Please put everything back when you're done.</p>
+    </div>
+    <img src="../assets/mark.svg" alt="">
+  </header>
+  <ol>
+    <li><span>01</span><strong>Discworld: Ankh-Morpork</strong></li>
+    <li><span>02</span><strong>Captain Sonar</strong></li>
+    <li><span>03</span><strong>Terraforming Mars</strong></li>
+    <li><span>04</span><strong>Terraforming Mars: Ares Expedition</strong></li>
+    <li><span>05</span><strong>Two Rooms and a Boom</strong></li>
+    <li><span>06</span><strong>Ark Nova</strong></li>
+    <li><span>07</span><strong>Battlestar Galactica</strong></li>
+    <li><span>08</span><strong>Suburbia</strong></li>
+  </ol>
+  </div>
+  <hr class="ae-spectrum-rule">
+  <footer>
+    <span>Missing a piece or need a rules hand? Come find Mintopia.</span>
+    <img src="../assets/lockup-horizontal-light.svg" alt="Applied Entropy">
+  </footer>
+</main>
+</body>
+</html>
