@@ -9,3 +9,4 @@ broadcast/db/
 broadcast/logs/
 broadcast/cfg/
 broadcast/assets/
+.DS_Store
