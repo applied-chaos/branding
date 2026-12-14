@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script>{const t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem("ae-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<title>Status · Applied Entropy</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/applied-entropy.css">
+<link rel="stylesheet" href="../../css/applied-entropy-icons.css">
+<script src="../../js/ae.js" defer></script>
+<style>
+  .st-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-2) var(--ae-space-3); margin-top: var(--ae-space-4); padding: var(--ae-space-2) var(--ae-space-3); background: var(--ae-panel-sunken); border: 1px solid var(--ae-border); border-radius: var(--ae-radius-card); font-size: var(--ae-text-caption); color: var(--ae-muted); }
+  main { padding-block: var(--ae-space-5) var(--ae-space-8); }
+  .st-demo .ae-segmented { flex-wrap: wrap; }
+  .st-section { margin-top: var(--ae-space-7); }
+  .st-section > h2 { margin: 0 0 var(--ae-space-3); font: var(--ae-weight-display) 20px/1.3 var(--ae-font-display); letter-spacing: -0.01em; }
+  .st-section > .st-sub { margin: calc(-1 * var(--ae-space-2)) 0 var(--ae-space-3); color: var(--ae-muted); font-size: 14px; }
+  .st-overall { margin-top: var(--ae-space-3); }
+  .st-overall .ae-alert { padding: 16px 20px; }
+  .st-overall strong { font: var(--ae-weight-display) 22px/1.2 var(--ae-font-display); letter-spacing: -0.015em; }
+  .st-overall p { font-size: 14.5px; }
+  .st-cards { display: grid; gap: var(--ae-space-4); }
+  .st-cards .ae-card__footer { justify-content: space-between; }
+  .st-latest { margin: 0; font-size: 14.5px; }
+  .st-latest time { color: var(--ae-muted); font-size: var(--ae-text-caption); margin-inline-start: var(--ae-space-2); }
+  .st-link { padding: 0; font: inherit; font-weight: 600; color: inherit; text-align: start; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ae-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .st-link:focus-visible { outline: 2px solid var(--ae-focus); outline-offset: 2px; border-radius: 2px; }
+  .st-chips { display: flex; flex-wrap: wrap; gap: var(--ae-space-1) var(--ae-space-2); }
+
+  .st-groups { display: grid; gap: var(--ae-space-4); }
+  .st-group summary > .st-sum { display: flex; align-items: baseline; gap: var(--ae-space-3); min-width: 0; }
+  .st-group summary .st-count { color: var(--ae-muted); font-weight: 400; font-size: var(--ae-text-caption); }
+  .st-group summary .ae-badge { margin-inline-start: auto; }
+  .st-group summary .ae-accordion__chevron { margin-inline-start: 0; }
+  .st-group .ae-accordion__body { padding: 0; color: var(--ae-fg); }
+  .st-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ae-border); }
+  .st-rows > li { margin: 0; padding: var(--ae-space-4) var(--ae-card-pad); }
+  .st-rows > li + li { margin: 0; border-top: 1px solid var(--ae-border); }
+  .st-row__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-1) var(--ae-space-3); margin-bottom: var(--ae-space-3); }
+  .st-row__name { font-weight: 600; font-size: 15px; }
+  .st-row__note { color: var(--ae-muted); font-size: var(--ae-text-caption); }
+  .st-row__head .ae-badge { margin-inline-start: auto; }
+  .st-row__foot { display: flex; justify-content: space-between; gap: var(--ae-space-3); margin-top: var(--ae-space-2); color: var(--ae-muted); font-size: var(--ae-text-micro); font-variant-numeric: tabular-nums; }
+  .st-row__foot b { color: var(--ae-fg); font-weight: 600; }
+
+  [data-state="operational"] { --st: var(--ae-success); }
+  [data-state="degraded"] { --st: var(--ae-warning); }
+  [data-state="partial"] { --st: var(--ae-warning); }
+  [data-state="major"] { --st: var(--ae-danger); }
+  [data-state="maintenance"] { --st: var(--ae-info); }
+  .st-bars { display: grid; grid-template-columns: repeat(90, minmax(0, 1fr)); gap: 2px; height: 34px; }
+  .st-bar, .st-key i { display: block; border-radius: 2px; background: var(--st); }
+  .st-bar { min-width: 0; }
+  .st-bar[data-state="partial"], .st-key [data-state="partial"] i { background-image: repeating-linear-gradient(135deg, transparent 0 2px, var(--ae-panel) 2px 4px); }
+  .st-bar[data-state="maintenance"] { height: 60%; align-self: end; }
+  .st-bar[data-state="degraded"] { height: 80%; align-self: end; }
+  .st-bar:hover, .st-bar:focus-visible { outline: 2px solid var(--ae-fg); outline-offset: 1px; }
+  @media (max-width: 640px) { .st-bars { gap: 1px; } }
+  .st-key { display: flex; flex-wrap: wrap; gap: var(--ae-space-1) var(--ae-space-4); margin: 0 0 var(--ae-space-3); padding: 0; list-style: none; color: var(--ae-muted); font-size: var(--ae-text-caption); }
+  .st-key li { display: flex; align-items: center; gap: 6px; margin: 0; }
+  .st-key i { width: 12px; height: 14px; }
+
+  .st-day { margin-top: var(--ae-space-5); }
+  .st-day > h3 { margin: 0 0 var(--ae-space-2); font: 600 14.5px/1.4 var(--ae-font-text); }
+  .st-day > p { margin: 0; color: var(--ae-muted); font-size: 14px; }
+  .st-hist summary > .st-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--ae-space-3); min-width: 0; flex: 1; }
+  .st-hist summary .st-meta { color: var(--ae-muted); font-weight: 400; font-size: var(--ae-text-caption); }
+  .st-hist summary .ae-accordion__chevron { margin-inline-start: 0; }
+  .st-hist .ae-accordion__body { padding-top: var(--ae-space-2); color: var(--ae-fg); }
+  .st-hist .st-chips { margin-bottom: var(--ae-space-4); }
+  #st-drawer .ae-dl { margin-bottom: var(--ae-space-5); }
+  #st-drawer h3 { margin-top: 0; }
+</style>
+</head>
+<body>
+<a class="ae-skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="ae-container">
+    <nav class="ae-nav" aria-label="Site">
+      <a class="ae-nav__brand" href="#">
+        <img class="ae-logo--light" src="../../assets/lockup-horizontal-light.svg" alt="Applied Entropy" width="196" height="32">
+        <img class="ae-logo--dark" src="../../assets/lockup-horizontal-dark.svg" alt="Applied Entropy" width="196" height="32">
+      </a>
+      <ul class="ae-nav__links"><li><a href="#components">Components</a></li><li><a href="#maintenance">Maintenance</a></li><li><a href="#history">History</a></li></ul>
+      <button class="ae-btn ae-btn--primary ae-btn--sm" type="button" command="show-modal" commandfor="st-sub"><i class="ae-i ae-i-bell" aria-hidden="true"></i>Subscribe to updates</button>
+      <button class="ae-btn ae-btn--ghost ae-btn--sm ae-btn--icon" type="button" data-ae-theme-toggle aria-label="Dark theme"><i class="ae-i ae-i-moon" aria-hidden="true"></i></button>
+    </nav>
+  </div>
+  <hr class="ae-spectrum-rule">
+</header>
+
+<main id="main">
+  <div class="ae-container">
+    <div class="st-demo" role="group" aria-labelledby="st-demo-l">
+      <span id="st-demo-l">Demo scenario</span>
+      <div class="ae-segmented" role="radiogroup" aria-labelledby="st-demo-l" id="st-scenarios"></div>
+    </div>
+
+    <header class="ae-page-header">
+      <div class="ae-page-header__main">
+        <div class="ae-page-header__heading">
+          <h1 class="ae-page-header__title">Applied Entropy status</h1>
+          <p class="ae-page-header__desc">Live status of the websites, event network and platform services we run for LAN events. Times are GMT.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="st-overall" id="st-overall" role="status" aria-live="polite"></div>
+
+    <section class="st-section" id="st-active" aria-labelledby="st-active-h" hidden>
+      <h2 id="st-active-h">Active incidents</h2>
+      <div class="st-cards" id="st-active-list"></div>
+    </section>
+
+    <section class="st-section" id="components" aria-labelledby="components-h">
+      <h2 id="components-h">Components</h2>
+      <p class="st-sub">Uptime over the last 90 days, one bar per day. Hover or focus a bar for details; use the arrow keys to move along it.</p>
+      <ul class="st-key" aria-label="Key"></ul>
+      <div class="st-groups" id="st-groups"></div>
+    </section>
+
+    <section class="st-section" id="maintenance" aria-labelledby="maintenance-h">
+      <h2 id="maintenance-h">Scheduled maintenance</h2>
+      <ul class="ae-list" id="st-upcoming"></ul>
+    </section>
+
+    <section class="st-section" id="history" aria-labelledby="history-h">
+      <h2 id="history-h">Past incidents</h2>
+      <p class="st-sub">The last 14 days, newest first.</p>
+      <div id="st-history"></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="ae-drawer" id="st-drawer" aria-labelledby="st-drawer-t" data-ae-light-dismiss>
+  <div class="ae-drawer__header">
+    <div class="ae-drawer__heading">
+      <h2 class="ae-drawer__title" id="st-drawer-t"></h2>
+      <p class="ae-drawer__desc" id="st-drawer-d"></p>
+    </div>
+    <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="st-drawer"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="ae-drawer__body" id="st-drawer-b"></div>
+</dialog>
+
+<dialog class="ae-modal ae-modal--sm" id="st-sub" aria-labelledby="st-sub-t" data-ae-light-dismiss>
+  <form id="st-sub-form" method="dialog">
+    <div class="ae-modal__header">
+      <div class="ae-modal__heading">
+        <h2 class="ae-modal__title" id="st-sub-t">Subscribe to updates</h2>
+        <p class="ae-modal__desc">We email you when an incident starts, changes or is resolved.</p>
+      </div>
+      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="st-sub"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="ae-modal__body">
+      <div class="ae-field">
+        <label class="ae-label" for="st-email">Email address</label>
+        <input class="ae-input" id="st-email" type="email" required autocomplete="email" placeholder="you@example.net">
+      </div>
+      <div class="ae-field">
+        <span class="ae-label" id="st-notify-l">Tell me about</span>
+        <div class="ae-check-group" role="group" aria-labelledby="st-notify-l">
+          <label class="ae-check"><input type="checkbox" checked> Incidents</label>
+          <label class="ae-check"><input type="checkbox" checked> Scheduled maintenance</label>
+        </div>
+      </div>
+    </div>
+    <div class="ae-modal__footer">
+      <button class="ae-btn ae-btn--ghost" type="button" command="close" commandfor="st-sub">Cancel</button>
+      <button class="ae-btn ae-btn--primary" type="submit">Subscribe</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="ae-footer"><div class="ae-container ae-footer__row">
+  <a class="ae-footer__credit" href="https://appliedentropy.dev"><img class="ae-logo--light" src="../../assets/mark-small.svg" alt="" width="20" height="24"><img class="ae-logo--dark" src="../../assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+  <ul class="ae-footer__links"><li><a href="#">Docs</a></li><li><a href="#">Source</a></li><li><a href="../../styleguide.html">Style guide</a></li></ul>
+</div></footer>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const pad = n => String(n).padStart(2, "0");
+  const DAY = 864e5;
+  const NOW = Date.parse("2026-12-14T14:05Z");
+  const TODAY0 = Math.floor(NOW / DAY) * DAY;
+  const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const at = s => Date.parse(s + "Z");
+  const hm = t => { const d = new Date(t); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+  const dayLabel = t => { const d = new Date(t); return `${WD[d.getUTCDay()]} ${d.getUTCDate()} ${MO[d.getUTCMonth()]}`; };
+  const stamp = t => (t >= TODAY0 && t < TODAY0 + DAY ? "Today" : dayLabel(t)) + ", " + hm(t);
+  const iso = t => new Date(t).toISOString().slice(0, 16);
+
+  const STATES = {
+    operational: { label: "Operational", tone: "success", icon: "circle-check", rank: 0 },
+    maintenance: { label: "Under maintenance", tone: "accent", icon: "clock", rank: 1 },
+    degraded: { label: "Degraded performance", tone: "warning", icon: "alert-circle", rank: 2 },
+    partial: { label: "Partial outage", tone: "warning", icon: "alert-triangle", rank: 3 },
+    major: { label: "Major outage", tone: "danger", icon: "circle-x", rank: 4 },
+  };
+  const worst = list => list.reduce((a, b) => (STATES[b].rank > STATES[a].rank ? b : a), "operational");
+  const badge = (state, text) => {
+    const s = STATES[state];
+    return `<span class="ae-badge ae-badge--${s.tone}${state === "partial" ? " ae-badge--outline" : ""}"><i class="ae-i ae-i-${s.icon}" aria-hidden="true"></i>${text ?? s.label}</span>`;
+  };
+
+  const STEPS = {
+    investigating: { label: "Investigating", tone: "danger", icon: "alert-circle" },
+    identified: { label: "Identified", tone: "warning", icon: "info-circle" },
+    monitoring: { label: "Monitoring", tone: "accent", icon: "refresh" },
+    resolved: { label: "Resolved", tone: "success", icon: "circle-check" },
+    scheduled: { label: "Scheduled", tone: "", icon: "calendar-event" },
+    in_progress: { label: "In progress", tone: "accent", icon: "clock" },
+    completed: { label: "Completed", tone: "success", icon: "circle-check" },
+  };
+  const stepBadge = k => `<span class="ae-badge${STEPS[k].tone ? " ae-badge--" + STEPS[k].tone : ""}"><i class="ae-i ae-i-${STEPS[k].icon}" aria-hidden="true"></i>${STEPS[k].label}</span>`;
+
+  const GROUPS = [
+    { id: "public", name: "Public" },
+    { id: "event", name: "Event network" },
+    { id: "platform", name: "Platform" },
+  ];
+  const COMPONENTS = [
+    { id: "website", group: "public", name: "Website", note: "appliedentropy.dev" },
+    { id: "tickets", group: "public", name: "Tickets and registration", note: "Checkout, seat map" },
+    { id: "musicparty", group: "public", name: "Music Party", note: "Shared queue" },
+    { id: "stream", group: "public", name: "Stream", note: "Ingest and playback" },
+    { id: "aperture", group: "event", name: "Aperture (Wi-Fi)", note: "Captive portal, vouchers" },
+    { id: "lancache", group: "event", name: "lancache", note: "Game download cache" },
+    { id: "dns", group: "event", name: "DNS", note: "Venue resolvers" },
+    { id: "api", group: "platform", name: "API", note: "Public and voucher API" },
+    { id: "signin", group: "platform", name: "Sign-in", note: "Accounts and sessions" },
+  ];
+  const compName = id => COMPONENTS.find(c => c.id === id).name;
+
+  const rec = (id, type, title, impactOrByComponent, comps, updates, win) => ({
+    id, type, title, comps,
+    impact: typeof impactOrByComponent === "string" ? Object.fromEntries(comps.map(c => [c, impactOrByComponent])) : impactOrByComponent,
+    updates: updates.map(([status, t, text]) => ({ status, at: at(t), text })).sort((a, b) => b.at - a.at),
+    ...(win ? { from: at(win[0]), to: at(win[1]) } : {}),
+  });
+  const state = r => Math.max(...Object.values(r.impact).map(s => STATES[s].rank));
+  const latest = r => r.updates[0];
+  const start = r => (r.from ?? r.updates[r.updates.length - 1].at);
+  const done = r => ["resolved", "completed"].includes(latest(r).status);
+
+  const PAST = [
+    rec("i-voucher", "incident", "Voucher redemption failing on the captive portal", "partial", ["aperture", "api"], [
+      ["investigating", "2026-12-12T21:10", "Guests report that voucher codes are rejected at sign-in. We are looking into it."],
+      ["identified", "2026-12-12T21:32", "The voucher API is timing out on a slow query after tonight's import of 400 new vouchers."],
+      ["monitoring", "2026-12-12T22:05", "We added the missing index and redemption works again. Watching error rates."],
+      ["resolved", "2026-12-12T22:40", "Redemption has been stable for 35 minutes. This incident is resolved."],
+    ]),
+    rec("i-steam", "incident", "Slower Steam downloads on the event network", "degraded", ["lancache"], [
+      ["investigating", "2026-12-11T18:20", "Steam downloads are slower than usual for some guests."],
+      ["identified", "2026-12-11T18:48", "One cache node is serving from a failing disk."],
+      ["monitoring", "2026-12-11T19:30", "The node is drained and its clients moved to the other three. Throughput is back to normal."],
+      ["resolved", "2026-12-11T20:15", "All nodes are healthy. This incident is resolved."],
+    ]),
+    rec("i-checkout", "incident", "Ticket checkout returning errors", "major", ["tickets", "api"], [
+      ["investigating", "2026-12-09T10:02", "Checkout fails with a server error. Existing tickets are not affected."],
+      ["identified", "2026-12-09T10:20", "The payment provider changed its webhook signature. Orders are paid but not confirmed."],
+      ["monitoring", "2026-12-09T10:48", "We deployed a fix and are confirming the orders that were stuck."],
+      ["resolved", "2026-12-09T11:30", "All stuck orders are confirmed and checkout is working. This incident is resolved."],
+    ]),
+    rec("i-queue", "incident", "Music Party queue not updating", "degraded", ["musicparty"], [
+      ["investigating", "2026-12-07T19:12", "Tracks added to the queue take several seconds to appear for other people."],
+      ["identified", "2026-12-07T19:40", "The realtime relay is running out of connections."],
+      ["resolved", "2026-12-07T20:05", "We raised the connection limit and restarted the relay. This incident is resolved."],
+    ]),
+    rec("m-encoder", "maintenance", "Stream encoder upgrade", "maintenance", ["stream"], [
+      ["scheduled", "2026-12-01T12:00", "We will upgrade the stream encoders. Live streams cannot start during the window."],
+      ["in_progress", "2026-12-06T01:00", "The upgrade has started."],
+      ["completed", "2026-12-06T01:50", "The encoders are upgraded and tested."],
+    ], ["2026-12-06T01:00", "2026-12-06T02:00"]),
+    rec("i-dns", "incident", "DNS lookups timing out at the venue", "partial", ["dns", "lancache"], [
+      ["investigating", "2026-12-04T16:45", "Some lookups on the event network time out. Retrying usually works."],
+      ["identified", "2026-12-04T17:05", "One of the two resolvers stopped answering after an update."],
+      ["monitoring", "2026-12-04T17:30", "The resolver is back and both are answering."],
+      ["resolved", "2026-12-04T18:20", "Lookups have been reliable for 50 minutes. This incident is resolved."],
+    ]),
+    rec("i-ingest", "incident", "Stream ingest dropping frames", "degraded", ["stream"], [
+      ["investigating", "2026-12-01T20:10", "Viewers see stuttering in the live stream."],
+      ["identified", "2026-12-01T20:25", "The ingest server is overloaded by a second test stream."],
+      ["monitoring", "2026-12-01T20:40", "The test stream is stopped and playback is smooth."],
+      ["resolved", "2026-12-01T21:00", "No further dropped frames. This incident is resolved."],
+    ]),
+  ];
+
+  const LIVE = {
+    uplink: rec("a-uplink", "incident", "Elevated latency on the event uplink", "degraded", ["lancache", "stream"], [
+      ["investigating", "2026-12-14T12:30", "Downloads from the cache and the live stream are slower than usual. We are investigating."],
+      ["identified", "2026-12-14T13:10", "Our upstream provider is seeing congestion on one of their links."],
+      ["monitoring", "2026-12-14T13:55", "Traffic is rerouted over the backup link. Latency is improving but still above normal."],
+    ]),
+    wifi: rec("a-wifi", "incident", "Wi-Fi sign-in unavailable", { aperture: "major", api: "partial" }, ["aperture", "api"], [
+      ["investigating", "2026-12-14T13:42", "Guests cannot sign in to the event Wi-Fi. Devices that are already connected keep working."],
+      ["identified", "2026-12-14T14:01", "The portal database failed over and the voucher API is not reconnecting. We are restoring it."],
+    ]),
+    dns: rec("a-dns", "incident", "Intermittent DNS resolution failures", "partial", ["dns"], [
+      ["investigating", "2026-12-14T13:58", "Some DNS lookups on the event network are timing out. Retrying usually works."],
+    ]),
+    tickets: rec("m-tickets", "maintenance", "Ticketing database migration", "maintenance", ["tickets", "api"], [
+      ["scheduled", "2026-12-09T10:00", "We will move the ticketing database to new hardware. Checkout and registration are unavailable and the API is read-only."],
+      ["in_progress", "2026-12-14T14:00", "Maintenance has started."],
+    ], ["2026-12-14T14:00", "2026-12-14T16:00"]),
+  };
+  const SCENARIOS = {
+    operational: { label: "All operational", live: [] },
+    degraded: { label: "Degraded", live: [LIVE.uplink] },
+    major: { label: "Major outage", live: [LIVE.wifi, LIVE.dns] },
+    maintenance: { label: "Maintenance", live: [LIVE.tickets] },
+  };
+
+  const UPCOMING = [
+    rec("m-disks", "maintenance", "Cache disk replacement", "maintenance", ["lancache"], [
+      ["scheduled", "2026-12-12T09:00", "We are replacing two cache disks. Downloads keep working from the other nodes but the hit rate drops while they refill."],
+    ], ["2026-12-19T02:00", "2026-12-19T04:00"]),
+    rec("m-resolvers", "maintenance", "DNS resolver upgrade", "maintenance", ["dns"], [
+      ["scheduled", "2026-12-13T09:00", "We will upgrade each resolver in turn. Expect a few seconds of failed lookups as each one restarts."],
+    ], ["2026-12-22T22:00", "2026-12-22T23:00"]),
+    rec("m-portal", "maintenance", "Aperture portal update", "maintenance", ["aperture"], [
+      ["scheduled", "2026-12-13T09:30", "We will deploy the new sign-in page. Guests cannot sign in to the Wi-Fi during the window."],
+    ], ["2027-01-09T02:00", "2027-01-09T03:30"]),
+  ];
+  const windowText = r => {
+    const same = dayLabel(r.from) === dayLabel(r.to);
+    return `${dayLabel(r.from)}, ${hm(r.from)} to ${same ? "" : dayLabel(r.to) + ", "}${hm(r.to)}`;
+  };
+
+  const rng = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(0xAE90);
+  const empty = () => ({ min: { degraded: 0, partial: 0, major: 0, maintenance: 0 }, items: [] });
+  const history = Object.fromEntries(COMPONENTS.map(c => [c.id, Array.from({ length: 90 }, empty)]));
+  const addEvent = (comp, idx, st, minutes, title) => {
+    const d = history[comp][idx];
+    d.min[st] += minutes;
+    d.items.push({ title, minutes, st });
+  };
+  const POOL = { degraded: "Elevated latency", partial: "Intermittent errors", major: "Service unavailable", maintenance: "Scheduled maintenance" };
+  COMPONENTS.forEach(c => {
+    for (let i = 0; i < 75; i++) {
+      if (rng() >= 0.055) continue;
+      const r = rng();
+      const st = r < 0.5 ? "degraded" : r < 0.75 ? "partial" : r < 0.85 ? "major" : "maintenance";
+      addEvent(c.id, i, st, 10 + Math.floor(rng() * (st === "major" ? 80 : 140)), POOL[st]);
+    }
+  });
+  const fold = (r, now) => {
+    const end = done(r) ? latest(r).at : now;
+    const from = r.updates.find(u => u.status === "in_progress")?.at ?? start(r);
+    const minutes = Math.max(1, Math.round((end - from) / 6e4));
+    Object.entries(r.impact).forEach(([c, st]) => addEvent(c, 89 - Math.floor((TODAY0 - Math.floor(from / DAY) * DAY) / DAY), st, minutes, r.title));
+  };
+  PAST.forEach(r => fold(r, NOW));
+  const baseline = Object.fromEntries(COMPONENTS.map(c => [c.id, history[c.id].map(d => ({ min: { ...d.min }, items: [...d.items] }))]));
+
+  const dayData = d => {
+    const down = d.min.major + 0.3 * d.min.partial;
+    const present = Object.keys(d.min).filter(k => d.min[k] > 0);
+    return { state: worst(present.length ? present : ["operational"]), uptime: 100 - (down / 1440) * 100 };
+  };
+
+  const currentStates = sc => {
+    const out = Object.fromEntries(COMPONENTS.map(c => [c.id, "operational"]));
+    sc.live.forEach(r => Object.entries(r.impact).forEach(([c, s]) => { out[c] = worst([out[c], s]); }));
+    return out;
+  };
+
+  const timeline = r => `<ol class="ae-timeline" aria-label="Updates, newest first">${r.updates.map(u => {
+    const s = STEPS[u.status];
+    return `<li><span class="ae-timeline__marker${s.tone ? " ae-timeline__marker--" + s.tone : ""}"><i class="ae-i ae-i-${s.icon}" aria-hidden="true"></i></span><div class="ae-timeline__body"><div class="ae-timeline__head"><span class="ae-timeline__title">${s.label}</span><time class="ae-timeline__time" datetime="${iso(u.at)}">${stamp(u.at)}</time></div><p class="ae-timeline__text">${u.text}</p></div></li>`;
+  }).join("")}</ol>`;
+  const chips = r => `<div class="st-chips" aria-label="Affected components">${r.comps.map(c => badge(r.impact[c], compName(c))).join("")}</div>`;
+  const impactOf = r => Object.keys(STATES).find(k => STATES[k].rank === state(r));
+
+  const render = key => {
+    const sc = SCENARIOS[key];
+    const states = currentStates(sc);
+    const overall = worst(Object.values(states));
+    const affected = Object.values(states).filter(s => s !== "operational").length;
+
+    const copy = {
+      operational: ["All systems operational", `All ${COMPONENTS.length} components are working normally.`],
+      maintenance: ["Scheduled maintenance in progress", `${affected} of ${COMPONENTS.length} components are under planned maintenance.`],
+      degraded: ["Some systems degraded", `${affected} of ${COMPONENTS.length} components are slower than usual.`],
+      partial: ["Partial outage", `${affected} of ${COMPONENTS.length} components are affected. See the active incidents below.`],
+      major: ["Major outage", `${affected} of ${COMPONENTS.length} components are affected. See the active incidents below.`],
+    }[overall];
+    const tone = { operational: "success", maintenance: "info", degraded: "warning", partial: "warning", major: "danger" }[overall];
+    $("#st-overall").innerHTML = `<div class="ae-alert ae-alert--${tone}"><i class="ae-i ae-i-${STATES[overall].icon} ae-alert__icon" aria-hidden="true"></i><div class="ae-alert__body"><strong>${copy[0]}</strong><p>${copy[1]} Updated ${hm(NOW)}.</p></div></div>`;
+
+    COMPONENTS.forEach(c => { history[c.id][89] = { min: { ...baseline[c.id][89].min }, items: [...baseline[c.id][89].items] }; });
+    sc.live.forEach(r => fold(r, NOW));
+
+    $("#st-active").hidden = !sc.live.length;
+    $("#st-active-list").innerHTML = sc.live.map(r => {
+      const tone = r.type === "maintenance" ? "info" : state(r) >= 4 ? "danger" : "warning";
+      const l = latest(r);
+      return `<article class="ae-card ae-card--${tone}" aria-labelledby="${r.id}-t">
+        <div class="ae-card__header"><div><h3 class="ae-card__title" id="${r.id}-t"><button class="st-link" type="button" data-open="${r.id}">${r.title}</button></h3>
+        <p class="ae-card__subtitle">${r.type === "maintenance" ? `Planned, ${hm(r.from)} to ${hm(r.to)}` : `Started ${stamp(start(r))}`}</p></div>
+        <div class="ae-card__actions">${badge(impactOf(r))}${stepBadge(l.status)}</div></div>
+        <div class="ae-card__body"><p class="st-latest"><strong>${STEPS[l.status].label}.</strong> ${l.text}<time datetime="${iso(l.at)}">${hm(l.at)}</time></p></div>
+        <div class="ae-card__footer">${chips(r)}<button class="ae-btn ae-btn--ghost ae-btn--sm" type="button" data-open="${r.id}">View timeline</button></div>
+      </article>`;
+    }).join("");
+
+    $("#st-groups").innerHTML = GROUPS.map(g => {
+      const comps = COMPONENTS.filter(c => c.group === g.id);
+      const gs = worst(comps.map(c => states[c.id]));
+      return `<div class="ae-accordion st-group"><details open><summary><span class="st-sum"><span>${g.name}</span><span class="st-count">${comps.length} components</span></span>${badge(gs)}<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary>
+        <div class="ae-accordion__body"><ul class="st-rows">${comps.map(c => {
+          const days = history[c.id].map((d, i) => ({ ...dayData(d), d, i }));
+          if (states[c.id] !== "operational") days[89].state = worst([days[89].state, states[c.id]]);
+          const up = days.reduce((a, x) => a + x.uptime, 0) / 90;
+          const bars = days.map(({ state: s, uptime, d, i }) => {
+            const t = TODAY0 - (89 - i) * DAY;
+            const label = `${dayLabel(t)}${i === 89 ? " (today)" : ""}`;
+            const inc = d.items.map(x => `${x.title.replace(/[;|]/g, " ")}|${x.minutes} min`);
+            const tip = [label, `Uptime|${uptime.toFixed(2)}%`, `Status|${STATES[s].label}`, ...(inc.length ? inc : ["Incidents|None"])].join(";");
+            const aria = `${label}: ${STATES[s].label}, ${uptime.toFixed(2)}% uptime, ${d.items.length ? d.items.length + (d.items.length === 1 ? " incident" : " incidents") : "no incidents"}`;
+            return `<span class="st-bar" role="img" data-state="${s}" data-tip="${tip}" aria-label="${aria}" tabindex="${i === 89 ? 0 : -1}"></span>`;
+          }).join("");
+          return `<li><div class="st-row__head"><span class="st-row__name">${c.name}</span><span class="st-row__note">${c.note}</span>${badge(states[c.id])}</div>
+            <div class="st-bars" role="group" aria-label="90 day history for ${c.name}">${bars}</div>
+            <div class="st-row__foot"><span>90 days ago</span><span><b>${up.toFixed(2)}%</b> uptime</span><span>Today</span></div></li>`;
+        }).join("")}</ul></div></details></div>`;
+    }).join("");
+
+    const all = [...sc.live, ...PAST];
+    const days = Array.from({ length: 14 }, (_, i) => TODAY0 - i * DAY);
+    $("#st-history").innerHTML = days.map(t => {
+      const recs = all.filter(r => Math.floor(start(r) / DAY) * DAY === t).sort((a, b) => start(b) - start(a));
+      const body = recs.length
+        ? `<div class="ae-accordion st-hist">${recs.map(r => {
+          const l = latest(r);
+          return `<details><summary><span class="st-sum"><span>${r.title}</span><span class="st-meta">${r.type === "maintenance" ? "Maintenance, " : ""}${hm(start(r))}${done(r) ? " to " + hm(l.at) : ", ongoing"}</span></span>${r.type === "incident" ? badge(impactOf(r)) : ""}${stepBadge(l.status)}<i class="ae-i ae-i-chevron-down ae-accordion__chevron" aria-hidden="true"></i></summary>
+          <div class="ae-accordion__body">${chips(r)}${timeline(r)}</div></details>`;
+        }).join("")}</div>`
+        : `<p>No incidents reported.</p>`;
+      return `<div class="st-day"><h3>${t === TODAY0 ? "Today, " : ""}${dayLabel(t)}</h3>${body}</div>`;
+    }).join("");
+
+    $("#st-upcoming").innerHTML = UPCOMING.map(r => `<li><button class="ae-list__item ae-list__item--tall" type="button" data-open="${r.id}"><span class="ae-list__lead"><i class="ae-i ae-i-calendar-event" aria-hidden="true"></i></span><span class="ae-list__body"><span class="ae-list__title">${r.title}</span><span class="ae-list__meta">${windowText(r)} · ${r.comps.map(compName).join(", ")}</span></span><span class="ae-list__trail"><i class="ae-i ae-i-chevron-right" aria-hidden="true"></i></span></button></li>`).join("");
+  };
+
+  const lookup = id => [...PAST, ...UPCOMING, ...Object.values(LIVE)].find(r => r.id === id);
+  const drawer = $("#st-drawer");
+  const openRec = id => {
+    const r = lookup(id);
+    const l = latest(r);
+    $("#st-drawer-t").textContent = r.title;
+    $("#st-drawer-d").textContent = r.type === "maintenance" ? `Scheduled maintenance, ${windowText(r)}` : `Incident, started ${stamp(start(r))}`;
+    $("#st-drawer-b").innerHTML = `<dl class="ae-dl ae-dl--cols">
+      <div><dt>Status</dt><dd>${stepBadge(l.status)}</dd></div>
+      <div><dt>${r.type === "maintenance" ? "Effect" : "Impact"}</dt><dd>${badge(impactOf(r))}</dd></div>
+      <div><dt>Affected</dt><dd>${chips(r)}</dd></div></dl>
+      <h3>Updates</h3>${timeline(r)}`;
+    drawer.showModal();
+  };
+
+  const picker = $("#st-scenarios");
+  picker.innerHTML = Object.entries(SCENARIOS).map(([k, s]) => `<label><input type="radio" name="st-scenario" value="${k}"${k === "degraded" ? " checked" : ""}> ${s.label}</label>`).join("");
+  picker.addEventListener("change", e => render(e.target.value));
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-open]");
+    if (b) openRec(b.dataset.open);
+  });
+
+  document.addEventListener("keydown", e => {
+    const bar = e.target.closest?.(".st-bar");
+    if (!bar) return;
+    const bars = [...bar.parentElement.children];
+    const i = bars.indexOf(bar);
+    const n = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: bars.length - 1 }[e.key];
+    if (n === undefined) return;
+    e.preventDefault();
+    const next = bars[Math.max(0, Math.min(bars.length - 1, n))];
+    bar.tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
+  });
+
+  $(".st-key").innerHTML = Object.entries(STATES).map(([k, s]) => `<li data-state="${k}"><i aria-hidden="true"></i>${s.label}</li>`).join("");
+
+  $("#st-sub-form").addEventListener("submit", e => {
+    e.preventDefault();
+    $("#st-sub").close();
+    AE.toast({ title: "Subscribed", message: `Updates will go to ${$("#st-email").value}. This is an example page, so nothing is sent.`, tone: "success" });
+  });
+
+  render("degraded");
+})();
+</script>
+</body>
+</html>
