@@ -227,6 +227,12 @@
         <div class="ae-tile ae-tile--ink ae-stack"><img src="assets/lockup-stacked-dark.svg" alt="Applied Entropy" width="240" height="82"></div>
         <div class="ae-tile ae-tile--sunken ae-stack"><h3 style="margin:0">trainboard</h3><p class="ae-muted" style="margin:0">UK departure board on a Pi Zero and an OLED.</p></div>
       </div>
+      <p>On a marketing page, tiles can list features: <code>.ae-grid</code> on a <code>&lt;ul&gt;</code> drops the list's bullets and indent, <code>.ae-tile__title</code> sets the heading with a leading icon, and a tile's last child loses its bottom margin.</p>
+      <ul class="ae-grid">
+        <li class="ae-tile"><h4 class="ae-tile__title"><i class="ae-i ae-i-server" aria-hidden="true"></i>Caches every launcher</h4><p class="ae-muted">Steam, Epic, Battle.net and Riot downloads come from the LAN after the first fetch.</p></li>
+        <li class="ae-tile"><h4 class="ae-tile__title"><i class="ae-i ae-i-refresh" aria-hidden="true"></i>Warms overnight</h4><p class="ae-muted">Queue the top titles before an event and they are ready by doors.</p></li>
+        <li class="ae-tile ae-tile--sunken"><h4 class="ae-tile__title"><i class="ae-i ae-i-bell" aria-hidden="true"></i>Tells you when it is full</h4><p class="ae-muted">An alert at 90%, eviction at 95%.</p></li>
+      </ul>
       <h3>Hero</h3>
       <p><code>.ae-hero</code> is always dark. The waves stay below the copy, so keep the headline short.</p>
       <div style="border-radius:var(--ae-radius-tile);overflow:hidden">

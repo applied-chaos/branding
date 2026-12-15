@@ -215,6 +215,8 @@ td { font-variant-numeric: tabular-nums; }
 .ae-stack > * + * { margin-top: var(--ae-space-4); }
 .ae-cluster { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); align-items: center; }
 .ae-grid { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+:is(ul, ol):where(.ae-grid, .ae-grid--2, .ae-grid--3, .ae-grid--4) { margin: 0; padding: 0; list-style: none; }
+:is(.ae-grid, .ae-grid--2, .ae-grid--3, .ae-grid--4) > li + li { margin-top: 0; }
 .ae-lead { font-size: 19px; color: var(--ae-muted); }
 .ae-section { padding-block: var(--ae-space-8); }
 .ae-section--sunken { background: var(--ae-panel-sunken); }
@@ -277,6 +279,9 @@ td { font-variant-numeric: tabular-nums; }
 .ae-tile { background: var(--ae-panel); border: var(--ae-border-width) solid var(--ae-border); border-radius: var(--ae-radius-tile); padding: clamp(var(--ae-space-5), 4vw, var(--ae-space-7)); }
 .ae-tile--ink { background: var(--ae-ink); color: var(--ae-canvas); border-color: var(--ae-slate); }
 .ae-tile--sunken { background: var(--ae-panel-sunken); }
+.ae-tile > :last-child { margin-bottom: 0; }
+.ae-tile__title { display: flex; align-items: center; gap: var(--ae-space-2); margin: 0 0 var(--ae-space-3); font: var(--ae-weight-display) var(--ae-text-title)/1.3 var(--ae-font-display); }
+.ae-tile__title .ae-i { flex: none; }
 
 /* Badge */
 .ae-badge { display: inline-flex; align-items: center; gap: 5px; font: 600 var(--ae-text-micro)/1 var(--ae-font-text); padding: 4px 8px; border-radius: var(--ae-radius-pill); background: var(--ae-panel-sunken); color: var(--ae-fg); border: 1px solid var(--ae-border); }
@@ -1445,6 +1450,7 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 .ae-steps__item:last-child .ae-steps__text { padding-bottom: 0; }
 .ae-steps__title { display: flex; align-items: center; gap: var(--ae-space-2); min-height: 28px; color: var(--ae-muted); font-size: var(--ae-text-ui); font-weight: 600; }
 .ae-steps__desc { color: var(--ae-muted); font-size: var(--ae-text-caption); line-height: 1.5; }
+.ae-steps__action { justify-self: start; margin-top: var(--ae-space-3); }
 
 .ae-steps__item--complete .ae-steps__marker { border-color: var(--ae-accent); color: var(--ae-nav-icon-current); }
 .ae-steps__item--complete::after { background: var(--ae-accent); }
@@ -1712,7 +1718,8 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .ae-modal__header > .ae-btn--icon, .ae-drawer__header > .ae-btn--icon { flex: none; margin: -3px -6px -3px auto; }
 .ae-modal__body, .ae-drawer__body { flex: 1; min-height: 0; padding: 18px 20px 20px; overflow: auto; }
 .ae-modal__body > :last-child, .ae-drawer__body > :last-child { margin-bottom: 0; }
-.ae-modal__body :is(h3, h4), .ae-drawer__body :is(h3, h4) { margin: 20px 0 6px; font: var(--ae-weight-display) 16px/1.3 var(--ae-font-display); }
+/* :where keeps classed headings (plan names, card titles) in charge of their own spacing. */
+.ae-modal__body :where(h3, h4), .ae-drawer__body :where(h3, h4) { margin: 20px 0 6px; font: var(--ae-weight-display) 16px/1.3 var(--ae-font-display); }
 .ae-modal__body > :is(h3, h4):first-child, .ae-drawer__body > :is(h3, h4):first-child { margin-top: 0; }
 .ae-modal__body .ae-field, .ae-drawer__body .ae-field { max-width: none; }
 .ae-modal__body > * + .ae-field, .ae-drawer__body > * + .ae-field, .ae-modal__body > .ae-field + .ae-field, .ae-drawer__body > .ae-field + .ae-field { margin-top: 14px; }
@@ -1841,15 +1848,16 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .ae-table__link:focus-visible::after { outline: 3px solid var(--ae-focus); outline-offset: -3px; }
 .ae-table--links tbody td > :is(button, a, input, label, select, .ae-check) { position: relative; z-index: 1; }
 
-/* Stack: under 720px each row becomes a label/value grid; the first cell is the label, actions take a full row. */
+/* Stack: under 720px each row becomes a block; the first cell is a full-width heading line, the other cells
+   pack onto the lines below, actions take a full line. */
 @media (max-width: 719px) {
   .ae-table--stack { min-width: 0; white-space: normal; }
   .ae-table--stack thead { display: none; }
-  .ae-table--stack tr { display: grid; grid-template-columns: 7rem minmax(0, 1fr); border-bottom: 1px solid var(--ae-border); }
+  .ae-table--stack tr { display: flex; flex-wrap: wrap; align-items: baseline; padding-block: 4px; border-bottom: 1px solid var(--ae-border); }
   .ae-table--stack tbody tr:last-child { border-bottom: 0; }
-  .ae-table--stack :is(th, td) { height: auto; border-bottom: 0; }
-  .ae-table--stack tr > :not(:first-child) { grid-column: 2; }
-  .ae-table--stack tr > .ae-table__actions { grid-column: 1 / -1; width: auto; text-align: start; padding-top: 0; }
+  .ae-table--stack :is(th, td) { height: auto; padding-block: 4px; border-bottom: 0; }
+  .ae-table--stack tr > :first-child, .ae-table--stack tr > .ae-table__actions { flex: 1 0 100%; }
+  .ae-table--stack tr > .ae-table__actions { width: auto; text-align: start; }
 }
 
 /* ---------- List group ---------- */
@@ -2069,6 +2077,10 @@ a.ae-card__footer:hover .ae-i { translate: 2px 0; }
 /* A filled list follows the card's corners where it meets them. */
 .ae-card--flush > .ae-card__body:first-child > .ae-list:first-child { border-start-start-radius: calc(var(--ae-radius-card) - 1px); border-start-end-radius: calc(var(--ae-radius-card) - 1px); }
 .ae-card--flush > .ae-card__body:last-child > .ae-list:last-child { border-end-start-radius: calc(var(--ae-radius-card) - 1px); border-end-end-radius: calc(var(--ae-radius-card) - 1px); }
+/* A banner keeps one rule, between it and the title, and takes the corners it meets. */
+.ae-card--flush > .ae-card__body > .ae-banner { padding-inline: var(--ae-card-pad); border-bottom: 0; border-top: var(--ae-border-width) solid color-mix(in srgb, currentColor 55%, transparent); }
+.ae-card--flush > .ae-card__body:first-child > .ae-banner:first-child { border-top: 0; border-start-start-radius: calc(var(--ae-radius-card) - 1px); border-start-end-radius: calc(var(--ae-radius-card) - 1px); }
+.ae-card--flush > .ae-card__body:last-child > .ae-banner:last-child { border-end-start-radius: calc(var(--ae-radius-card) - 1px); border-end-end-radius: calc(var(--ae-radius-card) - 1px); }
 .ae-card--flush > .ae-card__header + .ae-card__body > .ae-table-wrap thead th { border-top: var(--ae-border-width) solid var(--ae-border); }
 .ae-card--flush tbody tr:last-child > :is(td, th) { border-bottom: 0; }
 .ae-card--flush :is(th, td):first-child { padding-inline-start: var(--ae-card-pad); }
@@ -3103,6 +3115,9 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 .ae-wizard__fields > fieldset { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
 .ae-wizard__fields legend { padding: 0; margin-bottom: var(--ae-space-2); font: 600 13.5px/1.4 var(--ae-font-text); }
 .ae-wizard__footer { display: flex; align-items: center; gap: var(--ae-space-2); padding: var(--ae-space-3) var(--ae-wizard-pad); border-top: 1px solid var(--ae-border); background: var(--ae-bg); border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px); }
+/* Panel content under the intro: section rhythm and the same measure as fields and summary. */
+.ae-wizard__content { display: grid; gap: var(--ae-space-5); max-width: 640px; }
+.ae-wizard__content > * { margin: 0; }
 .ae-wizard__count { margin-inline-end: auto; font-size: var(--ae-text-small); color: var(--ae-muted); font-variant-numeric: tabular-nums; }
 
 .ae-wizard__summary { display: grid; gap: var(--ae-space-5); max-width: 640px; margin: 0; }

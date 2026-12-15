@@ -648,9 +648,26 @@
           <tr><td><code>.ae-banner__inner</code></td><td>Centred row capped at the container width.</td></tr>
           <tr><td><code>.ae-banner__icon</code>, <code>__text</code>, <code>__link</code></td><td>Leading icon, message, and one trailing link.</td></tr>
           <tr><td><code>.ae-banner__close</code></td><td>30px dismiss button. Needs an <code>aria-label</code>.</td></tr>
+          <tr><td><code>.ae-card--flush</code> with a banner</td><td>A banner in a flush card body takes card padding, swaps its bottom rule for a top rule under the title, and follows the card's corners.</td></tr>
           <tr><td><code>.ae-banner--info / --warning / --maintenance</code></td><td>Tones. Maintenance is inverted ink so it cannot be mistaken for an error.</td></tr>
         </tbody>
       </table>
+      <h3 id="banners-card">In a flush card</h3>
+      <p>To show a banner as part of a page, such as a preview in settings, put it in a <code>.ae-card--flush</code> body. It keeps one rule, between it and the title.</p>
+      <div class="sg-example">
+        <article class="ae-card ae-card--flush" style="width:100%;max-width:640px" aria-labelledby="bc-t">
+          <header class="ae-card__header"><h4 class="ae-card__title" id="bc-t">Over quota, grace period</h4></header>
+          <div class="ae-card__body">
+            <div class="ae-banner ae-banner--warning" role="note">
+              <div class="ae-banner__inner">
+                <i class="ae-i ae-i-alert-triangle ae-banner__icon" aria-hidden="true"></i>
+                <p class="ae-banner__text"><strong>Over quota: 412 of 400 clients.</strong> The 12 newest are suspended in 9 days.</p>
+                <a class="ae-banner__link" href="#banners-card">Review usage</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="sg-section" aria-labelledby="alerts">

@@ -384,7 +384,7 @@
       </div>
 
       <h3 id="table-stack">Second lines and stacking on narrow screens</h3>
-      <p><code>.ae-table__sub</code> puts a muted detail line under a cell's main text. <code>.ae-table--stack</code> suits short tables with a row header: under 720px the header row goes, each row becomes a label and value grid with the row header as the label, and the actions take a full row. Narrow the window to see it.</p>
+      <p><code>.ae-table__sub</code> puts a muted detail line under a cell's main text. <code>.ae-table--stack</code> suits short tables with a row header: under 720px the header row goes, each row becomes a block: the first cell (often the row header) on its own line, the other cells packed onto the lines below, and the actions on a full line. Narrow the window to see it.</p>
       <div class="sg-example sg-example--stack">
         <div class="ae-table-wrap">
           <table class="ae-table ae-table--stack">
@@ -408,7 +408,7 @@
           <tr><td><code>.ae-table--compact</code></td><td>36px rows.</td></tr>
           <tr><td><code>.ae-table--hover</code></td><td>Row highlight on hover.</td></tr>
           <tr><td><code>.ae-table--bordered</code></td><td>Vertical rules between columns.</td></tr>
-          <tr><td><code>.ae-table--stack</code></td><td>Under 720px: no header row; each row is a label (first cell) and value grid, actions on a full row.</td></tr>
+          <tr><td><code>.ae-table--stack</code></td><td>Under 720px: no header row; the first cell is a full-width line, the other cells pack onto the lines below, actions on a full line.</td></tr>
           <tr><td><code>.ae-table__sub</code></td><td>Muted second line inside a cell. Wraps.</td></tr>
           <tr><td><code>.ae-table__num</code></td><td>Right-aligned, tabular figures. Put it on the <code>th</code> and the <code>td</code>.</td></tr>
           <tr><td><code>.ae-table__sort</code></td><td>Button inside <code>th[aria-sort]</code>.</td></tr>
