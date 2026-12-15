@@ -481,6 +481,14 @@
         <span class="ae-cluster" style="gap:8px">trainboard-pi <span class="ae-badge ae-badge--dot ae-badge--danger" role="img" aria-label="Offline"></span></span>
         <span class="ae-cluster" style="gap:8px">pirate-audio <span class="ae-badge ae-badge--dot" role="img" aria-label="Unknown"></span></span>
       </div>
+      <h3 id="badges-caps">Caps</h3>
+      <p>Uppercase Display 800 for a short role or environment label, such as the staff strip across an app frame. One or two words; never a status.</p>
+      <div class="sg-example">
+        <span class="ae-badge ae-badge--caps">Staging</span>
+        <span class="ae-badge ae-badge--caps ae-badge--warning">Staff panel</span>
+        <span class="ae-badge ae-badge--caps ae-badge--danger">Production</span>
+        <span class="ae-badge ae-badge--caps ae-badge--outline ae-badge--info">Read only</span>
+      </div>
       <h3 id="badges-count">Count</h3>
       <p>Counts are tabular and cap at 99+. Solid fills are for counts that want attention: cyan for unread, red for failures. Everything else stays neutral.</p>
       <div class="sg-example">
@@ -524,6 +532,7 @@
           <tr><td><code>.ae-badge--success</code> <code>--warning</code> <code>--danger</code></td><td>Status tints. State only, never decoration.</td></tr>
           <tr><td><code>.ae-badge--outline</code></td><td>Transparent with a border. Combine with any tone.</td></tr>
           <tr><td><code>.ae-badge--dot</code></td><td>Leading status dot, no halo. Empty element makes a bare 8px dot.</td></tr>
+          <tr><td><code>.ae-badge--caps</code></td><td>Uppercase Display 800 with wide tracking, for role or environment labels. Combine with any tone.</td></tr>
           <tr><td><code>.ae-badge--count</code></td><td>Tabular number in an 18px pill. With <code>--accent</code> or <code>--danger</code> it fills solid.</td></tr>
         </tbody>
       </table>

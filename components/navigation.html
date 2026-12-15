@@ -1125,6 +1125,32 @@
         </main>
       </div>
       </div>
+      <h3>Strip</h3>
+      <p>Give a full-width band the class <code>ae-app__strip</code> and put it straight after the spectrum rule: the frame adds a row above the header and sidebar for it. Use it to say which environment or role this is, such as a staff panel or staging, usually as an <code>ae-banner</code> with an <code>ae-badge--caps</code> label. When narrow, the sidebar opens below the strip and header.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--frame" style="height:420px">
+      <hr class="ae-spectrum-rule">
+      <div class="ae-banner ae-banner--warning ae-app__strip" role="note"><div class="ae-banner__inner"><span><i class="ae-i ae-i-shield-check ae-banner__icon" aria-hidden="true"></i> <span class="ae-badge ae-badge--caps ae-badge--warning">Staff panel</span> staff.example.net</span><span>Signed in as Jess Smith (admin)</span></div></div>
+      <aside class="ae-app__sidebar" id="an-st">
+      <nav class="ae-sidebar" aria-label="Staff">
+        <div class="ae-sidebar__body">
+          <ul class="ae-sidebar__list">
+            <li><a class="ae-sidebar__link" href="#" aria-current="page"><i class="ae-i ae-i-layout-dashboard ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Dashboard</span></a></li>
+            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-users ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Accounts</span></a></li>
+            <li><a class="ae-sidebar__link" href="#"><i class="ae-i ae-i-mail ae-sidebar__icon" aria-hidden="true"></i><span class="ae-sidebar__label">Emails</span></a></li>
+          </ul>
+        </div>
+      </nav>
+      </aside>
+      <header class="ae-app__header">
+        <button class="ae-btn ae-btn--icon ae-btn--quiet ae-app__toggle" type="button" data-ae-toggle="an-st" aria-controls="an-st" aria-expanded="false" aria-label="Menu"><i class="ae-i ae-i-menu-2" aria-hidden="true"></i></button>
+        <h1 class="ae-app__title">Accounts</h1>
+      </header>
+      <main class="ae-app__main">
+        <p class="ae-muted sg-mock-sub">1,204 accounts.</p>
+      </main>
+      </div>
+      </div>
       <h3>Footer in main</h3>
       <p>Give a footer inside <code>.ae-app__main</code> the class <code>ae-app__footer</code>: main becomes a column, the footer sits at the bottom of a short page and after the content on a long one, with 24px above it.</p>
       <div class="sg-example sg-example--flush sg-example--sunken">
@@ -1332,6 +1358,7 @@
           <tr><td><code>ae-app__toggle</code></td><td>Menu button, shown when narrow. Use <code>data-ae-toggle</code> pointing at the sidebar wrapper.</td></tr>
           <tr><td><code>ae-app__brand</code></td><td>Mark shown in the bar when narrow.</td></tr>
           <tr><td><code>ae-app__main</code></td><td>Scrolling content region.</td></tr>
+          <tr><td><code>ae-app__strip</code></td><td>Full-width band above the header and sidebar, after the spectrum rule. Adds its own grid row.</td></tr>
           <tr><td><code>ae-app__optional</code></td><td>Hidden at the narrowest width; keep it reachable elsewhere.</td></tr>
         </tbody>
       </table>
