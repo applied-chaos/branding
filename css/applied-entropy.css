@@ -2613,9 +2613,16 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-card--flush > .ae-log--compact { margin: 0; }
 .ae-log--compact[data-wrap="true"] .ae-log__line { min-width: 0; }
 
-@media (max-width: 640px) {
+/* Columns follow the log's own width, so logs in narrow windows and cards stay readable. */
+.ae-log { container: ae-log / inline-size; }
+@container ae-log (max-width: 640px) {
   .ae-log__line { grid-template-columns: 4ch 12.5ch 6ch minmax(0, 1fr); }
   .ae-log__src { display: none; }
+}
+@container ae-log (max-width: 440px) {
+  .ae-log__line { grid-template-columns: 12.5ch 8px minmax(0, 1fr); }
+  .ae-log__line::before { content: none; }
+  .ae-log__level { width: 8px; height: 8px; padding: 0; border-radius: 50%; background: var(--lv); font-size: 0; align-self: center; }
 }
 
 /* ---------- Audit log ---------- */
