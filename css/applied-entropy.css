@@ -280,7 +280,8 @@ td { font-variant-numeric: tabular-nums; }
 .ae-tile--ink { background: var(--ae-ink); color: var(--ae-canvas); border-color: var(--ae-slate); }
 .ae-tile--sunken { background: var(--ae-panel-sunken); }
 .ae-tile > :last-child { margin-bottom: 0; }
-.ae-tile__title { display: flex; align-items: center; gap: var(--ae-space-2); margin: 0 0 var(--ae-space-3); font: var(--ae-weight-display) var(--ae-text-title)/1.3 var(--ae-font-display); }
+.ae-tile__title { display: flex; align-items: flex-start; gap: var(--ae-space-2); margin: 0 0 var(--ae-space-3); font: var(--ae-weight-display) var(--ae-text-title)/1.3 var(--ae-font-display); }
+/* Top-aligned: the 1.25em icon fills the first line, so it stays there when the title wraps. */
 .ae-tile__title .ae-i { flex: none; }
 
 /* Badge */
