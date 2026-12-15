@@ -1723,6 +1723,11 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .ae-modal[open] { transform: none; }
 @starting-style { .ae-modal[open] { transform: translateY(8px) scale(0.98); } }
 .ae-modal--sm { --ae-modal-width: 440px; }
+/* Centre over the main area, not the whole viewport: the sidebar (or rail) takes the left of an .ae-app. */
+@container ae-app (min-width: 861px) {
+  .ae-modal { inset-inline-start: var(--ae-sidebar); }
+  .ae-app:is(.ae-app--rail, [data-rail="on"], [data-rail-auto]) .ae-modal { inset-inline-start: var(--ae-rail); }
+}
 .ae-modal--lg { --ae-modal-width: 720px; }
 .ae-modal--xl { --ae-modal-width: 1040px; }
 .ae-modal > form { display: contents; }
