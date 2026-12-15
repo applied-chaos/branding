@@ -465,6 +465,25 @@ slice 1m;</textarea>
           <tr><td><code>.ae-reveal</code></td><td>Reveal button. Holds <code>.ae-reveal__show</code> and <code>.ae-reveal__hide</code> icons; swaps them on <code>aria-pressed</code>.</td></tr>
         </tbody>
       </table>
+      <h3>Filter bar</h3>
+      <p>Filters above a table or log go in one wrapping row. Selects in <code>.ae-filters</code> size to their content (elsewhere use <code>.ae-select--auto</code>); a search group takes the slack, between 220 and 320px. Labels are visually hidden, so make the first option or the placeholder say what the control filters.</p>
+      <div class="sg-example sg-example--stack">
+        <form class="ae-filters" role="search" aria-label="Filter sign-in events" onsubmit="return false">
+          <label class="ae-visually-hidden" for="fl-type">Event</label>
+          <select class="ae-select" id="fl-type"><option>All events</option><option>Sign-ins</option><option>Failed sign-ins</option></select>
+          <label class="ae-visually-hidden" for="fl-when">Period</label>
+          <select class="ae-select" id="fl-when"><option>Last 30 days</option><option>Last 7 days</option><option>Today</option></select>
+          <label class="ae-visually-hidden" for="fl-q">Search</label>
+          <div class="ae-input-group ae-search"><i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i><input class="ae-input" id="fl-q" type="search" placeholder="IP address or device" autocomplete="off"></div>
+        </form>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>.ae-filters</code></td><td>Wrapping row of filters. Selects size to content; an <code>.ae-input-group</code> grows from 220px to at most 320px.</td></tr>
+          <tr><td><code>.ae-select--auto</code></td><td>A select as wide as its longest option, anywhere.</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="sg-section" aria-labelledby="date-time">
@@ -725,12 +744,24 @@ slice 1m;</textarea>
             </div>
             <p class="ae-error" id="otp2-msg"><i class="ae-i ae-i-alert-circle" aria-hidden="true"></i>That code has expired. Ask for a new one.</p>
           </div>
+          <div class="ae-field">
+            <span class="ae-label" id="otp3-l">Start-aligned</span>
+            <div class="ae-otp ae-otp--start" role="group" aria-labelledby="otp3-l" data-ae-otp>
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder=" " aria-label="Digit 1 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 2 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 3 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 4 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 5 of 6">
+              <input class="ae-input ae-otp__digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Digit 6 of 6">
+            </div>
+          </div>
         </div>
       </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-otp</code> <code>.ae-otp__digit</code></td><td>Row of numeric boxes with <code>data-ae-otp</code>. Give every box <code>placeholder=" "</code> and its own <code>aria-label</code>; <code>--sm</code> shrinks them.</td></tr>
+          <tr><td><code>.ae-otp--start</code></td><td>Aligned to the start and capped at 360px, for a left-aligned form (a wizard step) instead of a centred card.</td></tr>
         </tbody>
       </table>
     </section>

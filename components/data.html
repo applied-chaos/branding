@@ -383,6 +383,21 @@
         </div>
       </div>
 
+      <h3 id="table-stack">Second lines and stacking on narrow screens</h3>
+      <p><code>.ae-table__sub</code> puts a muted detail line under a cell's main text. <code>.ae-table--stack</code> suits short tables with a row header: under 720px the header row goes, each row becomes a label and value grid with the row header as the label, and the actions take a full row. Narrow the window to see it.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-table-wrap">
+          <table class="ae-table ae-table--stack">
+            <caption class="ae-visually-hidden">Over quota, and what is suspended first</caption>
+            <thead><tr><th scope="col">Quota</th><th scope="col">Suspended first</th><th scope="col"><span class="ae-visually-hidden">Actions</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nodes<span class="ae-table__sub">4 of 3</span></th><td><strong>lan-cache-04</strong><span class="ae-table__sub">Newest node, added yesterday</span></td><td class="ae-table__actions"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Remove lan-cache-04</button></td></tr>
+              <tr><th scope="row">Clients<span class="ae-table__sub">412 of 400</span></th><td><strong>12 newest clients</strong><span class="ae-table__sub">Joined after the limit was reached</span></td><td class="ae-table__actions"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Raise the limit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
@@ -393,6 +408,8 @@
           <tr><td><code>.ae-table--compact</code></td><td>36px rows.</td></tr>
           <tr><td><code>.ae-table--hover</code></td><td>Row highlight on hover.</td></tr>
           <tr><td><code>.ae-table--bordered</code></td><td>Vertical rules between columns.</td></tr>
+          <tr><td><code>.ae-table--stack</code></td><td>Under 720px: no header row; each row is a label (first cell) and value grid, actions on a full row.</td></tr>
+          <tr><td><code>.ae-table__sub</code></td><td>Muted second line inside a cell. Wraps.</td></tr>
           <tr><td><code>.ae-table__num</code></td><td>Right-aligned, tabular figures. Put it on the <code>th</code> and the <code>td</code>.</td></tr>
           <tr><td><code>.ae-table__sort</code></td><td>Button inside <code>th[aria-sort]</code>.</td></tr>
           <tr><td><code>.ae-table__check</code></td><td>Narrow checkbox column.</td></tr>
@@ -475,7 +492,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-dl</code></td><td>Stacked: label above value. Wrap each pair in a <code>div</code>.</td></tr>
-          <tr><td><code>.ae-dl--cols</code></td><td>Label left, value right, rows divided. Stacks under 480px.</td></tr>
+          <tr><td><code>.ae-dl--cols</code></td><td>Label left, value right, rows divided. Stacks under 480px. Set <code>--ae-dl-term</code> (for example <code>5rem</code>) to change the label column from <code>minmax(7rem, 12rem)</code>.</td></tr>
         </tbody>
       </table>
     </section>
@@ -759,6 +776,15 @@
         </figure>
       </div>
 
+      <h3>Wrapping</h3>
+      <p>Long one-line commands with tokens in them can wrap instead of scrolling: add <code>.ae-code--wrap</code>. Inline <code>code</code> always wraps at any character, so a key like <code>lr_live_9f8e7d6c5b4a39281706f5e4d3c2b1a0ffeeddccbbaa</code> never widens the page.</p>
+      <div class="sg-example sg-example--stack">
+        <figure class="ae-code ae-code--wrap">
+          <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm ae-code__copy" type="button" data-ae-copy="code-wrap" aria-label="Copy command"><i class="ae-i ae-code__idle ae-i-copy" aria-hidden="true"></i><i class="ae-i ae-code__done ae-i-check" aria-hidden="true"></i></button>
+          <pre tabindex="0"><code id="code-wrap">curl -fsSL https://get.example.net/install.sh | sudo sh -s -- --token=enr_7Hq2xP9vKm4LwR8sT3nY6bZ1cD5fG0jA --name=lan-cache-04</code></pre>
+        </figure>
+      </div>
+
       <h3>Terminal</h3>
       <p>The terminal variant is always dark, like the hero, so a command reads the same in either theme. Use it for commands and their output, not for files.</p>
       <div class="sg-example sg-example--stack">
@@ -782,6 +808,7 @@
           <tr><td><code>.ae-code</code></td><td>A <code>figure</code> holding an optional <code>__head</code> and a <code>pre</code>. Give the <code>pre</code> <code>tabindex="0"</code> so it scrolls by keyboard.</td></tr>
           <tr><td><code>.ae-code__head</code></td><td>Header row: icon, <code>__name</code> (the filename, in mono) and the copy button.</td></tr>
           <tr><td><code>.ae-code__copy</code></td><td>The copy button. Needs <code>data-ae-copy</code> and an <code>__idle</code> and a <code>__done</code> icon. Without a header it sits in the top-right corner.</td></tr>
+          <tr><td><code>.ae-code--wrap</code></td><td>Long lines wrap at any character instead of scrolling.</td></tr>
           <tr><td><code>.ae-code--terminal</code></td><td>Always-dark terminal block. Use <code>__prompt</code> for the prompt and <code>__out</code> for output.</td></tr>
           <tr><td><code>.ae-code__comment</code></td><td>Muted text, for a comment line.</td></tr>
         </tbody>

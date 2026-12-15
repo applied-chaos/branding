@@ -275,12 +275,65 @@ $ docker compose logs -f monolithic
           </section>
         </div>
       </div>
+      <h3>Compact, with a billing interval and the current plan</h3>
+      <p>Four plans in a modal. <code>.ae-pricing--compact</code> narrows the columns and enlarges the figures. The interval switch needs no script: radios valued <code>monthly</code> and <code>annual</code> inside <code>.ae-pricing-group</code> (or <code>.ae-pricing</code> itself) show only the elements whose <code>data-interval</code> matches. The plan the account is on is sunken and its button disabled; <code>__note</code> is the muted line under the price.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-pricing-group">
+          <div class="ae-pricing__interval">
+            <div class="ae-segmented" role="radiogroup" aria-label="Billing interval">
+              <label><input type="radio" name="sg-interval" value="monthly" checked>Monthly</label>
+              <label><input type="radio" name="sg-interval" value="annual">Annual</label>
+            </div>
+          </div>
+          <div class="ae-pricing ae-pricing--compact">
+            <section class="ae-plan ae-plan--current" aria-labelledby="cplan-home">
+              <h3 class="ae-plan__name" id="cplan-home">Home <span class="ae-badge">Current</span></h3>
+              <p class="ae-plan__price">&pound;0 <small>forever</small></p>
+              <p class="ae-plan__note">No card needed.</p>
+              <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i><span><b>1</b> cache node</span></li></ul>
+              <div class="ae-plan__action"><button class="ae-btn ae-btn--ghost" type="button" disabled>Current plan</button></div>
+            </section>
+            <section class="ae-plan ae-plan--featured ae-ribbon-host" aria-labelledby="cplan-event">
+              <span class="ae-ribbon">Popular</span>
+              <h3 class="ae-plan__name" id="cplan-event">Event</h3>
+              <p class="ae-plan__price" data-interval="monthly">&pound;29 <small>a month</small></p>
+              <p class="ae-plan__price" data-interval="annual">&pound;290 <small>a year</small></p>
+              <p class="ae-plan__note" data-interval="monthly">Or &pound;290 a year, 2 months free.</p>
+              <p class="ae-plan__note" data-interval="annual">That is &pound;24.17 a month.</p>
+              <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i><span><b>3</b> cache nodes</span></li></ul>
+              <div class="ae-plan__action"><button class="ae-btn ae-btn--primary" type="button">Choose Event</button></div>
+            </section>
+            <section class="ae-plan" aria-labelledby="cplan-venue">
+              <h3 class="ae-plan__name" id="cplan-venue">Venue</h3>
+              <p class="ae-plan__price" data-interval="monthly">&pound;149 <small>a month</small></p>
+              <p class="ae-plan__price" data-interval="annual">&pound;1,490 <small>a year</small></p>
+              <p class="ae-plan__note" data-interval="monthly">Or &pound;1,490 a year, 2 months free.</p>
+              <p class="ae-plan__note" data-interval="annual">That is &pound;124.17 a month.</p>
+              <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i><span><b>Unlimited</b> nodes</span></li></ul>
+              <div class="ae-plan__action"><button class="ae-btn ae-btn--ghost" type="button">Choose Venue</button></div>
+            </section>
+            <section class="ae-plan" aria-labelledby="cplan-league">
+              <h3 class="ae-plan__name" id="cplan-league">League</h3>
+              <p class="ae-plan__price" data-interval="monthly">&pound;399 <small>a month</small></p>
+              <p class="ae-plan__price" data-interval="annual">&pound;3,990 <small>a year</small></p>
+              <p class="ae-plan__note" data-interval="monthly">Or &pound;3,990 a year, 2 months free.</p>
+              <p class="ae-plan__note" data-interval="annual">That is &pound;332.50 a month.</p>
+              <ul class="ae-plan__features"><li><i class="ae-i ae-i-check" aria-hidden="true"></i><span><b>5</b> venues</span></li></ul>
+              <div class="ae-plan__action"><button class="ae-btn ae-btn--ghost" type="button">Choose League</button></div>
+            </section>
+          </div>
+        </div>
+      </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-pricing</code></td><td>Responsive grid of plans.</td></tr>
-          <tr><td><code>.ae-plan</code>, <code>.ae-plan--featured</code></td><td>One plan. Featured adds the cyan border.</td></tr>
-          <tr><td><code>__name</code>, <code>__price</code>, <code>__desc</code>, <code>__features</code>, <code>__action</code></td><td>Parts; the action pins to the bottom so buttons align.</td></tr>
+          <tr><td><code>.ae-pricing--compact</code></td><td>190px columns (four plans in a modal), title-size name, headline-size price.</td></tr>
+          <tr><td><code>.ae-plan</code>, <code>.ae-plan--featured</code></td><td>One plan. Featured adds the cyan border; with a ribbon it doubles to 2px.</td></tr>
+          <tr><td><code>.ae-plan--current</code></td><td>The plan the account is on: sunken fill.</td></tr>
+          <tr><td><code>__name</code>, <code>__price</code>, <code>__note</code>, <code>__desc</code>, <code>__features</code>, <code>__action</code></td><td>Parts; the name lines up a badge beside it, <code>&lt;b&gt;</code> in features is set in Display, the action pins to the bottom so buttons align.</td></tr>
+          <tr><td><code>.ae-pricing-group</code>, <code>.ae-pricing__interval</code></td><td>Wrapper for an interval switch outside the grid, and the centred row that holds it.</td></tr>
+          <tr><td><code>[data-interval="monthly|annual"]</code></td><td>Shown only while the matching radio is checked.</td></tr>
         </tbody>
       </table>
     </section>
@@ -329,6 +382,17 @@ $ docker compose logs -f monolithic
           <div class="ae-card__body">
             <h3 class="ae-card__title">Cache warming</h3>
             <p class="ae-card__subtitle" style="margin-top:8px">Pre-load a list of Steam apps the night before an event.</p>
+          </div>
+        </div>
+      </div>
+      <h3>As an action</h3>
+      <p>On a <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> the ribbon becomes clickable, for example opening the upgrade modal from the plan card. <code>.ae-ribbon--accent</code> keeps it cyan in both themes.</p>
+      <div class="sg-example">
+        <div class="ae-card ae-ribbon-host" style="width:320px">
+          <button class="ae-ribbon ae-ribbon--accent" type="button">Upgrade</button>
+          <div class="ae-card__body">
+            <h3 class="ae-card__title">Home plan</h3>
+            <p class="ae-card__subtitle" style="margin-top:8px">1 of 1 cache nodes in use.</p>
           </div>
         </div>
       </div>

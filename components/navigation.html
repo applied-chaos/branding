@@ -436,13 +436,25 @@
       </div>
         </div>
       </div>
+      <h3>Link tabs</h3>
+      <p>When each tab is its own page (account sections), use links in a <code>&lt;nav&gt;</code> and mark the current one with <code>aria-current="page"</code>: no tab roles, no <code>ae.js</code>. They look the same as selected tabs, vertical too.</p>
+      <div class="sg-example sg-example--stack">
+        <nav class="ae-tabs" aria-label="Account sections">
+          <div class="ae-tabs__list">
+            <a class="ae-tabs__tab" href="#tabs">General</a>
+            <a class="ae-tabs__tab" href="#tabs" aria-current="page">Billing</a>
+            <a class="ae-tabs__tab" href="#tabs">API keys<span class="ae-tabs__count">2</span></a>
+            <a class="ae-tabs__tab" href="#tabs">Sign-in events</a>
+          </div>
+        </nav>
+      </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
-          <tr><td><code>ae-tabs</code></td><td>Wrapper for a tablist and its panels.</td></tr>
+          <tr><td><code>ae-tabs</code></td><td>Wrapper for a tablist and its panels, or a <code>&lt;nav&gt;</code> of link tabs.</td></tr>
           <tr><td><code>ae-tabs--vertical</code></td><td>List on the left, panel on the right. Set <code>aria-orientation="vertical"</code> on the tablist.</td></tr>
           <tr><td><code>ae-tabs__list</code></td><td>The <code>role="tablist"</code>. Scrolls sideways on overflow.</td></tr>
-          <tr><td><code>ae-tabs__tab</code></td><td>A <code>&lt;button role="tab"&gt;</code>. Selected: <code>aria-selected="true"</code>. Disabled: <code>aria-disabled="true"</code>.</td></tr>
+          <tr><td><code>ae-tabs__tab</code></td><td>A <code>&lt;button role="tab"&gt;</code>. Selected: <code>aria-selected="true"</code>. Disabled: <code>aria-disabled="true"</code>. As an <code>&lt;a&gt;</code> link tab: current is <code>aria-current="page"</code>.</td></tr>
           <tr><td><code>ae-tabs__count</code></td><td>Quiet count after the label.</td></tr>
           <tr><td><code>ae-tabs__panel</code></td><td>The <code>role="tabpanel"</code>. Give it <code>tabindex="0"</code> when it has no focusable content.</td></tr>
         </tbody>
@@ -1113,6 +1125,21 @@
         </main>
       </div>
       </div>
+      <h3>Footer in main</h3>
+      <p>Give a footer inside <code>.ae-app__main</code> the class <code>ae-app__footer</code>: main becomes a column, the footer sits at the bottom of a short page and after the content on a long one, with 24px above it.</p>
+      <div class="sg-example sg-example--flush sg-example--sunken">
+      <div class="ae-app ae-app--navbar" style="height:360px">
+      <hr class="ae-spectrum-rule">
+      <header class="ae-navbar"><div class="ae-navbar__inner"><a class="ae-navbar__brand ae-navbar__brand--mark" href="#"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="26" height="26"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="26" height="26"><span>lancache</span></a></div></header>
+      <main class="ae-app__main">
+        <div class="ae-page"><h1 class="sg-mock-title">Settings</h1><p class="ae-muted sg-mock-sub">A short page.</p></div>
+        <footer class="ae-footer ae-app__footer"><div class="ae-footer__row">
+          <a class="ae-footer__credit" href="https://appliedentropy.dev"><img class="ae-logo--light" src="../assets/mark-small.svg" alt="" width="20" height="24"><img class="ae-logo--dark" src="../assets/mark-small-reversed.svg" alt="" width="20" height="24">An Applied Entropy project</a>
+          <ul class="ae-footer__links"><li><a href="#app-shell">Docs</a></li><li><a href="#app-shell">Status</a></li></ul>
+        </div></footer>
+      </main>
+      </div>
+      </div>
       <h3>Navbar only</h3>
       <p><code>ae-app--navbar</code>: no sidebar. Light or <code>ae-navbar--ink</code>.</p>
       <div class="sg-example sg-example--flush sg-example--sunken">
@@ -1528,6 +1555,27 @@
           <tr><td><code>ae-anchor-nav</code></td><td>Wrapper. Use <code>&lt;nav aria-label="On this page"&gt;</code>.</td></tr>
           <tr><td><code>ae-anchor-nav--sticky</code></td><td>Sticks beside long content.</td></tr>
           <tr><td><code>ae-anchor-nav__title</code></td><td>Heading for the list.</td></tr>
+        </tbody>
+      </table>
+      <h3>Doc layout</h3>
+      <p><code>.ae-doc</code> puts the contents in a 260px column beside <code>.ae-prose</code> from 900px, for terms, privacy and long docs. A sticky contents list only sticks once the columns sit side by side; narrower, it sits above the text.</p>
+      <div class="sg-example">
+        <div class="ae-doc" style="width:100%">
+          <nav class="ae-anchor-nav ae-anchor-nav--sticky" aria-label="Contents">
+            <p class="ae-anchor-nav__title">Contents</p>
+            <ul><li><a href="#doc-1" aria-current="location">1. Who we are</a></li><li><a href="#doc-2">2. What we collect</a></li><li><a href="#doc-3">3. Your rights</a></li></ul>
+          </nav>
+          <article class="ae-prose">
+            <h2 id="doc-1">1. Who we are</h2><p>Applied Entropy runs this service from the UK. Write to privacy@example.net with any question about your data.</p>
+            <h2 id="doc-2">2. What we collect</h2><p>Your email address, the devices you enrol and when they last connected. We never see the traffic between them.</p>
+            <h2 id="doc-3">3. Your rights</h2><p>Export or delete your account at any time from Settings.</p>
+          </article>
+        </div>
+      </div>
+      <table class="sg-classes">
+        <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>ae-doc</code></td><td>Contents and prose side by side from 900px, stacked below.</td></tr>
         </tbody>
       </table>
     </section>

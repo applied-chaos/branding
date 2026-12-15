@@ -243,6 +243,18 @@
           </footer>
         </article>
       </div>
+      <p>A list in a flush card keeps its fill, so where it meets the card's edge it follows the card's rounded corners.</p>
+      <div class="sg-example sg-example--sunken">
+        <article class="ae-card ae-card--flush" style="width:100%;max-width:480px">
+          <header class="ae-card__header"><h3 class="ae-card__title">Sign-in methods</h3></header>
+          <div class="ae-card__body">
+            <ul class="ae-list ae-list--flush">
+              <li><a class="ae-list__item" href="#cards-flush"><span class="ae-list__lead"><i class="ae-i ae-i-mail" aria-hidden="true"></i></span><span class="ae-list__body"><span class="ae-list__title">Email link</span><span class="ae-list__meta">jess@example.net</span></span></a></li>
+              <li><a class="ae-list__item" href="#cards-flush"><span class="ae-list__lead"><i class="ae-i ae-i-key" aria-hidden="true"></i></span><span class="ae-list__body"><span class="ae-list__title">Passkey</span><span class="ae-list__meta">Added 3 March</span></span></a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
 
       <h3 id="cards-more">Link to the detail page</h3>
       <p>A card that summarises something with its own page says where the rest is. In the header, put a text link with a chevron in <code>.ae-card__actions</code> (<code>ae-card__more</code>): muted until hovered, never a button. On a long card, make the footer itself the link (<code>a.ae-card__footer</code>) so the whole strip is the target. Name the destination ("All nodes", "View all 24 nodes"), never a bare "More".</p>
@@ -372,7 +384,7 @@
           <tr><td><code>.ae-card__actions</code></td><td>Right-aligned button group in a header or footer.</td></tr>
           <tr><td><code>.ae-card__body</code></td><td>Padded content area; grows to fill the card.</td></tr>
           <tr><td><code>.ae-card__footer</code></td><td>Strip on the page background with a top rule, for metadata and secondary links.</td></tr>
-          <tr><td><code>.ae-card--flush</code></td><td>Removes body padding for tables and lists; first and last cells keep card padding.</td></tr>
+          <tr><td><code>.ae-card--flush</code></td><td>Removes body padding for tables and lists; first and last cells keep card padding; a list rounds where it meets the card's corners.</td></tr>
           <tr><td><code>a.ae-card</code></td><td>Linkable card: cyan border and hover fill, focus ring, active state.</td></tr>
           <tr><td><code>.ae-card__arrow</code></td><td>Trailing icon that nudges on hover inside a linkable card.</td></tr>
           <tr><td><code>.ae-card--info / --success / --warning / --danger</code></td><td>1px top border in the tone colour.</td></tr>
@@ -432,6 +444,23 @@
         </header>
       </div>
 
+      <h3 id="page-header-aside">Title badges and usage</h3>
+      <p>A badge beside the title goes in <code>__title-row</code>. A small group opposite the heading, such as two usage gauges, goes in <code>__aside</code>: 11rem columns, full width and equal columns below 720px. The row centres vertically when it has an aside.</p>
+      <div class="sg-example">
+        <header class="ae-page-header" style="width:100%;padding-top:0">
+          <div class="ae-page-header__main">
+            <div class="ae-page-header__heading">
+              <div class="ae-page-header__title-row"><h1 class="ae-page-header__title">Severn LAN</h1><span class="ae-badge">Home<span class="ae-visually-hidden"> plan</span></span></div>
+            </div>
+            <div class="ae-page-header__aside" role="group" aria-label="Usage">
+              <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="pha-n">Nodes</span><span class="ae-gauge__value">1 of 1</span></div><progress class="ae-progress ae-progress--sm" aria-labelledby="pha-n" max="1" value="1">100%</progress></div>
+              <div class="ae-gauge"><div class="ae-gauge__head"><span class="ae-gauge__label" id="pha-c">Clients</span><span class="ae-gauge__value">212 of 400</span></div><progress class="ae-progress ae-progress--sm" aria-labelledby="pha-c" max="400" value="212">53%</progress></div>
+            </div>
+            <div class="ae-page-header__actions"><button class="ae-btn ae-btn--primary" type="button">Change plan</button></div>
+          </div>
+        </header>
+      </div>
+
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
@@ -443,6 +472,8 @@
           <tr><td><code>.ae-page-header__desc</code></td><td>Optional muted sentence.</td></tr>
           <tr><td><code>.ae-page-header__actions</code></td><td>Buttons, right-aligned. Full width under the title below 720px.</td></tr>
           <tr><td><code>.ae-page-header__tabs</code></td><td>Slot for an <code>.ae-tabs</code> list; removes the header's bottom padding.</td></tr>
+          <tr><td><code>.ae-page-header__title-row</code></td><td>Title with badges beside it, wrapping.</td></tr>
+          <tr><td><code>.ae-page-header__aside</code></td><td>Group opposite the heading (usage gauges): 11rem columns, full width below 720px.</td></tr>
         </tbody>
       </table>
     </section>
@@ -722,6 +753,11 @@
           <button class="ae-btn ae-btn--ghost" type="button" aria-busy="true">Rescanning</button>
         </div>
       </div>
+      <h3 id="spinners-wait">Waiting row</h3>
+      <p>When a step waits on something outside the page (a device coming online, an email being opened), <code>.ae-wait</code> says so in a neutral sunken row: spinner, a bold line, and help text. It is not an alert; nothing is wrong yet.</p>
+      <div class="sg-example sg-example--stack">
+        <div class="ae-wait" role="status"><span class="ae-spinner ae-spinner--accent" aria-hidden="true"></span><p><strong>Waiting for lan-cache-04</strong><span class="ae-help">This page updates when the node checks in.</span></p></div>
+      </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
@@ -729,6 +765,7 @@
           <tr><td><code>.ae-spinner--sm</code></td><td>16px, for inline text.</td></tr>
           <tr><td><code>.ae-spinner--lg</code></td><td>40px with a 3px ring, for empty panels.</td></tr>
           <tr><td><code>.ae-spinner--accent</code></td><td>Cyan ring.</td></tr>
+          <tr><td><code>.ae-wait</code></td><td>Neutral sunken row: an <code>.ae-spinner</code>, then a <code>&lt;p&gt;</code> with a <code>&lt;strong&gt;</code> line and an <code>.ae-help</code>. Give it <code>role="status"</code>.</td></tr>
         </tbody>
       </table>
     </section>

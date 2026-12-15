@@ -299,6 +299,17 @@
         <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-sm">Small</button>
         <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-md">Default</button>
         <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-lg">Large</button>
+        <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="dlg-xl">Extra large</button>
+        <dialog class="ae-modal ae-modal--xl" id="dlg-xl" aria-labelledby="dlg-xl-t" data-ae-light-dismiss>
+          <div class="ae-modal__header">
+            <div class="ae-modal__heading">
+              <h2 class="ae-modal__title" id="dlg-xl-t">Change plan</h2>
+              <p class="ae-modal__desc">1040px, for four plans side by side.</p>
+            </div>
+            <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" command="close" commandfor="dlg-xl"><i class="ae-i ae-i-x" aria-hidden="true"></i></button>
+          </div>
+          <div class="ae-modal__body"><p style="margin:0">Put an <code>.ae-pricing--compact</code> grid here.</p></div>
+        </dialog>
 
         <dialog class="ae-modal ae-modal--sm" id="dlg-sm" aria-labelledby="dlg-sm-t" data-ae-light-dismiss>
           <div class="ae-modal__header">
@@ -461,7 +472,7 @@
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-modal</code></td><td>The <code>dialog</code>. 520px wide, 12px radius (<code>--ae-radius-modal</code>), capped to the viewport, with a tinted backdrop from <code>--ae-backdrop</code>.</td></tr>
-          <tr><td><code>.ae-modal--sm</code>, <code>.ae-modal--lg</code></td><td>440px and 720px widths.</td></tr>
+          <tr><td><code>.ae-modal--sm</code>, <code>.ae-modal--lg</code>, <code>.ae-modal--xl</code></td><td>440px, 720px and 1040px widths.</td></tr>
           <tr><td><code>.ae-modal__header</code>, <code>__heading</code>, <code>__title</code>, <code>__desc</code></td><td>Header row: optional icon square, a heading holding the 19px display title and a 13.5px muted description, and the close button.</td></tr>
           <tr><td><code>.ae-modal__body</code></td><td>The scrolling region. Fields inside it fill the width.</td></tr>
           <tr><td><code>.ae-modal__footer</code></td><td>Right-aligned actions on a strip in the page background, with a top rule. Primary action last.</td></tr>

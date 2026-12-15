@@ -244,6 +244,41 @@
           </div>
         </header>
       </div>
+      <h3>Hero variants</h3>
+      <p><code>.ae-hero--flat</code> drops the waves for a hero that carries its own art. <code>.ae-hero--split</code> puts the copy beside that art (<code>.ae-hero__art</code>) with a bigger headline; it stacks when narrow, and the nav goes in its own container above it. Ghost buttons on the hero stay transparent on the ink.</p>
+      <div style="border-radius:var(--ae-radius-tile);overflow:hidden">
+        <section class="ae-hero ae-hero--flat ae-hero--split" aria-label="Example">
+          <div class="ae-container">
+            <div class="ae-hero__body">
+              <h1>Your LAN, anywhere</h1>
+              <p>Put a laptop on the home network at layer 2.</p>
+              <div class="ae-cluster" style="margin-top:var(--ae-space-6)"><a class="ae-btn ae-btn--primary ae-btn--lg" href="#brand">Start free</a><a class="ae-btn ae-btn--ghost ae-btn--lg" href="#brand">See pricing</a></div>
+            </div>
+            <img class="ae-hero__art" src="assets/mark-reversed.svg" alt="" width="240" height="300" style="max-width:240px;justify-self:center">
+          </div>
+        </section>
+      </div>
+      <h3>Sections and the ink band</h3>
+      <p>Site pages stack full-width <code>.ae-section</code> bands (72px top and bottom), alternating with <code>.ae-section--sunken</code>. Close with <code>.ae-band--ink</code>: the hero's dark tokens without the waves, holding an <code>.ae-cta</code> (heading, lead, buttons, left-aligned).</p>
+      <div style="border:1px solid var(--ae-border);border-radius:var(--ae-radius-tile);overflow:hidden">
+        <section class="ae-section ae-section--sunken" aria-labelledby="sg-sec-h"><div class="ae-container"><h2 id="sg-sec-h" style="margin:0">A sunken section</h2></div></section>
+        <section class="ae-section ae-band--ink" aria-labelledby="sg-cta-h"><div class="ae-container ae-cta">
+          <h2 id="sg-cta-h">Put your devices on your home LAN</h2>
+          <p class="ae-lead">Free for one network and five devices.</p>
+          <div class="ae-cluster"><a class="ae-btn ae-btn--primary ae-btn--lg" href="#brand">Start free</a><a class="ae-btn ae-btn--ghost ae-btn--lg" href="#brand">See pricing</a></div>
+        </div></section>
+      </div>
+      <h3>Product brand and compact nav</h3>
+      <p><code>.ae-brand</code> sets a product name in Display 800 beside its mark (inline SVG in <code>currentColor</code>, or an image) in a site nav, auth card, navbar or wizard head. It is for product names only; the Applied Entropy wordmark stays outlined artwork. <code>.ae-nav--compact</code> keeps the brand, the last link and the button on one row under 720px.</p>
+      <div style="border:1px solid var(--ae-border);border-radius:var(--ae-radius-tile);overflow:hidden;background:var(--ae-bg)">
+        <div class="ae-container">
+          <nav class="ae-nav ae-nav--compact" aria-label="Example">
+            <a class="ae-nav__brand ae-brand" href="#brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/></svg><span>lancache</span></a>
+            <ul class="ae-nav__links"><li><a href="#brand">Features</a></li><li><a href="#brand">Pricing</a></li><li><a href="#brand">Sign in</a></li></ul>
+            <a class="ae-btn ae-btn--primary ae-btn--sm" href="#brand">Start free</a>
+          </nav>
+        </div>
+      </div>
       <h3>Footers</h3>
       <p><code>.ae-footer</code> follows the theme; <code>.ae-footer--ink</code> is always dark. When to use each, and the tagline rules, are in <a href="guidelines.html#footers">the guidelines</a>.</p>
       <div class="ae-stack">
