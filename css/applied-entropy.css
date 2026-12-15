@@ -3031,6 +3031,7 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 .ae-screen > main { flex: 1; display: grid; place-items: center; padding: var(--ae-space-7) var(--ae-gutter); }
 
 .ae-auth { width: 100%; max-width: 400px; }
+.ae-auth--wide { max-width: 480px; }
 .ae-auth__brand { display: flex; align-items: center; justify-content: center; gap: var(--ae-space-3); margin-bottom: var(--ae-space-5); text-decoration: none; color: var(--ae-fg); }
 .ae-auth__brand img { height: 40px; width: auto; }
 .ae-auth__brand span { font: var(--ae-weight-display) 26px/1 var(--ae-font-display); letter-spacing: -0.02em; }
