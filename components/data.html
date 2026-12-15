@@ -174,6 +174,16 @@
             </tbody>
           </table>
         </div>
+        <div class="ae-table-wrap" role="region" aria-label="Emails sent, wrapping subject" tabindex="0">
+          <table class="ae-table">
+            <caption class="ae-visually-hidden">Emails sent</caption>
+            <thead><tr><th scope="col">Sent</th><th scope="col">Subject</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Today, 09:12</td><td class="ae-wrap">Your Severn LAN 12 cache node has been offline for more than 30 minutes and clients are falling back to the internet</td><td>Delivered</td></tr>
+              <tr><td>Yesterday, 18:40</td><td class="ae-wrap">Receipt for your Pro plan</td><td>Delivered</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h3 id="table-sortable">Sortable headers</h3>
@@ -404,7 +414,7 @@
           <tr><td><code>.ae-table-wrap</code></td><td>Card-radius bordered wrapper that scrolls the table sideways. Add <code>tabindex="0"</code>, <code>role="region"</code> and a label.</td></tr>
           <tr><td><code>.ae-table-wrap--flush</code></td><td>Drops the border and radius, for a table inside a flush card.</td></tr>
           <tr><td><code>.ae-table-wrap--sticky</code></td><td>Fixed height (<code>--ae-table-height</code>, default 320px) with a sticky header.</td></tr>
-          <tr><td><code>.ae-table</code></td><td>The table. Cells do not wrap; add <code>.ae-wrap</code> to a cell that should.</td></tr>
+          <tr><td><code>.ae-table</code></td><td>The table. Cells do not wrap; add <code>.ae-wrap</code> to a cell that should (min 16rem). The other cells keep their width and the wrap cell takes what is left.</td></tr>
           <tr><td><code>.ae-table--compact</code></td><td>36px rows.</td></tr>
           <tr><td><code>.ae-table--hover</code></td><td>Row highlight on hover.</td></tr>
           <tr><td><code>.ae-table--bordered</code></td><td>Vertical rules between columns.</td></tr>
@@ -695,12 +705,16 @@
           <div class="ae-empty__actions"><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Clear search</button></div>
         </div>
       </div>
+      <div class="sg-example sg-example--stack">
+        <article class="ae-card ae-card--flush"><div class="ae-card__header"><div><h3 class="ae-card__title">Emails sent</h3></div></div><div class="ae-empty ae-empty--card"><span class="ae-empty__icon"><i class="ae-i ae-i-mail" aria-hidden="true"></i></span><p class="ae-empty__title">No emails yet</p><p class="ae-empty__text">Receipts and quota warnings will appear here.</p></div></article>
+      </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
         <tbody>
           <tr><td><code>.ae-empty</code></td><td>Centred stack: <code>__icon</code>, <code>__title</code>, <code>__text</code>, <code>__actions</code>.</td></tr>
           <tr><td><code>.ae-empty--boxed</code></td><td>Dashed border for a standalone empty state.</td></tr>
           <tr><td><code>.ae-empty--sm</code></td><td>Less padding and a smaller icon, for tables and cards.</td></tr>
+          <tr><td><code>.ae-empty--card</code></td><td>Smaller icon with 48px block padding, for an empty card body that should hold its height.</td></tr>
         </tbody>
       </table>
     </section>

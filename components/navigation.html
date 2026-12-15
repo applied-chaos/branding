@@ -487,7 +487,7 @@
       </nav>
       </div>
       <h3>Truncation</h3>
-      <p>Long names cut off with an ellipsis at 24ch (14ch on phones) and keep their full name in <code>title</code>. Items wrap onto a second line rather than overflow.</p>
+      <p>Long names cut off with an ellipsis at 24ch (14ch on phones) and keep their full name in <code>title</code>. Items wrap onto a second line rather than overflow. Parent crumbs never shrink or break; only the current crumb gives way, down to an ellipsis.</p>
       <div class="sg-example sg-example--stack">
         <div style="max-width:420px">
       <nav class="ae-breadcrumb" aria-label="Breadcrumb">
@@ -498,6 +498,15 @@
         </ol>
       </nav>
         </div>
+        <div style="max-width:240px">
+      <nav class="ae-breadcrumb" aria-label="Breadcrumb">
+        <ol class="ae-breadcrumb__list">
+          <li class="ae-breadcrumb__item"><a href="#">Dashboard</a></li>
+          <li class="ae-breadcrumb__item"><a href="#">Accounts</a></li>
+          <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page" title="Your account is over quota"><span class="ae-breadcrumb__text">Your account is over quota</span></span></li>
+        </ol>
+      </nav>
+        </div>
       </div>
       <table class="sg-classes">
         <thead><tr><th scope="col">Class</th><th scope="col">Does</th></tr></thead>
@@ -505,7 +514,7 @@
           <tr><td><code>ae-breadcrumb</code></td><td>Wrapper. Use <code>&lt;nav aria-label="Breadcrumb"&gt;</code>.</td></tr>
           <tr><td><code>ae-breadcrumb__list</code></td><td>The <code>&lt;ol&gt;</code>.</td></tr>
           <tr><td><code>ae-breadcrumb__item</code></td><td>A level. The slash separator is drawn by CSS, so there is nothing for screen readers to skip.</td></tr>
-          <tr><td><code>ae-breadcrumb__current</code></td><td>The current page, as text.</td></tr>
+          <tr><td><code>ae-breadcrumb__current</code></td><td>The current page, as text. The only crumb that shrinks; truncates with an ellipsis.</td></tr>
           <tr><td><code>ae-breadcrumb__text</code></td><td>Wraps a label so it can truncate.</td></tr>
           <tr><td><code>ae-breadcrumb__more</code></td><td>Button that stands in for collapsed levels.</td></tr>
         </tbody>
