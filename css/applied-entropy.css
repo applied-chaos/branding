@@ -574,7 +574,7 @@ img.ae-avatar { display: block; object-fit: cover; }
 .ae-field { grid-template-columns: minmax(0, 1fr); align-content: start; }
 .ae-field--wide { max-width: none; }
 .ae-field:has(:disabled) > .ae-label { color: var(--ae-muted); }
-.ae-help, .ae-error, .ae-valid { margin: 0; }
+:where(.ae-help, .ae-error, .ae-valid) { margin: 0; }
 .ae-field__head, .ae-field__foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ae-space-3); }
 .ae-field__head > .ae-label, .ae-field__foot > .ae-help { min-width: 0; }
 .ae-field__head a { font-size: var(--ae-text-caption); }
@@ -1922,7 +1922,8 @@ a.ae-list__item[aria-current] .ae-list__lead, button.ae-list__item[aria-current]
 .ae-skeleton-row > :last-child { flex: 1; }
 
 /* ---------- Code block ---------- */
-.ae-code { position: relative; margin: 0; overflow: hidden; color: var(--ae-fg); background: var(--ae-panel); border: var(--ae-border-width) solid var(--ae-border); border-radius: var(--ae-radius-card); }
+:where(.ae-code), :where(.ae-howto > li) { margin: 0; }
+.ae-code { position: relative; overflow: hidden; color: var(--ae-fg); background: var(--ae-panel); border: var(--ae-border-width) solid var(--ae-border); border-radius: var(--ae-radius-card); }
 .ae-code__head { display: flex; align-items: center; gap: var(--ae-space-2); min-height: 40px; padding: 3px 4px 3px var(--ae-space-4); color: var(--ae-muted); background: var(--ae-panel-sunken); border-bottom: 1px solid var(--ae-border); font-size: var(--ae-text-caption); }
 .ae-code__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ae-font-mono); font-weight: 500; color: var(--ae-fg); }
 .ae-code pre { margin: 0; padding: 14px var(--ae-space-4); overflow-x: auto; color: inherit; background: transparent; border: 0; border-radius: 0; font-size: 13.5px; tab-size: 2; }
@@ -2946,7 +2947,7 @@ details[open] > summary > .ae-tree__fold { transform: rotate(90deg); }
 
 /* ---------- How it works (order matters) ---------- */
 .ae-howto { display: grid; gap: var(--ae-space-5); margin: 0; padding: 0; list-style: none; counter-reset: ae-howto; max-width: 64ch; }
-.ae-howto > li { position: relative; margin: 0; padding-inline-start: 44px; counter-increment: ae-howto; }
+.ae-howto > li { position: relative; min-width: 0; padding-inline-start: 44px; counter-increment: ae-howto; }
 .ae-howto > li::before { content: counter(ae-howto); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--ae-border-strong); border-radius: 50%; background: var(--ae-panel); font: 800 14px/1 var(--ae-font-display); font-variant-numeric: tabular-nums; }
 .ae-howto > li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: calc(var(--ae-space-5) * -1 + 6px); width: 1px; background: var(--ae-border-strong); }
 .ae-howto h3 { margin: 0 0 2px; font: 700 var(--ae-text-label)/1.4 var(--ae-font-text); letter-spacing: 0; }
