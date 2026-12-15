@@ -1290,7 +1290,11 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 .ae-app__toggle { display: none; }
 .ae-app__header .ae-navbar__search { margin-inline-start: 0; }
 .ae-app__header .ae-navbar__crumbs + .ae-navbar__search, .ae-app__header .ae-navbar__links ~ .ae-navbar__search { margin-inline-start: auto; }
-.ae-app__main { grid-area: main; min-width: 0; min-height: 0; padding: var(--ae-space-5); overflow: auto; }
+.ae-app__main { --ae-app-pad: var(--ae-space-5); grid-area: main; min-width: 0; min-height: 0; padding: var(--ae-app-pad); overflow: auto; }
+/* Banners at the top of main run flush to its edges, under the header. */
+.ae-app__main > .ae-banner { margin-inline: calc(-1 * var(--ae-app-pad)); padding-inline: var(--ae-app-pad); }
+.ae-app__main > .ae-banner:first-child { margin-top: calc(-1 * var(--ae-app-pad)); }
+.ae-app__main > .ae-banner:not(:has(+ .ae-banner)) { margin-bottom: var(--ae-app-pad); }
 
 .ae-app--navbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "main"; }
 .ae-app--frame .ae-sidebar__footer { display: none; }
@@ -1314,7 +1318,7 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
   .ae-app__header .ae-navbar__crumbs, .ae-app__header .ae-navbar__links ~ .ae-navbar__actions { margin-inline-start: 0; }
   .ae-app__header .ae-navbar__actions { margin-inline-start: auto; }
   .ae-app__header .ae-usermenu__name { display: none; }
-  .ae-app__main { padding: var(--ae-space-4); }
+  .ae-app__main { --ae-app-pad: var(--ae-space-4); }
 }
 
 /* Collapsible sidebar (wide screens). Collapsed = .ae-app--rail, the user's [data-rail="on"], or ae.js's [data-rail-auto].
