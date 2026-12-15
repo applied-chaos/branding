@@ -212,7 +212,8 @@ td { font-variant-numeric: tabular-nums; }
 .ae-page { width: 100%; max-width: calc(var(--ae-container) - 2 * var(--ae-gutter)); margin-inline: auto; }
 .ae-page--narrow { max-width: var(--ae-page-narrow); }
 .ae-page--full { max-width: none; }
-.ae-stack > * + * { margin-top: var(--ae-space-4); }
+/* Beats single-class margin resets on components (they set margin: 0), so stack spacing always applies. */
+.ae-stack > :not(:first-child) { margin-top: var(--ae-space-4); }
 .ae-cluster { display: flex; flex-wrap: wrap; gap: var(--ae-space-3); align-items: center; }
 .ae-grid { display: grid; gap: var(--ae-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 :is(ul, ol):where(.ae-grid, .ae-grid--2, .ae-grid--3, .ae-grid--4) { margin: 0; padding: 0; list-style: none; }
