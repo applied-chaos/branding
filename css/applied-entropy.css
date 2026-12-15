@@ -2100,6 +2100,9 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-alert__body > * { margin: 0; }
 .ae-alert__body > strong { margin-inline-end: 6px; }
 .ae-alert__body > p { display: inline; }
+/* Stacked: title on its own line, text below. */
+.ae-alert--stacked .ae-alert__body > strong { display: block; margin-inline-end: 0; }
+.ae-alert--stacked .ae-alert__body > p { display: block; }
 .ae-alert > .ae-alert__actions { margin-block: -4px; }
 .ae-alert > .ae-alert__link, .ae-alert > .ae-alert__actions { grid-column: 3; grid-row: 1; }
 .ae-alert__link { color: var(--ae-link); font-weight: 600; text-decoration: none; }
