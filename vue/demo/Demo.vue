@@ -20,6 +20,8 @@ const filter = ref<string[]>([]);
       <template #logs>Nothing alarming</template>
     </AeTabs>
 
+    <AeTabs model-value="clients" label="Cache pages" :tabs="[{ id: 'overview', label: 'Overview', to: '#overview' }, { id: 'clients', label: 'Clients', to: '#clients' }]" />
+
     <AeSteps label="Setup" :steps="[{ title: 'Pick a disk', state: 'complete' }, { title: 'Warm the cache', state: 'current', description: '42 of 86' }, { title: 'Check hit rate' }]" />
 
     <div style="display: flex; gap: 0.75rem; align-items: center">
