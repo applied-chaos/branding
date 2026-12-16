@@ -105,6 +105,23 @@ describe("AeModal icon", () => {
   });
 });
 
+describe("AeModal body and closable", () => {
+  it("stacks the body and hides the close button when closable is off", () => {
+    const on = mount(AeModal, { props: { title: "Hi", modelValue: false } });
+    expect(on.find(".ae-modal__body").classes()).toContain("ae-stack");
+    expect(on.find(".ae-modal__header button").exists()).toBe(true);
+    const off = mount(AeModal, { props: { title: "Hi", closable: false, modelValue: false } });
+    expect(off.find(".ae-modal__header button").exists()).toBe(false);
+  });
+});
+
+describe("AeAlert icon", () => {
+  it("overrides the tone icon", () => {
+    expect(mount(AeAlert, { props: { tone: "danger", icon: "alert-triangle" } }).find(".ae-alert__icon").classes()).toContain("ae-i-alert-triangle");
+    expect(mount(AeAlert, { props: { tone: "danger" } }).find(".ae-alert__icon").classes()).toContain("ae-i-alert-circle");
+  });
+});
+
 describe("AeMenu current item", () => {
   it("marks checked items as menuitemradio with a check icon", () => {
     const w = mount(AeMenu, { props: { label: "Networks", items: [{ type: "item", id: "a", label: "A", checked: true }, { type: "item", id: "b", label: "B", checked: false }, { type: "item", id: "c", label: "C" }] } });
@@ -248,7 +265,7 @@ describe("AeChart", () => {
 describe("AeWizardRail", () => {
   const groups = [
     { label: "Your account", steps: [{ id: "terms", label: "Terms", state: "complete" as const, icon: "file-text" }] },
-    { label: "Set up", steps: [{ id: "net", label: "Network", state: "complete" as const, link: true }, { id: "dev", label: "First device", state: "current" as const }] },
+    { label: "Set up", steps: [{ id: "net", label: "Network", state: "complete" as const, href: "/net" }, { id: "dev", label: "First device", state: "current" as const }] },
   ];
   it("numbers only steps without an icon, marks the current step and emits for linked ones", async () => {
     const w = mount(AeWizardRail, { props: { groups } });
@@ -257,7 +274,16 @@ describe("AeWizardRail", () => {
     expect(steps.map((x) => x.find(".ae-wizard__num").text())).toEqual(["", "1", "2"]);
     expect(steps[2].find("button").attributes("aria-current")).toBe("step");
     expect(steps[0].find("button").attributes("disabled")).toBeDefined();
-    await steps[1].find("button").trigger("click");
+    const a = steps[1].find("a");
+    expect(a.attributes("href")).toBe("/net");
+    await a.trigger("click");
     expect(w.emitted("select")).toEqual([["net"]]);
+  });
+  it("marks an error step with the alert icon and a hidden label", () => {
+    const w = mount(AeWizardRail, { props: { groups: [{ label: "Set up", steps: [{ id: "n", label: "Network", state: "error" as const }] }] } });
+    expect(w.find(".ae-wizard__step").attributes("data-state")).toBe("error");
+    expect(w.find(".ae-wizard__marker > .ae-i-alert-circle").exists()).toBe(true);
+    expect(w.find(".ae-visually-hidden").text()).toBe("Needs attention:");
+    expect(w.find("button").attributes("aria-current")).toBe("step");
   });
 });
