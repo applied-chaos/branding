@@ -1,0 +1,157 @@
+import { mount } from "@vue/test-utils";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
+import { AeAlert, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, dismissToast, toast } from "../src";
+import { toasts } from "../src/toast";
+
+describe("AeAlert", () => {
+  it("renders tone markup and dismisses", async () => {
+    const w = mount(AeAlert, { props: { tone: "warning", title: "Degraded", dismissible: true }, slots: { default: "Disk full" } });
+    expect(w.classes()).toContain("ae-alert--warning");
+    expect(w.find(".ae-alert__icon").classes()).toContain("ae-i-alert-triangle");
+    await w.find("button").trigger("click");
+    expect(w.emitted("dismiss")).toHaveLength(1);
+    expect(w.find(".ae-alert").exists()).toBe(false);
+  });
+});
+
+describe("AeTabs", () => {
+  const tabs = [{ id: "a", label: "A" }, { id: "b", label: "B", count: 3 }, { id: "c", label: "C", disabled: true }, { id: "d", label: "D" }];
+  const make = (vertical = false) => mount(AeTabs, {
+    attachTo: document.body,
+    props: { tabs, label: "demo", vertical, modelValue: "a", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }) },
+    slots: { a: "pa", b: "pb", c: "pc", d: "pd" },
+  });
+  let w: ReturnType<typeof make>;
+
+  it("selects on click and hides other panels", async () => {
+    w = make();
+    await w.findAll('[role="tab"]')[1].trigger("click");
+    const panels = w.findAll('[role="tabpanel"]');
+    expect(panels.map(p => p.attributes("hidden") !== undefined)).toEqual([true, false, true, true]);
+    expect(w.findAll('[role="tab"]')[1].attributes("aria-selected")).toBe("true");
+    expect(w.findAll('[role="tab"]')[0].attributes("tabindex")).toBe("-1");
+    expect(w.find(".ae-tabs__count").text()).toBe("3");
+  });
+  it("ignores disabled tabs and wraps with arrow keys", async () => {
+    w = make();
+    await w.findAll('[role="tab"]')[2].trigger("click");
+    expect(w.findAll('[role="tab"]')[0].attributes("aria-selected")).toBe("true");
+    const list = w.find('[role="tablist"]');
+    await list.trigger("keydown", { key: "ArrowRight" });
+    await list.trigger("keydown", { key: "ArrowRight" });
+    expect(w.findAll('[role="tab"]')[3].attributes("aria-selected")).toBe("true");
+    await list.trigger("keydown", { key: "ArrowRight" });
+    expect(w.findAll('[role="tab"]')[0].attributes("aria-selected")).toBe("true");
+    await list.trigger("keydown", { key: "End" });
+    expect(w.findAll('[role="tab"]')[3].attributes("aria-selected")).toBe("true");
+  });
+  it("uses up/down when vertical", async () => {
+    w = make(true);
+    await w.find('[role="tablist"]').trigger("keydown", { key: "ArrowDown" });
+    expect(w.findAll('[role="tab"]')[1].attributes("aria-selected")).toBe("true");
+    expect(w.find('[role="tablist"]').attributes("aria-orientation")).toBe("vertical");
+  });
+});
+
+describe("AeModal", () => {
+  beforeEach(() => {
+    HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
+    HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); this.dispatchEvent(new Event("close")); };
+  });
+  it("opens and closes with v-model, including backdrop click", async () => {
+    const w = mount(AeModal, { props: { title: "Hi", modelValue: false, "onUpdate:modelValue": (v: boolean) => w.setProps({ modelValue: v }) }, slots: { default: "body", footer: "foot" } });
+    const d = w.find("dialog").element as HTMLDialogElement;
+    expect(d.open).toBe(false);
+    await w.setProps({ modelValue: true });
+    expect(d.open).toBe(true);
+    expect(d.getAttribute("aria-labelledby")).toBe(w.find(".ae-modal__title").attributes("id"));
+    await w.find("dialog").trigger("click");
+    expect(d.open).toBe(false);
+    expect(w.props("modelValue")).toBe(false);
+    await w.setProps({ modelValue: true });
+    await w.find(".ae-modal__header button").trigger("click");
+    expect(d.open).toBe(false);
+    expect(w.find(".ae-modal__footer").text()).toBe("foot");
+  });
+});
+
+describe("AeMenu", () => {
+  it("emits select, hides popover, skips disabled, navigates with keys", async () => {
+    const w = mount(AeMenu, {
+      attachTo: document.body,
+      props: { label: "Actions", items: [{ type: "header", label: "node" }, { type: "item", id: "r", label: "Rename" }, { type: "item", id: "x", label: "Nope", disabled: true }, { type: "divider" }, { type: "item", id: "d", label: "Delete", danger: true }] },
+      slots: { trigger: '<template #trigger="{ target }"><button :popovertarget="target">Open</button></template>' },
+    });
+    const menu = w.find('[role="menu"]');
+    const hide = vi.fn();
+    (menu.element as HTMLElement).hidePopover = hide;
+    const items = w.findAll('[role="menuitem"]');
+    expect(items[1].attributes("aria-disabled")).toBe("true");
+    expect(items[2].classes()).toContain("ae-menu__item--danger");
+    expect(w.find("button[popovertarget]").attributes("popovertarget")).toBe(menu.attributes("id"));
+
+    (items[0].element as HTMLElement).focus();
+    await menu.trigger("keydown", { key: "ArrowDown" });
+    expect(document.activeElement).toBe(items[2].element);
+    await menu.trigger("keydown", { key: "ArrowDown" });
+    expect(document.activeElement).toBe(items[0].element);
+
+    await items[1].trigger("click");
+    expect(w.emitted("select")).toBeUndefined();
+    await items[2].trigger("click");
+    expect(w.emitted("select")).toEqual([["d"]]);
+    expect(hide).toHaveBeenCalledOnce();
+  });
+});
+
+describe("AeSteps", () => {
+  it("marks complete, current and error states", () => {
+    const w = mount(AeSteps, { props: { label: "Setup", steps: [{ title: "One", state: "complete" }, { title: "Two", state: "current", description: "now" }, { title: "Three", state: "error" }, { title: "Four" }] } });
+    const li = w.findAll("li");
+    expect(li[0].classes()).toContain("ae-steps__item--complete");
+    expect(li[0].text()).toContain("Complete: One");
+    expect(li[1].attributes("aria-current")).toBe("step");
+    expect(li[1].find(".ae-steps__marker").text()).toBe("2");
+    expect(li[2].classes()).toContain("ae-steps__item--error");
+    expect(li[3].attributes("aria-current")).toBeUndefined();
+  });
+});
+
+describe("AeStepper", () => {
+  it("steps within bounds and disables at the ends", async () => {
+    const w = mount(AeStepper, { props: { label: "Seats", min: 0, max: 16, step: 8, modelValue: 8, "onUpdate:modelValue": (v: number) => w.setProps({ modelValue: v }) } });
+    const [down, up] = w.findAll("button");
+    await up.trigger("click");
+    expect(w.props("modelValue")).toBe(16);
+    expect(up.attributes("disabled")).toBeDefined();
+    await down.trigger("click");
+    await down.trigger("click");
+    expect(w.props("modelValue")).toBe(0);
+    expect(down.attributes("disabled")).toBeDefined();
+    await w.find("input").setValue("5");
+    expect(w.props("modelValue")).toBe(5);
+  });
+});
+
+describe("toast", () => {
+  beforeEach(() => { [...toasts].forEach(t => dismissToast(t.id)); vi.useFakeTimers(); });
+  it("shows, caps at four, auto-dismisses and manually dismisses", async () => {
+    const w = mount(AeToasts);
+    for (let i = 0; i < 5; i++) toast({ title: `t${i}`, tone: "success" });
+    await nextTick();
+    expect(w.findAll(".ae-toast").map(t => t.find("strong").text())).toEqual(["t1", "t2", "t3", "t4"]);
+    expect(w.find(".ae-toast--success i").classes()).toContain("ae-i-circle-check");
+    await w.find(".ae-toast button").trigger("click");
+    expect(w.findAll(".ae-toast")).toHaveLength(3);
+    vi.advanceTimersByTime(5000);
+    await nextTick();
+    expect(w.findAll(".ae-toast")).toHaveLength(0);
+    const close = toast({ title: "sticky", timeout: 0 });
+    vi.advanceTimersByTime(60000);
+    expect(toasts).toHaveLength(1);
+    close();
+    expect(toasts).toHaveLength(0);
+    vi.useRealTimers();
+  });
+});
