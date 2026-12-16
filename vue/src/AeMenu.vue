@@ -29,7 +29,7 @@ function onKey(e: KeyboardEvent) {
   }
 }
 function pick(id: string) {
-  menu.value?.hidePopover();
+  menu.value?.hidePopover?.();
   emit("select", id);
 }
 </script>
