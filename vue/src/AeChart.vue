@@ -18,6 +18,8 @@ const props = withDefaults(defineProps<{
   w?: number;
   h?: number;
   emptyText?: string;
+  /** Line only, no axes, tooltips or legend; sized by CSS width, aria-hidden */
+  spark?: boolean;
 }>(), { gaps: () => [], gapLabel: "No data", w: 720, h: 220, emptyText: "Points appear once the Bridge reports." });
 
 const PAD = { l: 40, r: 8, t: 8, b: 24 };
@@ -46,7 +48,8 @@ function niceStep(raw: number, whole: boolean): number {
 const v = computed(() => {
   const series = props.series.map((s) => ({ ...s, points: thin(s.points) }));
   if (!series.some((s) => s.points.length)) return undefined;
-  const left = PAD.l, right = props.w - PAD.r, top = PAD.t, bottom = props.h - PAD.b;
+  const left = props.spark ? 0 : PAD.l, right = props.spark ? props.w : props.w - PAD.r;
+  const top = props.spark ? 2 : PAD.t, bottom = props.spark ? props.h - 2 : props.h - PAD.b;
   const span = props.to - props.from;
   const x = (t: number) => (span <= 0 ? left : Math.min(right, Math.max(left, left + ((t - props.from) / span) * (right - left))));
   const maxV = Math.max(0, ...props.series.flatMap((s) => [...s.points.map((p) => p.v), ...(s.band ?? []).map((b) => b.hi)]));
@@ -103,7 +106,12 @@ const v = computed(() => {
 </script>
 
 <template>
-  <figure class="ae-chart">
+  <svg v-if="spark" :viewBox="`0 0 ${w} ${h}`" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 40px; overflow: visible">
+    <template v-if="v">
+      <path v-for="l in v.lines" :key="l.name" v-show="l.path" class="ae-chart__line" :d="l.path" style="stroke-width: 1.5; vector-effect: non-scaling-stroke" />
+    </template>
+  </svg>
+  <figure v-else class="ae-chart">
     <div v-if="!v" class="ae-chart-empty"><strong>No data yet</strong><span>{{ emptyText }}</span></div>
     <template v-else>
       <div class="ae-chart__plot">

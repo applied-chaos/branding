@@ -171,6 +171,14 @@ describe("AeChart", () => {
     expect(w.find(".ae-chart__line").attributes("d")?.match(/M/g)).toHaveLength(2);
     expect(w.find("rect.ae-chart__area").attributes("data-tip")).toContain("From|");
   });
+  it("spark mode is a bare line that breaks at gaps", () => {
+    const w = mount(AeChart, { props: { title: "T", from, to, w: 240, h: 40, spark: true, series: [{ name: "A", points: pts(4) }], gaps: [{ from: from + 700_000, to: from + 1_100_000 }] } });
+    expect(w.element.tagName.toLowerCase()).toBe("svg");
+    expect(w.find(".ae-chart__line").attributes("d")?.match(/M/g)).toHaveLength(2);
+    expect(w.find(".ae-chart__hit").exists()).toBe(false);
+    expect(w.find(".ae-legend").exists()).toBe(false);
+    expect(w.attributes("aria-hidden")).toBe("true");
+  });
   it("says so when empty", () => {
     const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: [] }] } });
     expect(w.text()).toContain("No data yet");
