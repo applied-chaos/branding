@@ -13,7 +13,7 @@ from urllib.parse import quote
 ICONS = """
 video checkbox bold italic arrow-back-up arrow-forward-up
 activity adjustments adjustments-horizontal alert-circle alert-triangle api arrow-down arrow-left arrow-right
-arrow-up arrow-up-right arrows-sort bell bell-off bolt book bookmark books box brand-github broadcast
+arrow-up arrow-up-right arrows-sort bell bell-off bolt book bookmark books box brand-discord brand-github broadcast
 building-store calendar chart-bar chart-line check checks chevron-down chevron-left chevron-right chevron-up
 chevrons-left chevrons-right circle-check circle-dot circle-x clipboard clock cloud cloud-download code command
 copy cpu credit-card database device-desktop device-laptop device-mobile dots dots-vertical download edit
