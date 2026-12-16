@@ -10,8 +10,11 @@ export interface WizardStep {
 }
 export interface WizardGroup { label: string; steps: WizardStep[] }
 
-defineProps<{ groups: WizardGroup[]; label?: string }>();
+const props = defineProps<{ groups: WizardGroup[]; label?: string }>();
 const emit = defineEmits<{ select: [id: string] }>();
+// Icon steps carry no number, so they do not count.
+const number = (gi: number, i: number) =>
+  props.groups.slice(0, gi).reduce((n, g) => n + g.steps.filter((s) => !s.icon).length, 0) + props.groups[gi].steps.slice(0, i).filter((s) => !s.icon).length + 1;
 </script>
 
 <template>
@@ -24,7 +27,7 @@ const emit = defineEmits<{ select: [id: string] }>();
           :aria-current="s.state === 'current' ? 'step' : undefined" @click="s.link && emit('select', s.id)"
         >
           <span class="ae-wizard__marker">
-            <span class="ae-wizard__num"><i v-if="s.icon" :class="['ae-i', `ae-i-${s.icon}`]" aria-hidden="true"></i><template v-else>{{ groups.slice(0, gi).reduce((n, x) => n + x.steps.length, 0) + i + 1 }}</template></span>
+            <span class="ae-wizard__num"><i v-if="s.icon" :class="['ae-i', `ae-i-${s.icon}`]" aria-hidden="true"></i><template v-else>{{ number(gi, i) }}</template></span>
             <i class="ae-i ae-i-check" aria-hidden="true"></i>
           </span>
           <span class="ae-wizard__label"><span v-if="s.state === 'complete'" class="ae-visually-hidden">Done: </span>{{ s.label }}</span>

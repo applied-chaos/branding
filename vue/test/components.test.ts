@@ -15,6 +15,23 @@ describe("AeAlert", () => {
   });
 });
 
+describe("AeAlert roles and layout", () => {
+  it("is role=alert for danger or assertive, status otherwise", () => {
+    expect(mount(AeAlert, { props: { tone: "danger" } }).attributes("role")).toBe("alert");
+    expect(mount(AeAlert, { props: { tone: "warning", assertive: true } }).attributes("role")).toBe("alert");
+    expect(mount(AeAlert, { props: { tone: "info" } }).attributes("role")).toBe("status");
+  });
+  it("stacks title over body and wraps the action slot", () => {
+    const w = mount(AeAlert, { props: { title: "T" }, slots: { default: "Body", action: "<a>Go</a>" } });
+    expect(w.classes()).toContain("ae-alert--stacked");
+    expect(w.find(".ae-alert__actions a").exists()).toBe(true);
+    const t = mount(AeAlert, { props: { title: "T" } });
+    expect(t.classes()).not.toContain("ae-alert--stacked");
+    expect(t.find("p").exists()).toBe(false);
+    expect(t.find(".ae-alert__actions").exists()).toBe(false);
+  });
+});
+
 describe("AeTabs", () => {
   const tabs = [{ id: "a", label: "A" }, { id: "b", label: "B", count: 3 }, { id: "c", label: "C", disabled: true }, { id: "d", label: "D" }];
   const make = (vertical = false) => mount(AeTabs, {
@@ -73,6 +90,33 @@ describe("AeModal", () => {
     await w.find(".ae-modal__header button").trigger("click");
     expect(d.open).toBe(false);
     expect(w.find(".ae-modal__footer").text()).toBe("foot");
+  });
+});
+
+describe("AeModal icon", () => {
+  it("renders the toned icon tile and alertdialog semantics", () => {
+    const w = mount(AeModal, { props: { title: "Delete?", description: "Sure", icon: "trash", tone: "danger", alert: true, modelValue: false } });
+    expect(w.find(".ae-modal__icon--danger .ae-i-trash").exists()).toBe(true);
+    expect(w.find("dialog").attributes("role")).toBe("alertdialog");
+    expect(w.find("dialog").attributes("aria-describedby")).toBe(w.find(".ae-modal__desc").attributes("id"));
+    const plain = mount(AeModal, { props: { title: "Hi", modelValue: false } });
+    expect(plain.find(".ae-modal__icon").exists()).toBe(false);
+    expect(plain.find("dialog").attributes("role")).toBeUndefined();
+  });
+});
+
+describe("AeMenu current item", () => {
+  it("marks checked items as menuitemradio with a check icon", () => {
+    const w = mount(AeMenu, { props: { label: "Networks", items: [{ type: "item", id: "a", label: "A", checked: true }, { type: "item", id: "b", label: "B", checked: false }, { type: "item", id: "c", label: "C" }] } });
+    const items = w.findAll(".ae-menu__item");
+    expect(items.map((i) => i.attributes("role"))).toEqual(["menuitemradio", "menuitemradio", "menuitem"]);
+    expect(items.map((i) => i.attributes("aria-checked"))).toEqual(["true", "false", undefined]);
+    expect(items[0].find(".ae-menu__check").exists()).toBe(true);
+    expect(items[2].find(".ae-menu__check").exists()).toBe(false);
+  });
+  it("renders the identity slot before the items", () => {
+    const w = mount(AeMenu, { props: { label: "Account", items: [{ type: "item", id: "a", label: "A" }] }, slots: { identity: '<div class="who">Ann</div>' } });
+    expect(w.find('[role="menu"]').element.firstElementChild?.className).toBe("who");
   });
 });
 
@@ -156,6 +200,15 @@ describe("toast", () => {
   });
 });
 
+describe("AeChart legend", () => {
+  it("renders the legend before the plot", () => {
+    const pts = [{ t: 0, v: 1 }, { t: 1, v: 2 }];
+    const w = mount(AeChart, { props: { title: "T", from: 0, to: 1, series: [{ name: "A", points: pts }, { name: "B", points: pts }] } });
+    const kids = [...w.find("figure").element.children].map((c) => c.className);
+    expect(kids.indexOf("ae-legend ae-legend--lines")).toBeLessThan(kids.indexOf("ae-chart__plot"));
+  });
+});
+
 describe("AeChart", () => {
   const from = Date.UTC(2026, 0, 1), to = from + 3600_000;
   const pts = (n: number) => Array.from({ length: n }, (_, i) => ({ t: from + i * 600_000, v: i + 1 }));
@@ -197,11 +250,11 @@ describe("AeWizardRail", () => {
     { label: "Your account", steps: [{ id: "terms", label: "Terms", state: "complete" as const, icon: "file-text" }] },
     { label: "Set up", steps: [{ id: "net", label: "Network", state: "complete" as const, link: true }, { id: "dev", label: "First device", state: "current" as const }] },
   ];
-  it("numbers across groups, marks the current step and emits for linked ones", async () => {
+  it("numbers only steps without an icon, marks the current step and emits for linked ones", async () => {
     const w = mount(AeWizardRail, { props: { groups } });
     const steps = w.findAll(".ae-wizard__step");
     expect(steps.map((s) => s.attributes("data-state"))).toEqual(["complete", "complete", "current"]);
-    expect(steps[2].find(".ae-wizard__num").text()).toBe("3");
+    expect(steps.map((x) => x.find(".ae-wizard__num").text())).toEqual(["", "1", "2"]);
     expect(steps[2].find("button").attributes("aria-current")).toBe("step");
     expect(steps[0].find("button").attributes("disabled")).toBeDefined();
     await steps[1].find("button").trigger("click");
