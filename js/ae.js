@@ -463,7 +463,7 @@
   const peekable = app => !app.classList.contains("ae-app--rail-nopeek");
   const peekTimers = new WeakMap();
   const later = (app, ms, fn) => { clearTimeout(peekTimers.get(app)); peekTimers.set(app, setTimeout(fn, ms)); };
-  const RAIL_AUTO_MIN = 860, RAIL_AUTO_MAX = 1280;
+  const RAIL_AUTO_MIN = 860, RAIL_AUTO_MAX = 1279;
   const syncRail = app => {
     if (app.classList.contains("ae-app--rail-auto")) {
       const w = innerWidth;
