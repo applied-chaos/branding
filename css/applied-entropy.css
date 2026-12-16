@@ -1004,6 +1004,7 @@ legend.ae-legend { padding: 0; margin-bottom: var(--ae-space-1); font: 600 13.5p
 .ae-form-section:first-child { border-top: 0; padding-top: 4px; }
 .ae-form-section__head > :is(h2, h3, h4) { margin: 0 0 6px; font: var(--ae-weight-display) 17px/1.25 var(--ae-font-display); letter-spacing: -0.01em; }
 .ae-form-section__head > p { margin: 0; color: var(--ae-muted); font-size: 13.5px; line-height: 1.5; }
+.ae-form-section__head > .ae-btn { margin-top: var(--ae-space-3); }
 .ae-form-section__body { display: grid; align-content: start; gap: var(--ae-space-4); min-width: 0; max-width: 640px; }
 .ae-form-section__body > .ae-field, .ae-form-section__body .ae-form-grid > .ae-field { max-width: none; }
 @media (max-width: 819px) {
@@ -1228,6 +1229,9 @@ a.ae-tabs__tab { text-decoration: none; }
 /* Parents keep their size; only the current crumb gives way. */
 .ae-breadcrumb__item:not(:last-child) { flex: none; white-space: nowrap; }
 .ae-breadcrumb__item:last-child { flex: 0 1 auto; }
+.ae-app__header .ae-breadcrumb__list { flex-wrap: nowrap; white-space: nowrap; }
+.ae-app__header .ae-breadcrumb__item { flex: 0 1 auto; }
+.ae-breadcrumb__item:not(:last-child) { flex-shrink: 3; }
 .ae-breadcrumb__current { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media (max-width: 600px) { .ae-breadcrumb__text { max-width: 14ch; } }
 
@@ -1359,6 +1363,7 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 .ae-app__toggle { display: none; }
 .ae-app__header .ae-navbar__search { margin-inline-start: 0; }
 .ae-app__header .ae-navbar__crumbs + .ae-navbar__search, .ae-app__header .ae-navbar__links ~ .ae-navbar__search { margin-inline-start: auto; }
+.ae-app__main:focus-visible { outline: none; }
 .ae-app__main { --ae-app-pad: var(--ae-space-5); grid-area: main; min-width: 0; min-height: 0; padding: var(--ae-app-pad); overflow: auto; }
 /* Banners at the top of main run flush to its edges, under the header. */
 .ae-app__main > .ae-banner { margin-inline: calc(-1 * var(--ae-app-pad)); padding-inline: var(--ae-app-pad); }
@@ -1661,6 +1666,7 @@ a.ae-sidebar__user:hover, button.ae-sidebar__user:hover, button.ae-sidebar__user
 
 /* ---------- Popover ---------- */
 .ae-popover { width: min(300px, calc(100vw - 16px)); padding: 14px; }
+.ae-popover fieldset { margin: 0 0 var(--ae-space-2); padding: 0; border: 0; min-width: 0; }
 .ae-popover__title { margin: 0 0 4px; font: var(--ae-weight-display) 15px/1.3 var(--ae-font-display); }
 .ae-popover__body { margin: 0; color: var(--ae-muted); font-size: 14px; }
 .ae-popover__row { display: flex; align-items: center; gap: var(--ae-space-2); margin-top: var(--ae-space-3); }
@@ -1829,6 +1835,8 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .ae-table:has(.ae-wrap) { min-width: 0; }
 .ae-table .ae-truncate { max-width: 20rem; }
 .ae-table :is(td, th).ae-truncate { display: table-cell; }
+.ae-truncate > .ae-table__link { display: inline; }
+@media (max-width: 560px) { .ae-table :is(td, th).ae-hide-narrow.ae-truncate { display: none; } }
 .ae-table .ae-muted { font-weight: 400; }
 /* Second line in a cell (detail under a name). */
 .ae-table__sub { display: block; color: var(--ae-muted); font-size: inherit; font-weight: 400; white-space: normal; }
@@ -2085,6 +2093,8 @@ a.ae-list__item[aria-current] .ae-list__lead, button.ae-list__item[aria-current]
   border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px);
 }
 .ae-card__footer > p { margin: 0; }
+.ae-card__footer > .ae-pagination { flex: 1; }
+.ae-dl dd, .ae-modal__title, .ae-modal__desc, .ae-alert__body, .ae-card__title, .ae-card__subtitle, .ae-list__title { overflow-wrap: anywhere; }
 
 /* Link to the detail page: a quiet text link with a chevron in the header, or a full-width footer link on long cards. Name the destination. */
 .ae-card__more {
@@ -2141,7 +2151,7 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-page-header > .ae-breadcrumb :is(a, .ae-breadcrumb__current) { min-height: 28px; }
 .ae-page-header__main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ae-space-4) var(--ae-space-5); }
 .ae-page-header__heading { flex: 1 1 20rem; min-width: 0; }
-.ae-page-header__title { margin: 0; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.ae-page-header__title { margin: 0; font: var(--ae-weight-display) var(--ae-text-page)/1.15 var(--ae-font-display); letter-spacing: -0.025em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .ae-page-header__desc { margin: var(--ae-space-2) 0 0; color: var(--ae-muted); font-size: 15px; }
 .ae-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ae-space-1) var(--ae-space-3); margin-top: 6px; font-size: 13.5px; color: var(--ae-muted); }
 .ae-page-header__meta .ae-status { color: var(--ae-status, var(--ae-muted)); font-weight: 600; }
@@ -2223,6 +2233,8 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 .ae-alert > .ae-alert__icon { grid-column: 1; grid-row: 1; margin: 1px 0 0; color: inherit; }
 .ae-alert > .ae-alert__body { grid-column: 2; grid-row: 1; }
 .ae-alert__body > * { margin: 0; }
+.ae-alert[hidden] { display: none; }
+button.ae-alert__link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
 .ae-alert__body > strong { margin-inline-end: 6px; }
 .ae-alert__body > p { display: inline; }
 /* Stacked: title on its own line, text below. */
@@ -2500,6 +2512,7 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 
 /* ---------- Chart card ---------- */
 .ae-chart { display: grid; gap: var(--ae-space-4); min-width: 0; }
+figure.ae-chart { margin: 0; }
 .ae-chart__plot { overflow-x: auto; overscroll-behavior-x: contain; }
 .ae-chart__plot > svg { display: block; width: 100%; height: auto; min-width: 460px; overflow: visible; }
 .ae-chart__plot--fit > svg { min-width: 0; }

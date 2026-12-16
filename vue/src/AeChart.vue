@@ -128,6 +128,10 @@ const v = computed(() => {
   <figure v-else class="ae-chart">
     <div v-if="!v" class="ae-chart-empty"><strong>No data yet</strong><span>{{ emptyText }}</span></div>
     <template v-else>
+      <ul v-if="!bar" class="ae-legend ae-legend--lines">
+        <li v-for="l in v.lines" :key="l.name" :data-s="l.s || undefined">{{ l.name }}</li>
+        <li v-if="v.gaps.length">Shaded: no data</li>
+      </ul>
       <div class="ae-chart__plot">
         <svg :viewBox="`0 0 ${w} ${h}`" role="img" :aria-label="title">
           <template v-for="t in v.yTicks" :key="t.pos">
@@ -147,10 +151,6 @@ const v = computed(() => {
           <rect v-for="(g, i) in v.gaps" :key="`g${i}`" class="ae-chart__area" :x="g.x" :y="v.top" :width="g.w" :height="v.plotH" :data-tip="g.tip" />
         </svg>
       </div>
-      <ul v-if="!bar" class="ae-legend ae-legend--lines">
-        <li v-for="l in v.lines" :key="l.name" :data-s="l.s || undefined">{{ l.name }}</li>
-        <li v-if="v.gaps.length">Shaded: no data</li>
-      </ul>
       <details v-if="table" class="ae-chart__table">
         <summary>View as table</summary>
         <div class="ae-table-wrap" role="region" :aria-label="`${title} data`" tabindex="0">
