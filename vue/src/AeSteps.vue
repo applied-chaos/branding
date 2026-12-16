@@ -1,5 +1,11 @@
 <script setup lang="ts">
-export interface Step { title: string; description?: string; state?: "complete" | "current" | "error" | "upcoming" }
+export interface Step {
+  title: string; description?: string; state?: "complete" | "current" | "error" | "upcoming";
+  /** Fill the description from the "description" slot, for markup such as code */
+  richDescription?: boolean;
+  /** Show the "action" slot under the description, such as a button */
+  action?: boolean;
+}
 defineProps<{ steps: Step[]; label: string; vertical?: boolean }>();
 </script>
 
@@ -17,7 +23,8 @@ defineProps<{ steps: Step[]; label: string; vertical?: boolean }>();
       </span>
       <span class="ae-steps__text">
         <span class="ae-steps__title"><span v-if="s.state === 'complete' || s.state === 'error'" class="ae-visually-hidden">{{ s.state === "error" ? "Error" : "Complete" }}: </span>{{ s.title }}</span>
-        <span v-if="s.description" class="ae-steps__desc">{{ s.description }}</span>
+        <span v-if="s.description || s.richDescription" class="ae-steps__desc"><slot v-if="s.richDescription" name="description" :step="s" :index="i" /><template v-else>{{ s.description }}</template></span>
+        <span v-if="s.action" class="ae-steps__action"><slot name="action" :step="s" :index="i" /></span>
       </span>
     </li>
   </ol>
