@@ -466,7 +466,7 @@
   const RAIL_AUTO_MIN = 860, RAIL_AUTO_MAX = 1280;
   const syncRail = app => {
     if (app.classList.contains("ae-app--rail-auto")) {
-      const w = app.clientWidth;
+      const w = innerWidth;
       app.toggleAttribute("data-rail-auto", w > RAIL_AUTO_MIN && w <= RAIL_AUTO_MAX && app.dataset.rail !== "off");
     }
     const on = railOn(app);
@@ -507,6 +507,7 @@
     try { const v = localStorage.getItem(`ae-rail:${app.dataset.aeRailKey}`); if (v && !app.dataset.rail) app.dataset.rail = v; } catch {}
     syncRail(app);
     new ResizeObserver(() => syncRail(app)).observe(app);
+    addEventListener("resize", () => syncRail(app));
     new MutationObserver(() => syncRail(app)).observe(app, { attributes: true, attributeFilter: ["class"] });
     afterFirstPaint(() => app.setAttribute("data-rail-animate", ""));
   };
