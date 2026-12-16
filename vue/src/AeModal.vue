@@ -39,7 +39,7 @@ const backdrop = (e: MouseEvent, light: boolean) => { if (light && e.target === 
         <i class="ae-i ae-i-x" aria-hidden="true"></i>
       </button>
     </div>
-    <div class="ae-modal__body"><slot /></div>
+    <div class="ae-modal__body ae-stack"><slot /></div>
     <div v-if="$slots.footer" class="ae-modal__footer"><slot name="footer" /></div>
   </dialog>
 </template>
