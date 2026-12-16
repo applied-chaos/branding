@@ -1,5 +1,6 @@
 export { default as AeAlert } from "./AeAlert.vue";
 export { default as AeChart } from "./AeChart.vue";
+export { default as AeFilterSelect } from "./AeFilterSelect.vue";
 export { default as AeMenu } from "./AeMenu.vue";
 export { default as AeModal } from "./AeModal.vue";
 export { default as AeStepper } from "./AeStepper.vue";
@@ -10,6 +11,7 @@ export { default as AeWizardRail } from "./AeWizardRail.vue";
 export { toast, dismissToast } from "./toast";
 export type { ChartBand, ChartGap, ChartPoint, ChartSeries } from "./AeChart.vue";
 export type { Tone } from "./AeAlert.vue";
+export type { FilterOption } from "./AeFilterSelect.vue";
 export type { MenuEntry } from "./AeMenu.vue";
 export type { Step } from "./AeSteps.vue";
 export type { Tab } from "./AeTabs.vue";
