@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
-import { AeAlert, AeChart, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, dismissToast, toast } from "../src";
+import { AeAlert, AeChart, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, AeWizardRail, dismissToast, toast } from "../src";
 import { toasts } from "../src/toast";
 
 describe("AeAlert", () => {
@@ -174,5 +174,22 @@ describe("AeChart", () => {
   it("says so when empty", () => {
     const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: [] }] } });
     expect(w.text()).toContain("No data yet");
+  });
+});
+
+describe("AeWizardRail", () => {
+  const groups = [
+    { label: "Your account", steps: [{ id: "terms", label: "Terms", state: "complete" as const, icon: "file-text" }] },
+    { label: "Set up", steps: [{ id: "net", label: "Network", state: "complete" as const, link: true }, { id: "dev", label: "First device", state: "current" as const }] },
+  ];
+  it("numbers across groups, marks the current step and emits for linked ones", async () => {
+    const w = mount(AeWizardRail, { props: { groups } });
+    const steps = w.findAll(".ae-wizard__step");
+    expect(steps.map((s) => s.attributes("data-state"))).toEqual(["complete", "complete", "current"]);
+    expect(steps[2].find(".ae-wizard__num").text()).toBe("3");
+    expect(steps[2].find("button").attributes("aria-current")).toBe("step");
+    expect(steps[0].find("button").attributes("disabled")).toBeDefined();
+    await steps[1].find("button").trigger("click");
+    expect(w.emitted("select")).toEqual([["net"]]);
   });
 });
