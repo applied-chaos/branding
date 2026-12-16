@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { AeAlert, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, toast } from "../src";
+import { AeAlert, AeFilterSelect, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, toast } from "../src";
 
 const tab = ref("overview");
 const open = ref(false);
 const seats = ref(96);
+const filter = ref<string[]>([]);
 </script>
 
 <template>
@@ -28,6 +29,7 @@ const seats = ref(96);
         </template>
       </AeMenu>
       <button class="ae-btn" type="button" @click="open = true">Open modal</button>
+      <AeFilterSelect v-model="filter" label="Status" :options="[{ value: 'up', label: 'Online', group: 'Healthy' }, { value: 'idle', label: 'Idle', group: 'Healthy' }, { value: 'down', label: 'Down', group: 'Problems' }]" />
       <AeStepper v-model="seats" label="Seats" :min="0" :max="128" :step="8" />
     </div>
 
