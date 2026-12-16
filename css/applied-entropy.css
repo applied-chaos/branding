@@ -2146,7 +2146,7 @@ a.ae-card:hover .ae-card__arrow { color: var(--ae-link); transform: translate(2p
 
 /* ---------- Page header ---------- */
 .ae-page-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ae-space-2); padding-block: var(--ae-space-5) var(--ae-space-4); }
-/* The margin collapses into an .ae-stack gap, so content clears the tab rule with or without a stack. */
+/* Margin, not padding: in block flow it collapses with an .ae-stack sibling's margin-top instead of doubling it. */
 .ae-page-header:has(.ae-page-header__tabs) { padding-bottom: 0; margin-bottom: var(--ae-space-4); }
 .ae-page-header > .ae-breadcrumb { margin: 0 0 0 -8px; font-size: 13.5px; }
 .ae-page-header > .ae-breadcrumb :is(a, .ae-breadcrumb__current) { min-height: 28px; }
