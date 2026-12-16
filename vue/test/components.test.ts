@@ -171,6 +171,7 @@ describe("AeSteps", () => {
     expect(li[0].classes()).toContain("ae-steps__item--complete");
     expect(li[0].text()).toContain("Complete: One");
     expect(li[1].attributes("aria-current")).toBe("step");
+    expect(li[1].text()).toContain("Next: Two");
     expect(li[1].find(".ae-steps__marker").text()).toBe("2");
     expect(li[2].classes()).toContain("ae-steps__item--error");
     expect(li[2].find(".ae-i-x").exists()).toBe(true);

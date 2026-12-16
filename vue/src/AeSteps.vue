@@ -6,6 +6,7 @@ export interface Step {
   /** Show the "action" slot under the description, such as a button */
   action?: boolean;
 }
+const prefix = { complete: "Complete", current: "Next", error: "Error", upcoming: "" };
 defineProps<{ steps: Step[]; label: string; vertical?: boolean }>();
 </script>
 
@@ -22,7 +23,7 @@ defineProps<{ steps: Step[]; label: string; vertical?: boolean }>();
         <template v-else>{{ i + 1 }}</template>
       </span>
       <span class="ae-steps__text">
-        <span class="ae-steps__title"><span v-if="s.state === 'complete' || s.state === 'error'" class="ae-visually-hidden">{{ s.state === "error" ? "Error" : "Complete" }}: </span>{{ s.title }}</span>
+        <span class="ae-steps__title"><span v-if="prefix[s.state ?? 'upcoming']" class="ae-visually-hidden">{{ prefix[s.state ?? "upcoming"] }}: </span>{{ s.title }}</span>
         <span v-if="s.description || s.richDescription" class="ae-steps__desc"><slot v-if="s.richDescription" name="description" :step="s" :index="i" /><template v-else>{{ s.description }}</template></span>
         <span v-if="s.action" class="ae-steps__action"><slot name="action" :step="s" :index="i" /></span>
       </span>

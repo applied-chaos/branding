@@ -1548,6 +1548,7 @@
           <tr><td><code>ae-steps__action</code></td><td>Optional last child of <code>__text</code>: holds the step's button, start-aligned at its natural width.</td></tr>
         </tbody>
       </table>
+      <p><strong>Vue:</strong> <code>&lt;AeSteps :steps label vertical&gt;</code> renders this markup from <code>{ title, description, state }</code>. It adds the hidden "Complete:", "Next:" and "Error:" prefixes. Set <code>richDescription</code> on a step to fill its description from the <code>description</code> slot (for markup such as <code>code</code>), and <code>action</code> to render the <code>action</code> slot under it (for the step's button). Both slots receive <code>{ step, index }</code>.</p>
     </section>
 
     <section class="sg-section" aria-labelledby="skip-link">

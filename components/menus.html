@@ -490,6 +490,7 @@
           <tr><td><code>.ae-command__footer</code></td><td>Key hints. Hidden on small screens.</td></tr>
         </tbody>
       </table>
+      <p><strong>Vue:</strong> <code>&lt;AeCommand :groups&gt;</code> renders the whole dialog from <code>[{ label, items: [{ id, label, icon?, detail?, shortcut? }] }]</code>. It filters as you type and opens on Ctrl or Cmd K. Set <code>placeholder</code>, <code>empty-title</code> and <code>empty-hint</code> for the copy. It emits <code>select</code> with the item's <code>id</code> and closes; call <code>open()</code> or <code>close()</code> on its ref, or give it an <code>id</code> and call <code>showModal()</code> on the element.</p>
     </section>
   </main>
 </div>
