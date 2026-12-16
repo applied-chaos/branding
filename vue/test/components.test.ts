@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
-import { AeAlert, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, dismissToast, toast } from "../src";
+import { AeAlert, AeChart, AeMenu, AeModal, AeStepper, AeSteps, AeTabs, AeToasts, dismissToast, toast } from "../src";
 import { toasts } from "../src/toast";
 
 describe("AeAlert", () => {
@@ -153,5 +153,26 @@ describe("toast", () => {
     close();
     expect(toasts).toHaveLength(0);
     vi.useRealTimers();
+  });
+});
+
+describe("AeChart", () => {
+  const from = Date.UTC(2026, 0, 1), to = from + 3600_000;
+  const pts = (n: number) => Array.from({ length: n }, (_, i) => ({ t: from + i * 600_000, v: i + 1 }));
+  it("draws lines, hit columns and a legend", () => {
+    const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: pts(4) }, { name: "B", points: pts(4) }] } });
+    expect(w.findAll(".ae-chart__line")).toHaveLength(2);
+    expect(w.findAll(".ae-chart__hit")).toHaveLength(4);
+    expect(w.find(".ae-chart__hit").attributes("data-tip")).toContain("A|1|1;B|1|2");
+    expect(w.findAll(".ae-legend li").map((l) => l.text())).toEqual(["A", "B"]);
+  });
+  it("breaks the line at a gap and shades it", () => {
+    const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: pts(4) }], gaps: [{ from: from + 700_000, to: from + 1_100_000 }] } });
+    expect(w.find(".ae-chart__line").attributes("d")?.match(/M/g)).toHaveLength(2);
+    expect(w.find("rect.ae-chart__area").attributes("data-tip")).toContain("From|");
+  });
+  it("says so when empty", () => {
+    const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: [] }] } });
+    expect(w.text()).toContain("No data yet");
   });
 });
