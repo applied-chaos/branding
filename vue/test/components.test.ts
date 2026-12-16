@@ -176,6 +176,8 @@ describe("AeSteps", () => {
     expect(li[1].attributes("aria-current")).toBe("step");
     expect(li[1].find(".ae-steps__marker").text()).toBe("2");
     expect(li[2].classes()).toContain("ae-steps__item--error");
+    expect(li[2].find(".ae-i-x").exists()).toBe(true);
+    expect(li[2].text()).toContain("Error: Three");
     expect(li[3].attributes("aria-current")).toBeUndefined();
   });
 });

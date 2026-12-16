@@ -12,10 +12,11 @@ defineProps<{ steps: Step[]; label: string; vertical?: boolean }>();
     >
       <span class="ae-steps__marker" aria-hidden="true">
         <i v-if="s.state === 'complete'" class="ae-i ae-i-check ae-i--sm" aria-hidden="true"></i>
+        <i v-else-if="s.state === 'error'" class="ae-i ae-i-x ae-i--sm" aria-hidden="true"></i>
         <template v-else>{{ i + 1 }}</template>
       </span>
       <span class="ae-steps__text">
-        <span class="ae-steps__title"><span v-if="s.state === 'complete'" class="ae-visually-hidden">Complete: </span>{{ s.title }}</span>
+        <span class="ae-steps__title"><span v-if="s.state === 'complete' || s.state === 'error'" class="ae-visually-hidden">{{ s.state === "error" ? "Error" : "Complete" }}: </span>{{ s.title }}</span>
         <span v-if="s.description" class="ae-steps__desc">{{ s.description }}</span>
       </span>
     </li>
