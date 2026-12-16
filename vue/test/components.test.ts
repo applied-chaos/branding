@@ -105,13 +105,11 @@ describe("AeModal icon", () => {
   });
 });
 
-describe("AeModal body and closable", () => {
-  it("stacks the body and hides the close button when closable is off", () => {
-    const on = mount(AeModal, { props: { title: "Hi", modelValue: false } });
-    expect(on.find(".ae-modal__body").classes()).toContain("ae-stack");
-    expect(on.find(".ae-modal__header button").exists()).toBe(true);
-    const off = mount(AeModal, { props: { title: "Hi", closable: false, modelValue: false } });
-    expect(off.find(".ae-modal__header button").exists()).toBe(false);
+describe("AeModal body", () => {
+  it("stacks the body and always has a close button", () => {
+    const w = mount(AeModal, { props: { title: "Hi", modelValue: false } });
+    expect(w.find(".ae-modal__body").classes()).toContain("ae-stack");
+    expect(w.find(".ae-modal__header button").exists()).toBe(true);
   });
 });
 

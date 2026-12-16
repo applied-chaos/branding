@@ -5,9 +5,7 @@ withDefaults(defineProps<{
   title: string; description?: string; size?: "sm" | "md" | "lg" | "xl"; lightDismiss?: boolean;
   /** Icon name for the tile before the heading, such as "trash" */
   icon?: string; tone?: "info" | "warning" | "danger"; alert?: boolean;
-  /** Show the close button; off for confirms that must be answered with their buttons */
-  closable?: boolean;
-}>(), { size: "md", lightDismiss: true, tone: "info", closable: true });
+}>(), { size: "md", lightDismiss: true, tone: "info" });
 const open = defineModel<boolean>({ default: false });
 const dlg = useTemplateRef<HTMLDialogElement>("dlg");
 const uid = useId();
@@ -37,7 +35,7 @@ const backdrop = (e: MouseEvent, light: boolean) => { if (light && e.target === 
         <h2 :id="`${uid}-t`" class="ae-modal__title">{{ title }}</h2>
         <p v-if="description" :id="`${uid}-d`" class="ae-modal__desc">{{ description }}</p>
       </div>
-      <button v-if="closable" class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" @click="open = false">
+      <button class="ae-btn ae-btn--icon ae-btn--quiet ae-btn--sm" type="button" aria-label="Close" @click="open = false">
         <i class="ae-i ae-i-x" aria-hidden="true"></i>
       </button>
     </div>
