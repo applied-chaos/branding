@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import { nextTick, useId } from "vue";
+import { getCurrentInstance, nextTick, useId } from "vue";
 
-export interface Tab { id: string; label: string; count?: number | string; disabled?: boolean }
+/** `to` makes the tabs page links (a nav, no panels): a router location when the app registers RouterLink, else an href. */
+export interface Tab { id: string; label: string; count?: number | string; disabled?: boolean; to?: string | Record<string, unknown> }
 const props = defineProps<{ tabs: Tab[]; label: string; vertical?: boolean }>();
 const active = defineModel<string>({ required: true });
 const uid = useId();
 const tabId = (id: string) => `${uid}-t-${id}`;
 const panelId = (id: string) => `${uid}-p-${id}`;
+const routerLink = getCurrentInstance()?.appContext.components.RouterLink;
+const links = props.tabs.some(t => t.to !== undefined);
+const linkProps = (t: Tab) => routerLink ? { to: t.to } : { href: typeof t.to === "string" ? t.to : undefined };
 
 async function onKey(e: KeyboardEvent) {
   const enabled = props.tabs.filter(t => !t.disabled);
@@ -26,7 +30,15 @@ async function onKey(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div :class="['ae-tabs', { 'ae-tabs--vertical': vertical }]">
+  <nav v-if="links" class="ae-tabs" :aria-label="label">
+    <div class="ae-tabs__list">
+      <component
+        :is="routerLink ?? 'a'" v-for="t in tabs" :key="t.id" v-bind="linkProps(t)" class="ae-tabs__tab"
+        :aria-current="active === t.id ? 'page' : undefined"
+      >{{ t.label }}<span v-if="t.count !== undefined" class="ae-tabs__count">{{ t.count }}</span></component>
+    </div>
+  </nav>
+  <div v-else :class="['ae-tabs', { 'ae-tabs--vertical': vertical }]">
     <div class="ae-tabs__list" role="tablist" :aria-label="label" :aria-orientation="vertical ? 'vertical' : undefined" @keydown="onKey">
       <button
         v-for="t in tabs" :id="tabId(t.id)" :key="t.id" class="ae-tabs__tab" type="button" role="tab"

@@ -71,6 +71,29 @@ describe("AeTabs", () => {
   });
 });
 
+describe("AeTabs links", () => {
+  const tabs = [{ id: "a", label: "A", to: "/a" }, { id: "b", label: "B", to: { name: "b" } }];
+  it("renders a nav of links with aria-current on the current tab and no panels", () => {
+    const w = mount(AeTabs, { props: { tabs, label: "Sections", modelValue: "b" }, attrs: { class: "ae-page-header__tabs" } });
+    expect(w.element.tagName).toBe("NAV");
+    expect(w.classes()).toEqual(["ae-tabs", "ae-page-header__tabs"]);
+    expect(w.attributes("aria-label")).toBe("Sections");
+    expect(w.find('[role="tablist"]').exists()).toBe(false);
+    expect(w.find('[role="tabpanel"]').exists()).toBe(false);
+    const links = w.findAll("a.ae-tabs__tab");
+    expect(links.map(l => l.attributes("href"))).toEqual(["/a", undefined]);
+    expect(links.map(l => l.attributes("aria-current"))).toEqual([undefined, "page"]);
+  });
+  it("uses the app's RouterLink when one is registered", () => {
+    const RouterLink = { props: ["to"], template: '<a :href="JSON.stringify(to)" data-router><slot /></a>' };
+    const w = mount(AeTabs, { props: { tabs, label: "Sections", modelValue: "a" }, global: { components: { RouterLink } } });
+    const links = w.findAll("a[data-router]");
+    expect(links.map(l => l.attributes("href"))).toEqual(['"/a"', '{"name":"b"}']);
+    expect(links[0].attributes("aria-current")).toBe("page");
+    expect(links[0].classes()).toContain("ae-tabs__tab");
+  });
+});
+
 describe("AeModal", () => {
   beforeEach(() => {
     HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
