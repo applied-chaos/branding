@@ -20,6 +20,10 @@ const props = withDefaults(defineProps<{
   emptyText?: string;
   /** Line only, no axes, tooltips or legend; sized by CSS width, aria-hidden */
   spark?: boolean;
+  /** One column per point, first series only */
+  bar?: boolean;
+  /** Add a "View as table" disclosure with the same data */
+  table?: boolean;
 }>(), { gaps: () => [], gapLabel: "No data", w: 720, h: 220, emptyText: "Points appear once the Bridge reports." });
 
 const PAD = { l: 40, r: 8, t: 8, b: 24 };
@@ -98,10 +102,20 @@ const v = computed(() => {
     });
     return { x: f1(lo), w: f1(hi - lo), xc: f1(x(t)), tip: [stamp(t), ...rows].join(";") };
   });
+  const slot = times.length > 1 ? Math.min(...times.slice(1).map((t, i) => x(t) - x(times[i]))) : right - left;
+  const bw = Math.max(1, slot * 0.6);
+  const bars = props.bar
+    ? series[0].points.map((p) => {
+        const x0 = x(p.t) - bw / 2, x1 = x0 + bw, top = y(p.v);
+        const r = Math.min(4, (bottom - top) / 2, bw / 2);
+        return { d: `M${f1(x0)} ${f1(bottom)}V${f1(top + r)}Q${f1(x0)} ${f1(top)} ${f1(x0 + r)} ${f1(top)}H${f1(x1 - r)}Q${f1(x1)} ${f1(top)} ${f1(x1)} ${f1(top + r)}V${f1(bottom)}Z`, tip: `${stamp(p.t)};${series[0].name}|${num(p.v)}|` };
+      })
+    : [];
+  const rows = [...times].reverse().map((t) => ({ t, label: long ? utc(t, { day: "numeric", month: "short", year: "numeric" }) : stamp(t), cells: series.map((s) => { const p = s.points.find((q) => q.t === t); return p ? num(p.v) : "-"; }) }));
   const gaps = props.gaps
     .filter((g) => g.to >= props.from && g.from <= props.to)
     .map((g) => ({ x: f1(x(g.from)), w: f1(x(g.to) - x(g.from)), tip: `${props.gapLabel};From|${stamp(g.from)}|;To|${stamp(g.to)}|` }));
-  return { left: f1(left), right: f1(right), top: f1(top), bottom: f1(bottom), plotH: f1(bottom - top), yTicks, xTicks, lines, hits, gaps, multi };
+  return { left: f1(left), right: f1(right), top: f1(top), bottom: f1(bottom), plotH: f1(bottom - top), yTicks, xTicks, lines, hits, gaps, multi, bars, rows, names: series.map((s) => s.name) };
 });
 </script>
 
@@ -122,20 +136,30 @@ const v = computed(() => {
           </template>
           <line class="ae-chart__baseline" :x1="v.left" :x2="v.right" :y1="v.bottom" :y2="v.bottom" />
           <text v-for="(t, i) in v.xTicks" :key="i" :x="t.pos" :y="v.bottom" dy="16" :text-anchor="i === 0 ? 'start' : i === 4 ? 'end' : 'middle'">{{ t.label }}</text>
-          <template v-for="l in v.lines" :key="l.name">
+          <g v-if="bar" class="ae-chart__bars"><path v-for="(b, i) in v.bars" :key="i" class="ae-chart__bar" tabindex="0" :d="b.d" :data-tip="b.tip" /></g>
+          <template v-for="l in bar ? [] : v.lines" :key="l.name">
             <path v-if="l.band" class="ae-chart__area" :data-s="l.s || undefined" :d="l.band" />
             <path v-if="l.path" class="ae-chart__line" :data-s="l.s || undefined" :d="l.path" />
             <circle v-for="(d, i) in l.dots" :key="i" class="ae-chart__dot" :data-s="v.multi ? 1 : undefined" :cx="d.x" :cy="d.y" r="3" />
           </template>
-          <line class="ae-chart__cursor" x1="0" x2="0" :y1="v.top" :y2="v.bottom" />
-          <rect v-for="(hit, i) in v.hits" :key="i" class="ae-chart__hit" tabindex="0" :x="hit.x" :y="v.top" :width="hit.w" :height="v.plotH" :data-x="hit.xc" :data-tip="hit.tip" />
+          <line v-if="!bar" class="ae-chart__cursor" x1="0" x2="0" :y1="v.top" :y2="v.bottom" />
+          <rect v-for="(hit, i) in bar ? [] : v.hits" :key="i" class="ae-chart__hit" tabindex="0" :x="hit.x" :y="v.top" :width="hit.w" :height="v.plotH" :data-x="hit.xc" :data-tip="hit.tip" />
           <rect v-for="(g, i) in v.gaps" :key="`g${i}`" class="ae-chart__area" :x="g.x" :y="v.top" :width="g.w" :height="v.plotH" :data-tip="g.tip" />
         </svg>
       </div>
-      <ul class="ae-legend ae-legend--lines">
+      <ul v-if="!bar" class="ae-legend ae-legend--lines">
         <li v-for="l in v.lines" :key="l.name" :data-s="l.s || undefined">{{ l.name }}</li>
         <li v-if="v.gaps.length">Shaded: no data</li>
       </ul>
+      <details v-if="table" class="ae-chart__table">
+        <summary>View as table</summary>
+        <div class="ae-table-wrap" role="region" :aria-label="`${title} data`" tabindex="0">
+          <table class="ae-table ae-table--compact">
+            <thead><tr><th scope="col">Date</th><th v-for="n in v.names" :key="n" scope="col">{{ n }}</th></tr></thead>
+            <tbody><tr v-for="r in v.rows" :key="r.t"><th scope="row">{{ r.label }}</th><td v-for="(c, i) in r.cells" :key="i" class="ae-table__num">{{ c }}</td></tr></tbody>
+          </table>
+        </div>
+      </details>
     </template>
   </figure>
 </template>

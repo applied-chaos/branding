@@ -179,6 +179,13 @@ describe("AeChart", () => {
     expect(w.find(".ae-legend").exists()).toBe(false);
     expect(w.attributes("aria-hidden")).toBe("true");
   });
+  it("draws bars and a data table", () => {
+    const w = mount(AeChart, { props: { title: "T", from, to, bar: true, table: true, series: [{ name: "A", points: pts(4) }] } });
+    expect(w.findAll(".ae-chart__bar")).toHaveLength(4);
+    expect(w.find(".ae-chart__bar").attributes("data-tip")).toContain("A|1|");
+    expect(w.find(".ae-chart__line").exists()).toBe(false);
+    expect(w.findAll(".ae-chart__table tbody tr")).toHaveLength(4);
+  });
   it("says so when empty", () => {
     const w = mount(AeChart, { props: { title: "T", from, to, series: [{ name: "A", points: [] }] } });
     expect(w.text()).toContain("No data yet");
