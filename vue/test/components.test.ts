@@ -114,6 +114,9 @@ describe("AeModal body", () => {
 });
 
 describe("AeAlert icon", () => {
+  it("applies compact", () => {
+    expect(mount(AeAlert, { props: { compact: true } }).classes()).toContain("ae-alert--compact");
+  });
   it("overrides the tone icon", () => {
     expect(mount(AeAlert, { props: { tone: "danger", icon: "alert-triangle" } }).find(".ae-alert__icon").classes()).toContain("ae-i-alert-triangle");
     expect(mount(AeAlert, { props: { tone: "danger" } }).find(".ae-alert__icon").classes()).toContain("ae-i-alert-circle");
