@@ -1,5 +1,15 @@
 # @applied-entropy/vue
 
+## 1.1.0
+
+### Minor Changes
+
+- 8dfbd3a: Add `.ae-input-group--auto` (Vue: `AeInputGroup` `autoWidth`) so a search group can share a wrapping `ae-cluster` row with selects and buttons. Fix `td.ae-truncate` / `th.ae-truncate` rendering as `display: block` instead of table cells.
+
+### Patch Changes
+
+- @applied-entropy/core@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes
