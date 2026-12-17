@@ -1,3 +1,49 @@
 @layer ae.tokens {
-  /* Self-hosted Red Hat woff2 @font-face rules land in issue #2. */
+  @font-face {
+    font-family: "Red Hat Display";
+    src: url("./fonts/RedHatDisplay[wght].woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Red Hat Text";
+    src: url("./fonts/RedHatText[wght].woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Red Hat Mono";
+    src: url("./fonts/RedHatMono[wght].woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+  }
+
+  /* Width-matched local fallbacks prevent layout shift before Red Hat web fonts swap in. */
+  @font-face {
+    font-family: "Red Hat Display Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    size-adjust: 97.3%;
+    ascent-override: 104.6%;
+    descent-override: 31.3%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Red Hat Text Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    ascent-override: 101.8%;
+    descent-override: 30.5%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Red Hat Mono Fallback";
+    src: local("Menlo"), local("Courier New");
+    size-adjust: 99.7%;
+    ascent-override: 102.1%;
+    descent-override: 30.6%;
+    line-gap-override: 0%;
+  }
 }

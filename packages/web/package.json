@@ -32,6 +32,7 @@
       "types": "./dist/theme-init.d.ts",
       "import": "./dist/theme-init.js"
     },
+    "./theme-init.min.js": "./dist/theme-init.min.js",
     "./charts": {
       "types": "./dist/charts.d.ts",
       "import": "./dist/charts.js"
@@ -55,7 +56,7 @@
     "./bundle": "./dist/ae.iife.js"
   },
   "scripts": {
-    "build": "vite build && vite build --config vite.bundle.config.ts && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "vite build && vite build --config vite.bundle.config.ts && node scripts/emit-theme-init.mjs && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   }

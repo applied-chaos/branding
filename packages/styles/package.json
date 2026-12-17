@@ -21,6 +21,7 @@
   ],
   "exports": {
     ".": "./dist/applied-entropy.css",
+    "./index.css": "./dist/index.css",
     "./all.css": "./dist/all.css",
     "./fonts.css": "./dist/fonts.css",
     "./icons.css": "./dist/icons.css",
