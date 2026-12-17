@@ -16,7 +16,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["@applied-entropy/core"],
+      external: [/^@applied-entropy\/core($|\/)/],
     },
     sourcemap: true,
     emptyOutDir: true,
