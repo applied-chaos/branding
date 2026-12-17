@@ -17,6 +17,6 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
+    "test": "vitest run"
   }
 }

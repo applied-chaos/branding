@@ -1,10 +1,8 @@
-import "@applied-entropy/styles";
+import "@applied-entropy/styles/all.css";
 import { createAppliedEntropy } from "@applied-entropy/vue";
-import { init } from "@applied-entropy/web";
 import { createApp } from "vue";
 import App from "./App.vue";
-
-init();
+import "./styles/showcase.css";
 
 const app = createApp(App);
 app.use(createAppliedEntropy());
