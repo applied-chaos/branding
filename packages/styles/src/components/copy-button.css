@@ -1,0 +1,61 @@
+@layer ae.components {
+  .ae-copy__idle,
+  .ae-copy__done {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ae-space-2);
+  }
+
+  .ae-copy__done {
+    display: none;
+  }
+
+  .ae-copy[data-copied] {
+    color: var(--ae-success);
+    border-color: color-mix(in srgb, var(--ae-success) 50%, transparent);
+  }
+
+  .ae-copy[data-copied] .ae-copy__idle {
+    display: none;
+  }
+
+  .ae-copy[data-copied] .ae-copy__done {
+    display: inline-flex;
+  }
+
+  .ae-copy[data-copied].ae-btn--icon {
+    background: var(--ae-success-bg);
+  }
+
+  .ae-copy :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 18px;
+    height: 18px;
+    margin-inline: -2px;
+  }
+
+  .ae-copy.ae-btn--sm :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ae-copy.ae-btn--lg :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ae-copy.ae-btn--icon :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+
+  .ae-copy.ae-btn--icon.ae-btn--sm :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ae-copy.ae-btn--icon.ae-btn--lg :is(.ae-copy__idle, .ae-copy__done) > .ae-i {
+    width: 22px;
+    height: 22px;
+  }
+}

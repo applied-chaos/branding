@@ -1,4 +1,10 @@
 import {
+  announce,
+  createCopyButton,
+  createPressGroup,
+  createTag,
+  createToggleButton,
+  createToolbar,
   getTheme,
   init,
   observe,
@@ -8,7 +14,21 @@ import {
   toggleTheme,
 } from "./index.js";
 
-export { getTheme, init, observe, registerWidget, setTheme, syncThemeToggles, toggleTheme };
+export {
+  announce,
+  createCopyButton,
+  createPressGroup,
+  createTag,
+  createToggleButton,
+  createToolbar,
+  getTheme,
+  init,
+  observe,
+  registerWidget,
+  setTheme,
+  syncThemeToggles,
+  toggleTheme,
+};
 
 if (typeof document !== "undefined") {
   const run = () => {

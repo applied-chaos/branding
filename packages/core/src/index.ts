@@ -1,3 +1,11 @@
+export {
+  DEFAULT_COPY_FEEDBACK_MS,
+  copyToClipboard,
+  resolveCopySource,
+  type AeClipboardLike,
+  type AeCopyOptions,
+  type AeIdLookup,
+} from "./clipboard.js";
 export { AE_ICON_NAMES, isAeIconName, type AeIconName } from "./icons.generated.js";
 export { clamp } from "./math.js";
 export {
@@ -13,6 +21,24 @@ export {
   type AePlacement,
   type AeViewportSize,
 } from "./positioning.js";
+export {
+  AE_AVATAR_SIZES,
+  AE_AVATAR_STATUSES,
+  AE_BADGE_TONES,
+  AE_BUTTON_VARIANTS,
+  formatCount,
+  getAvatarInitials,
+  type AeAvatarSize,
+  type AeAvatarStatus,
+  type AeBadgeTone,
+  type AeButtonVariant,
+} from "./primitives.js";
+export {
+  getNextRovingIndex,
+  isRovingKey,
+  type AeRovingOptions,
+  type AeRovingOrientation,
+} from "./rovingFocus.js";
 export {
   DEFAULT_THEME_STORAGE_KEY,
   parseStoredTheme,
