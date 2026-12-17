@@ -1,0 +1,114 @@
+@layer ae.components {
+  .ae-dropzone {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: var(--ae-space-5);
+    text-align: center;
+    background: var(--ae-panel);
+    border: var(--ae-control-border) dashed var(--ae-border-strong);
+    border-radius: var(--ae-radius-card);
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration) var(--ae-ease),
+      border-color var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-dropzone > input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .ae-dropzone > input[type="file"]::file-selector-button {
+    cursor: pointer;
+  }
+
+  .ae-dropzone[data-dragover] {
+    border-color: var(--ae-accent);
+    border-style: solid;
+    background: var(--ae-selected);
+  }
+
+  .ae-dropzone:has(input:focus-visible) {
+    border-color: var(--ae-accent);
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-dropzone:has(input[aria-invalid="true"]) {
+    border-color: var(--ae-danger);
+  }
+
+  .ae-dropzone:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ae-dropzone:has(input:disabled) > input {
+    cursor: not-allowed;
+  }
+
+  .ae-dropzone:hover:not(:has(:disabled)) {
+    border-color: var(--ae-muted);
+  }
+
+  .ae-drop-target {
+    position: relative;
+  }
+
+  .ae-drop-target[data-dragover]::after {
+    content: attr(data-drop-label);
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    border: 2px dashed var(--ae-accent);
+    border-radius: var(--ae-radius-card);
+    background: color-mix(in srgb, var(--ae-panel) 88%, transparent);
+    color: var(--ae-fg);
+    font: 600 var(--ae-text-ui) / 1.4 var(--ae-font-text);
+  }
+
+  .ae-dropzone__icon {
+    color: var(--ae-muted);
+    width: 1.6em;
+    height: 1.6em;
+    margin-bottom: var(--ae-space-1);
+  }
+
+  .ae-dropzone[data-dragover] .ae-dropzone__icon {
+    color: var(--ae-info);
+  }
+
+  .ae-dropzone__title {
+    font-weight: 600;
+  }
+
+  .ae-dropzone__title u {
+    color: var(--ae-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .ae-dropzone__hint {
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-dropzone__status {
+    font-size: var(--ae-text-caption);
+    font-weight: 600;
+    color: var(--ae-info);
+    overflow-wrap: anywhere;
+  }
+
+  .ae-dropzone__status:empty {
+    display: none;
+  }
+}

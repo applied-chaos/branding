@@ -59,4 +59,14 @@
 @import "./components/segmented.css";
 @import "./components/range.css";
 @import "./components/savebar.css";
+@import "./components/stepper.css";
+@import "./components/color-input.css";
+@import "./components/tags-input.css";
+@import "./components/combobox.css";
+@import "./components/filter-select.css";
+@import "./components/otp-input.css";
+@import "./components/rating.css";
+@import "./components/file-input.css";
+@import "./components/dropzone.css";
+@import "./components/date-picker.css";
 @import "./utilities.css";
