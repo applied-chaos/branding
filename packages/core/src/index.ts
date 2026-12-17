@@ -189,6 +189,22 @@ export {
   type AeWizardStepProgress,
 } from "./steps.js";
 export {
+  AE_SORT_DIRECTIONS,
+  compareSortValues,
+  computeTableSelectionState,
+  formatBulkSelectionCount,
+  getNextSortDirection,
+  getNextSortState,
+  getSortIconName,
+  parseSortableNumber,
+  sortTableRows,
+  toggleAllTableSelection,
+  toggleTableRowSelection,
+  type AeSortDirection,
+  type AeSortState,
+  type AeTableSelectionState,
+} from "./table.js";
+export {
   DEFAULT_THEME_STORAGE_KEY,
   parseStoredTheme,
   prefersDarkColorScheme,
@@ -197,6 +213,21 @@ export {
   resolveTheme,
   writeStoredTheme,
 } from "./theme.js";
+export {
+  flattenVisibleTree,
+  getRenameSelectionEnd,
+  isTreeFolder,
+  renameTreeNode,
+  resolveTreeKeyAction,
+  toggleTreeExpanded,
+  validateTreeNodeName,
+  type AeFlatTreeItem,
+  type AeRenameValidationReason,
+  type AeRenameValidationResult,
+  type AeTreeNavigationAction,
+  type AeTreeNode,
+  type AeTreeNodeKind,
+} from "./tree.js";
 export {
   AE_SIZES,
   AE_THEMES,
