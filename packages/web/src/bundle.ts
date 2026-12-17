@@ -1,6 +1,14 @@
-import { init } from "./index.js";
+import {
+  getTheme,
+  init,
+  observe,
+  registerWidget,
+  setTheme,
+  syncThemeToggles,
+  toggleTheme,
+} from "./index.js";
 
-export { init };
+export { getTheme, init, observe, registerWidget, setTheme, syncThemeToggles, toggleTheme };
 
 if (typeof document !== "undefined") {
   const run = () => {

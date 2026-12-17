@@ -3,6 +3,7 @@ export default {
   ignoreFiles: [
     "**/dist/**",
     "**/node_modules/**",
+    "brand/**",
     "css/**",
     "components/**",
     "broadcast/**",
@@ -33,5 +34,12 @@ export default {
       },
     ],
     "no-empty-source": null,
+    // Chrome 114-119 requires -webkit-mask (ADR-0003); iOS Safari uses -webkit-text-size-adjust.
+    "property-no-vendor-prefix": [
+      true,
+      {
+        ignoreProperties: ["-webkit-mask", "-webkit-text-size-adjust"],
+      },
+    ],
   },
 };

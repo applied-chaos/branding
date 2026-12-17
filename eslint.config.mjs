@@ -12,6 +12,7 @@ export default tseslint.config(
       "**/coverage/**",
       // Legacy root directories remain untouched until migration tickets remove them
       "assets/**",
+      "brand/**",
       "broadcast/**",
       "components/**",
       "css/**",

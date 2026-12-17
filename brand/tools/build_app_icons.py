@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export one app icon for every platform: plate + white Tabler glyph. Needs rsvg-convert, iconutil (macOS only, for .icns).
 
-python3 tools/build_app_icons.py <glyph.svg> <out-dir> [--name AppName]
-python3 tools/build_app_icons.py --self-test
+python3 brand/tools/build_app_icons.py <glyph.svg> <out-dir> [--name AppName]
+python3 brand/tools/build_app_icons.py --self-test
 """
 import argparse
 import re

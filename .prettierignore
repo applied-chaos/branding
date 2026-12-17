@@ -6,6 +6,7 @@ pnpm-lock.yaml
 
 # Legacy root files and existing docs stay untouched in #1
 /assets/
+/brand/
 /broadcast/
 /components/
 /css/
