@@ -145,7 +145,6 @@ export {
 export { default as AeToasts } from "./AeToasts.vue";
 export { default as AeToolbar, type AeToolbarProps } from "./AeToolbar.vue";
 export { default as AeTooltip, type AeTooltipProps } from "./AeTooltip.vue";
-export { default as AeTracer } from "./AeTracer.vue";
 export {
   default as AeTree,
   type AeTreeProps,

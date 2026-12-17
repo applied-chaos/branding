@@ -1,16 +1,6 @@
 export default {
   extends: ["stylelint-config-standard"],
-  ignoreFiles: [
-    "**/dist/**",
-    "**/node_modules/**",
-    "brand/**",
-    "css/**",
-    "components/**",
-    "broadcast/**",
-    "vue/**",
-    "platforms/**",
-    "print/**",
-  ],
+  ignoreFiles: ["**/dist/**", "**/node_modules/**", "brand/**", "platforms/**"],
   rules: {
     // Allow @layer statement before @import for explicit Cascade Layer ordering
     "no-invalid-position-at-import-rule": [

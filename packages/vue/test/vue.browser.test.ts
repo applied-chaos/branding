@@ -7,7 +7,7 @@ import {
   assertVisualParity,
   mountFixture,
 } from "../../../tooling/test-helpers/index.js";
-import { AE_OPTIONS_KEY, AeTracer, createAppliedEntropy } from "../src/index.js";
+import { AE_OPTIONS_KEY, AeBadge, createAppliedEntropy } from "../src/index.js";
 
 const cleanups: Array<() => void> = [];
 
@@ -45,19 +45,19 @@ describe("@applied-entropy/vue browser harness", () => {
   it("matches Native Helpers visually and passes axe-core in Chromium", async () => {
     const fixture = mountFixture(`
       <main>
-        <div id="native-slot"><span class="ae-tracer">Applied Entropy</span></div>
+        <div id="native-slot"><span class="ae-badge">Applied Entropy</span></div>
         <div id="vue-slot"></div>
       </main>
     `);
     cleanups.push(fixture.cleanup);
 
-    const wrapper = mount(AeTracer, {
-      props: { label: "Applied Entropy" },
+    const wrapper = mount(AeBadge, {
+      slots: { default: "Applied Entropy" },
       attachTo: fixture.root.querySelector("#vue-slot")!,
     });
     cleanups.push(() => wrapper.unmount());
 
-    const nativeEl = fixture.root.querySelector("#native-slot .ae-tracer")!;
+    const nativeEl = fixture.root.querySelector("#native-slot .ae-badge")!;
     const vueEl = wrapper.element;
 
     await assertAccessible(fixture.root);

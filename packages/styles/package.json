@@ -30,7 +30,8 @@
     "./media": "./dist/media.css",
     "./planning": "./dist/planning.css",
     "./content": "./dist/content.css",
-    "./components/*": "./dist/components/*.css"
+    "./components/*": "./dist/components/*.css",
+    "./fonts/*": "./dist/fonts/*"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

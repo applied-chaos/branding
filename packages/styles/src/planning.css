@@ -1,3 +1,5 @@
+@layer ae.tokens, ae.base, ae.components, ae.utilities;
+
 @layer ae.components {
   /* Category colour hook: data-cat="1..8" maps to the spectrum categorical series. */
   [data-cat="1"] {

@@ -1,3 +1,5 @@
+@layer ae.tokens, ae.base, ae.components, ae.utilities;
+
 @layer ae.components {
   /* Always-dark terminal surfaces re-scope semantic tokens regardless of page theme. */
   .ae-log-viewer,
