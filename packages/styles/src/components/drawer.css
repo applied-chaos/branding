@@ -1,7 +1,7 @@
 @layer ae.components {
   .ae-drawer {
-    width: min(var(--ae-drawer-width, 440px), 100vw);
-    max-width: 100vw;
+    width: min(var(--ae-drawer-width, 440px), 100%);
+    max-width: 100%;
     height: 100dvh;
     max-height: none;
     margin: 0 0 0 auto;
