@@ -1,0 +1,109 @@
+@layer ae.components {
+  .ae-input {
+    font: 400 var(--ae-text-ui) / 1.4 var(--ae-font-text);
+    color: var(--ae-fg);
+    background: var(--ae-panel);
+    border: var(--ae-control-border) solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+    padding: 6px 11px;
+    min-height: var(--ae-control-md);
+    width: 100%;
+    box-shadow: var(--ae-shadow-control);
+    transition:
+      border-color var(--ae-duration-fast) var(--ae-ease),
+      box-shadow var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-input::placeholder {
+    color: var(--ae-muted);
+    opacity: 1;
+  }
+
+  .ae-input:hover {
+    border-color: color-mix(in srgb, var(--ae-fg) 30%, transparent);
+  }
+
+  .ae-input:focus-visible {
+    outline: none;
+    border-color: var(--ae-accent);
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-input--sm {
+    min-height: var(--ae-control-sm);
+    padding: 4px 10px;
+    font-size: 13.5px;
+  }
+
+  .ae-input--lg {
+    min-height: var(--ae-control-lg);
+    padding: 8px 14px;
+    font-size: 16px;
+  }
+
+  .ae-input--mono {
+    font-family: var(--ae-font-mono);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .ae-input[readonly] {
+    background: var(--ae-panel-sunken);
+    border-color: var(--ae-border);
+    box-shadow: none;
+  }
+
+  .ae-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--ae-panel-sunken);
+    box-shadow: none;
+  }
+
+  .ae-input.ae-input--valid {
+    border-color: var(--ae-success);
+  }
+
+  .ae-input[aria-invalid="true"] {
+    border-color: var(--ae-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 14%, transparent);
+  }
+
+  .ae-input[aria-invalid="true"]:focus-visible {
+    border-color: var(--ae-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 22%, transparent);
+  }
+
+  .ae-input:autofill {
+    box-shadow: 0 0 0 1000px var(--ae-panel) inset;
+    caret-color: var(--ae-fg);
+  }
+
+  /* Native date and time: keep the platform picker, draw the field. */
+  .ae-input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+  ) {
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+  }
+
+  .ae-input::-webkit-datetime-edit,
+  .ae-input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+
+  .ae-input::-webkit-calendar-picker-indicator {
+    margin-inline-start: 4px;
+    opacity: 0.55;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .ae-input::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+}
