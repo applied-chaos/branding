@@ -1,0 +1,12 @@
+@layer ae.tokens {
+  :root {
+    --ae-ink: #0c1220;
+    --ae-cyan: #00d2d3;
+    --ae-bg: #fff;
+    --ae-fg: #0c1220;
+    --ae-border: #d0d7de;
+    --ae-radius-control: 6px;
+    --ae-space-2: 8px;
+    --ae-space-3: 12px;
+  }
+}
