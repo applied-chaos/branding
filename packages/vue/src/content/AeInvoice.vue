@@ -65,6 +65,16 @@ const totals = computed(() =>
   }),
 );
 
+const partyHeadingTag = computed<"h2" | "h3" | "h4">(() => {
+  if (props.headingTag === "h1") {
+    return "h2";
+  }
+  if (props.headingTag === "h2") {
+    return "h3";
+  }
+  return "h4";
+});
+
 function money(amount: number): string {
   return formatCurrency(amount, props.currency, props.locale);
 }
@@ -106,7 +116,7 @@ function handlePrint(): void {
     <div v-if="parties.length > 0 || $slots.parties" class="ae-invoice__parties">
       <slot name="parties">
         <div v-for="party in parties" :key="party.heading">
-          <h3>{{ party.heading }}</h3>
+          <component :is="partyHeadingTag">{{ party.heading }}</component>
           <p>
             <template v-for="(line, idx) in party.lines" :key="idx">
               <br v-if="idx > 0" />{{ line }}

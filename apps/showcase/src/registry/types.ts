@@ -26,6 +26,7 @@ export interface ShowcaseExamplePage {
   summary: string;
   category: ExampleCategory;
   order: number;
+  fullPage?: boolean;
   component: Component;
 }
 

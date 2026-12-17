@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useTheme } from "@applied-entropy/vue";
+import { AeToasts, useTheme } from "@applied-entropy/vue";
+import { computed } from "vue";
 import { brandAssets } from "./lib/brandAssets.js";
 import BrandBoardPage from "./pages/BrandBoardPage.vue";
 import BrandGuidelinesPage from "./pages/BrandGuidelinesPage.vue";
@@ -7,10 +8,19 @@ import ComponentsPage from "./pages/ComponentsPage.vue";
 import ExamplesPage from "./pages/ExamplesPage.vue";
 import FoundationsPage from "./pages/FoundationsPage.vue";
 import PlatformKitsPage from "./pages/PlatformKitsPage.vue";
+import { findExamplePage } from "./registry/examples.js";
 import { SHOWCASE_NAV, useShowcaseRoute } from "./router/index.js";
 
 const { route, navigate } = useShowcaseRoute();
 const { isDark, toggleTheme } = useTheme();
+
+const activeFullPageExample = computed(() => {
+  if (route.value.section !== "examples" || !route.value.slug) {
+    return undefined;
+  }
+  const page = findExamplePage(route.value.slug);
+  return page?.fullPage ? page : undefined;
+});
 
 function handleNavClick(href: string): void {
   const path = href.replace(/^#/, "");
@@ -19,7 +29,45 @@ function handleNavClick(href: string): void {
 </script>
 
 <template>
-  <div class="sc-shell">
+  <div v-if="activeFullPageExample" class="sc-fullpage-host" data-example-fullpage>
+    <div class="sc-example-bar" role="region" aria-label="Showcase preview">
+      <a
+        class="ae-btn ae-btn--ghost ae-btn--sm"
+        href="#/examples"
+        @click.prevent="navigate('/examples')"
+      >
+        <i class="ae-i ae-i-arrow-left ae-i--sm" aria-hidden="true" />
+        All examples
+      </a>
+      <span class="sc-example-bar__meta">
+        <strong class="sc-example-bar__title">{{ activeFullPageExample.title }}</strong>
+        <span class="ae-badge">{{ activeFullPageExample.category }}</span>
+      </span>
+      <div class="sc-example-bar__actions">
+        <button
+          type="button"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
+          data-shell-theme-toggle
+          :aria-pressed="isDark ? 'true' : 'false'"
+          :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+          @click="toggleTheme()"
+        >
+          <i class="ae-i ae-i--sm" :class="isDark ? 'ae-i-sun' : 'ae-i-moon'" aria-hidden="true" />
+          <span>{{ isDark ? "Light" : "Dark" }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sc-fullpage-canvas">
+      <component
+        :is="activeFullPageExample.component"
+        @navigate="(path: string) => navigate(path)"
+      />
+    </div>
+    <AeToasts />
+  </div>
+
+  <div v-else class="sc-shell">
     <a class="sc-skip-link" href="#main">Skip to content</a>
 
     <header class="sc-topbar">
@@ -148,5 +196,6 @@ function handleNavClick(href: string): void {
         <span>© 2026 Applied Entropy · MIT licence</span>
       </div>
     </footer>
+    <AeToasts />
   </div>
 </template>
