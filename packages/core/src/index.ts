@@ -6,7 +6,25 @@ export {
   type AeCopyOptions,
   type AeIdLookup,
 } from "./clipboard.js";
+export {
+  computeCheckAllState,
+  computeRangePercent,
+  createUniqueId,
+  diffFormSnapshots,
+  formatCharacterCount,
+  formatRangeValue,
+  formatUnsavedChanges,
+  getNextCheckAllValue,
+  type AeCharacterCount,
+  type AeCheckAllState,
+  type AeDirtyDiff,
+  type AeFormActionsAlign,
+  type AeFormGridColumns,
+  type AeFormSnapshot,
+  type AeFormSnapshotValue,
+} from "./forms.js";
 export { AE_ICON_NAMES, isAeIconName, type AeIconName } from "./icons.generated.js";
+export { normalizeLocale } from "./locale.js";
 export { clamp } from "./math.js";
 export {
   attachAnchorPositioning,
@@ -61,11 +79,3 @@ export {
 export const AE_LAYERS = ["ae.tokens", "ae.base", "ae.components", "ae.utilities"] as const;
 
 export type AeLayer = (typeof AE_LAYERS)[number];
-
-export function normalizeLocale(lang?: string | null): string {
-  const trimmed = lang?.trim();
-  if (!trimmed || trimmed.toLowerCase() === "en") {
-    return "en-GB";
-  }
-  return trimmed;
-}

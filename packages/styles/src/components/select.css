@@ -1,0 +1,81 @@
+@layer ae.components {
+  .ae-select {
+    font: 400 var(--ae-text-ui) / 1.4 var(--ae-font-text);
+    color: var(--ae-fg);
+    background-color: var(--ae-panel);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A93A3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    border: var(--ae-control-border) solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+    padding: 6px 36px 6px 11px;
+    min-height: var(--ae-control-md);
+    width: 100%;
+    appearance: none;
+    cursor: pointer;
+    box-shadow: var(--ae-shadow-control);
+    transition:
+      border-color var(--ae-duration-fast) var(--ae-ease),
+      box-shadow var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-select:hover {
+    border-color: color-mix(in srgb, var(--ae-fg) 30%, transparent);
+  }
+
+  .ae-select:focus-visible {
+    outline: none;
+    border-color: var(--ae-accent);
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-select--sm,
+  .ae-select.ae-input--sm {
+    min-height: var(--ae-control-sm);
+    padding: 4px 32px 4px 10px;
+    font-size: 13.5px;
+    background-position: right 8px center;
+  }
+
+  .ae-select--lg,
+  .ae-select.ae-input--lg {
+    min-height: var(--ae-control-lg);
+    padding: 8px 42px 8px 14px;
+    font-size: 16px;
+    background-position: right 14px center;
+  }
+
+  .ae-select[multiple],
+  .ae-select[size]:not([size="1"]) {
+    background-image: none;
+    padding-inline-end: 12px;
+    cursor: auto;
+  }
+
+  .ae-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--ae-panel-sunken);
+    box-shadow: none;
+  }
+
+  .ae-select--auto {
+    width: auto;
+  }
+
+  .ae-select.ae-input--valid,
+  .ae-select--valid {
+    border-color: var(--ae-success);
+  }
+
+  .ae-select[aria-invalid="true"] {
+    border-color: var(--ae-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 14%, transparent);
+  }
+
+  .ae-select[aria-invalid="true"]:focus-visible {
+    border-color: var(--ae-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 22%, transparent);
+  }
+}
