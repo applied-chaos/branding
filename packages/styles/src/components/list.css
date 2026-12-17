@@ -1,0 +1,116 @@
+@layer ae.components {
+  .ae-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background: var(--ae-panel);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-list > li {
+    margin: 0;
+  }
+
+  .ae-list > li + li {
+    margin-top: 0;
+    border-top: 1px solid var(--ae-border);
+  }
+
+  .ae-list--flush {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .ae-list__item {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    width: 100%;
+    min-height: 48px;
+    padding: 8px var(--ae-space-4);
+    color: var(--ae-fg);
+    font: inherit;
+    font-weight: 400;
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+  }
+
+  .ae-list__lead {
+    display: flex;
+    flex: none;
+    align-items: center;
+    color: var(--ae-muted);
+  }
+
+  .ae-list__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ae-list__title {
+    display: block;
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .ae-list__meta {
+    display: block;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+    line-height: 1.4;
+  }
+
+  .ae-list__trail {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ae-space-2);
+    color: var(--ae-muted);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-list__item--tall {
+    padding-block: 10px;
+  }
+
+  a.ae-list__item,
+  button.ae-list__item {
+    cursor: pointer;
+    transition: background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  a.ae-list__item:hover,
+  button.ae-list__item:hover {
+    background: var(--ae-hover);
+  }
+
+  a.ae-list__item:focus-visible,
+  button.ae-list__item:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--ae-radius-sm);
+  }
+
+  a.ae-list__item[aria-current],
+  button.ae-list__item[aria-current] {
+    box-shadow: inset 2px 0 0 var(--ae-accent);
+  }
+
+  a.ae-list__item[aria-current] .ae-list__lead,
+  button.ae-list__item[aria-current] .ae-list__lead {
+    color: var(--ae-accent);
+  }
+
+  .ae-list__item[aria-disabled="true"],
+  button.ae-list__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

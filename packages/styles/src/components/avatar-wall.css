@@ -1,0 +1,44 @@
+@layer ae.components {
+  .ae-avatar-wall {
+    display: grid;
+    gap: var(--ae-space-5) var(--ae-space-4);
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-avatar-wall__item {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ae-space-2);
+    text-align: center;
+    min-width: 0;
+  }
+
+  .ae-avatar-wall__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ae-avatar-wall__name {
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ae-fg);
+  }
+
+  .ae-avatar-wall__role {
+    font-size: var(--ae-text-small);
+    color: var(--ae-muted);
+    line-height: 1.25;
+  }
+
+  .ae-avatar-wall--dense {
+    grid-template-columns: repeat(auto-fill, 44px);
+    gap: var(--ae-space-2);
+  }
+}

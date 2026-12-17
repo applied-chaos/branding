@@ -45,13 +45,20 @@ export {
   type AeComboboxOption,
   type AeComboboxProps,
 } from "./AeCombobox.vue";
+export { default as AeCommand, type AeCommandProps } from "./AeCommand.vue";
 export { default as AeConfirmHost } from "./AeConfirmHost.vue";
+export { default as AeContextMenu, type AeContextMenuProps } from "./AeContextMenu.vue";
 export { default as AeCopyButton, type AeCopyButtonProps } from "./AeCopyButton.vue";
 export {
   default as AeDatePicker,
   type AeDatePickerModel,
   type AeDatePickerProps,
 } from "./AeDatePicker.vue";
+export {
+  default as AeDescriptionList,
+  type AeDescriptionItem,
+  type AeDescriptionListProps,
+} from "./AeDescriptionList.vue";
 export { default as AeDivider, type AeDividerProps } from "./AeDivider.vue";
 export { default as AeDrawer, type AeDrawerProps } from "./AeDrawer.vue";
 export { default as AeDropzone, type AeDropzoneProps } from "./AeDropzone.vue";
@@ -72,9 +79,20 @@ export { default as AeIcon, type AeIconProps } from "./AeIcon.vue";
 export { default as AeInput, type AeInputProps } from "./AeInput.vue";
 export { default as AeInputGroup, type AeInputGroupProps } from "./AeInputGroup.vue";
 export { default as AeKbd, type AeKbdKey, type AeKbdKeyObject, type AeKbdProps } from "./AeKbd.vue";
+export { default as AeList, type AeListProps } from "./AeList.vue";
+export { default as AeListItem, type AeListCurrent, type AeListItemProps } from "./AeListItem.vue";
+export {
+  default as AeMenu,
+  type AeMenuDividerEntry,
+  type AeMenuEntry,
+  type AeMenuHeaderEntry,
+  type AeMenuItemEntry,
+  type AeMenuProps,
+} from "./AeMenu.vue";
 export { default as AeMeter, type AeMeterProps } from "./AeMeter.vue";
 export { default as AeModal, type AeModalProps } from "./AeModal.vue";
 export { default as AeNavbar, type AeNavItem, type AeNavbarProps } from "./AeNavbar.vue";
+export { default as AeNotifications, type AeNotificationsProps } from "./AeNotifications.vue";
 export { default as AeOtpInput, type AeOtpInputProps } from "./AeOtpInput.vue";
 export { default as AePagination, type AePaginationProps } from "./AePagination.vue";
 export { default as AePasswordReveal, type AePasswordRevealProps } from "./AePasswordReveal.vue";
@@ -101,19 +119,40 @@ export { default as AeSkeleton, type AeSkeletonProps } from "./AeSkeleton.vue";
 export { default as AeSkipLink, type AeSkipLinkProps } from "./AeSkipLink.vue";
 export { default as AeSpinner, type AeSpinnerProps } from "./AeSpinner.vue";
 export { default as AeSplitButton, type AeSplitButtonProps } from "./AeSplitButton.vue";
+export {
+  default as AeStat,
+  type AeStatProps,
+  type AeStatTrendDirection,
+  type AeStatTrendTone,
+} from "./AeStat.vue";
+export { default as AeStats, type AeStatsProps } from "./AeStats.vue";
 export { default as AeStatus, type AeStatusProps } from "./AeStatus.vue";
 export { default as AeStepper, type AeStepperProps } from "./AeStepper.vue";
 export { default as AeSteps, type AeStep, type AeStepsProps } from "./AeSteps.vue";
 export { default as AeSubnav, type AeSubnavProps } from "./AeSubnav.vue";
 export { default as AeSwitch, type AeSwitchProps } from "./AeSwitch.vue";
+export { default as AeTable, type AeTableColumn, type AeTableProps } from "./AeTable.vue";
 export { default as AeTabs, type AeTabItem, type AeTabsProps } from "./AeTabs.vue";
 export { default as AeTag, type AeTagProps } from "./AeTag.vue";
 export { default as AeTagsInput, type AeTagsInputProps } from "./AeTagsInput.vue";
 export { default as AeTextarea, type AeTextareaProps } from "./AeTextarea.vue";
+export { default as AeTimeline, type AeTimelineProps } from "./AeTimeline.vue";
+export {
+  default as AeTimelineItem,
+  type AeTimelineItemProps,
+  type AeTimelineTone,
+} from "./AeTimelineItem.vue";
 export { default as AeToasts } from "./AeToasts.vue";
 export { default as AeToolbar, type AeToolbarProps } from "./AeToolbar.vue";
 export { default as AeTooltip, type AeTooltipProps } from "./AeTooltip.vue";
 export { default as AeTracer } from "./AeTracer.vue";
+export {
+  default as AeTree,
+  type AeTreeProps,
+  type AeTreeRenamePayload,
+  type AeTreeTogglePayload,
+} from "./AeTree.vue";
+export { default as AeUserMenu, type AeUserMenuProps } from "./AeUserMenu.vue";
 export { default as AeWait, type AeWaitProps } from "./AeWait.vue";
 export {
   default as AeWizard,
@@ -129,6 +168,7 @@ export {
 } from "./AeWizardRail.vue";
 export { AE_APP_SHELL_KEY, type AeAppShellContext } from "./composables/appShellContext.js";
 export { useCheckAll, type UseCheckAllReturn } from "./composables/useCheckAll.js";
+export { useCommand, type UseCommandReturn } from "./composables/useCommand.js";
 export { useConfirm, type UseConfirmReturn } from "./composables/useConfirm.js";
 export {
   useDirtyForm,

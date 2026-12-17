@@ -1,0 +1,162 @@
+import type { AeIconName } from "./icons.generated.js";
+import { normalizeLocale } from "./locale.js";
+
+export const AE_SORT_DIRECTIONS = ["none", "ascending", "descending"] as const;
+
+export type AeSortDirection = (typeof AE_SORT_DIRECTIONS)[number];
+
+export interface AeSortState {
+  column: string;
+  direction: AeSortDirection;
+}
+
+export interface AeTableSelectionState {
+  selectedCount: number;
+  totalCount: number;
+  allSelected: boolean;
+  indeterminate: boolean;
+  hasSelection: boolean;
+}
+
+const WHOLE_NUMBER_PATTERN = /^[-+]?[\d,]*\.?\d+$/;
+
+export function getNextSortDirection(current: AeSortDirection): "ascending" | "descending" {
+  return current === "ascending" ? "descending" : "ascending";
+}
+
+export function getNextSortState(current: AeSortState | null, column: string): AeSortState {
+  if (current && current.column === column) {
+    return { column, direction: getNextSortDirection(current.direction) };
+  }
+  return { column, direction: "ascending" };
+}
+
+export function getSortIconName(direction: AeSortDirection): AeIconName {
+  if (direction === "ascending") {
+    return "sort-ascending";
+  }
+  if (direction === "descending") {
+    return "sort-descending";
+  }
+  return "arrows-sort";
+}
+
+export function parseSortableNumber(value: string): number {
+  const trimmed = value.trim();
+  if (!WHOLE_NUMBER_PATTERN.test(trimmed)) {
+    return Number.NaN;
+  }
+  return Number(trimmed.replace(/,/g, ""));
+}
+
+export function compareSortValues(a: unknown, b: unknown, locale?: string): number {
+  if (a === b) {
+    return 0;
+  }
+  if (a === null || a === undefined) {
+    return -1;
+  }
+  if (b === null || b === undefined) {
+    return 1;
+  }
+  if (a instanceof Date && b instanceof Date) {
+    return a.getTime() - b.getTime();
+  }
+  if (typeof a === "number" && typeof b === "number") {
+    return a - b;
+  }
+
+  const aStr = String(a).trim();
+  const bStr = String(b).trim();
+  const aNum = typeof a === "number" ? a : parseSortableNumber(aStr);
+  const bNum = typeof b === "number" ? b : parseSortableNumber(bStr);
+
+  if (!Number.isNaN(aNum) && !Number.isNaN(bNum)) {
+    return aNum - bNum;
+  }
+
+  return aStr.localeCompare(bStr, normalizeLocale(locale), { numeric: true });
+}
+
+export function sortTableRows<T>(
+  rows: readonly T[],
+  getValue: (row: T) => unknown,
+  direction: AeSortDirection,
+  locale?: string,
+): T[] {
+  if (direction === "none") {
+    return [...rows];
+  }
+  const factor = direction === "ascending" ? 1 : -1;
+  return rows
+    .map((row, index) => ({ row, index, value: getValue(row) }))
+    .sort((a, b) => {
+      const order = compareSortValues(a.value, b.value, locale);
+      if (order !== 0) {
+        return order * factor;
+      }
+      return a.index - b.index;
+    })
+    .map((entry) => entry.row);
+}
+
+export function computeTableSelectionState(
+  selectedKeys: ReadonlySet<string>,
+  allKeys: readonly string[],
+): AeTableSelectionState {
+  const totalCount = allKeys.length;
+  let selectedCount = 0;
+  for (const key of allKeys) {
+    if (selectedKeys.has(key)) {
+      selectedCount += 1;
+    }
+  }
+  return {
+    selectedCount,
+    totalCount,
+    allSelected: totalCount > 0 && selectedCount === totalCount,
+    indeterminate: selectedCount > 0 && selectedCount < totalCount,
+    hasSelection: selectedCount > 0,
+  };
+}
+
+export function toggleTableRowSelection(
+  selectedKeys: ReadonlySet<string>,
+  key: string,
+  selected?: boolean,
+): Set<string> {
+  const next = new Set(selectedKeys);
+  const shouldSelect = selected ?? !next.has(key);
+  if (shouldSelect) {
+    next.add(key);
+  } else {
+    next.delete(key);
+  }
+  return next;
+}
+
+export function toggleAllTableSelection(
+  selectedKeys: ReadonlySet<string>,
+  allKeys: readonly string[],
+  selectAll?: boolean,
+): Set<string> {
+  const state = computeTableSelectionState(selectedKeys, allKeys);
+  const shouldSelectAll = selectAll ?? !state.allSelected;
+  const pageSet = new Set(allKeys);
+  const next = new Set<string>();
+  for (const key of selectedKeys) {
+    if (!pageSet.has(key)) {
+      next.add(key);
+    }
+  }
+  if (shouldSelectAll) {
+    for (const key of allKeys) {
+      next.add(key);
+    }
+  }
+  return next;
+}
+
+export function formatBulkSelectionCount(count: number, locale?: string): string {
+  return `${count.toLocaleString(normalizeLocale(locale))} selected`;
+}

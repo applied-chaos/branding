@@ -1,0 +1,110 @@
+@layer ae.components {
+  .ae-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  :where(.ae-stats) {
+    margin: 0;
+  }
+
+  .ae-stat {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    margin: 0;
+    padding: 16px 0 18px;
+  }
+
+  .ae-stat + .ae-stat {
+    border-top: 1px solid var(--ae-border);
+  }
+
+  .ae-stat dt,
+  .ae-stat dd {
+    margin: 0;
+  }
+
+  .ae-stat__label {
+    font-size: var(--ae-text-caption);
+    font-weight: 500;
+    color: var(--ae-muted);
+  }
+
+  .ae-stat__value {
+    font: var(--ae-weight-display) var(--ae-text-stat) / 1 var(--ae-font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  .ae-stat__unit {
+    margin-inline-start: 3px;
+    font: 500 var(--ae-text-caption) var(--ae-font-text);
+    color: var(--ae-muted);
+    letter-spacing: 0;
+  }
+
+  .ae-stat__trend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-stat__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-weight: 600;
+  }
+
+  .ae-stat__trend--good .ae-stat__delta {
+    color: var(--ae-success);
+  }
+
+  .ae-stat__trend--bad .ae-stat__delta {
+    color: var(--ae-danger);
+  }
+
+  @media (480px <= width < 900px) {
+    .ae-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ae-stat + .ae-stat {
+      border-top: 0;
+    }
+
+    .ae-stat:nth-child(n + 3) {
+      border-top: 1px solid var(--ae-border);
+    }
+
+    .ae-stat:nth-child(even) {
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid var(--ae-border);
+    }
+  }
+
+  @media (width >= 900px) {
+    .ae-stats {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .ae-stat {
+      padding-inline-end: 24px;
+    }
+
+    .ae-stat + .ae-stat {
+      border-top: 0;
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid var(--ae-border);
+    }
+  }
+}

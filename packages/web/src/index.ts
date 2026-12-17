@@ -38,6 +38,18 @@ import {
   type AeComboboxOptions,
 } from "./combobox.js";
 import {
+  createCommandPalette,
+  initCommandPalettes,
+  type AeCommandPaletteHandle,
+  type AeCommandPaletteOptions,
+} from "./command.js";
+import {
+  createContextMenu,
+  initContextMenus,
+  type AeContextMenuHandle,
+  type AeContextMenuOptions,
+} from "./contextMenu.js";
+import {
   createCopyButton,
   initCopyButtons,
   type AeCopyButtonHandle,
@@ -104,7 +116,14 @@ import {
   type AeWidgetInitializer,
 } from "./lifecycle.js";
 import { announce, type AeLivePoliteness } from "./liveRegion.js";
+import { createMenu, initMenus, type AeMenuHandle, type AeMenuOptions } from "./menu.js";
 import { createModal, initModals, type AeModalHandle, type AeModalOptions } from "./modal.js";
+import {
+  createNotifications,
+  initNotifications,
+  type AeNotificationsHandle,
+  type AeNotificationsOptions,
+} from "./notifications.js";
 import {
   createOtpInput,
   initOtpInputs,
@@ -149,6 +168,7 @@ import {
   type AeStepperOptions,
 } from "./stepper.js";
 import { createTabs, initTabs, type AeTabsHandle, type AeTabsOptions } from "./tabs.js";
+import { createTable, initTables, type AeTableHandle, type AeTableOptions } from "./table.js";
 import { createTag, initTags, type AeTagHandle, type AeTagOptions } from "./tag.js";
 import {
   createTagsInput,
@@ -192,6 +212,21 @@ import {
   type AeTooltipHandle,
   type AeTooltipOptions,
 } from "./tooltip.js";
+import {
+  createTree,
+  initTrees,
+  type AeTreeHandle,
+  type AeTreeOptions,
+  type AeTreeRenameDetail,
+  type AeTreeSelectDetail,
+  type AeTreeToggleDetail,
+} from "./tree.js";
+import {
+  createUserMenu,
+  initUserMenus,
+  type AeUserMenuHandle,
+  type AeUserMenuOptions,
+} from "./userMenu.js";
 import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
 registerWidget("tracer", (root) => {
@@ -213,6 +248,11 @@ registerWidget("tooltip", initTooltips);
 registerWidget("modal", initModals);
 registerWidget("drawer", initDrawers);
 registerWidget("toast", initToasts);
+registerWidget("user-menu", initUserMenus);
+registerWidget("menu", initMenus);
+registerWidget("notifications", initNotifications);
+registerWidget("context-menu", initContextMenus);
+registerWidget("command", initCommandPalettes);
 registerWidget("toggle", initToggles);
 registerWidget("app-shell", initAppShells);
 registerWidget("tabs", initTabs);
@@ -235,6 +275,8 @@ registerWidget("rating", initRatings);
 registerWidget("file-input", initFileInputs);
 registerWidget("dropzone", initDropzones);
 registerWidget("date-picker", initDatePickers);
+registerWidget("table", initTables);
+registerWidget("tree", initTrees);
 
 export {
   announce,
@@ -252,6 +294,8 @@ export {
   createCodeBlock,
   createColorInput,
   createCombobox,
+  createCommandPalette,
+  createContextMenu,
   createCopyButton,
   createDatePicker,
   createDisclosureToggle,
@@ -261,7 +305,9 @@ export {
   createFileInput,
   createFilterSelect,
   createGauge,
+  createMenu,
   createModal,
+  createNotifications,
   createOtpInput,
   createPasswordReveal,
   createPopover,
@@ -271,6 +317,7 @@ export {
   createSaveBar,
   createSearch,
   createStepper,
+  createTable,
   createTabs,
   createTag,
   createTagsInput,
@@ -278,6 +325,8 @@ export {
   createToggleButton,
   createToolbar,
   createTooltip,
+  createTree,
+  createUserMenu,
   createWizard,
   dismissToast,
   getTheme,
@@ -315,6 +364,10 @@ export {
   type AeColorInputOptions,
   type AeComboboxHandle,
   type AeComboboxOptions,
+  type AeCommandPaletteHandle,
+  type AeCommandPaletteOptions,
+  type AeContextMenuHandle,
+  type AeContextMenuOptions,
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
   type AeDatePickerHandle,
@@ -339,8 +392,12 @@ export {
   type AeInitHandle,
   type AeInitOptions,
   type AeLivePoliteness,
+  type AeMenuHandle,
+  type AeMenuOptions,
   type AeModalHandle,
   type AeModalOptions,
+  type AeNotificationsHandle,
+  type AeNotificationsOptions,
   type AeObserveOptions,
   type AeOtpInputHandle,
   type AeOtpInputOptions,
@@ -360,6 +417,8 @@ export {
   type AeSearchOptions,
   type AeStepperHandle,
   type AeStepperOptions,
+  type AeTableHandle,
+  type AeTableOptions,
   type AeTabsHandle,
   type AeTabsOptions,
   type AeTagHandle,
@@ -374,6 +433,13 @@ export {
   type AeToolbarOptions,
   type AeTooltipHandle,
   type AeTooltipOptions,
+  type AeTreeHandle,
+  type AeTreeOptions,
+  type AeTreeRenameDetail,
+  type AeTreeSelectDetail,
+  type AeTreeToggleDetail,
+  type AeUserMenuHandle,
+  type AeUserMenuOptions,
   type AeWidgetInitializer,
   type AeWizardHandle,
   type AeWizardOptions,

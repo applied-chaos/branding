@@ -85,6 +85,34 @@ export {
 export { normalizeLocale } from "./locale.js";
 export { clamp } from "./math.js";
 export {
+  computeContextMenuPosition,
+  createCommandStore,
+  createTypeAheadMatcher,
+  filterCommandGroups,
+  findNextEnabledIndex,
+  findTypeAheadIndex,
+  flattenCommandItems,
+  formatNotificationsBellLabel,
+  getCommandPaletteNextIndex,
+  matchesCommandHotkey,
+  matchesCommandQuery,
+  resolveContextMenuPoint,
+  type AeCommandGroup,
+  type AeCommandHotkeyEvent,
+  type AeCommandItem,
+  type AeCommandStore,
+  type AeCommandStoreListener,
+  type AeCommandStoreSnapshot,
+  type AeContextMenuPoint,
+  type AeContextMenuPosition,
+  type AeContextMenuPositionOptions,
+  type AeNavigableItem,
+  type AeNotificationItem,
+  type AeTypeAheadItem,
+  type AeTypeAheadMatcher,
+  type AeTypeAheadMatcherOptions,
+} from "./menus.js";
+export {
   AE_DRAWER_SIDES,
   AE_DRAWER_SIZES,
   AE_MODAL_SIZES,
@@ -235,6 +263,22 @@ export {
   type AeWizardStepProgress,
 } from "./steps.js";
 export {
+  AE_SORT_DIRECTIONS,
+  compareSortValues,
+  computeTableSelectionState,
+  formatBulkSelectionCount,
+  getNextSortDirection,
+  getNextSortState,
+  getSortIconName,
+  parseSortableNumber,
+  sortTableRows,
+  toggleAllTableSelection,
+  toggleTableRowSelection,
+  type AeSortDirection,
+  type AeSortState,
+  type AeTableSelectionState,
+} from "./table.js";
+export {
   DEFAULT_THEME_STORAGE_KEY,
   parseStoredTheme,
   prefersDarkColorScheme,
@@ -243,6 +287,21 @@ export {
   resolveTheme,
   writeStoredTheme,
 } from "./theme.js";
+export {
+  flattenVisibleTree,
+  getRenameSelectionEnd,
+  isTreeFolder,
+  renameTreeNode,
+  resolveTreeKeyAction,
+  toggleTreeExpanded,
+  validateTreeNodeName,
+  type AeFlatTreeItem,
+  type AeRenameValidationReason,
+  type AeRenameValidationResult,
+  type AeTreeNavigationAction,
+  type AeTreeNode,
+  type AeTreeNodeKind,
+} from "./tree.js";
 export {
   AE_SIZES,
   AE_THEMES,

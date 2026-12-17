@@ -1,0 +1,461 @@
+<script setup lang="ts">
+import type { AeSortDirection } from "@applied-entropy/core";
+import { AeButton, AeStatus, AeTable, type AeTableColumn } from "@applied-entropy/vue";
+import { ref } from "vue";
+import ComponentDocFrame from "../../components/ComponentDocFrame.vue";
+import DemoStage from "../../components/DemoStage.vue";
+import type {
+  ApiAttributeRow,
+  ApiClassRow,
+  ApiEventRow,
+  ApiPropRow,
+  ApiSlotRow,
+} from "../../components/apiTypes.js";
+
+interface EventRow extends Record<string, unknown> {
+  id: string;
+  event: string;
+  clients: number;
+  served: string;
+  servedGb: number;
+  hitRate: string;
+}
+
+interface NodeRow extends Record<string, unknown> {
+  id: string;
+  name: string;
+  status: "online" | "degraded" | "maintenance";
+  hitRate: string;
+  served: string;
+}
+
+interface RepoRow extends Record<string, unknown> {
+  id: string;
+  name: string;
+  language: string;
+  issues: number;
+}
+
+const sortableRows: EventRow[] = [
+  {
+    id: "severn",
+    event: "Severn LAN 12",
+    clients: 412,
+    served: "1.2 TB",
+    servedGb: 1200,
+    hitRate: "87%",
+  },
+  {
+    id: "cardiff",
+    event: "Cardiff Cable Jam",
+    clients: 330,
+    served: "905 GB",
+    servedGb: 905,
+    hitRate: "85%",
+  },
+  {
+    id: "brum",
+    event: "Brum Bash 7",
+    clients: 268,
+    served: "640 GB",
+    servedGb: 640,
+    hitRate: "81%",
+  },
+  {
+    id: "thornbury",
+    event: "Thornbury Tuesday",
+    clients: 96,
+    served: "188 GB",
+    servedGb: 188,
+    hitRate: "72%",
+  },
+];
+
+const sortableColumns: AeTableColumn<EventRow>[] = [
+  { key: "event", label: "Event", rowHeader: true, sortable: true },
+  { key: "clients", label: "Clients", numeric: true, sortable: true },
+  {
+    key: "served",
+    label: "Served",
+    numeric: true,
+    sortable: true,
+    sortValue: (row) => row.servedGb,
+  },
+  { key: "hitRate", label: "Hit rate", numeric: true, sortable: true },
+];
+
+const sortColumn = ref("served");
+const sortDirection = ref<AeSortDirection>("descending");
+
+const selectableRows: NodeRow[] = [
+  { id: "cache-01", name: "cache-01", status: "online", hitRate: "87%", served: "1.2 TB" },
+  { id: "cache-02", name: "cache-02", status: "degraded", hitRate: "64%", served: "812 GB" },
+  { id: "cache-03", name: "cache-03", status: "maintenance", hitRate: "n/a", served: "0 GB" },
+];
+
+const selectableColumns: AeTableColumn<NodeRow>[] = [
+  { key: "name", label: "Node", rowHeader: true },
+  { key: "status", label: "Status" },
+  { key: "hitRate", label: "Hit rate", numeric: true },
+  { key: "served", label: "Served", numeric: true },
+];
+
+const selectedNodeKeys = ref<string[]>(["cache-02"]);
+
+const repoRows: RepoRow[] = [
+  { id: "atemlib", name: "atemlib", language: "PHP", issues: 6 },
+  { id: "musicparty", name: "musicparty", language: "TypeScript", issues: 14 },
+  { id: "aperture", name: "aperture", language: "Go", issues: 3 },
+];
+
+const repoColumns: AeTableColumn<RepoRow>[] = [
+  { key: "name", label: "Repository", rowHeader: true },
+  { key: "language", label: "Language" },
+  { key: "issues", label: "Open issues", numeric: true },
+];
+
+const sortableNative = `<div class="ae-table-wrap" role="region" aria-label="Sortable events (Native)" tabindex="0">
+  <table class="ae-table ae-table--hover" data-ae-sortable>
+    <caption class="ae-visually-hidden">Events by data served</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="none"><button class="ae-table__sort" type="button">Event <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
+        <th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Clients <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
+        <th scope="col" class="ae-table__num" aria-sort="descending"><button class="ae-table__sort" type="button">Served <i class="ae-i ae-i--sm ae-i-sort-descending" aria-hidden="true"></i></button></th>
+        <th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Hit rate <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Severn LAN 12</th><td class="ae-table__num">412</td><td class="ae-table__num" data-sort="1200">1.2 TB</td><td class="ae-table__num">87%</td></tr>
+      <tr><th scope="row">Cardiff Cable Jam</th><td class="ae-table__num">330</td><td class="ae-table__num" data-sort="905">905 GB</td><td class="ae-table__num">85%</td></tr>
+      <tr><th scope="row">Brum Bash 7</th><td class="ae-table__num">268</td><td class="ae-table__num" data-sort="640">640 GB</td><td class="ae-table__num">81%</td></tr>
+      <tr><th scope="row">Thornbury Tuesday</th><td class="ae-table__num">96</td><td class="ae-table__num" data-sort="188">188 GB</td><td class="ae-table__num">72%</td></tr>
+    </tbody>
+  </table>
+</div>`;
+
+const sortableVue = `<AeTable
+  :columns="sortableColumns"
+  :rows="sortableRows"
+  v-model:sort-column="sortColumn"
+  v-model:sort-direction="sortDirection"
+  caption="Events by data served"
+  hover
+/>`;
+
+const bulkNative = `<div class="ae-table-root">
+  <div class="ae-table-bulk" id="sc-bulk-nodes" role="region" aria-label="Node bulk actions (Native)">
+    <span class="ae-table-bulk__count" data-count aria-live="polite">1 selected</span>
+    <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Drain</button>
+    <button class="ae-btn ae-btn--danger-ghost ae-btn--sm" type="button">Remove</button>
+  </div>
+  <div class="ae-table-wrap" role="region" aria-label="Selectable nodes (Native)" tabindex="0">
+    <table class="ae-table ae-table--hover" data-ae-bulk="sc-bulk-nodes">
+      <caption class="ae-visually-hidden">lancache nodes</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all nodes"></label></th>
+          <th scope="col">Node</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="ae-table__num">Hit rate</th>
+          <th scope="col" class="ae-table__num">Served</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-01"></label></td><th scope="row">cache-01</th><td><span class="ae-status ae-status--online">Online</span></td><td class="ae-table__num">87%</td><td class="ae-table__num">1.2 TB</td></tr>
+        <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-02" checked></label></td><th scope="row">cache-02</th><td><span class="ae-status ae-status--degraded">Degraded</span></td><td class="ae-table__num">64%</td><td class="ae-table__num">812 GB</td></tr>
+        <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-03"></label></td><th scope="row">cache-03</th><td><span class="ae-status ae-status--maintenance">Maintenance</span></td><td class="ae-table__num">n/a</td><td class="ae-table__num">0 GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+
+const bulkVue = `<AeTable
+  :columns="selectableColumns"
+  :rows="selectableRows"
+  v-model:selected-keys="selectedNodeKeys"
+  caption="lancache nodes"
+  selectable
+  hover
+>
+  <template #cell-status="{ row }"><AeStatus :status="row.status" /></template>
+  <template #bulk="{ clearSelection }">
+    <AeButton variant="ghost" size="sm">Drain</AeButton>
+    <AeButton variant="danger-ghost" size="sm" @click="clearSelection">Clear</AeButton>
+  </template>
+</AeTable>`;
+
+const variantsNative = `<div class="ae-stack">
+  <div class="ae-table-wrap" role="region" aria-label="Linked repositories (Native)" tabindex="0">
+    <table class="ae-table ae-table--links ae-table--compact ae-table--bordered ae-table--stack">
+      <caption class="ae-visually-hidden">Repositories</caption>
+      <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col" class="ae-table__num">Open issues</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">atemlib</a></th><td data-label="Language">PHP</td><td class="ae-table__num" data-label="Open issues">6</td></tr>
+        <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">musicparty</a></th><td data-label="Language">TypeScript</td><td class="ae-table__num" data-label="Open issues">14</td></tr>
+        <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">aperture</a></th><td data-label="Language">Go</td><td class="ae-table__num" data-label="Open issues">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ae-table-wrap" role="region" aria-label="Empty clients (Native)" tabindex="0">
+    <table class="ae-table">
+      <caption class="ae-visually-hidden">Clients</caption>
+      <thead><tr><th scope="col">Host</th><th scope="col">Address</th><th scope="col" class="ae-table__num">Downloaded</th></tr></thead>
+      <tbody>
+        <tr><td class="ae-table__empty" colspan="3">
+          <div class="ae-empty ae-empty--sm">
+            <span class="ae-empty__icon"><i class="ae-i ae-i-users" aria-hidden="true"></i></span>
+            <p class="ae-empty__title">No clients yet</p>
+            <p class="ae-empty__text">Clients appear once a download resolves through lancache-dns.</p>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>`;
+
+const variantsVue = `<AeTable
+  :columns="repoColumns"
+  :rows="repoRows"
+  :row-href="() => '#/components/tables'"
+  caption="Repositories"
+  links
+  compact
+  bordered
+  stack
+/>
+<AeTable
+  :columns="emptyColumns"
+  :rows="[]"
+  caption="Clients"
+  empty-icon="users"
+  empty-title="No clients yet"
+  empty-text="Clients appear once a download resolves through lancache-dns."
+/>`;
+
+const emptyColumns: AeTableColumn[] = [
+  { key: "host", label: "Host", rowHeader: true },
+  { key: "address", label: "Address" },
+  { key: "downloaded", label: "Downloaded", numeric: true },
+];
+
+const propsApi: ApiPropRow[] = [
+  {
+    name: "columns",
+    type: "readonly AeTableColumn<T>[]",
+    description:
+      "Column definitions including numeric, sortable, sortValue, wrap, and rowHeader flags.",
+  },
+  {
+    name: "rows",
+    type: "readonly T[]",
+    description: "Typed row array rendered by generic AeTable<T>.",
+  },
+  {
+    name: "compact / hover / bordered / links / stack",
+    type: "boolean",
+    default: "false",
+    description:
+      "Visual density, hover highlight, column rules, stretched row links, and mobile stacking.",
+  },
+  {
+    name: "sticky / stickyHeight",
+    type: "boolean / string",
+    default: "false / 320px",
+    description: "Fixes wrapper height and pins thead with sticky positioning.",
+  },
+  {
+    name: "selectable / selectedKeys",
+    type: "boolean / string[]",
+    default: "false / []",
+    description: "Adds row checkboxes, indeterminate select-all header, and bulk action bar.",
+  },
+  {
+    name: "sortColumn / sortDirection",
+    type: "string / AeSortDirection",
+    default: "'' / 'none'",
+    description: "Two-way bound sort column and aria-sort direction.",
+  },
+  {
+    name: "rowHref / rowTo",
+    type: "(row: T) => string | AeLinkLocation",
+    description: "Generates stretched .ae-table__link targets using useLinkComponent().",
+  },
+  {
+    name: "loading / emptyTitle / emptyText",
+    type: "boolean / string",
+    description: "Skeleton loading rows and empty-state copy inside a full-width cell.",
+  },
+];
+
+const eventsApi: ApiEventRow[] = [
+  {
+    name: "sort",
+    payload: "AeSortState",
+    description: "Emitted when a sortable header button toggles sort direction.",
+  },
+  {
+    name: "row-click",
+    payload: "[row: T, index: number]",
+    description: "Emitted when a body row is clicked.",
+  },
+];
+
+const slotsApi: ApiSlotRow[] = [
+  {
+    name: "cell-<key>",
+    description: "Custom cell template for a specific column key ({ row, column, value, index }).",
+  },
+  {
+    name: "bulk",
+    description:
+      "Bulk action controls shown alongside the live selected count ({ selectedKeys, selectedRows, count, clearSelection }).",
+  },
+  { name: "actions", description: "Trailing row actions column ({ row, index })." },
+  { name: "empty", description: "Custom empty state inside the spanning empty cell." },
+];
+
+const attributesApi: ApiAttributeRow[] = [
+  {
+    attribute: "data-ae-sortable",
+    values: "table",
+    description: "Enables Native Helpers column sorting on th[aria-sort] .ae-table__sort buttons.",
+  },
+  {
+    attribute: "data-sort",
+    values: "string | number",
+    description: "Optional raw sort key overriding formatted cell text.",
+  },
+  {
+    attribute: "data-ae-bulk",
+    values: "<bulk-bar-id>",
+    description:
+      "Links a checkbox table to its .ae-table-bulk region and syncs [data-count] and indeterminate state.",
+  },
+  {
+    attribute: "data-label",
+    values: "string",
+    description: "Prefix label displayed before stacked values under 720px.",
+  },
+];
+
+const classesApi: ApiClassRow[] = [
+  {
+    className: ".ae-table-wrap / --flush / --sticky",
+    description: "Card-radius scroll container keeping wide tables inside their box.",
+  },
+  {
+    className: ".ae-table / --compact / --hover / --bordered / --links / --stack",
+    description: "Flat table variants with Panel Sunken 13px semibold headers.",
+  },
+  {
+    className: ".ae-table__link",
+    description: "Stretched semibold text-colour row link, underlined only on hover or focus.",
+  },
+  {
+    className: ".ae-table__num / __sort / __check / __actions / __empty",
+    description:
+      "Right-aligned tabular figures, sort trigger, checkbox cell, actions cell, and empty cell.",
+  },
+  {
+    className: ".ae-table-bulk / __count",
+    description: "Selected-tint bulk action bar with polite live count.",
+  },
+];
+</script>
+
+<template>
+  <ComponentDocFrame
+    title="Tables"
+    description="Structured flat tables with Panel Sunken headers, tabular numerals, stretched links, sortable columns, bulk row selection, and responsive stacking."
+    package-path="@applied-entropy/styles · @applied-entropy/core · @applied-entropy/web · @applied-entropy/vue"
+    :props-api="propsApi"
+    :events-api="eventsApi"
+    :slots-api="slotsApi"
+    :attributes-api="attributesApi"
+    :classes-api="classesApi"
+  >
+    <DemoStage
+      title="Sortable columns"
+      description="Clicking a header button toggles aria-sort, swaps the sort icon, and reorders rows stably using Headless Core."
+      :native-html="sortableNative"
+      :vue-code="sortableVue"
+      stacked
+    >
+      <template #vue>
+        <AeTable
+          v-model:sort-column="sortColumn"
+          v-model:sort-direction="sortDirection"
+          :columns="sortableColumns"
+          :rows="sortableRows"
+          caption="Events by data served"
+          label="Sortable events (Vue)"
+          hover
+        />
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Row selection and bulk actions"
+      description="Header select-all reflects indeterminate partial selection and reveals the bulk action bar with a live count."
+      :native-html="bulkNative"
+      :vue-code="bulkVue"
+      stacked
+    >
+      <template #vue>
+        <AeTable
+          v-model:selected-keys="selectedNodeKeys"
+          :columns="selectableColumns"
+          :rows="selectableRows"
+          caption="lancache nodes"
+          label="Selectable nodes (Vue)"
+          bulk-label="Node bulk actions (Vue)"
+          select-all-label="Select all nodes"
+          selectable
+          hover
+        >
+          <template #cell-status="{ row }">
+            <AeStatus :status="row.status" />
+          </template>
+          <template #bulk="{ clearSelection }">
+            <AeButton variant="ghost" size="sm">Drain</AeButton>
+            <AeButton variant="danger-ghost" size="sm" @click="clearSelection">Clear</AeButton>
+          </template>
+        </AeTable>
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Linked rows, compact bordered stack, and empty state"
+      description="Linked rows stretch a semibold text-colour link across the whole row. Empty tables preserve their column headers."
+      :native-html="variantsNative"
+      :vue-code="variantsVue"
+      stacked
+    >
+      <template #vue>
+        <div class="ae-stack">
+          <AeTable
+            :columns="repoColumns"
+            :rows="repoRows"
+            :row-href="() => '#/components/tables'"
+            caption="Repositories"
+            label="Linked repositories (Vue)"
+            links
+            compact
+            bordered
+            stack
+          />
+          <AeTable
+            :columns="emptyColumns"
+            :rows="[]"
+            caption="Clients"
+            label="Empty clients (Vue)"
+            empty-icon="users"
+            empty-title="No clients yet"
+            empty-text="Clients appear once a download resolves through lancache-dns."
+          />
+        </div>
+      </template>
+    </DemoStage>
+  </ComponentDocFrame>
+</template>

@@ -1,0 +1,54 @@
+@layer ae.components {
+  .ae-dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ae-space-4);
+    margin: 0;
+  }
+
+  .ae-dl > div {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ae-dl dt {
+    font-size: var(--ae-text-caption);
+    font-weight: 500;
+    color: var(--ae-muted);
+  }
+
+  .ae-dl dd {
+    margin: 0;
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .ae-dl--cols {
+    gap: 0;
+  }
+
+  .ae-dl--cols > div {
+    grid-template-columns: var(--ae-dl-term, minmax(7rem, 12rem)) minmax(0, 1fr);
+    gap: var(--ae-space-4);
+    align-items: baseline;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--ae-border);
+  }
+
+  .ae-dl--cols > div:first-child {
+    padding-top: 0;
+  }
+
+  .ae-dl--cols > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  @media (width <= 480px) {
+    .ae-dl--cols > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+}
