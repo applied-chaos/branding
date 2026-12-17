@@ -1,0 +1,69 @@
+@layer ae.components {
+  /* Clean-slate 1.0 rename replacing legacy .ae-files / .ae-file to avoid colliding with Tier 1 .ae-file-input. */
+  .ae-attachments {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--ae-panel);
+    color: var(--ae-fg);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-attachment {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    padding: var(--ae-space-3) var(--ae-space-4);
+  }
+
+  .ae-attachment + .ae-attachment {
+    border-top: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  .ae-attachment__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--ae-radius-control);
+    background: var(--ae-panel-sunken);
+    border: var(--ae-border-width) solid var(--ae-border);
+    color: var(--ae-muted);
+  }
+
+  .ae-attachment__icon .ae-i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ae-attachment__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ae-attachment__name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .ae-attachment__size {
+    display: block;
+    font-size: var(--ae-text-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--ae-muted);
+    line-height: 1.3;
+  }
+
+  .ae-attachment__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-1);
+    flex: none;
+  }
+}

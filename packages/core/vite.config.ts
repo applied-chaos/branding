@@ -6,6 +6,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(import.meta.dirname, "src/index.ts"),
+        media: resolve(import.meta.dirname, "src/media.ts"),
       },
       formats: ["es"],
     },
