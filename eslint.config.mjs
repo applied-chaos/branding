@@ -23,6 +23,8 @@ export default tseslint.config(
       "vue/**",
       ".impeccable/**",
       ".grill/**",
+      ".visual-companion/**",
+      ".claude/**",
     ],
   },
   js.configs.recommended,

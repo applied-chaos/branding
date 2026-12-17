@@ -18,6 +18,8 @@ pnpm-lock.yaml
 /docs/
 /.impeccable/
 /.grill/
+/.visual-companion/
+/.claude/
 /index.html
 /guidelines.html
 /styleguide.html
