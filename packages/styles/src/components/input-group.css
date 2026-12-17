@@ -6,6 +6,12 @@
     width: 100%;
   }
 
+  .ae-input-group--auto {
+    flex: 1 1 16rem;
+    width: auto;
+    min-width: 0;
+  }
+
   .ae-input-group > :is(.ae-input, .ae-select) {
     position: relative;
     flex: 1 1 0;
