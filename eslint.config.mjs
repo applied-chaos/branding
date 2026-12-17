@@ -73,6 +73,18 @@ export default tseslint.config(
     },
   },
   {
+    files: ["packages/broadcast/extension/**/*.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
+  {
     // ADR-0001 & ADR-0002: Vue Components are 100% self-contained and use zero <style> blocks
     files: ["packages/vue/src/**/*.{ts,vue}"],
     rules: {
