@@ -122,10 +122,4 @@ export const AE_LAYERS = ["ae.tokens", "ae.base", "ae.components", "ae.utilities
 
 export type AeLayer = (typeof AE_LAYERS)[number];
 
-export function normalizeLocale(lang?: string | null): string {
-  const trimmed = lang?.trim();
-  if (!trimmed || trimmed.toLowerCase() === "en") {
-    return "en-GB";
-  }
-  return trimmed;
-}
+export { normalizeLocale } from "./locale.js";
