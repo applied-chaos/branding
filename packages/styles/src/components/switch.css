@@ -1,0 +1,119 @@
+@layer ae.components {
+  .ae-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    min-height: 32px;
+    font-size: var(--ae-text-ui);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .ae-switch__text {
+    display: grid;
+  }
+
+  .ae-switch__text > .ae-help {
+    line-height: 1.4;
+  }
+
+  .ae-switch--spread {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: 12px;
+  }
+
+  .ae-switch--spread + .ae-switch--spread {
+    border-top: 1px solid var(--ae-border);
+  }
+
+  .ae-switch--spread:first-child {
+    padding-top: 0;
+  }
+
+  .ae-switch--spread:last-child {
+    padding-bottom: 0;
+  }
+
+  .ae-switch--spread .ae-switch__text {
+    font-weight: 600;
+  }
+
+  .ae-switch--spread .ae-switch__text > .ae-help {
+    font-weight: 400;
+  }
+
+  .ae-switch input {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    margin: 0;
+    background: color-mix(in srgb, var(--ae-fg) 22%, var(--ae-panel));
+    border: 0;
+    border-radius: var(--ae-radius-pill);
+    cursor: pointer;
+    transition: background-color var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-switch input::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+    transition: translate var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-switch input:focus-visible {
+    outline: none;
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-switch input:checked {
+    background: var(--ae-accent);
+  }
+
+  .ae-switch input:checked::before {
+    translate: 14px 0;
+  }
+
+  .ae-switch input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ae-switch input:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ae-fg) 32%, var(--ae-panel));
+  }
+
+  .ae-switch input:checked:hover:not(:disabled) {
+    background: var(--ae-accent-hover);
+  }
+
+  .ae-switch:has(:disabled) {
+    cursor: not-allowed;
+    color: var(--ae-muted);
+  }
+
+  @media (forced-colors: active) {
+    .ae-switch input {
+      border: 1px solid buttontext;
+    }
+
+    .ae-switch input::before {
+      background: buttontext;
+    }
+
+    .ae-switch input:checked {
+      background: highlight;
+    }
+  }
+}

@@ -1,0 +1,155 @@
+@layer ae.components {
+  .ae-input-group {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .ae-input-group > :is(.ae-input, .ae-select) {
+    position: relative;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .ae-input-group > .ae-btn {
+    position: relative;
+  }
+
+  .ae-input-group__addon {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: var(--ae-space-2);
+    padding: 0 12px;
+    background: var(--ae-panel-sunken);
+    color: var(--ae-muted);
+    border: var(--ae-control-border) solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+    max-width: 50%;
+    font-size: 14px;
+  }
+
+  .ae-input-group__addon > .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ae-input-group--sm .ae-input-group__addon {
+    font-size: var(--ae-text-caption);
+    padding-inline: 10px;
+  }
+
+  .ae-input-group
+    > :is(.ae-input, .ae-select, .ae-btn, .ae-input-group__addon)
+    + :is(.ae-input, .ae-select, .ae-btn, .ae-input-group__addon) {
+    margin-inline-start: calc(var(--ae-control-border) * -1);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .ae-input-group
+    > :is(.ae-input, .ae-select, .ae-btn, .ae-input-group__addon):has(
+      + :is(.ae-input, .ae-select, .ae-btn, .ae-input-group__addon)
+    ) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .ae-input-group > :is(.ae-input, .ae-select, .ae-btn):is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+
+  .ae-input-group > :is(.ae-input, .ae-select):focus-visible {
+    z-index: 2;
+  }
+
+  .ae-input-group__icon {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    translate: 0 -50%;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    color: var(--ae-muted);
+    pointer-events: none;
+  }
+
+  .ae-input-group__icon--end {
+    left: auto;
+    right: 11px;
+  }
+
+  .ae-input-group--inset-action > .ae-input {
+    padding-inline-end: var(--ae-inset-w, 88px);
+  }
+
+  .ae-input-group:has(> .ae-input-group__icon--end) > .ae-input {
+    padding-inline-end: 38px;
+  }
+
+  .ae-input-group:has(> .ae-input-group__action) > .ae-input {
+    padding-inline-end: 42px;
+  }
+
+  .ae-input-group:has(> .ae-input-group__icon:not(.ae-input-group__icon--end)) > .ae-input {
+    padding-inline-start: 38px;
+  }
+
+  .ae-input-group:focus-within > .ae-input-group__icon {
+    color: var(--ae-info);
+  }
+
+  .ae-input-group__action {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    right: 3px;
+    z-index: 2;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ae-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-input-group__action > .ae-i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ae-input-group__action:hover {
+    background: var(--ae-hover);
+    color: var(--ae-fg);
+  }
+
+  .ae-input-group__action:active {
+    background: var(--ae-border);
+  }
+
+  .ae-input-group__action:focus-visible {
+    outline: none;
+    box-shadow: var(--ae-ring);
+  }
+
+  /* Button inside the field's right edge ("Verify", "Apply"). */
+  .ae-input-group--inset-action > .ae-btn {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    right: 3px;
+    z-index: 2;
+    min-height: 0;
+    padding-inline: 10px;
+    font-size: 13.5px;
+  }
+}

@@ -1,0 +1,124 @@
+@layer ae.components {
+  .ae-check,
+  .ae-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 32px;
+    padding-block: 6px;
+    font-size: var(--ae-text-ui);
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .ae-check:has(:disabled),
+  .ae-radio:has(:disabled) {
+    cursor: not-allowed;
+    color: var(--ae-muted);
+  }
+
+  .ae-check__text,
+  .ae-radio__text {
+    display: grid;
+  }
+
+  .ae-check__text > .ae-help,
+  .ae-radio__text > .ae-help {
+    line-height: 1.4;
+  }
+
+  .ae-check-group {
+    display: grid;
+    gap: 0;
+  }
+
+  .ae-check-group--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--ae-space-5);
+  }
+
+  .ae-check input,
+  .ae-radio input {
+    appearance: none;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 3px 0 0;
+    background-color: var(--ae-panel);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 12px;
+    border: var(--ae-control-border) solid var(--ae-border-strong);
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: var(--ae-shadow-control);
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      border-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-radio input {
+    border-radius: 50%;
+  }
+
+  .ae-check input:focus-visible,
+  .ae-radio input:focus-visible {
+    outline: none;
+    border-color: var(--ae-accent);
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-check input:checked,
+  .ae-check input:indeterminate,
+  .ae-radio input:checked {
+    background-color: var(--ae-accent);
+    border-color: color-mix(in srgb, var(--ae-accent) 70%, var(--ae-ink));
+  }
+
+  .ae-check input:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0D17' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+
+  .ae-check input:indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0D17' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  }
+
+  .ae-radio input:checked {
+    background-image: radial-gradient(circle, var(--ae-ink) 0 3px, transparent 3.5px);
+  }
+
+  .ae-check input[aria-invalid="true"],
+  .ae-radio input[aria-invalid="true"] {
+    border-color: var(--ae-danger);
+  }
+
+  .ae-check input:disabled,
+  .ae-radio input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ae-check input:hover:not(:disabled),
+  .ae-radio input:hover:not(:disabled) {
+    border-color: var(--ae-muted);
+  }
+
+  .ae-check input:active:not(:disabled),
+  .ae-radio input:active:not(:disabled) {
+    border-color: var(--ae-fg);
+  }
+
+  .ae-check input:checked:hover:not(:disabled),
+  .ae-check input:indeterminate:hover:not(:disabled),
+  .ae-radio input:checked:hover:not(:disabled) {
+    background-color: var(--ae-accent-hover);
+  }
+
+  @media (forced-colors: active) {
+    .ae-check input,
+    .ae-radio input {
+      appearance: auto;
+    }
+  }
+}
