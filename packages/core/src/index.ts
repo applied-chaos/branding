@@ -1,3 +1,4 @@
+export { collapseBreadcrumbs, type AeCollapsedBreadcrumbs } from "./breadcrumb.js";
 export {
   DEFAULT_COPY_FEEDBACK_MS,
   copyToClipboard,
@@ -62,6 +63,13 @@ export {
   type AeToastTone,
 } from "./overlays.js";
 export {
+  computePaginationRange,
+  formatPaginationSummary,
+  type AePaginationRangeOptions,
+  type AePaginationSummaryOptions,
+  type AePaginationToken,
+} from "./pagination.js";
+export {
   attachAnchorPositioning,
   attachTooltipPositioning,
   computeAnchorPosition,
@@ -94,11 +102,46 @@ export {
   type AeButtonVariant,
 } from "./primitives.js";
 export {
+  RAIL_AUTO_MAX_WIDTH,
+  RAIL_AUTO_MIN_WIDTH,
+  RAIL_MOBILE_BREAKPOINT,
+  RAIL_STORAGE_PREFIX,
+  getRailStorageKey,
+  isRailAutoViewport,
+  parseRailPreference,
+  readRailPreference,
+  resolveRailState,
+  writeRailPreference,
+  type AeRailMode,
+  type AeRailPreference,
+  type AeRailState,
+  type AeRailStateOptions,
+  type AeStorageLike,
+} from "./rail.js";
+export {
   getNextRovingIndex,
   isRovingKey,
   type AeRovingOptions,
   type AeRovingOrientation,
 } from "./rovingFocus.js";
+export {
+  computeActiveSectionId,
+  type AeScrollSpyOptions,
+  type AeScrollSpySection,
+} from "./scrollSpy.js";
+export {
+  AE_STEP_STATES,
+  canJumpToWizardStep,
+  computeWizardStepNumbers,
+  getStepStatusPrefix,
+  getWizardStepStatusPrefix,
+  resolveWizardStepState,
+  type AeStepState,
+  type AeWizardGroupDescriptor,
+  type AeWizardJumpProgress,
+  type AeWizardStepDescriptor,
+  type AeWizardStepProgress,
+} from "./steps.js";
 export {
   DEFAULT_THEME_STORAGE_KEY,
   parseStoredTheme,

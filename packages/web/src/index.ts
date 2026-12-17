@@ -8,6 +8,18 @@ import {
 } from "./accordion.js";
 import { createCodeBlock, type AeCodeBlockHandle, type AeCodeBlockOptions } from "./codeBlock.js";
 import {
+  createAnchorNav,
+  initAnchorNavs,
+  type AeAnchorNavHandle,
+  type AeAnchorNavOptions,
+} from "./anchorNav.js";
+import {
+  createAppShell,
+  initAppShells,
+  type AeAppShellHandle,
+  type AeAppShellOptions,
+} from "./appShell.js";
+import {
   createCopyButton,
   initCopyButtons,
   type AeCopyButtonHandle,
@@ -57,6 +69,7 @@ import {
   type AeToggleButtonHandle,
   type AeToggleButtonOptions,
 } from "./press.js";
+import { createTabs, initTabs, type AeTabsHandle, type AeTabsOptions } from "./tabs.js";
 import { createTag, initTags, type AeTagHandle, type AeTagOptions } from "./tag.js";
 import {
   getTheme,
@@ -75,6 +88,12 @@ import {
   type AeToastRegionHandle,
   type AeToastRegionOptions,
 } from "./toast.js";
+import {
+  createDisclosureToggle,
+  initToggles,
+  type AeDisclosureToggleHandle,
+  type AeDisclosureToggleOptions,
+} from "./toggle.js";
 import { createToolbar, initToolbars, type AeToolbarOptions } from "./toolbar.js";
 import {
   createTooltip,
@@ -82,6 +101,7 @@ import {
   type AeTooltipHandle,
   type AeTooltipOptions,
 } from "./tooltip.js";
+import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
 registerWidget("tracer", (root) => {
   for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-tracer]")) {
@@ -102,6 +122,11 @@ registerWidget("tooltip", initTooltips);
 registerWidget("modal", initModals);
 registerWidget("drawer", initDrawers);
 registerWidget("toast", initToasts);
+registerWidget("toggle", initToggles);
+registerWidget("app-shell", initAppShells);
+registerWidget("tabs", initTabs);
+registerWidget("anchor-nav", initAnchorNavs);
+registerWidget("wizard", initWizards);
 
 export {
   announce,
@@ -109,20 +134,25 @@ export {
   confirm,
   createAccordion,
   createAlert,
+  createAnchorNav,
+  createAppShell,
   createBanner,
   createCodeBlock,
   createCopyButton,
+  createDisclosureToggle,
   createDismissible,
   createDrawer,
   createGauge,
   createModal,
   createPopover,
   createPressGroup,
+  createTabs,
   createTag,
   createToastRegion,
   createToggleButton,
   createToolbar,
   createTooltip,
+  createWizard,
   dismissToast,
   getTheme,
   init,
@@ -140,12 +170,18 @@ export {
   type AeAccordionToggleDetail,
   type AeAlertHandle,
   type AeAlertOptions,
+  type AeAnchorNavHandle,
+  type AeAnchorNavOptions,
+  type AeAppShellHandle,
+  type AeAppShellOptions,
   type AeBannerHandle,
   type AeBannerOptions,
   type AeCodeBlockHandle,
   type AeCodeBlockOptions,
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
+  type AeDisclosureToggleHandle,
+  type AeDisclosureToggleOptions,
   type AeDismissHandle,
   type AeDismissOptions,
   type AeDrawerHandle,
@@ -163,6 +199,8 @@ export {
   type AePopoverOptions,
   type AePressGroupHandle,
   type AePressGroupOptions,
+  type AeTabsHandle,
+  type AeTabsOptions,
   type AeTagHandle,
   type AeTagOptions,
   type AeThemeOptions,
@@ -174,4 +212,6 @@ export {
   type AeTooltipHandle,
   type AeTooltipOptions,
   type AeWidgetInitializer,
+  type AeWizardHandle,
+  type AeWizardOptions,
 };
