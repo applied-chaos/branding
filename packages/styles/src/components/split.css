@@ -1,0 +1,53 @@
+@layer ae.components {
+  /* Split: list, detail and optional aside panes. */
+  .ae-split {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    min-height: 0;
+    height: 100%;
+    border-top: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  .ae-split--aside {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(220px, 280px);
+  }
+
+  .ae-split__pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .ae-split__pane + .ae-split__pane {
+    border-inline-start: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  .ae-split__pane--list {
+    background: var(--ae-panel);
+  }
+
+  @media (width <= 1100px) {
+    .ae-split--aside {
+      grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    }
+
+    .ae-split--aside > .ae-split__pane:last-child {
+      display: none;
+    }
+  }
+
+  @media (width <= 720px) {
+    .ae-split,
+    .ae-split--aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ae-split__pane + .ae-split__pane {
+      border-inline-start: 0;
+    }
+
+    .ae-split > .ae-split__pane:not([data-active]) {
+      display: none;
+    }
+  }
+}

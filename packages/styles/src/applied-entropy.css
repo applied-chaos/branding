@@ -43,6 +43,9 @@
 @import "./components/sidebar.css";
 @import "./components/footer.css";
 @import "./components/app-shell.css";
+@import "./components/page-header.css";
+@import "./components/split.css";
+@import "./components/screens.css";
 @import "./components/tabs.css";
 @import "./components/breadcrumb.css";
 @import "./components/pagination.css";
