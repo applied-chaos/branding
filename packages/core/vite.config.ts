@@ -10,6 +10,7 @@ export default defineConfig({
         content: resolve(import.meta.dirname, "src/content.ts"),
         logs: resolve(import.meta.dirname, "src/logs.ts"),
         media: resolve(import.meta.dirname, "src/media.ts"),
+        planning: resolve(import.meta.dirname, "src/planning.ts"),
       },
       formats: ["es"],
     },
