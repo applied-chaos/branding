@@ -83,17 +83,19 @@ const specialistPages = computed(() => componentPages.filter((page) => page.tier
         <component :is="activePage.component" v-if="activePage" />
 
         <div v-else-if="slug" class="ae-card">
-          <h1>Component not found</h1>
-          <p class="ae-muted">
-            No component page is registered for <code>{{ slug }}</code>.
-          </p>
-          <a
-            class="ae-btn ae-btn--primary"
-            href="#/components"
-            @click.prevent="emit('navigate', '/components')"
-          >
-            Back to components
-          </a>
+          <div class="ae-card__body">
+            <h1>Component not found</h1>
+            <p class="ae-muted">
+              No component page is registered for <code>{{ slug }}</code>.
+            </p>
+            <a
+              class="ae-btn ae-btn--primary"
+              href="#/components"
+              @click.prevent="emit('navigate', '/components')"
+            >
+              Back to components
+            </a>
+          </div>
         </div>
 
         <template v-else>

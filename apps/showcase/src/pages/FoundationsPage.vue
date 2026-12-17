@@ -570,9 +570,11 @@ import { useTheme } from "@applied-entropy/vue";</code></pre>
       </ul>
 
       <div v-else class="ae-card" data-icon-empty>
-        <p style="margin: 0">
-          No icons match <code>{{ iconQuery }}</code>.
-        </p>
+        <div class="ae-card__body">
+          <p style="margin: 0">
+            No icons match <code>{{ iconQuery }}</code>.
+          </p>
+        </div>
       </div>
     </section>
   </div>

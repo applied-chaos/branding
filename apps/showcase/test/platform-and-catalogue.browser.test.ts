@@ -114,6 +114,13 @@ describe("Components catalogue, Examples index, and Platform Kits", () => {
       expect(wrapper.text()).toContain(kit);
     }
 
+    const specialistBodies = wrapper.findAll('[aria-labelledby="pk-specialist"] .ae-card__body');
+    expect(specialistBodies.length).toBe(2);
+    for (const body of specialistBodies) {
+      expect(parseFloat(getComputedStyle(body.element).paddingTop)).toBeGreaterThanOrEqual(16);
+      expect(parseFloat(getComputedStyle(body.element).paddingLeft)).toBeGreaterThanOrEqual(16);
+    }
+
     await assertAccessible(fixture.root);
 
     await wrapper.find("[data-shell-theme-toggle]").trigger("click");

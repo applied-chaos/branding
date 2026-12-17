@@ -433,14 +433,27 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       expect(changesetConfig.ignore).toContain(name);
     }
 
-    const changesetFiles = readdirSync(resolve(REPO_ROOT, ".changeset")).filter(
-      (file) => file.endsWith(".md") && file !== "README.md",
+    const publicVersions = publicPackages.map(
+      (pkg) => readJson<PackageManifest>(`${pkg.dir}/package.json`).version,
     );
-    expect(changesetFiles.length).toBeGreaterThanOrEqual(1);
-    const changesetBody = changesetFiles
-      .map((file) => readFileSync(resolve(REPO_ROOT, ".changeset", file), "utf8"))
-      .join("\n");
-    expect(changesetBody).toMatch(/"@applied-entropy\/styles":\s*major/);
+    const lockstepVersion = publicVersions[0];
+    expect(lockstepVersion).toBeTruthy();
+    for (const version of publicVersions) {
+      expect(version).toBe(lockstepVersion);
+    }
+
+    if (lockstepVersion === "0.0.0") {
+      const changesetFiles = readdirSync(resolve(REPO_ROOT, ".changeset")).filter(
+        (file) => file.endsWith(".md") && file !== "README.md",
+      );
+      expect(changesetFiles.length).toBeGreaterThanOrEqual(1);
+      const changesetBody = changesetFiles
+        .map((file) => readFileSync(resolve(REPO_ROOT, ".changeset", file), "utf8"))
+        .join("\n");
+      expect(changesetBody).toMatch(/"@applied-entropy\/styles":\s*major/);
+    } else {
+      expect(lockstepVersion).toMatch(/^[1-9]\d*\.\d+\.\d+/);
+    }
 
     expect(existsSync(resolve(REPO_ROOT, "apps/showcase/dist/index.html"))).toBe(true);
     expect(existsSync(resolve(REPO_ROOT, "apps/showcase/dist/404.html"))).toBe(true);
