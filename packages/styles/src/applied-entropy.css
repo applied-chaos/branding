@@ -26,4 +26,9 @@
 @import "./components/progress.css";
 @import "./components/meter.css";
 @import "./components/gauge.css";
+@import "./components/popover.css";
+@import "./components/tooltip.css";
+@import "./components/modal.css";
+@import "./components/drawer.css";
+@import "./components/toast.css";
 @import "./utilities.css";
