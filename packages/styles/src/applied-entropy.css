@@ -12,4 +12,9 @@
 @import "./components/badge.css";
 @import "./components/tag.css";
 @import "./components/avatar.css";
+@import "./components/popover.css";
+@import "./components/tooltip.css";
+@import "./components/modal.css";
+@import "./components/drawer.css";
+@import "./components/toast.css";
 @import "./utilities.css";
