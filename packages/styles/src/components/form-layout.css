@@ -1,0 +1,117 @@
+@layer ae.components {
+  /* Form grid */
+  .ae-form-grid {
+    display: grid;
+    gap: var(--ae-space-4);
+  }
+
+  .ae-form-grid > .ae-field {
+    max-width: none;
+  }
+
+  .ae-form-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .ae-form-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ae-form-grid > .ae-form-grid__wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (width <= 639px) {
+    .ae-form-grid--2,
+    .ae-form-grid--3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Form section: label column beside fields, open on the page */
+  .ae-form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: var(--ae-space-6);
+    padding-block: 28px;
+    border-top: 1px solid var(--ae-border);
+  }
+
+  .ae-form-section:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  .ae-form-section__head > :is(h2, h3, h4) {
+    margin: 0 0 6px;
+    font: var(--ae-weight-display) 17px / 1.25 var(--ae-font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .ae-form-section__head > p {
+    margin: 0;
+    color: var(--ae-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .ae-form-section__head > .ae-btn {
+    margin-top: var(--ae-space-3);
+  }
+
+  .ae-form-section__body {
+    display: grid;
+    align-content: start;
+    gap: var(--ae-space-4);
+    min-width: 0;
+    max-width: 640px;
+  }
+
+  .ae-form-section__body > .ae-field,
+  .ae-form-section__body .ae-form-grid > .ae-field {
+    max-width: none;
+  }
+
+  @media (width <= 819px) {
+    .ae-form-section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ae-space-4);
+    }
+  }
+
+  /* Form actions */
+  .ae-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-3);
+    margin-top: var(--ae-space-5);
+    padding-top: var(--ae-space-4);
+    border-top: 1px solid var(--ae-border);
+  }
+
+  .ae-form-actions--end {
+    justify-content: flex-end;
+  }
+
+  .ae-form-actions--between {
+    justify-content: space-between;
+  }
+
+  @media (width <= 479px) {
+    .ae-form-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    .ae-form-actions > .ae-btn,
+    .ae-form-actions > .ae-cluster {
+      width: 100%;
+    }
+
+    .ae-form-actions > .ae-cluster {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+}

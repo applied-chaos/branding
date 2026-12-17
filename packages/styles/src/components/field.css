@@ -1,0 +1,126 @@
+@layer ae.components {
+  .ae-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    max-width: 480px;
+  }
+
+  .ae-field--wide {
+    max-width: none;
+  }
+
+  .ae-label {
+    font: 600 13.5px / 1.4 var(--ae-font-text);
+  }
+
+  .ae-label__req {
+    color: var(--ae-danger);
+    margin-inline-start: 2px;
+  }
+
+  .ae-label__opt {
+    margin-inline-start: var(--ae-space-2);
+    font-size: var(--ae-text-caption);
+    font-weight: 400;
+    color: var(--ae-muted);
+  }
+
+  .ae-help {
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-error,
+  .ae-valid {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: var(--ae-text-caption);
+    font-weight: 600;
+  }
+
+  .ae-error {
+    color: var(--ae-danger);
+  }
+
+  .ae-valid {
+    color: var(--ae-success);
+  }
+
+  .ae-error .ae-i,
+  .ae-valid .ae-i {
+    margin-top: 1px;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  :where(.ae-help, .ae-error, .ae-valid) {
+    margin: 0;
+  }
+
+  .ae-field__head,
+  .ae-field__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--ae-space-3);
+  }
+
+  .ae-field__head > .ae-label,
+  .ae-field__foot > .ae-help {
+    min-width: 0;
+  }
+
+  .ae-field__head a {
+    font-size: var(--ae-text-caption);
+  }
+
+  .ae-field__counter {
+    margin-inline-start: auto;
+    flex: none;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ae-field__counter[data-over] {
+    color: var(--ae-danger);
+    font-weight: 600;
+  }
+
+  .ae-field--inline {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    column-gap: var(--ae-space-5);
+    align-items: start;
+    max-width: 760px;
+  }
+
+  .ae-field--inline > .ae-label {
+    padding-top: 8px;
+  }
+
+  .ae-field:has(:disabled) > .ae-label {
+    color: var(--ae-muted);
+  }
+
+  .ae-field--inline > :not(.ae-label) {
+    grid-column: 2;
+  }
+
+  @media (width <= 599px) {
+    .ae-field--inline {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ae-field--inline > .ae-label {
+      padding-top: 0;
+    }
+
+    .ae-field--inline > :not(.ae-label) {
+      grid-column: 1;
+    }
+  }
+}
