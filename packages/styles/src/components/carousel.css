@@ -1,0 +1,121 @@
+@layer ae.components {
+  .ae-carousel {
+    position: relative;
+  }
+
+  .ae-carousel__track {
+    display: flex;
+    gap: var(--ae-space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-carousel__track:focus-visible {
+    outline: 2px solid var(--ae-focus);
+    outline-offset: 2px;
+  }
+
+  .ae-carousel__slide {
+    flex: 0 0 var(--ae-slide-size, 100%);
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  .ae-carousel--multi {
+    --ae-slide-size: calc((100% - 2 * var(--ae-space-3)) / 3);
+  }
+
+  .ae-carousel__slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+    background: var(--ae-panel-sunken);
+  }
+
+  .ae-carousel__slide figcaption {
+    margin-top: var(--ae-space-2);
+    font-size: var(--ae-text-small);
+    color: var(--ae-muted);
+  }
+
+  .ae-carousel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ae-space-3);
+    margin-top: var(--ae-space-3);
+  }
+
+  .ae-carousel__buttons {
+    display: flex;
+    gap: var(--ae-space-2);
+  }
+
+  .ae-carousel__dots {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-carousel__dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: var(--ae-radius-pill);
+    cursor: pointer;
+  }
+
+  .ae-carousel__dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: var(--ae-radius-pill);
+    background: var(--ae-border-strong);
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      transform var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-carousel__dot:hover::before {
+    background: var(--ae-muted);
+  }
+
+  .ae-carousel__dot[aria-current="true"]::before {
+    background: var(--ae-accent);
+    transform: scale(1.25);
+  }
+
+  .ae-carousel__dot:focus-visible {
+    outline: 2px solid var(--ae-focus);
+    outline-offset: 1px;
+  }
+
+  @media (width <= 720px) {
+    .ae-carousel--multi {
+      --ae-slide-size: 80%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ae-carousel__track {
+      scroll-behavior: auto;
+    }
+
+    .ae-carousel__dot::before {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+@layer ae.components {
+  .ae-breadcrumb {
+    font-size: var(--ae-text-small);
+    overflow-wrap: anywhere;
+  }
+
+  .ae-breadcrumb li + li {
+    margin: 0;
+  }
+
+  .ae-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ae-breadcrumb__item + .ae-breadcrumb__item::before {
+    content: "/";
+    content: "/" / "";
+    flex: none;
+    padding-inline: 4px;
+    color: color-mix(in srgb, var(--ae-muted) 55%, transparent);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .ae-breadcrumb a,
+  .ae-breadcrumb__current,
+  .ae-breadcrumb__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 0 6px;
+    border-radius: var(--ae-radius-xs);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .ae-breadcrumb a {
+    color: var(--ae-muted);
+    transition:
+      color var(--ae-duration-fast) var(--ae-ease),
+      background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-breadcrumb a:hover {
+    color: var(--ae-fg);
+    background: var(--ae-hover);
+  }
+
+  .ae-breadcrumb__current {
+    color: var(--ae-fg);
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ae-breadcrumb__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 24ch;
+  }
+
+  .ae-breadcrumb__more {
+    background: transparent;
+    border: 0;
+    color: var(--ae-muted);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+  }
+
+  .ae-breadcrumb__more:hover {
+    color: var(--ae-fg);
+    background: var(--ae-hover);
+  }
+
+  .ae-breadcrumb__item:not(:last-child) {
+    flex: 0 3 auto;
+    white-space: nowrap;
+  }
+
+  .ae-breadcrumb__item:last-child {
+    flex: 0 1 auto;
+  }
+
+  .ae-app__header .ae-breadcrumb__list {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .ae-app__header .ae-breadcrumb__item {
+    flex: 0 1 auto;
+  }
+
+  @media (width <= 600px) {
+    .ae-breadcrumb__text {
+      max-width: 14ch;
+    }
+  }
+}

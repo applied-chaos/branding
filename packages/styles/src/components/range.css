@@ -1,0 +1,126 @@
+@layer ae.components {
+  /* --ae-range-pos (e.g. 40%) paints the filled track in Chromium and Safari; Firefox uses ::-moz-range-progress. */
+  .ae-range {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .ae-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: var(--ae-radius-pill);
+    background: linear-gradient(
+      to right,
+      var(--ae-accent) var(--ae-range-pos, 0%),
+      var(--ae-border-strong) var(--ae-range-pos, 0%)
+    );
+  }
+
+  .ae-range::-moz-range-track {
+    height: 6px;
+    border-radius: var(--ae-radius-pill);
+    background: var(--ae-border-strong);
+  }
+
+  .ae-range::-moz-range-progress {
+    height: 6px;
+    border-radius: var(--ae-radius-pill);
+    background: var(--ae-accent);
+  }
+
+  .ae-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 0;
+    box-shadow:
+      0 0 0 1px var(--ae-border-strong),
+      0 1px 3px rgb(11 13 23 / 25%);
+  }
+
+  .ae-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 0;
+    box-shadow:
+      0 0 0 1px var(--ae-border-strong),
+      0 1px 3px rgb(11 13 23 / 25%);
+  }
+
+  .ae-range:hover::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 1px var(--ae-muted),
+      0 1px 3px rgb(11 13 23 / 25%);
+  }
+
+  .ae-range:hover::-moz-range-thumb {
+    box-shadow:
+      0 0 0 1px var(--ae-muted),
+      0 1px 3px rgb(11 13 23 / 25%);
+  }
+
+  .ae-range:focus-visible {
+    outline: none;
+  }
+
+  .ae-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px var(--ae-accent),
+      var(--ae-ring);
+  }
+
+  .ae-range:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px var(--ae-accent),
+      var(--ae-ring);
+  }
+
+  .ae-range:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ae-range-wrap {
+    display: grid;
+    gap: 6px;
+  }
+
+  .ae-range-row {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-4);
+  }
+
+  .ae-range-row > .ae-range {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ae-range__value {
+    flex: none;
+    min-width: 5.5rem;
+    text-align: end;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-range__scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -2px;
+    padding-inline-end: calc(5.5rem + var(--ae-space-4));
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

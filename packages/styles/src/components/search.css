@@ -1,0 +1,33 @@
+@layer ae.components {
+  .ae-search .ae-input {
+    text-overflow: ellipsis;
+  }
+
+  .ae-search .ae-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  /* Reserve room for key hint ("Ctrl K" is wider than "⌘K"). */
+  .ae-search:has(.ae-search__kbd) .ae-input {
+    padding-inline-end: 4.75em;
+  }
+
+  .ae-search__kbd {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    translate: 0 -50%;
+    z-index: 2;
+    pointer-events: none;
+    padding: 0.1em 0.45em;
+    font-size: var(--ae-text-micro);
+    color: var(--ae-muted);
+    background: var(--ae-panel-sunken);
+    transition: opacity var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-search:focus-within .ae-search__kbd,
+  .ae-search:has(.ae-input:not(:placeholder-shown)) .ae-search__kbd {
+    opacity: 0;
+  }
+}

@@ -1,3 +1,4 @@
+export { collapseBreadcrumbs, type AeCollapsedBreadcrumbs } from "./breadcrumb.js";
 export {
   DEFAULT_COPY_FEEDBACK_MS,
   copyToClipboard,
@@ -16,6 +17,23 @@ export {
   type AeAlertTone,
   type AeBannerTone,
 } from "./feedback.js";
+export {
+  computeCheckAllState,
+  computeRangePercent,
+  createUniqueId,
+  diffFormSnapshots,
+  formatCharacterCount,
+  formatRangeValue,
+  formatUnsavedChanges,
+  getNextCheckAllValue,
+  type AeCharacterCount,
+  type AeCheckAllState,
+  type AeDirtyDiff,
+  type AeFormActionsAlign,
+  type AeFormGridColumns,
+  type AeFormSnapshot,
+  type AeFormSnapshotValue,
+} from "./forms.js";
 export { AE_ICON_NAMES, isAeIconName, type AeIconName } from "./icons.generated.js";
 export {
   AE_SKELETON_VARIANTS,
@@ -32,6 +50,7 @@ export {
   type AeSkeletonVariant,
   type AeStatusState,
 } from "./indicators.js";
+export { normalizeLocale } from "./locale.js";
 export { clamp } from "./math.js";
 export {
   AE_DRAWER_SIDES,
@@ -61,6 +80,13 @@ export {
   type AeToastQueueOptions,
   type AeToastTone,
 } from "./overlays.js";
+export {
+  computePaginationRange,
+  formatPaginationSummary,
+  type AePaginationRangeOptions,
+  type AePaginationSummaryOptions,
+  type AePaginationToken,
+} from "./pagination.js";
 export {
   attachAnchorPositioning,
   attachTooltipPositioning,
@@ -94,11 +120,46 @@ export {
   type AeButtonVariant,
 } from "./primitives.js";
 export {
+  RAIL_AUTO_MAX_WIDTH,
+  RAIL_AUTO_MIN_WIDTH,
+  RAIL_MOBILE_BREAKPOINT,
+  RAIL_STORAGE_PREFIX,
+  getRailStorageKey,
+  isRailAutoViewport,
+  parseRailPreference,
+  readRailPreference,
+  resolveRailState,
+  writeRailPreference,
+  type AeRailMode,
+  type AeRailPreference,
+  type AeRailState,
+  type AeRailStateOptions,
+  type AeStorageLike,
+} from "./rail.js";
+export {
   getNextRovingIndex,
   isRovingKey,
   type AeRovingOptions,
   type AeRovingOrientation,
 } from "./rovingFocus.js";
+export {
+  computeActiveSectionId,
+  type AeScrollSpyOptions,
+  type AeScrollSpySection,
+} from "./scrollSpy.js";
+export {
+  AE_STEP_STATES,
+  canJumpToWizardStep,
+  computeWizardStepNumbers,
+  getStepStatusPrefix,
+  getWizardStepStatusPrefix,
+  resolveWizardStepState,
+  type AeStepState,
+  type AeWizardGroupDescriptor,
+  type AeWizardJumpProgress,
+  type AeWizardStepDescriptor,
+  type AeWizardStepProgress,
+} from "./steps.js";
 export {
   DEFAULT_THEME_STORAGE_KEY,
   parseStoredTheme,
@@ -121,5 +182,3 @@ export {
 export const AE_LAYERS = ["ae.tokens", "ae.base", "ae.components", "ae.utilities"] as const;
 
 export type AeLayer = (typeof AE_LAYERS)[number];
-
-export { normalizeLocale } from "./locale.js";
