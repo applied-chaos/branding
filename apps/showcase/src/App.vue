@@ -179,6 +179,9 @@ function handleNavClick(href: string): void {
             <a href="#/components" @click.prevent="navigate('/components')">Components</a>
           </li>
           <li>
+            <a href="./llms.txt">llms.txt</a>
+          </li>
+          <li>
             <a href="https://github.com/applied-chaos/branding">GitHub</a>
           </li>
         </ul>

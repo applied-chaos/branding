@@ -308,6 +308,12 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       expect(manifest.license).toBe("MIT");
       expect(manifest.publishConfig?.access).toBe("public");
       expect(manifest.publishConfig?.provenance).toBe(true);
+      expect(
+        existsSync(resolve(REPO_ROOT, pkg.dir, "README.md")),
+        `${pkg.name} must ship a README.md`,
+      ).toBe(true);
+      const pkgLicense = readFileSync(resolve(REPO_ROOT, pkg.dir, "LICENSE"), "utf8");
+      expect(pkgLicense, `${pkg.name} must ship an MIT LICENSE`).toContain("MIT License");
       expect(manifest.files).toEqual(["dist"]);
       expect(manifest.repository?.directory).toBe(pkg.dir);
 
@@ -466,8 +472,16 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
     expect(ciYml).toContain("pnpm typecheck");
     expect(ciYml).toContain("pnpm test");
 
+    const rootLicense = readFileSync(resolve(REPO_ROOT, "LICENSE"), "utf8");
+    expect(rootLicense).toContain("MIT License");
+
     const releaseYml = readFileSync(resolve(REPO_ROOT, ".github/workflows/release.yml"), "utf8");
     expect(releaseYml).toContain("- main");
+    expect(releaseYml).toContain("id-token: write");
+    expect(releaseYml).toContain("npm install -g npm@latest");
+    expect(releaseYml).not.toContain("NODE_AUTH_TOKEN");
+    expect(releaseYml).not.toContain("NPM_TOKEN");
+    expect(releaseYml).not.toContain("registry-url:");
     expect(releaseYml).toContain("changesets/action@v1");
     expect(releaseYml).toContain("publish: pnpm release");
     expect(releaseYml).toContain("version: pnpm version-packages");
