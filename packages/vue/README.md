@@ -2,7 +2,7 @@
 
 Self-contained **Vue Components** (Vue 3.5+) and composables for the Applied Entropy **Design System**, rendering **Core Styles** (`@applied-entropy/styles`) with typed reactive APIs and zero runtime dependency on `@applied-entropy/web`.
 
-- **Showcase:** https://applied-chaos.github.io/branding/
+- **Showcase:** https://branding.appliedentropy.dev/
 - **Repository:** https://github.com/applied-chaos/branding
 
 ## Installation

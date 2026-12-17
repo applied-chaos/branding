@@ -2,7 +2,7 @@
 
 **Core Styles** for the Applied Entropy **Design System**: layered CSS tokens (`@layer ae.tokens, ae.base, ae.components, ae.utilities`), `.ae-*` component stylesheets, self-hosted Red Hat `.woff2` variable fonts, and CSS-mask Tabler icons.
 
-- **Showcase:** https://applied-chaos.github.io/branding/
+- **Showcase:** https://branding.appliedentropy.dev/
 - **Repository:** https://github.com/applied-chaos/branding
 
 ## Installation

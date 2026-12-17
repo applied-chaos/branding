@@ -3,7 +3,7 @@ import { dirname, relative, resolve } from "node:path";
 import ts from "typescript";
 import { parse as parseSfc } from "vue/compiler-sfc";
 
-export const DEFAULT_SHOWCASE_SITE_URL = "https://applied-chaos.github.io/branding/";
+export const DEFAULT_SHOWCASE_SITE_URL = "https://branding.appliedentropy.dev/";
 
 interface ComponentPageMeta {
   slug: string;
