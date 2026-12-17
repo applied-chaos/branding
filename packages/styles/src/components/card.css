@@ -1,0 +1,251 @@
+@layer ae.components {
+  .ae-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--ae-panel);
+    color: var(--ae-fg);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2) var(--ae-space-4);
+    padding: 14px var(--ae-card-pad) 12px;
+
+    /* Level with a sibling card whose header holds a small action. */
+    min-height: calc(var(--ae-control-sm) + 26px);
+  }
+
+  .ae-card__header > :not(.ae-card__actions, .ae-card__arrow) {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  .ae-card__title {
+    margin: 0;
+    font: var(--ae-weight-display) 17px / 1.25 var(--ae-font-display);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .ae-card__subtitle {
+    margin: 3px 0 0;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .ae-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2);
+    margin-inline-start: auto;
+  }
+
+  .ae-card__body {
+    flex: 1;
+    padding: var(--ae-card-pad);
+  }
+
+  .ae-card__header + .ae-card__body {
+    padding-top: 4px;
+  }
+
+  .ae-card__body > :first-child {
+    margin-top: 0;
+  }
+
+  .ae-card__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2) var(--ae-space-4);
+    padding: 10px var(--ae-card-pad);
+    border-top: var(--ae-border-width) solid var(--ae-border);
+    background: var(--ae-bg);
+    color: var(--ae-muted);
+    font-size: var(--ae-text-caption);
+    border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card__footer > p {
+    margin: 0;
+  }
+
+  .ae-card__footer > .ae-pagination {
+    flex: 1;
+  }
+
+  .ae-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: -5px -6px;
+    padding: 5px 6px;
+    border-radius: var(--ae-radius-control);
+    color: var(--ae-muted);
+    font: 500 13.5px / 1.2 var(--ae-font-text);
+    text-decoration: none;
+    transition:
+      color var(--ae-duration-fast) var(--ae-ease),
+      background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-card__more .ae-i,
+  a.ae-card__footer .ae-i {
+    transition: translate var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-card__more:hover,
+  .ae-card__more:focus-visible {
+    color: var(--ae-fg);
+    background: var(--ae-hover);
+  }
+
+  .ae-card__more:hover .ae-i {
+    translate: 2px 0;
+  }
+
+  a.ae-card__footer {
+    justify-content: space-between;
+    min-height: 44px;
+    color: var(--ae-muted);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color var(--ae-duration-fast) var(--ae-ease),
+      background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  a.ae-card__footer:hover,
+  a.ae-card__footer:focus-visible {
+    color: var(--ae-fg);
+    background: var(--ae-hover);
+  }
+
+  a.ae-card__footer:focus-visible {
+    outline-offset: -3px;
+  }
+
+  a.ae-card__footer:hover .ae-i {
+    translate: 2px 0;
+  }
+
+  .ae-card--flush > .ae-card__body,
+  .ae-card--flush > .ae-card__header + .ae-card__body {
+    padding: 0;
+  }
+
+  .ae-card--flush :is(table, .ae-table, .ae-list) {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .ae-card--flush > .ae-card__body > :is(.ae-table, .ae-table-wrap, .ae-list) {
+    border: 0;
+  }
+
+  .ae-card--flush > .ae-card__body > .ae-table-wrap {
+    border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card--flush > .ae-card__body:first-child > .ae-list:first-child {
+    border-start-start-radius: calc(var(--ae-radius-card) - 1px);
+    border-start-end-radius: calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card--flush > .ae-card__body:last-child > .ae-list:last-child {
+    border-end-start-radius: calc(var(--ae-radius-card) - 1px);
+    border-end-end-radius: calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card--flush > .ae-card__body > .ae-banner {
+    padding-inline: var(--ae-card-pad);
+    border-bottom: 0;
+    border-top: var(--ae-border-width) solid color-mix(in srgb, currentcolor 55%, transparent);
+  }
+
+  .ae-card--flush > .ae-card__body:first-child > .ae-banner:first-child {
+    border-top: 0;
+    border-start-start-radius: calc(var(--ae-radius-card) - 1px);
+    border-start-end-radius: calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card--flush > .ae-card__body:last-child > .ae-banner:last-child {
+    border-end-start-radius: calc(var(--ae-radius-card) - 1px);
+    border-end-end-radius: calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-card--flush > .ae-card__header + .ae-card__body > .ae-table-wrap thead th {
+    border-top: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  .ae-card--flush tbody tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
+
+  .ae-card--flush :is(th, td):first-child {
+    padding-inline-start: var(--ae-card-pad);
+  }
+
+  .ae-card--flush :is(th, td):last-child {
+    padding-inline-end: var(--ae-card-pad);
+  }
+
+  .ae-card--info {
+    border-top-color: var(--ae-info);
+  }
+
+  .ae-card--success {
+    border-top-color: var(--ae-success);
+  }
+
+  .ae-card--warning {
+    border-top-color: var(--ae-warning);
+  }
+
+  .ae-card--danger {
+    border-top-color: var(--ae-danger);
+  }
+
+  a.ae-card {
+    text-decoration: none;
+    font-weight: inherit;
+    transition:
+      border-color var(--ae-duration) var(--ae-ease),
+      background-color var(--ae-duration) var(--ae-ease);
+  }
+
+  a.ae-card:hover {
+    border-color: var(--ae-accent);
+    background: var(--ae-hover);
+  }
+
+  a.ae-card:active {
+    background: var(--ae-selected);
+  }
+
+  .ae-card__arrow {
+    margin-inline-start: auto;
+    align-self: center;
+    flex: none;
+    color: var(--ae-muted);
+    transition:
+      color var(--ae-duration-fast) var(--ae-ease),
+      transform var(--ae-duration) var(--ae-ease);
+  }
+
+  a.ae-card:hover .ae-card__arrow {
+    color: var(--ae-link);
+    transform: translate(2px, -2px);
+  }
+}

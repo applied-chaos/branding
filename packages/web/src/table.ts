@@ -1,0 +1,372 @@
+import {
+  computeTableSelectionState,
+  formatBulkSelectionCount,
+  getNextSortDirection,
+  getSortIconName,
+  sortTableRows,
+  type AeHandle,
+  type AeSortDirection,
+  type AeSortState,
+  type AeTableSelectionState,
+} from "@applied-entropy/core";
+import { markInitialized, queryAllMatching, type AeInitContext } from "./lifecycle.js";
+import { announce } from "./liveRegion.js";
+
+export interface AeTableOptions {
+  bulkBar?: HTMLElement | null;
+  locale?: string;
+  onSort?: (state: AeSortState & { columnIndex: number }) => void;
+  onSelectionChange?: (state: AeTableSelectionState, selectedRows: HTMLTableRowElement[]) => void;
+}
+
+export interface AeTableHandle extends AeHandle<AeTableOptions> {
+  sortBy: (columnIndex: number, direction?: "ascending" | "descending") => AeSortState | null;
+  syncBulk: () => AeTableSelectionState;
+  selectAll: (checked: boolean) => AeTableSelectionState;
+  getSortState: () => AeSortState | null;
+  getSelectionState: () => AeTableSelectionState;
+}
+
+const handledTableEvents = new WeakSet<Event>();
+const boundTableRoots = new WeakMap<EventTarget, { count: number; controller: AbortController }>();
+
+function resolveLocale(table: HTMLTableElement, explicit?: string): string {
+  return explicit ?? table.closest("[lang]")?.getAttribute("lang") ?? document.documentElement.lang;
+}
+
+function resolveBulkBar(
+  table: HTMLTableElement,
+  explicit?: HTMLElement | null,
+): HTMLElement | null {
+  if (explicit !== undefined) {
+    return explicit;
+  }
+  const barId = table.dataset.aeBulk;
+  if (!barId) {
+    return null;
+  }
+  return (table.ownerDocument ?? document).getElementById(barId);
+}
+
+function getHeaderCheckbox(table: HTMLTableElement): HTMLInputElement | null {
+  return table.querySelector<HTMLInputElement>('thead input[type="checkbox"]');
+}
+
+function getRowCheckboxes(table: HTMLTableElement): HTMLInputElement[] {
+  return Array.from(
+    table.querySelectorAll<HTMLInputElement>('tbody input[type="checkbox"]:not(:disabled)'),
+  );
+}
+
+function getColumnKey(th: HTMLTableCellElement, index: number): string {
+  return th.dataset.sortKey ?? th.textContent?.trim() ?? String(index);
+}
+
+function getCellSortValue(row: HTMLTableRowElement, colIndex: number): string {
+  const cell = row.cells[colIndex];
+  if (!cell) {
+    return "";
+  }
+  return cell.dataset.sort ?? cell.textContent?.trim() ?? "";
+}
+
+function setSortIcon(th: HTMLTableCellElement, direction: AeSortDirection): void {
+  const icon = th.querySelector<HTMLElement>(".ae-i");
+  if (!icon) {
+    return;
+  }
+  icon.className = `ae-i ae-i--sm ae-i-${getSortIconName(direction)}`;
+}
+
+function computeSelectionFromDom(table: HTMLTableElement): {
+  state: AeTableSelectionState;
+  selectedRows: HTMLTableRowElement[];
+} {
+  const checkboxes = getRowCheckboxes(table);
+  const allKeys = checkboxes.map((_, index) => String(index));
+  const selectedKeys = new Set<string>();
+  const selectedRows: HTMLTableRowElement[] = [];
+
+  checkboxes.forEach((checkbox, index) => {
+    if (checkbox.checked) {
+      selectedKeys.add(String(index));
+      const row = checkbox.closest("tr");
+      if (row instanceof HTMLTableRowElement) {
+        selectedRows.push(row);
+      }
+    }
+  });
+
+  return {
+    state: computeTableSelectionState(selectedKeys, allKeys),
+    selectedRows,
+  };
+}
+
+function syncTableBulkDom(
+  table: HTMLTableElement,
+  options: AeTableOptions = {},
+): { state: AeTableSelectionState; selectedRows: HTMLTableRowElement[] } {
+  const { state, selectedRows } = computeSelectionFromDom(table);
+  const master = getHeaderCheckbox(table);
+  if (master) {
+    master.checked = state.allSelected;
+    master.indeterminate = state.indeterminate;
+  }
+
+  const bar = resolveBulkBar(table, options.bulkBar);
+  if (bar) {
+    bar.hidden = !state.hasSelection;
+    const countEl = bar.querySelector<HTMLElement>("[data-count]");
+    if (countEl) {
+      countEl.textContent = formatBulkSelectionCount(
+        state.selectedCount,
+        resolveLocale(table, options.locale),
+      );
+    }
+  }
+
+  return { state, selectedRows };
+}
+
+function applySortOnHeader(
+  table: HTMLTableElement,
+  th: HTMLTableCellElement,
+  explicitDirection?: "ascending" | "descending",
+  options: AeTableOptions = {},
+): (AeSortState & { columnIndex: number }) | null {
+  const colIndex = th.cellIndex;
+  if (colIndex < 0) {
+    return null;
+  }
+
+  const currentDir = (th.getAttribute("aria-sort") as AeSortDirection | null) ?? "none";
+  const direction = explicitDirection ?? getNextSortDirection(currentDir);
+
+  for (const header of table.querySelectorAll<HTMLTableCellElement>("th[aria-sort]")) {
+    header.setAttribute("aria-sort", "none");
+    setSortIcon(header, "none");
+  }
+  th.setAttribute("aria-sort", direction);
+  setSortIcon(th, direction);
+
+  const body = table.tBodies[0];
+  const locale = resolveLocale(table, options.locale);
+  if (body) {
+    const sorted = sortTableRows(
+      Array.from(body.rows),
+      (row) => getCellSortValue(row, colIndex),
+      direction,
+      locale,
+    );
+    body.append(...sorted);
+  }
+
+  const column = getColumnKey(th, colIndex);
+  const detail = { column, direction, columnIndex: colIndex };
+  table.dispatchEvent(new CustomEvent("ae:sort", { bubbles: true, detail }));
+  announce(`Sorted by ${column} ${direction}`, "polite");
+  options.onSort?.(detail);
+  return detail;
+}
+
+function readSortState(table: HTMLTableElement): AeSortState | null {
+  const active = table.querySelector<HTMLTableCellElement>(
+    'th[aria-sort="ascending"], th[aria-sort="descending"]',
+  );
+  if (!active) {
+    return null;
+  }
+  const direction = active.getAttribute("aria-sort") as AeSortDirection;
+  return {
+    column: getColumnKey(active, active.cellIndex),
+    direction,
+  };
+}
+
+export function createTable(table: HTMLTableElement, options: AeTableOptions = {}): AeTableHandle {
+  let current: AeTableOptions = { ...options };
+  const controller = new AbortController();
+
+  const syncBulk = (): AeTableSelectionState => syncTableBulkDom(table, current).state;
+
+  const selectAll = (checked: boolean): AeTableSelectionState => {
+    for (const checkbox of getRowCheckboxes(table)) {
+      checkbox.checked = checked;
+    }
+    const { state, selectedRows } = syncTableBulkDom(table, current);
+    table.dispatchEvent(new CustomEvent("ae:selection-change", { bubbles: true, detail: state }));
+    current.onSelectionChange?.(state, selectedRows);
+    return state;
+  };
+
+  const sortBy = (
+    columnIndex: number,
+    direction?: "ascending" | "descending",
+  ): AeSortState | null => {
+    const headerRow = table.tHead?.rows[0];
+    const th = headerRow?.cells[columnIndex];
+    if (!(th instanceof HTMLTableCellElement)) {
+      return null;
+    }
+    return applySortOnHeader(table, th, direction, current);
+  };
+
+  table.addEventListener(
+    "click",
+    (event) => {
+      if (handledTableEvents.has(event)) {
+        return;
+      }
+      const raw = event.target;
+      if (!(raw instanceof Element)) {
+        return;
+      }
+      const sortBtn = raw.closest<HTMLElement>("th[aria-sort] .ae-table__sort");
+      if (!sortBtn || sortBtn.closest("table") !== table) {
+        return;
+      }
+      const th = sortBtn.closest<HTMLTableCellElement>("th");
+      if (!th) {
+        return;
+      }
+      handledTableEvents.add(event);
+      applySortOnHeader(table, th, undefined, current);
+    },
+    { signal: controller.signal },
+  );
+
+  table.addEventListener(
+    "change",
+    (event) => {
+      if (handledTableEvents.has(event)) {
+        return;
+      }
+      const raw = event.target;
+      if (!(raw instanceof HTMLInputElement) || raw.type !== "checkbox") {
+        return;
+      }
+      if (raw.closest("table") !== table) {
+        return;
+      }
+      handledTableEvents.add(event);
+      if (raw.closest("thead")) {
+        selectAll(raw.checked);
+      } else {
+        const { state, selectedRows } = syncTableBulkDom(table, current);
+        table.dispatchEvent(
+          new CustomEvent("ae:selection-change", { bubbles: true, detail: state }),
+        );
+        current.onSelectionChange?.(state, selectedRows);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  syncBulk();
+
+  return {
+    sortBy,
+    syncBulk,
+    selectAll,
+    getSortState: () => readSortState(table),
+    getSelectionState: () => computeSelectionFromDom(table).state,
+    update(nextOptions?: Partial<AeTableOptions>) {
+      if (nextOptions) {
+        current = { ...current, ...nextOptions };
+      }
+      syncBulk();
+    },
+    destroy() {
+      controller.abort();
+    },
+  };
+}
+
+export function initTables(root: ParentNode, _context: AeInitContext): () => void {
+  for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-sortable]")) {
+    markInitialized(table, "table-sort");
+  }
+  for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-bulk]")) {
+    markInitialized(table, "table-bulk");
+    syncTableBulkDom(table);
+  }
+
+  const target: EventTarget = root;
+  const existing = boundTableRoots.get(target);
+  if (existing) {
+    existing.count += 1;
+    return () => {
+      existing.count -= 1;
+      if (existing.count <= 0) {
+        existing.controller.abort();
+        boundTableRoots.delete(target);
+      }
+    };
+  }
+
+  const controller = new AbortController();
+  const entry = { count: 1, controller };
+  boundTableRoots.set(target, entry);
+
+  target.addEventListener(
+    "click",
+    (event) => {
+      if (handledTableEvents.has(event)) {
+        return;
+      }
+      const raw = event.target;
+      if (!(raw instanceof Element)) {
+        return;
+      }
+      const sortBtn = raw.closest<HTMLElement>(
+        "table[data-ae-sortable] th[aria-sort] .ae-table__sort",
+      );
+      if (!sortBtn) {
+        return;
+      }
+      const th = sortBtn.closest<HTMLTableCellElement>("th");
+      const table = sortBtn.closest<HTMLTableElement>("table[data-ae-sortable]");
+      if (!th || !table) {
+        return;
+      }
+      handledTableEvents.add(event);
+      applySortOnHeader(table, th);
+    },
+    { signal: controller.signal },
+  );
+
+  target.addEventListener(
+    "change",
+    (event) => {
+      if (handledTableEvents.has(event)) {
+        return;
+      }
+      const raw = event.target;
+      if (!(raw instanceof HTMLInputElement) || raw.type !== "checkbox") {
+        return;
+      }
+      const table = raw.closest<HTMLTableElement>("table[data-ae-bulk]");
+      if (!table) {
+        return;
+      }
+      handledTableEvents.add(event);
+      if (raw.closest("thead")) {
+        for (const checkbox of getRowCheckboxes(table)) {
+          checkbox.checked = raw.checked;
+        }
+      }
+      const { state } = syncTableBulkDom(table);
+      table.dispatchEvent(new CustomEvent("ae:selection-change", { bubbles: true, detail: state }));
+    },
+    { signal: controller.signal },
+  );
+
+  return () => {
+    entry.count -= 1;
+    if (entry.count <= 0) {
+      controller.abort();
+      boundTableRoots.delete(target);
+    }
+  };
+}

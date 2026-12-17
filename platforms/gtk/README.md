@@ -16,7 +16,7 @@ Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, G
 
 ## Fonts
 
-Install the Red Hat TTFs from `fonts/` per user (`~/.local/share/fonts/`) or ship them in the Flatpak (`/app/share/fonts`) and run `fc-cache`. Or register at startup with `FcConfigAppFontAddFile` (PyGObject: `ctypes` on libfontconfig).
+Install the Red Hat TTFs from `brand/fonts/` per user (`~/.local/share/fonts/`) or ship them in the Flatpak (`/app/share/fonts`) and run `fc-cache`. Or register at startup with `FcConfigAppFontAddFile` (PyGObject: `ctypes` on libfontconfig).
 
 ## Pieces
 

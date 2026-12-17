@@ -1,0 +1,65 @@
+{
+  "name": "@applied-entropy/web",
+  "version": "0.0.0",
+  "description": "HTML-first Native Helpers progressive enhancement and programmatic runtime for Applied Entropy.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/ae.iife.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/applied-chaos/branding.git",
+    "directory": "packages/web"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@applied-entropy/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@applied-entropy/styles": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme-init": {
+      "types": "./dist/theme-init.d.ts",
+      "import": "./dist/theme-init.js"
+    },
+    "./theme-init.min.js": "./dist/theme-init.min.js",
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./logs": {
+      "types": "./dist/logs.d.ts",
+      "import": "./dist/logs.js"
+    },
+    "./media": {
+      "types": "./dist/media.d.ts",
+      "import": "./dist/media.js"
+    },
+    "./planning": {
+      "types": "./dist/planning.d.ts",
+      "import": "./dist/planning.js"
+    },
+    "./content": {
+      "types": "./dist/content.d.ts",
+      "import": "./dist/content.js"
+    },
+    "./bundle": "./dist/ae.iife.js"
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.bundle.config.ts && node scripts/emit-theme-init.mjs && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,398 @@
+import "@applied-entropy/styles/all.css";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { page } from "vitest/browser";
+import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
+import { createTable, createTree, init } from "../src/index.js";
+
+const cleanups: Array<() => void> = [];
+
+beforeEach(() => {
+  document.documentElement.dataset.theme = "light";
+});
+
+afterEach(() => {
+  while (cleanups.length > 0) {
+    cleanups.pop()?.();
+  }
+  delete document.documentElement.dataset.theme;
+});
+
+describe("Native Helpers: Table", () => {
+  it("sorts columns with aria-sort, swaps sort icons, honours data-sort, and emits ae:sort", async () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-wrap" role="region" aria-label="Events" tabindex="0">
+          <table class="ae-table ae-table--hover" data-ae-sortable>
+            <caption class="ae-visually-hidden">Events</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button class="ae-table__sort" type="button">Event <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
+                <th scope="col" class="ae-table__num" aria-sort="none"><button class="ae-table__sort" type="button">Clients <i class="ae-i ae-i--sm ae-i-arrows-sort" aria-hidden="true"></i></button></th>
+                <th scope="col" class="ae-table__num" aria-sort="descending"><button class="ae-table__sort" type="button">Served <i class="ae-i ae-i--sm ae-i-sort-descending" aria-hidden="true"></i></button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Severn LAN 12</th><td class="ae-table__num">412</td><td class="ae-table__num" data-sort="1200">1.2 TB</td></tr>
+              <tr><th scope="row">Thornbury Tuesday</th><td class="ae-table__num">96</td><td class="ae-table__num" data-sort="188">188 GB</td></tr>
+              <tr><th scope="row">Brum Bash 7</th><td class="ae-table__num">268</td><td class="ae-table__num" data-sort="640">640 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const events: Array<{ columnIndex: number; direction: string }> = [];
+    table.addEventListener("ae:sort", (ev) => {
+      events.push((ev as CustomEvent<{ columnIndex: number; direction: string }>).detail);
+    });
+
+    const getRowNames = () =>
+      Array.from(table.querySelectorAll("tbody th")).map((th) => th.textContent?.trim());
+
+    const servedBtn = table.querySelectorAll<HTMLButtonElement>(".ae-table__sort")[2]!;
+    servedBtn.click();
+    expect(servedBtn.closest("th")?.getAttribute("aria-sort")).toBe("ascending");
+    expect(servedBtn.querySelector(".ae-i")?.className).toContain("ae-i-sort-ascending");
+    expect(getRowNames()).toEqual(["Thornbury Tuesday", "Brum Bash 7", "Severn LAN 12"]);
+
+    const clientsBtn = table.querySelectorAll<HTMLButtonElement>(".ae-table__sort")[1]!;
+    clientsBtn.click();
+    expect(clientsBtn.closest("th")?.getAttribute("aria-sort")).toBe("ascending");
+    expect(servedBtn.closest("th")?.getAttribute("aria-sort")).toBe("none");
+    expect(servedBtn.querySelector(".ae-i")?.className).toContain("ae-i-arrows-sort");
+    expect(getRowNames()).toEqual(["Thornbury Tuesday", "Brum Bash 7", "Severn LAN 12"]);
+
+    clientsBtn.click();
+    expect(clientsBtn.closest("th")?.getAttribute("aria-sort")).toBe("descending");
+    expect(getRowNames()).toEqual(["Severn LAN 12", "Brum Bash 7", "Thornbury Tuesday"]);
+    expect(events).toHaveLength(3);
+  });
+
+  it("synchronises row selection, indeterminate select-all, bulk action bar visibility, and createTable handle", async () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-root">
+          <div class="ae-table-bulk" id="bulk-nodes" role="region" aria-label="Bulk actions">
+            <span class="ae-table-bulk__count" data-count aria-live="polite">0 selected</span>
+            <button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Drain</button>
+          </div>
+          <div class="ae-table-wrap" role="region" aria-label="Nodes" tabindex="0">
+            <table class="ae-table ae-table--hover" data-ae-bulk="bulk-nodes">
+              <caption class="ae-visually-hidden">Nodes</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all nodes"></label></th>
+                  <th scope="col">Node</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-01"></label></td><th scope="row">cache-01</th></tr>
+                <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-02" checked></label></td><th scope="row">cache-02</th></tr>
+                <tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select cache-03"></label></td><th scope="row">cache-03</th></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const bulkBar = fixture.root.querySelector<HTMLElement>("#bulk-nodes")!;
+    const countEl = bulkBar.querySelector<HTMLElement>("[data-count]")!;
+    const selectAll = table.querySelector<HTMLInputElement>("thead input[type=checkbox]")!;
+    const rowChecks = Array.from(
+      table.querySelectorAll<HTMLInputElement>("tbody input[type=checkbox]"),
+    );
+
+    const handle = createTable(table);
+    cleanups.push(() => handle.destroy());
+
+    expect(selectAll.checked).toBe(false);
+    expect(selectAll.indeterminate).toBe(true);
+    expect(bulkBar.hidden).toBe(false);
+    expect(countEl.textContent).toBe("1 selected");
+
+    selectAll.click();
+    expect(selectAll.checked).toBe(true);
+    expect(selectAll.indeterminate).toBe(false);
+    expect(rowChecks.every((c) => c.checked)).toBe(true);
+    expect(countEl.textContent).toBe("3 selected");
+
+    selectAll.click();
+    expect(selectAll.checked).toBe(false);
+    expect(selectAll.indeterminate).toBe(false);
+    expect(rowChecks.every((c) => !c.checked)).toBe(true);
+    expect(bulkBar.hidden).toBe(true);
+    expect(countEl.textContent).toBe("0 selected");
+
+    rowChecks[0]!.click();
+    expect(bulkBar.hidden).toBe(false);
+    expect(selectAll.indeterminate).toBe(true);
+    expect(countEl.textContent).toBe("1 selected");
+  });
+
+  it("stacks .ae-table--stack rows and shows data-label prefixes below 720px", async () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-wrap" role="region" aria-label="Quotas" tabindex="0">
+          <table class="ae-table ae-table--stack">
+            <caption class="ae-visually-hidden">Quotas</caption>
+            <thead><tr><th scope="col">Quota</th><th scope="col">Suspended first</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nodes</th><td data-label="Suspended first">lan-cache-04</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const prevW = window.innerWidth;
+    const prevH = window.innerHeight;
+    try {
+      await page.viewport(420, 800);
+      const thead = fixture.root.querySelector("thead")!;
+      const row = fixture.root.querySelector("tbody tr")!;
+      const cell = fixture.root.querySelector("tbody td")!;
+      expect(getComputedStyle(thead).display).toBe("none");
+      expect(getComputedStyle(row).display).toBe("flex");
+      expect(getComputedStyle(cell, "::before").content).toBe('"Suspended first"');
+    } finally {
+      await page.viewport(prevW, prevH);
+    }
+  });
+});
+
+describe("Native Helpers: Tree", () => {
+  const buildTreeMarkup = () => `
+    <main>
+      <div class="ae-tree-box" style="width:320px">
+        <ul class="ae-tree" data-ae-tree aria-label="lancache project files">
+          <li>
+            <details open>
+              <summary class="ae-tree__row" data-ae-tree-id="lancache" style="--ae-tree-depth:0">
+                <i class="ae-i ae-i-chevron-right ae-tree__fold" aria-hidden="true"></i>
+                <i class="ae-i ae-i-folder ae-tree__icon" aria-hidden="true"></i>
+                <span class="ae-tree__name">lancache</span>
+              </summary>
+              <ul>
+                <li>
+                  <details open>
+                    <summary class="ae-tree__row" data-ae-tree-id="config" style="--ae-tree-depth:1">
+                      <i class="ae-i ae-i-chevron-right ae-tree__fold" aria-hidden="true"></i>
+                      <i class="ae-i ae-i-folder ae-tree__icon" aria-hidden="true"></i>
+                      <span class="ae-tree__name">config</span>
+                    </summary>
+                    <ul>
+                      <li>
+                        <button class="ae-tree__row" type="button" data-ae-tree-id="env" style="--ae-tree-depth:2">
+                          <span class="ae-tree__spacer"></span>
+                          <i class="ae-i ae-i-file-text ae-tree__icon" aria-hidden="true"></i>
+                          <span class="ae-tree__name">lancache.env</span>
+                        </button>
+                      </li>
+                      <li>
+                        <button class="ae-tree__row" type="button" data-ae-tree-id="nginx" style="--ae-tree-depth:2" aria-current="true">
+                          <span class="ae-tree__spacer"></span>
+                          <i class="ae-i ae-i-code ae-tree__icon" aria-hidden="true"></i>
+                          <span class="ae-tree__name">nginx.conf</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary class="ae-tree__row" data-ae-tree-id="scripts" style="--ae-tree-depth:1">
+                      <i class="ae-i ae-i-chevron-right ae-tree__fold" aria-hidden="true"></i>
+                      <i class="ae-i ae-i-folder ae-tree__icon" aria-hidden="true"></i>
+                      <span class="ae-tree__name">scripts</span>
+                    </summary>
+                    <ul>
+                      <li>
+                        <button class="ae-tree__row" type="button" data-ae-tree-id="prefill" style="--ae-tree-depth:2">
+                          <span class="ae-tree__spacer"></span>
+                          <i class="ae-i ae-i-terminal-2 ae-tree__icon" aria-hidden="true"></i>
+                          <span class="ae-tree__name">prefill.sh</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+                <li>
+                  <button class="ae-tree__row" type="button" data-ae-tree-id="readme" style="--ae-tree-depth:1">
+                    <span class="ae-tree__spacer"></span>
+                    <i class="ae-i ae-i-file-text ae-tree__icon" aria-hidden="true"></i>
+                    <span class="ae-tree__name">README.md</span>
+                  </button>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </main>
+  `;
+
+  it("supports keyboard navigation (ArrowDown/Up/Left/Right/Home/End) and aria-current selection", () => {
+    const fixture = mountFixture(buildTreeMarkup());
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+
+    const row = (id: string) =>
+      fixture.root.querySelector<HTMLElement>(`[data-ae-tree-id="${id}"]`)!;
+    const key = (el: HTMLElement, k: string) =>
+      el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+
+    row("lancache").focus();
+    key(row("lancache"), "ArrowDown");
+    expect(document.activeElement).toBe(row("config"));
+
+    key(row("config"), "ArrowLeft");
+    expect((row("config").parentElement as HTMLDetailsElement).open).toBe(false);
+
+    key(row("config"), "ArrowDown");
+    expect(document.activeElement).toBe(row("scripts"));
+
+    key(row("scripts"), "ArrowRight");
+    expect((row("scripts").parentElement as HTMLDetailsElement).open).toBe(true);
+    key(row("scripts"), "ArrowRight");
+    expect(document.activeElement).toBe(row("prefill"));
+
+    key(row("prefill"), "ArrowLeft");
+    expect(document.activeElement).toBe(row("scripts"));
+
+    key(row("scripts"), "End");
+    expect(document.activeElement).toBe(row("readme"));
+    key(row("readme"), "Home");
+    expect(document.activeElement).toBe(row("lancache"));
+
+    row("readme").click();
+    expect(row("readme").getAttribute("aria-current")).toBe("true");
+    expect(row("nginx").getAttribute("aria-current")).toBeNull();
+  });
+
+  it("supports F2 and double-click inline rename with Enter commit, Escape cancel, and validation", () => {
+    const fixture = mountFixture(buildTreeMarkup());
+    cleanups.push(fixture.cleanup);
+    const tree = fixture.root.querySelector<HTMLElement>("[data-ae-tree]")!;
+    const renames: Array<{ oldLabel: string; newLabel: string }> = [];
+    const handle = createTree(tree, {
+      onRename: (detail) => renames.push({ oldLabel: detail.oldLabel, newLabel: detail.newLabel }),
+    });
+    cleanups.push(() => handle.destroy());
+
+    const nginx = fixture.root.querySelector<HTMLElement>('[data-ae-tree-id="nginx"]')!;
+    nginx.focus();
+    nginx.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "F2", bubbles: true, cancelable: true }),
+    );
+
+    const input = nginx.querySelector<HTMLInputElement>("input.ae-tree__input")!;
+    expect(input).not.toBeNull();
+    expect(input.value).toBe("nginx.conf");
+    expect(input.selectionStart).toBe(0);
+    expect(input.selectionEnd).toBe(5);
+
+    input.value = "discarded.conf";
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+    expect(nginx.querySelector("input")).toBeNull();
+    expect(nginx.querySelector(".ae-tree__name")?.textContent).toBe("nginx.conf");
+    expect(renames).toHaveLength(0);
+
+    nginx.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+    const input2 = nginx.querySelector<HTMLInputElement>("input.ae-tree__input")!;
+    input2.value = "proxy.conf";
+    input2.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    expect(nginx.querySelector(".ae-tree__name")?.textContent).toBe("proxy.conf");
+    expect(document.activeElement).toBe(nginx);
+    expect(renames).toEqual([{ oldLabel: "nginx.conf", newLabel: "proxy.conf" }]);
+
+    nginx.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+    const input3 = nginx.querySelector<HTMLInputElement>("input.ae-tree__input")!;
+    input3.value = "   ";
+    input3.dispatchEvent(new Event("blur"));
+    expect(nginx.querySelector(".ae-tree__name")?.textContent).toBe("proxy.conf");
+    expect(renames).toHaveLength(1);
+  });
+});
+
+describe("Native Helpers: Data display accessibility", () => {
+  for (const theme of ["light", "dark"] as const) {
+    it(`passes axe-core for table, list, dl, stats, timeline, and tree in ${theme} theme`, async () => {
+      document.documentElement.dataset.theme = theme;
+      const fixture = mountFixture(`
+        <main class="ae-stack" style="max-width:720px">
+          <div class="ae-table-wrap" role="region" aria-label="Repositories" tabindex="0">
+            <table class="ae-table ae-table--links">
+              <caption class="ae-visually-hidden">Repositories</caption>
+              <thead><tr><th scope="col">Repository</th><th scope="col" class="ae-table__num">Issues</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a class="ae-table__link" href="#atemlib">atemlib</a></th><td class="ae-table__num">6</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="ae-list" aria-label="Projects">
+            <li><a class="ae-list__item" href="#lancache" aria-current="true"><span class="ae-list__lead"><i class="ae-i ae-i-server" aria-hidden="true"></i></span><span class="ae-list__body"><span class="ae-list__title">lancache</span><span class="ae-list__meta">LAN cache</span></span><span class="ae-list__trail">87%</span></a></li>
+          </ul>
+
+          <dl class="ae-dl ae-dl--cols">
+            <div><dt>Hostname</dt><dd>cache-01.severn.lan</dd></div>
+            <div><dt>Uptime</dt><dd>41 days</dd></div>
+          </dl>
+
+          <dl class="ae-stats" aria-label="Key metrics">
+            <div class="ae-stat">
+              <dt class="ae-stat__label">Cache hit rate</dt>
+              <dd class="ae-stat__value">87<span class="ae-stat__unit">%</span></dd>
+              <dd class="ae-stat__trend ae-stat__trend--good"><span class="ae-stat__delta"><i class="ae-i ae-i--sm ae-i-arrow-up" aria-hidden="true"></i><span class="ae-visually-hidden">Up </span>4.2 pts</span> vs Brum Bash 7</dd>
+            </div>
+            <div class="ae-stat">
+              <dt class="ae-stat__label">Active clients</dt>
+              <dd class="ae-stat__value">412</dd>
+            </div>
+          </dl>
+
+          <ol class="ae-timeline" aria-label="Recent activity">
+            <li>
+              <span class="ae-timeline__marker ae-timeline__marker--success"><i class="ae-i ae-i-rocket" aria-hidden="true"></i></span>
+              <div class="ae-timeline__body">
+                <div class="ae-timeline__head"><span class="ae-timeline__title">Deployed aperture 2.4.1</span><time class="ae-timeline__time" datetime="2026-12-13T11:05">Today, 11:05</time></div>
+                <p class="ae-timeline__text">No sessions dropped.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="ae-tree-box">
+            <ul class="ae-tree" data-ae-tree aria-label="Project files">
+              <li>
+                <details open>
+                  <summary class="ae-tree__row" style="--ae-tree-depth:0"><i class="ae-i ae-i-chevron-right ae-tree__fold" aria-hidden="true"></i><i class="ae-i ae-i-folder ae-tree__icon" aria-hidden="true"></i><span class="ae-tree__name">lancache</span></summary>
+                  <ul>
+                    <li><button class="ae-tree__row" type="button" style="--ae-tree-depth:1" aria-current="true"><span class="ae-tree__spacer"></span><i class="ae-i ae-i-code ae-tree__icon" aria-hidden="true"></i><span class="ae-tree__name">nginx.conf</span></button></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </div>
+        </main>
+      `);
+      cleanups.push(fixture.cleanup);
+      const handle = init(fixture.root);
+      cleanups.push(() => handle.destroy());
+
+      await assertAccessible(fixture.root);
+    });
+  }
+});

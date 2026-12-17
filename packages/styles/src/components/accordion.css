@@ -1,0 +1,102 @@
+@layer ae.components {
+  .ae-accordion {
+    background: var(--ae-panel);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+    overflow: clip;
+  }
+
+  .ae-accordion > details + details {
+    border-top: var(--ae-border-width) solid var(--ae-border);
+  }
+
+  .ae-accordion summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    min-height: 48px;
+    padding: var(--ae-space-2) var(--ae-card-pad);
+    font: 600 14.5px / 1.4 var(--ae-font-text);
+    color: var(--ae-fg);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-accordion--plain summary {
+    padding-inline: 0;
+  }
+
+  .ae-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ae-accordion summary:hover {
+    background: var(--ae-hover);
+  }
+
+  .ae-accordion summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .ae-accordion__icon {
+    color: var(--ae-muted);
+  }
+
+  .ae-accordion__chevron {
+    margin-inline-start: auto;
+    color: var(--ae-muted);
+    transition: transform var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-accordion details[open] > summary > .ae-accordion__chevron {
+    transform: rotate(180deg);
+  }
+
+  .ae-accordion__body {
+    padding: 0 var(--ae-card-pad) var(--ae-space-4);
+    color: var(--ae-muted);
+    font-size: 14.5px;
+  }
+
+  .ae-accordion__body > :first-child {
+    margin-top: 0;
+  }
+
+  .ae-accordion__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-accordion--plain {
+    background: none;
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+
+  .ae-accordion--plain summary:hover {
+    background: none;
+    color: var(--ae-link);
+  }
+
+  .ae-accordion--plain .ae-accordion__body {
+    padding-inline: 0;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .ae-accordion {
+      interpolate-size: allow-keywords;
+    }
+
+    .ae-accordion details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--ae-duration) var(--ae-ease),
+        content-visibility var(--ae-duration) allow-discrete;
+    }
+
+    .ae-accordion details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

@@ -1,0 +1,231 @@
+@layer ae.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :root {
+    scrollbar-color: var(--ae-border-strong) transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ae-bg);
+    color: var(--ae-fg);
+    font: 400 var(--ae-text-body) / var(--ae-leading-body) var(--ae-font-text);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: var(--ae-accent);
+    color: var(--ae-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ae-focus);
+    outline-offset: 3px;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Components set their own display, which would otherwise beat the hidden attribute. */
+  [hidden] {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ae-font-display);
+    font-weight: var(--ae-weight-display);
+    margin: 0 0 var(--ae-space-3);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--ae-text-display);
+    line-height: var(--ae-leading-tight);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: var(--ae-text-headline);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: var(--ae-text-title);
+    line-height: 1.3;
+  }
+
+  h4 {
+    font-size: var(--ae-text-body);
+    line-height: 1.4;
+  }
+
+  * + h2 {
+    margin-top: var(--ae-space-8);
+  }
+
+  * + h3 {
+    margin-top: var(--ae-space-6);
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  blockquote,
+  pre,
+  table {
+    margin: 0 0 var(--ae-space-4);
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.4em;
+  }
+
+  li + li {
+    margin-top: var(--ae-space-1);
+  }
+
+  small {
+    font-size: var(--ae-text-small);
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--ae-border-width) solid var(--ae-border);
+    margin: var(--ae-space-7) 0;
+  }
+
+  a {
+    color: var(--ae-link);
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  a:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  a:not(.ae-btn):focus-visible {
+    border-radius: var(--ae-radius-xs);
+  }
+
+  blockquote {
+    border-inline-start: 2px solid var(--ae-border-strong);
+    padding-inline-start: var(--ae-space-4);
+    color: var(--ae-muted);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--ae-font-mono);
+    font-size: var(--ae-text-code);
+    font-weight: 500;
+  }
+
+  :not(pre) > code {
+    background: var(--ae-panel-sunken);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-sm);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    background: var(--ae-panel);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+    padding: var(--ae-space-4);
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+
+  kbd {
+    display: inline-block;
+    border: 1px solid var(--ae-border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--ae-radius-sm);
+    padding: 0.05em 0.4em;
+    font-size: 0.85em;
+    background: var(--ae-panel);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--ae-text-ui);
+  }
+
+  th,
+  td {
+    text-align: start;
+    padding: var(--ae-space-3) var(--ae-space-4);
+    border-bottom: 1px solid var(--ae-border);
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 600;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-fg);
+    background: var(--ae-panel-sunken);
+  }
+
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  table:not(.ae-table) :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid highlight !important;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}

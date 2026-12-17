@@ -1,0 +1,220 @@
+@layer ae.tokens {
+  :root {
+    --ae-ink: #0b0d17;
+    --ae-slate: #1f2937;
+    --ae-neutral: #6b7280;
+    --ae-surface: #e5e7eb;
+    --ae-canvas: #f8fafc;
+    --ae-fg-on-ink: #eef1f6;
+    --ae-white: #fff;
+    --ae-cyan: #06b6d4;
+    --ae-cyan-bright: #22d3ee;
+    --ae-cyan-deep: #0e7490;
+    --ae-cyan-light: #67e8f9;
+    --ae-spectrum-violet: #c21cf0;
+    --ae-spectrum-pink: #ff2d8a;
+    --ae-spectrum-red: #ff5a2d;
+    --ae-spectrum-orange: #ff9a00;
+    --ae-spectrum-yellow: #ffe000;
+    --ae-spectrum-green: #3ee05a;
+    --ae-spectrum-sky: #00c8ff;
+    --ae-spectrum-blue: #3d5afe;
+    --ae-spectrum-purple: #8e2de2;
+    --ae-spectrum: linear-gradient(
+      90deg,
+      var(--ae-spectrum-violet) 0%,
+      var(--ae-spectrum-pink) 14%,
+      var(--ae-spectrum-red) 28%,
+      var(--ae-spectrum-orange) 40%,
+      var(--ae-spectrum-yellow) 50%,
+      var(--ae-spectrum-green) 62%,
+      var(--ae-spectrum-sky) 76%,
+      var(--ae-spectrum-blue) 90%,
+      var(--ae-spectrum-purple) 100%
+    );
+    --ae-bg: #f6f7f9;
+    --ae-fg: var(--ae-ink);
+    --ae-muted: #5b6072;
+    --ae-border: rgb(11 13 23 / 8%);
+    --ae-border-strong: rgb(11 13 23 / 15%);
+    --ae-panel: var(--ae-white);
+    --ae-panel-sunken: #eff1f4;
+    --ae-accent: var(--ae-cyan);
+    --ae-accent-hover: #0bc5e4;
+    --ae-accent-fg: var(--ae-ink);
+    --ae-link: var(--ae-cyan-deep);
+    --ae-focus: #0891b2;
+    --ae-success: #15803d;
+    --ae-success-bg: #ecfdf3;
+    --ae-warning: #b45309;
+    --ae-warning-bg: #fffbeb;
+    --ae-danger: #b91c1c;
+    --ae-danger-bg: #fef2f2;
+    --ae-danger-fg: var(--ae-white);
+    --ae-info: var(--ae-cyan-deep);
+    --ae-info-bg: #ecfeff;
+    --ae-hover: rgb(11 13 23 / 4.5%);
+    --ae-selected: rgb(6 182 212 / 10%);
+    --ae-overlay: var(--ae-white);
+    --ae-overlay-hover: var(--ae-hover);
+    --ae-savebar: var(--ae-ink);
+    --ae-backdrop: rgb(11 13 23 / 48%);
+    --ae-shadow-overlay: 0 12px 32px -8px rgb(11 13 23 / 20%), 0 2px 6px -1px rgb(11 13 23 / 8%);
+    --ae-shadow-control: 0 1px 2px rgb(11 13 23 / 6%);
+    --ae-highlight: inset 0 1px 0 rgb(255 255 255 / 35%);
+    --ae-ring: 0 0 0 3px color-mix(in srgb, var(--ae-accent) 25%, transparent);
+
+    /* Categorical series: ordered so neighbouring hues separate under red-green colour blindness. */
+    --ae-cat-1: var(--ae-spectrum-sky);
+    --ae-cat-2: var(--ae-spectrum-violet);
+    --ae-cat-3: var(--ae-spectrum-orange);
+    --ae-cat-4: var(--ae-spectrum-blue);
+    --ae-cat-5: var(--ae-spectrum-pink);
+    --ae-cat-6: var(--ae-spectrum-green);
+    --ae-cat-7: var(--ae-spectrum-yellow);
+    --ae-cat-8: var(--ae-spectrum-red);
+    --ae-font-display: "Red Hat Display", "Red Hat Display Fallback", system-ui, sans-serif;
+    --ae-font-text: "Red Hat Text", "Red Hat Text Fallback", system-ui, sans-serif;
+    --ae-font-mono:
+      "Red Hat Mono", "Red Hat Mono Fallback", ui-monospace, "SF Mono", menlo, monospace;
+    --ae-weight-display: 800;
+    --ae-text-display: clamp(40px, 6vw, 76px);
+    --ae-text-headline: clamp(30px, 4vw, 44px);
+    --ae-text-title: 20px;
+    --ae-text-body: 17px;
+    --ae-text-label: 15px;
+    --ae-text-small: 14px;
+    --ae-text-ui: 15px;
+    --ae-text-code: 15px;
+    --ae-text-page: 28px;
+    --ae-text-heading: 24px;
+    --ae-text-caption: 13px;
+    --ae-text-micro: 12px;
+    --ae-text-stat: 30px;
+    --ae-leading-tight: 0.95;
+    --ae-leading-body: 1.6;
+    --ae-space-1: 4px;
+    --ae-space-2: 8px;
+    --ae-space-3: 12px;
+    --ae-space-4: 16px;
+    --ae-space-5: 24px;
+    --ae-space-6: 32px;
+    --ae-space-7: 48px;
+    --ae-space-8: 72px;
+    --ae-space-9: 96px;
+    --ae-radius-xs: 4px;
+    --ae-radius-sm: 6px;
+    --ae-radius-control: 6px;
+    --ae-radius-tile: 16px;
+    --ae-radius-card: 10px;
+    --ae-radius-modal: 12px;
+    --ae-radius-pill: 999px;
+    --ae-border-width: 1px;
+    --ae-control-border: 1px;
+    --ae-control-sm: 30px;
+    --ae-control-md: 36px;
+    --ae-control-lg: 44px;
+    --ae-card-pad: 20px;
+    --ae-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ae-duration-fast: 120ms;
+    --ae-duration: 200ms;
+    --ae-container: 1240px;
+    --ae-page-narrow: 720px;
+    --ae-rail: 72px;
+    --ae-gutter: 16px;
+    --ae-sidebar: 248px;
+    --ae-navbar-height: 56px;
+    --ae-nav-line: 2px;
+    --ae-nav-icon-current: var(--ae-focus);
+    --ae-nav-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6l-6 6'/%3E%3C/svg%3E");
+    --ae-z-sticky: 100;
+    --ae-z-overlay: 1000;
+    --ae-z-toast: 1100;
+
+    color-scheme: light;
+  }
+
+  @media (width <= 560px) {
+    :root {
+      --ae-card-pad: var(--ae-space-4);
+    }
+  }
+
+  @media (width >= 720px) {
+    :root {
+      --ae-gutter: 40px;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ae-bg: var(--ae-ink);
+      --ae-fg: var(--ae-fg-on-ink);
+      --ae-muted: #8e94a6;
+      --ae-border: rgb(255 255 255 / 7%);
+      --ae-border-strong: rgb(255 255 255 / 13%);
+      --ae-panel: #11141f;
+      --ae-panel-sunken: #0e1019;
+      --ae-accent: var(--ae-cyan-bright);
+      --ae-accent-hover: #4fe0f5;
+      --ae-link: var(--ae-cyan-light);
+      --ae-focus: var(--ae-cyan-bright);
+      --ae-success: #4ade80;
+      --ae-success-bg: #0b2016;
+      --ae-warning: #fbbf24;
+      --ae-warning-bg: #241a06;
+      --ae-danger: #f87171;
+      --ae-danger-bg: #2a0e0e;
+      --ae-danger-fg: var(--ae-ink);
+      --ae-info: var(--ae-cyan-light);
+      --ae-info-bg: #072530;
+      --ae-hover: rgb(255 255 255 / 5%);
+      --ae-selected: rgb(34 211 238 / 12%);
+      --ae-overlay: #151925;
+      --ae-overlay-hover: rgb(255 255 255 / 6%);
+      --ae-savebar: #1b2030;
+      --ae-shadow-control: 0 1px 2px rgb(0 0 0 / 30%);
+      --ae-highlight: inset 0 1px 0 rgb(255 255 255 / 25%);
+      --ae-backdrop: rgb(0 0 0 / 60%);
+      --ae-shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 60%), 0 2px 6px -1px rgb(0 0 0 / 40%);
+      --ae-weight-display: 740;
+
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ae-bg: var(--ae-ink);
+    --ae-fg: var(--ae-fg-on-ink);
+    --ae-muted: #8e94a6;
+    --ae-border: rgb(255 255 255 / 7%);
+    --ae-border-strong: rgb(255 255 255 / 13%);
+    --ae-panel: #11141f;
+    --ae-panel-sunken: #0e1019;
+    --ae-accent: var(--ae-cyan-bright);
+    --ae-accent-hover: #4fe0f5;
+    --ae-link: var(--ae-cyan-light);
+    --ae-focus: var(--ae-cyan-bright);
+    --ae-success: #4ade80;
+    --ae-success-bg: #0b2016;
+    --ae-warning: #fbbf24;
+    --ae-warning-bg: #241a06;
+    --ae-danger: #f87171;
+    --ae-danger-bg: #2a0e0e;
+    --ae-danger-fg: var(--ae-ink);
+    --ae-info: var(--ae-cyan-light);
+    --ae-info-bg: #072530;
+    --ae-hover: rgb(255 255 255 / 5%);
+    --ae-selected: rgb(34 211 238 / 12%);
+    --ae-overlay: #151925;
+    --ae-overlay-hover: rgb(255 255 255 / 6%);
+    --ae-savebar: #1b2030;
+    --ae-shadow-control: 0 1px 2px rgb(0 0 0 / 30%);
+    --ae-highlight: inset 0 1px 0 rgb(255 255 255 / 25%);
+    --ae-backdrop: rgb(0 0 0 / 60%);
+    --ae-shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 60%), 0 2px 6px -1px rgb(0 0 0 / 40%);
+    --ae-weight-display: 740;
+
+    color-scheme: dark;
+  }
+}

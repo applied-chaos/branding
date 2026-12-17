@@ -1,0 +1,51 @@
+{
+  "name": "applied-entropy-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:icons": "node tooling/icons/build-icons.ts",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.tooling.json --noEmit",
+    "test": "pnpm -r test && vitest run --config tooling/vitest.config.ts",
+    "test:workspace": "vitest run --config tooling/vitest.config.ts",
+    "test:unit": "pnpm --filter @applied-entropy/core test",
+    "test:browser": "pnpm --filter @applied-entropy/web --filter @applied-entropy/vue --filter @applied-entropy/tv --filter @applied-entropy/broadcast --filter @applied-entropy/showcase test",
+    "lint": "pnpm lint:js && pnpm lint:css",
+    "lint:js": "eslint --max-warnings=0 .",
+    "lint:css": "stylelint \"packages/**/*.css\" \"apps/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "@tabler/icons": "^3.59.0",
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.2"
+  }
+}

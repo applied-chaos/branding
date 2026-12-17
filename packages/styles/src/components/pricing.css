@@ -1,0 +1,170 @@
+@layer ae.components {
+  .ae-pricing {
+    display: grid;
+    gap: var(--ae-space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    align-items: stretch;
+  }
+
+  .ae-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ae-space-4);
+    padding: var(--ae-space-5);
+    background: var(--ae-panel);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-plan--featured {
+    border-color: var(--ae-accent);
+  }
+
+  .ae-plan--featured.ae-ribbon-host {
+    box-shadow: 0 0 0 1px var(--ae-accent);
+  }
+
+  .ae-plan--current {
+    background: var(--ae-panel-sunken);
+  }
+
+  .ae-plan__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2);
+    margin: 0;
+    font: var(--ae-weight-display) 17px / 1.3 var(--ae-font-display);
+  }
+
+  .ae-plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ae-space-2);
+    margin: 0;
+    font: 800 var(--ae-text-stat) / 1 var(--ae-font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .ae-plan__price small {
+    font: 400 var(--ae-text-small) / 1.2 var(--ae-font-text);
+    letter-spacing: 0;
+    color: var(--ae-muted);
+  }
+
+  .ae-plan__note {
+    margin: 0;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-plan__desc {
+    margin: 0;
+    font-size: var(--ae-text-ui);
+    color: var(--ae-muted);
+  }
+
+  .ae-plan__features {
+    display: grid;
+    gap: var(--ae-space-2);
+    margin: 0;
+    padding: var(--ae-space-4) 0 0;
+    border-top: 1px solid var(--ae-border);
+    list-style: none;
+    font-size: var(--ae-text-ui);
+  }
+
+  .ae-plan__features li {
+    display: flex;
+    gap: var(--ae-space-2);
+    margin: 0;
+  }
+
+  .ae-plan__features .ae-i {
+    margin-top: 2px;
+    color: var(--ae-info);
+  }
+
+  .ae-plan__features b {
+    font-family: var(--ae-font-display);
+    font-weight: 800;
+  }
+
+  .ae-plan__action {
+    margin-top: auto;
+  }
+
+  .ae-plan__action .ae-btn {
+    width: 100%;
+  }
+
+  .ae-pricing--compact {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  }
+
+  .ae-pricing--compact .ae-plan__name {
+    font-size: var(--ae-text-title);
+  }
+
+  .ae-pricing--compact .ae-plan__price {
+    font-size: var(--ae-text-headline);
+    letter-spacing: -0.03em;
+  }
+
+  .ae-pricing__interval {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--ae-space-5);
+  }
+
+  /* Scoped toggle styling so pricing intervals render cleanly without requiring Tier 1 Forms CSS. */
+  .ae-pricing__interval .ae-segmented {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--ae-panel-sunken);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-control);
+    gap: 2px;
+  }
+
+  .ae-pricing__interval .ae-segmented > label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    min-height: var(--ae-control-sm);
+    border-radius: calc(var(--ae-radius-control) - 2px);
+    font: 600 var(--ae-text-small) / 1 var(--ae-font-text);
+    color: var(--ae-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-pricing__interval .ae-segmented > label:has(input:checked) {
+    background: var(--ae-panel);
+    color: var(--ae-fg);
+    box-shadow: var(--ae-shadow-control);
+  }
+
+  .ae-pricing__interval .ae-segmented > label:has(input:focus-visible) {
+    outline: 3px solid var(--ae-focus);
+    outline-offset: 2px;
+  }
+
+  .ae-pricing__interval .ae-segmented input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :is(.ae-pricing, .ae-pricing-group):has(input[value="monthly"]:checked)
+    [data-interval]:not([data-interval="monthly"]),
+  :is(.ae-pricing, .ae-pricing-group):has(input[value="annual"]:checked)
+    [data-interval]:not([data-interval="annual"]) {
+    display: none;
+  }
+}

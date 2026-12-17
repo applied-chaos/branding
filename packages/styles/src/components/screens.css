@@ -1,0 +1,87 @@
+@layer ae.components {
+  .ae-screen {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ae-bg);
+    color: var(--ae-fg);
+  }
+
+  .ae-screen > main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: var(--ae-space-7) var(--ae-gutter);
+  }
+
+  .ae-auth {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .ae-auth--wide {
+    max-width: 480px;
+  }
+
+  .ae-auth__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ae-space-3);
+    margin-bottom: var(--ae-space-5);
+    text-decoration: none;
+    color: var(--ae-fg);
+  }
+
+  .ae-auth__brand img {
+    height: 40px;
+    width: auto;
+  }
+
+  .ae-auth__brand span {
+    font: var(--ae-weight-display) 26px / 1 var(--ae-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .ae-auth form > * + * {
+    margin-top: var(--ae-space-4);
+  }
+
+  .ae-auth h1 {
+    font-size: var(--ae-text-heading);
+    margin: 0 0 var(--ae-space-1);
+  }
+
+  .ae-auth__foot {
+    margin: var(--ae-space-4) 0 0;
+    text-align: center;
+    font-size: var(--ae-text-small);
+  }
+
+  .ae-error-page {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .ae-error-page h1 {
+    margin: 0 0 var(--ae-space-3);
+    font-size: clamp(32px, 6vw, 44px);
+  }
+
+  .ae-error-page p {
+    margin: 0 0 var(--ae-space-4);
+  }
+
+  .ae-error-page > img {
+    height: 120px;
+    width: auto;
+    margin-bottom: var(--ae-space-4);
+  }
+
+  .ae-error-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ae-space-3);
+    margin-top: var(--ae-space-5);
+  }
+}

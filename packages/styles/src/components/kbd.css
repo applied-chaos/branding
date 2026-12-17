@@ -1,0 +1,55 @@
+@layer ae.components {
+  .ae-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid var(--ae-border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--ae-radius-sm);
+    background: var(--ae-panel);
+    color: var(--ae-fg);
+    font-family: var(--ae-font-mono);
+    font-size: var(--ae-text-micro);
+    font-weight: 500;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .ae-kbd-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ae-muted);
+    font: 500 var(--ae-text-caption) / 1 var(--ae-font-text);
+  }
+
+  .ae-kbd-combo > kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    color: var(--ae-fg);
+    font-size: var(--ae-text-micro);
+  }
+
+  .ae-btn--primary .ae-kbd-combo {
+    color: inherit;
+  }
+
+  .ae-btn--primary .ae-kbd-combo > kbd,
+  .ae-btn--primary .ae-kbd {
+    background: transparent;
+    color: inherit;
+    border-color: color-mix(in srgb, currentcolor 40%, transparent);
+  }
+}

@@ -1,0 +1,68 @@
+@layer ae.components {
+  .ae-savebar {
+    --ae-fg: var(--ae-fg-on-ink);
+    --ae-muted: #9ca3af;
+    --ae-border: rgb(255 255 255 / 10%);
+    --ae-border-strong: rgb(255 255 255 / 20%);
+    --ae-accent: var(--ae-cyan-bright);
+    --ae-accent-hover: #4fe0f5;
+    --ae-accent-fg: var(--ae-ink);
+    --ae-ring: 0 0 0 3px rgb(34 211 238 / 30%);
+
+    position: sticky;
+    bottom: 16px;
+    z-index: var(--ae-z-sticky);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 16px;
+    background: var(--ae-savebar);
+    color: var(--ae-fg);
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--ae-radius-card);
+    box-shadow: var(--ae-shadow-overlay);
+    font-size: 14px;
+    color-scheme: dark;
+    animation: ae-savebar-in var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-savebar__text {
+    margin-inline-end: auto;
+    font-weight: 500;
+  }
+
+  .ae-savebar .ae-btn--ghost {
+    background: transparent;
+    color: var(--ae-fg);
+    border-color: var(--ae-border-strong);
+    box-shadow: none;
+  }
+
+  .ae-savebar .ae-btn--ghost:hover {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  @keyframes ae-savebar-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ae-savebar {
+      animation: none;
+    }
+  }
+
+  @media (width <= 479px) {
+    .ae-savebar {
+      padding-inline-start: 12px;
+      gap: 6px;
+    }
+
+    .ae-savebar__text {
+      font-size: var(--ae-text-caption);
+    }
+  }
+}

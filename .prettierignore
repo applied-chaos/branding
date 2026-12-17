@@ -1,0 +1,19 @@
+dist/
+node_modules/
+coverage/
+pnpm-lock.yaml
+/.changeset/
+
+# Brand assets/tools, non-web Platform Kits, and curated prose docs
+/brand/
+/platforms/
+/docs/
+/.impeccable/
+/.grill/
+/.visual-companion/
+/.claude/
+/DESIGN.md
+/GLOSSARY.md
+/PRODUCT.md
+/README.md
+/AGENTS.md

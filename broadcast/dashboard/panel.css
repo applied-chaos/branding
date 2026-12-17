@@ -1,7 +1,0 @@
-/* NodeCG draws each panel in its own card; the panel fills it. */
-html, body { background: transparent; }
-body { margin: 0; padding: var(--ae-space-3); display: grid; gap: var(--ae-space-3); }
-.p-row { display: flex; gap: var(--ae-space-2); align-items: center; flex-wrap: wrap; }
-.p-row > b { flex: 1; font-weight: 600; }
-.p-list { display: grid; gap: var(--ae-space-2); margin: 0; padding: 0; list-style: none; }
-.ae-textarea { min-height: 22rem; }

@@ -1,10 +1,10 @@
-# Platform starter kits
+# Platform Kits
 
-Minimal copy-in theme kits for the application branding in `DESIGN.md` ("Applications (desktop and mobile)"): tokens plus the signature pieces (spectrum rule, sidebar brand, About), not component libraries.
+Minimal copy-in starter themes for the application branding in `../DESIGN.md` ("Applications (desktop and mobile)"): tokens plus the signature pieces (spectrum rule, sidebar brand, About), not component libraries.
 
-TV (10-foot) rules live in `DESIGN.md` "TV (10-foot)"; `electron/` and `tauri/` also carry kiosk notes.
+TV (10-foot) rules live in `../DESIGN.md` "TV (10-foot)"; `electron/` and `tauri/` also carry kiosk notes.
 
-**Tokens come from `css/applied-entropy.css`; update the kits when tokens change.**
+**Tokens come from `@applied-entropy/styles` (`packages/styles/src/tokens.css`); update the Platform Kits when tokens change.**
 
 | Kit | Contains | Status |
 |---|---|---|
@@ -19,7 +19,7 @@ TV (10-foot) rules live in `DESIGN.md` "TV (10-foot)"; `electron/` and `tauri/` 
 
 ## Installing the fonts
 
-Red Hat Display, Text and Mono variable fonts live in `fonts/` (OFL).
+Red Hat Display, Text and Mono variable fonts live in `brand/fonts/` (OFL).
 
 | Platform | How |
 |---|---|

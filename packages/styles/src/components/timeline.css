@@ -1,0 +1,100 @@
+@layer ae.components {
+  .ae-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: var(--ae-space-3);
+    margin: 0;
+    padding-bottom: 18px;
+  }
+
+  .ae-timeline > li + li {
+    margin-top: 0;
+  }
+
+  .ae-timeline > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    bottom: 6px;
+    left: 13.5px;
+    width: 1px;
+    background: var(--ae-border-strong);
+  }
+
+  .ae-timeline > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .ae-timeline__marker {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: var(--ae-muted);
+    background: var(--ae-panel);
+    border: 1px solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+  }
+
+  .ae-timeline__marker .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ae-timeline__marker--accent,
+  .ae-timeline__marker--info {
+    color: var(--ae-info);
+  }
+
+  .ae-timeline__marker--success {
+    color: var(--ae-success);
+  }
+
+  .ae-timeline__marker--warning {
+    color: var(--ae-warning);
+  }
+
+  .ae-timeline__marker--danger {
+    color: var(--ae-danger);
+  }
+
+  .ae-timeline__body {
+    min-width: 0;
+    padding-top: 3px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .ae-timeline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--ae-space-3);
+  }
+
+  .ae-timeline__title {
+    font-weight: 600;
+  }
+
+  .ae-timeline__title a {
+    color: inherit;
+  }
+
+  .ae-timeline__time {
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-timeline__text {
+    margin: 1px 0 0;
+    color: var(--ae-muted);
+    font-size: 14px;
+  }
+}

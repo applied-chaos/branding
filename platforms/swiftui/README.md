@@ -1,6 +1,6 @@
 # SwiftUI (macOS and iOS)
 
-Copy `AppliedEntropy.swift` into the target. Add image assets `MarkSmall` (`assets/mark-small.svg`) and `MarkReversed` (`assets/mark-reversed.svg`) to the asset catalogue (preserve vector data). Bundle the Red Hat TTFs from `fonts/` (see `../README.md`).
+Copy `AppliedEntropy.swift` into the target. Add image assets `MarkSmall` (`brand/assets/mark-small.svg`) and `MarkReversed` (`brand/assets/mark-reversed.svg`) to the asset catalogue (preserve vector data). Bundle the Red Hat TTFs from `brand/fonts/` (see `../README.md`).
 
 Typechecked for macOS only; the iOS branch is unverified here.
 

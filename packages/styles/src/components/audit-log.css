@@ -1,0 +1,101 @@
+@layer ae.components {
+  .ae-audit-log__wrap {
+    overflow-x: auto;
+    border-radius: 0 0 calc(var(--ae-radius-card) - 1px) calc(var(--ae-radius-card) - 1px);
+  }
+
+  .ae-audit-log__wrap:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .ae-audit-log__table {
+    margin: 0;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ae-text-ui);
+  }
+
+  .ae-audit-log__table thead th {
+    border-top: var(--ae-border-width) solid var(--ae-border);
+    white-space: nowrap;
+  }
+
+  .ae-audit-log__table tbody tr:hover {
+    background: var(--ae-hover);
+  }
+
+  .ae-audit-log__table tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+
+  .ae-audit-log__table td > p {
+    margin: 0;
+  }
+
+  .ae-audit-log__when {
+    color: var(--ae-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-audit-log__who {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ae-space-2);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ae-audit-log__action {
+    min-width: 12rem;
+  }
+
+  .ae-audit-log__target {
+    font-family: var(--ae-font-mono);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .ae-audit-log__ip {
+    font-family: var(--ae-font-mono);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ae-muted);
+    white-space: nowrap;
+  }
+
+  .ae-audit-log__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--ae-space-3);
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-audit-log__meta-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .ae-audit-log__meta-key {
+    font-weight: 600;
+  }
+
+  .ae-audit-log__meta-val {
+    font-family: var(--ae-font-mono);
+    font-size: var(--ae-text-micro);
+  }
+
+  .ae-audit-log__empty {
+    padding: var(--ae-space-5);
+    text-align: center;
+    color: var(--ae-muted);
+  }
+
+  .ae-audit-log__table tbody tr.ae-audit-log__empty-row:hover {
+    background: transparent;
+  }
+}

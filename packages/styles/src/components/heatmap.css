@@ -1,0 +1,115 @@
+@layer ae.components {
+  .ae-heat {
+    --ae-heat-cell: 16px;
+
+    display: grid;
+    gap: var(--ae-space-3);
+    min-width: 0;
+  }
+
+  .ae-heat__scroll {
+    overflow-x: auto;
+  }
+
+  .ae-heat__months {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--ae-heat-cell);
+    column-gap: 3px;
+    width: max-content;
+    height: 18px;
+    font-size: var(--ae-text-micro);
+    color: var(--ae-muted);
+  }
+
+  .ae-heat__months > span {
+    white-space: nowrap;
+  }
+
+  @media (width <= 480px) {
+    .ae-heat {
+      --ae-heat-cell: 14px;
+    }
+  }
+
+  .ae-heat__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, var(--ae-heat-cell));
+    grid-auto-columns: var(--ae-heat-cell);
+    gap: 3px;
+    width: max-content;
+  }
+
+  .ae-heat__cell {
+    border-radius: 3px;
+    background: var(--ae-chart-seq-0);
+    box-shadow: inset 0 0 0 1px var(--ae-border);
+  }
+
+  .ae-heat__cell[data-l="1"] {
+    background: var(--ae-chart-seq-1);
+  }
+
+  .ae-heat__cell[data-l="2"] {
+    background: var(--ae-chart-seq-2);
+  }
+
+  .ae-heat__cell[data-l="3"] {
+    background: var(--ae-chart-seq-3);
+  }
+
+  .ae-heat__cell[data-l="4"] {
+    background: var(--ae-chart-seq-4);
+  }
+
+  .ae-heat__cell[data-l]:not([data-l="0"]) {
+    box-shadow: none;
+  }
+
+  .ae-heat__cell:hover,
+  .ae-heat__cell:focus-visible {
+    outline: 2px solid var(--ae-fg);
+    outline-offset: 1px;
+  }
+
+  .ae-heat__scale {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+
+  .ae-heat__scale i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--ae-heat-swatch, var(--ae-chart-seq-0));
+    box-shadow: inset 0 0 0 1px var(--ae-border);
+  }
+
+  .ae-heat__scale i[data-l="0"] {
+    --ae-heat-swatch: var(--ae-chart-seq-0);
+  }
+
+  .ae-heat__scale i[data-l="1"] {
+    --ae-heat-swatch: var(--ae-chart-seq-1);
+  }
+
+  .ae-heat__scale i[data-l="2"] {
+    --ae-heat-swatch: var(--ae-chart-seq-2);
+  }
+
+  .ae-heat__scale i[data-l="3"] {
+    --ae-heat-swatch: var(--ae-chart-seq-3);
+  }
+
+  .ae-heat__scale i[data-l="4"] {
+    --ae-heat-swatch: var(--ae-chart-seq-4);
+  }
+
+  .ae-heat__scale span {
+    margin-inline: 4px;
+  }
+}

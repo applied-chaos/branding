@@ -1,0 +1,215 @@
+@layer ae.components {
+  html:has(dialog.ae-modal[open], dialog.ae-drawer[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .ae-modal {
+    width: min(var(--ae-modal-width, 520px), calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+    color: var(--ae-fg);
+    background: var(--ae-overlay);
+    border: 1px solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-modal);
+    box-shadow: var(--ae-shadow-overlay);
+    font: 400 14.5px / 1.5 var(--ae-font-text);
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition:
+      opacity var(--ae-duration) var(--ae-ease),
+      transform var(--ae-duration) var(--ae-ease),
+      overlay var(--ae-duration) allow-discrete,
+      display var(--ae-duration) allow-discrete;
+  }
+
+  .ae-modal[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ae-modal::backdrop {
+    background: var(--ae-backdrop);
+    opacity: 0;
+    transition:
+      opacity var(--ae-duration) var(--ae-ease),
+      overlay var(--ae-duration) allow-discrete,
+      display var(--ae-duration) allow-discrete;
+  }
+
+  .ae-modal[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .ae-modal[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    .ae-modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .ae-modal--sm {
+    --ae-modal-width: 440px;
+  }
+
+  .ae-modal--lg {
+    --ae-modal-width: 720px;
+  }
+
+  .ae-modal--xl {
+    --ae-modal-width: 1040px;
+  }
+
+  @container ae-app (min-width: 861px) {
+    .ae-modal {
+      inset-inline-start: var(--ae-sidebar);
+    }
+
+    .ae-app:is(.ae-app--rail, [data-rail="on"], [data-rail-auto]) .ae-modal {
+      inset-inline-start: var(--ae-rail);
+    }
+  }
+
+  .ae-modal > form {
+    display: contents;
+  }
+
+  .ae-modal__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 20px 0;
+  }
+
+  .ae-modal__header:not(:has(+ .ae-modal__body)) {
+    padding-bottom: 20px;
+  }
+
+  .ae-modal__heading {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ae-modal__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font: var(--ae-weight-display) 19px / 1.25 var(--ae-font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .ae-modal__heading > .ae-modal__title {
+    flex: none;
+  }
+
+  .ae-modal__desc {
+    margin: 4px 0 0;
+    color: var(--ae-muted);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .ae-modal__header > .ae-btn--icon {
+    flex: none;
+    margin: -3px -6px -3px auto;
+  }
+
+  .ae-modal__body {
+    flex: 1;
+    min-height: 0;
+    padding: 18px 20px 20px;
+    overflow: auto;
+  }
+
+  .ae-modal__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-modal__body :where(h3, h4) {
+    margin: 20px 0 6px;
+    font: var(--ae-weight-display) 16px / 1.3 var(--ae-font-display);
+  }
+
+  .ae-modal__body > :is(h3, h4):first-child {
+    margin-top: 0;
+  }
+
+  .ae-modal__body .ae-field {
+    max-width: none;
+  }
+
+  .ae-modal__body > * + .ae-field,
+  .ae-modal__body > .ae-field + .ae-field {
+    margin-top: 14px;
+  }
+
+  .ae-modal__body:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .ae-modal__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--ae-border);
+    background: var(--ae-bg);
+  }
+
+  .ae-modal__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--ae-info-bg);
+    color: var(--ae-info);
+  }
+
+  .ae-modal__icon--neutral {
+    background: var(--ae-panel-sunken);
+    color: var(--ae-fg);
+  }
+
+  .ae-modal__icon--info {
+    background: var(--ae-info-bg);
+    color: var(--ae-info);
+  }
+
+  .ae-modal__icon--success {
+    background: var(--ae-success-bg);
+    color: var(--ae-success);
+  }
+
+  .ae-modal__icon--warning {
+    background: var(--ae-warning-bg);
+    color: var(--ae-warning);
+  }
+
+  .ae-modal__icon--danger {
+    background: var(--ae-danger-bg);
+    color: var(--ae-danger);
+  }
+
+  @media (width <= 599px) {
+    .ae-modal__footer .ae-btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ae-modal {
+      border-color: canvasText;
+    }
+  }
+}

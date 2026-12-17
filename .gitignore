@@ -10,3 +10,11 @@ broadcast/logs/
 broadcast/cfg/
 broadcast/assets/
 .DS_Store
+
+# Workspace build & tooling
+node_modules/
+dist/
+.vite/
+.vitest/
+coverage/
+*.tsbuildinfo
