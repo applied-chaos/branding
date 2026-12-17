@@ -158,7 +158,9 @@ describe("@applied-entropy/web Modal & Drawer", () => {
     drawerHandle.update({ side: "right", size: "md" });
     drawer.getAnimations().forEach((anim) => anim.finish());
     expect(drawer.classList.contains("ae-drawer--left")).toBe(false);
-    expect(Math.round(drawer.getBoundingClientRect().right)).toBe(window.innerWidth);
+    expect(Math.round(drawer.getBoundingClientRect().right)).toBe(
+      document.documentElement.clientWidth,
+    );
 
     drawer.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(drawer.open).toBe(false);
