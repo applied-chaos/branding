@@ -1,3 +1,13 @@
+export {
+  default as AeAnchorNav,
+  type AeAnchorNavItem,
+  type AeAnchorNavProps,
+} from "./AeAnchorNav.vue";
+export {
+  default as AeAppShell,
+  type AeAppShellProps,
+  type AeAppShellVariant,
+} from "./AeAppShell.vue";
 export { default as AeAvatar, type AeAvatarProps } from "./AeAvatar.vue";
 export {
   default as AeAvatarStack,
@@ -5,15 +15,50 @@ export {
   type AeAvatarStackProps,
 } from "./AeAvatarStack.vue";
 export { default as AeBadge, type AeBadgeProps } from "./AeBadge.vue";
+export {
+  default as AeBreadcrumb,
+  type AeBreadcrumbItem,
+  type AeBreadcrumbProps,
+} from "./AeBreadcrumb.vue";
 export { default as AeButton, type AeButtonProps } from "./AeButton.vue";
 export { default as AeButtonGroup, type AeButtonGroupProps } from "./AeButtonGroup.vue";
 export { default as AeCopyButton, type AeCopyButtonProps } from "./AeCopyButton.vue";
 export { default as AeIcon, type AeIconProps } from "./AeIcon.vue";
 export { default as AeKbd, type AeKbdKey, type AeKbdKeyObject, type AeKbdProps } from "./AeKbd.vue";
+export { default as AeNavbar, type AeNavItem, type AeNavbarProps } from "./AeNavbar.vue";
+export { default as AePagination, type AePaginationProps } from "./AePagination.vue";
+export {
+  default as AeSidebar,
+  type AeSidebarItem,
+  type AeSidebarProps,
+  type AeSidebarSection,
+} from "./AeSidebar.vue";
+export { default as AeSkipLink, type AeSkipLinkProps } from "./AeSkipLink.vue";
 export { default as AeSplitButton, type AeSplitButtonProps } from "./AeSplitButton.vue";
+export { default as AeSteps, type AeStep, type AeStepsProps } from "./AeSteps.vue";
+export { default as AeSubnav, type AeSubnavProps } from "./AeSubnav.vue";
+export { default as AeTabs, type AeTabItem, type AeTabsProps } from "./AeTabs.vue";
 export { default as AeTag, type AeTagProps } from "./AeTag.vue";
 export { default as AeToolbar, type AeToolbarProps } from "./AeToolbar.vue";
 export { default as AeTracer } from "./AeTracer.vue";
-export { useLinkComponent } from "./composables/useLinkComponent.js";
+export {
+  default as AeWizard,
+  type AeWizardGroupInput,
+  type AeWizardProps,
+  type AeWizardStepInput,
+} from "./AeWizard.vue";
+export {
+  default as AeWizardRail,
+  type AeWizardGroup,
+  type AeWizardRailProps,
+  type AeWizardStep,
+} from "./AeWizardRail.vue";
+export { AE_APP_SHELL_KEY, type AeAppShellContext } from "./composables/appShellContext.js";
+export {
+  resolveLinkTarget,
+  useLinkComponent,
+  type AeLinkLocation,
+  type AeResolvedLink,
+} from "./composables/useLinkComponent.js";
 export { useTheme, type UseThemeOptions, type UseThemeReturn } from "./composables/useTheme.js";
 export { AE_OPTIONS_KEY, createAppliedEntropy, type AppliedEntropyOptions } from "./plugin.js";

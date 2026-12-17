@@ -1,0 +1,23 @@
+@layer ae.components {
+  .ae-skip-link {
+    position: absolute;
+    inset: var(--ae-space-2) auto auto var(--ae-space-2);
+    z-index: var(--ae-z-toast);
+    padding: 12px 20px;
+    border-radius: var(--ae-radius-control);
+    background: var(--ae-accent);
+    color: var(--ae-accent-fg);
+    font: 700 16px / 1.2 var(--ae-font-text);
+    text-decoration: none;
+    transform: translateY(-250%);
+    transition: transform var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-skip-link:focus-visible {
+    transform: none;
+  }
+
+  .ae-skip-link:hover {
+    background: var(--ae-accent-hover);
+  }
+}

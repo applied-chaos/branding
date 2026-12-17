@@ -12,4 +12,17 @@
 @import "./components/badge.css";
 @import "./components/tag.css";
 @import "./components/avatar.css";
+@import "./components/skip-link.css";
+@import "./components/nav.css";
+@import "./components/navbar.css";
+@import "./components/subnav.css";
+@import "./components/sidebar.css";
+@import "./components/footer.css";
+@import "./components/app-shell.css";
+@import "./components/tabs.css";
+@import "./components/breadcrumb.css";
+@import "./components/pagination.css";
+@import "./components/anchor-nav.css";
+@import "./components/steps.css";
+@import "./components/wizard.css";
 @import "./utilities.css";

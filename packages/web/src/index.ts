@@ -1,4 +1,16 @@
 import {
+  createAnchorNav,
+  initAnchorNavs,
+  type AeAnchorNavHandle,
+  type AeAnchorNavOptions,
+} from "./anchorNav.js";
+import {
+  createAppShell,
+  initAppShells,
+  type AeAppShellHandle,
+  type AeAppShellOptions,
+} from "./appShell.js";
+import {
   createCopyButton,
   initCopyButtons,
   type AeCopyButtonHandle,
@@ -27,6 +39,7 @@ import {
   type AeToggleButtonHandle,
   type AeToggleButtonOptions,
 } from "./press.js";
+import { createTabs, initTabs, type AeTabsHandle, type AeTabsOptions } from "./tabs.js";
 import { createTag, initTags, type AeTagHandle, type AeTagOptions } from "./tag.js";
 import {
   getTheme,
@@ -36,7 +49,14 @@ import {
   toggleTheme,
   type AeThemeOptions,
 } from "./theme.js";
+import {
+  createDisclosureToggle,
+  initToggles,
+  type AeDisclosureToggleHandle,
+  type AeDisclosureToggleOptions,
+} from "./toggle.js";
 import { createToolbar, initToolbars, type AeToolbarOptions } from "./toolbar.js";
+import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
 registerWidget("tracer", (root) => {
   for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-tracer]")) {
@@ -49,14 +69,24 @@ registerWidget("press", initPressButtons);
 registerWidget("copy", initCopyButtons);
 registerWidget("tag", initTags);
 registerWidget("toolbar", initToolbars);
+registerWidget("toggle", initToggles);
+registerWidget("app-shell", initAppShells);
+registerWidget("tabs", initTabs);
+registerWidget("anchor-nav", initAnchorNavs);
+registerWidget("wizard", initWizards);
 
 export {
   announce,
+  createAnchorNav,
+  createAppShell,
   createCopyButton,
+  createDisclosureToggle,
   createPressGroup,
+  createTabs,
   createTag,
   createToggleButton,
   createToolbar,
+  createWizard,
   getTheme,
   init,
   isInitialized,
@@ -67,8 +97,14 @@ export {
   setTheme,
   syncThemeToggles,
   toggleTheme,
+  type AeAnchorNavHandle,
+  type AeAnchorNavOptions,
+  type AeAppShellHandle,
+  type AeAppShellOptions,
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
+  type AeDisclosureToggleHandle,
+  type AeDisclosureToggleOptions,
   type AeInitContext,
   type AeInitHandle,
   type AeInitOptions,
@@ -76,6 +112,8 @@ export {
   type AeObserveOptions,
   type AePressGroupHandle,
   type AePressGroupOptions,
+  type AeTabsHandle,
+  type AeTabsOptions,
   type AeTagHandle,
   type AeTagOptions,
   type AeThemeOptions,
@@ -83,4 +121,6 @@ export {
   type AeToggleButtonOptions,
   type AeToolbarOptions,
   type AeWidgetInitializer,
+  type AeWizardHandle,
+  type AeWizardOptions,
 };

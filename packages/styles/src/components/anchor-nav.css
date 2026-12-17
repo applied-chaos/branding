@@ -1,0 +1,96 @@
+@layer ae.components {
+  .ae-anchor-nav {
+    font-size: var(--ae-text-small);
+  }
+
+  .ae-anchor-nav li + li {
+    margin: 0;
+  }
+
+  .ae-anchor-nav__title {
+    margin: 0 0 var(--ae-space-2);
+    padding-inline-start: 14px;
+    font: 600 var(--ae-text-caption) / 1.4 var(--ae-font-text);
+  }
+
+  .ae-anchor-nav ul {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: var(--ae-border-width) solid var(--ae-border-strong);
+  }
+
+  .ae-anchor-nav ul ul {
+    margin-top: 1px;
+    padding-inline-start: var(--ae-space-3);
+    border-inline-start: 0;
+  }
+
+  .ae-anchor-nav a {
+    position: relative;
+    display: block;
+    margin-inline-start: -1px;
+    padding: 5px 14px;
+    border-radius: 0;
+    color: var(--ae-muted);
+    font-weight: 500;
+    line-height: 22px;
+    text-decoration: none;
+    transition: color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-anchor-nav a:hover {
+    color: var(--ae-fg);
+  }
+
+  .ae-anchor-nav a[aria-current="location"] {
+    color: var(--ae-fg);
+    font-weight: 600;
+  }
+
+  .ae-anchor-nav a[aria-current="location"]::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 0;
+    width: var(--ae-nav-line);
+    background: var(--ae-accent);
+  }
+
+  .ae-anchor-nav a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .ae-anchor-nav--sticky {
+    position: sticky;
+    top: var(--ae-space-5);
+    align-self: start;
+  }
+
+  /* Contents beside long-form prose: side by side from 900px, stacked below. */
+  .ae-doc {
+    display: grid;
+    gap: var(--ae-space-6);
+    align-items: start;
+  }
+
+  @media (width >= 900px) {
+    .ae-doc {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+  }
+
+  @media (width <= 899px) {
+    .ae-doc > .ae-anchor-nav--sticky {
+      position: static;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ae-anchor-nav a[aria-current="location"]::before {
+      forced-color-adjust: none;
+      background: highlight;
+    }
+  }
+}
