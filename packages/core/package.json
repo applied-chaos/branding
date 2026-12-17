@@ -25,6 +25,10 @@
     "./logs": {
       "types": "./dist/logs.d.ts",
       "import": "./dist/logs.js"
+    },
+    "./media": {
+      "types": "./dist/media.d.ts",
+      "import": "./dist/media.js"
     }
   },
   "scripts": {

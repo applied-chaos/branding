@@ -17,7 +17,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["vue", /^@applied-entropy\/core(?:\/.*)?$/],
+      external: ["vue", /^@applied-entropy\/core(\/.*)?$/],
     },
     sourcemap: true,
     emptyOutDir: true,
