@@ -140,7 +140,6 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
         sidebar.element,
       );
 
-      // Verify 2px cyan current-nav indicator on Navbar, Subnav, and Sidebar
       const currentNavLink = navbar.find('a[aria-current="page"]').element;
       const currentNavAfter = getComputedStyle(currentNavLink, "::after");
       expect(currentNavAfter.height).toBe("2px");
@@ -183,7 +182,6 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
       },
     });
 
-    // 1. Explicit createAppliedEntropy({ linkComponent })
     const customNavbar = mount(AeNavbar, {
       props: {
         items: [{ label: "Nodes", to: "/nodes", current: true }],
@@ -198,7 +196,6 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
     );
     customNavbar.unmount();
 
-    // 2. Automatic RouterLink detection
     const routerSidebar = mount(AeSidebar, {
       props: {
         items: [{ label: "Clients", to: "/clients", current: true }],
@@ -213,7 +210,6 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
     );
     routerSidebar.unmount();
 
-    // 3. Plain <a> fallback with no stray to attribute
     const fallbackSubnav = mount(AeSubnav, {
       props: {
         items: [{ label: "Logs", to: "/logs", current: true }],
@@ -256,27 +252,22 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // At 1320px: not auto-collapsed
     expect(wrapper.element.hasAttribute("data-rail-auto")).toBe(false);
 
-    // Resize to 1100px: auto-collapses to rail
     widthSpy.mockReturnValue(1100);
     window.dispatchEvent(new Event("resize"));
     await nextTick();
     expect(wrapper.element.hasAttribute("data-rail-auto")).toBe(true);
 
-    // Resize to 1280px: stays open
     widthSpy.mockReturnValue(1280);
     window.dispatchEvent(new Event("resize"));
     await nextTick();
     expect(wrapper.element.hasAttribute("data-rail-auto")).toBe(false);
 
-    // Click collapse toggle persists "on" under ae-rail:vue-lancache
     await wrapper.find(".ae-sidebar__collapse").trigger("click");
     expect(localStorage.getItem("ae-rail:vue-lancache")).toBe("on");
     expect(wrapper.element.getAttribute("data-rail")).toBe("on");
 
-    // "[" key expands back and persists "off"
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "[", bubbles: true }));
     await nextTick();
     expect(localStorage.getItem("ae-rail:vue-lancache")).toBe("off");

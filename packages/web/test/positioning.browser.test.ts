@@ -73,7 +73,6 @@ describe("@applied-entropy/core anchor positioning in Chromium", () => {
 
     const bottomTriggerRect = bottomTrigger.getBoundingClientRect();
     const bottomPopRect = bottomPop.getBoundingClientRect();
-    // Near bottom-right corner: flips above anchor and clamps inside 8px viewport right margin.
     expect(Math.round(bottomPopRect.bottom)).toBe(Math.round(bottomTriggerRect.top - 6));
     expect(bottomPopRect.right).toBeLessThanOrEqual(window.innerWidth - 8 + 1);
 

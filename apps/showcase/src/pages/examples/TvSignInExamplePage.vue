@@ -174,8 +174,8 @@ onBeforeUnmount(() => {
           v-for="opt in STATE_OPTIONS"
           :key="opt.value"
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': state === opt.value }"
+          class="ae-btn ae-btn--sm"
+          :class="state === opt.value ? 'ae-btn--primary' : 'ae-btn--ghost'"
           :data-tv-state="opt.value"
           @click="setState(opt.value)"
         >

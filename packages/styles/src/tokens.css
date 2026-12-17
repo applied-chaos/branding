@@ -1,6 +1,5 @@
 @layer ae.tokens {
   :root {
-    /* Primitives */
     --ae-ink: #0b0d17;
     --ae-slate: #1f2937;
     --ae-neutral: #6b7280;
@@ -12,8 +11,6 @@
     --ae-cyan-bright: #22d3ee;
     --ae-cyan-deep: #0e7490;
     --ae-cyan-light: #67e8f9;
-
-    /* Spectrum (matches brand/assets/mark.svg; never placed behind text) */
     --ae-spectrum-violet: #c21cf0;
     --ae-spectrum-pink: #ff2d8a;
     --ae-spectrum-red: #ff5a2d;
@@ -35,8 +32,6 @@
       var(--ae-spectrum-blue) 90%,
       var(--ae-spectrum-purple) 100%
     );
-
-    /* Semantic: light theme */
     --ae-bg: #f6f7f9;
     --ae-fg: var(--ae-ink);
     --ae-muted: #5b6072;
@@ -78,8 +73,6 @@
     --ae-cat-6: var(--ae-spectrum-green);
     --ae-cat-7: var(--ae-spectrum-yellow);
     --ae-cat-8: var(--ae-spectrum-red);
-
-    /* Typography */
     --ae-font-display: "Red Hat Display", "Red Hat Display Fallback", system-ui, sans-serif;
     --ae-font-text: "Red Hat Text", "Red Hat Text Fallback", system-ui, sans-serif;
     --ae-font-mono:
@@ -100,8 +93,6 @@
     --ae-text-stat: 30px;
     --ae-leading-tight: 0.95;
     --ae-leading-body: 1.6;
-
-    /* Space (4px base) */
     --ae-space-1: 4px;
     --ae-space-2: 8px;
     --ae-space-3: 12px;
@@ -111,8 +102,6 @@
     --ae-space-7: 48px;
     --ae-space-8: 72px;
     --ae-space-9: 96px;
-
-    /* Shape & controls */
     --ae-radius-xs: 4px;
     --ae-radius-sm: 6px;
     --ae-radius-control: 6px;
@@ -126,13 +115,9 @@
     --ae-control-md: 36px;
     --ae-control-lg: 44px;
     --ae-card-pad: 20px;
-
-    /* Motion */
     --ae-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ae-duration-fast: 120ms;
     --ae-duration: 200ms;
-
-    /* Layout & z-index */
     --ae-container: 1240px;
     --ae-page-narrow: 720px;
     --ae-rail: 72px;

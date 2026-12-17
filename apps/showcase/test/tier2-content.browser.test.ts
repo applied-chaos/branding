@@ -78,29 +78,25 @@ describe("Showcase Tier 2 /content pages", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Native Helpers reaction toggle works via initContent
     const nativeReaction = wrapper.find('[data-stage-pane="native"] .ae-reaction');
     const initialPressed = nativeReaction.attributes("aria-pressed");
     await nativeReaction.trigger("click");
     expect(nativeReaction.attributes("aria-pressed")).not.toBe(initialPressed);
 
-    // Vue reaction toggle works self-contained
     const vueReaction = wrapper.find('[data-stage-pane="vue"] .ae-reaction');
     const vueInitialPressed = vueReaction.attributes("aria-pressed");
     await vueReaction.trigger("click");
     expect(vueReaction.attributes("aria-pressed")).not.toBe(vueInitialPressed);
 
-    // Both Native and Vue QR codes render crisp SVGs
     expect(wrapper.find('[data-stage-pane="native"] .ae-qr svg path').exists()).toBe(true);
     expect(wrapper.find('[data-stage-pane="vue"] .ae-qr svg path').exists()).toBe(true);
 
-    // Navigate to editorial page and test invoice print triggers
     window.location.hash = "#/components/content-editorial";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();
 
     await wrapper.find('[data-stage-pane="native"] [data-ae-print]').trigger("click");
-    await wrapper.find('[data-stage-pane="vue"] [data-ae-print]').trigger("click");
+    await wrapper.find('[data-stage-pane="vue"] .ae-invoice__print').trigger("click");
     expect(printSpy).toHaveBeenCalledTimes(2);
   });
 });

@@ -107,7 +107,6 @@ describe("@applied-entropy/core/planning", () => {
 
       const thu = week.days.find((day) => day.date === "2026-12-17")!;
       expect(thu.blocks).toHaveLength(4);
-      // Load-in (08:00-12:00) does not overlap Network build (12:00-20:00).
       const loadIn = thu.blocks.find((b) => b.event.title === "Load-in")!;
       expect(loadIn.lane).toBe(0);
       expect(loadIn.laneCount).toBe(1);
@@ -115,7 +114,6 @@ describe("@applied-entropy/core/planning", () => {
       expect(loadIn.heightPx).toBe(4 * 44);
       expect(loadIn.showTimeRange).toBe(true);
 
-      // Network build (12:00-20:00) overlaps Seat numbering (15:00-17:00) and lancache prefill (18:00-22:00).
       const network = thu.blocks.find((b) => b.event.title === "Network build")!;
       const seating = thu.blocks.find((b) => b.event.title === "Seat numbering")!;
       const prefill = thu.blocks.find((b) => b.event.title === "lancache prefill")!;
@@ -168,7 +166,6 @@ describe("@applied-entropy/core/planning", () => {
       expect(result.toColumnId).toBe("doing");
       expect(result.announcement).toBe("Moved Confirm catering numbers to In progress");
       expect(getKanbanColumnCounts(result.columns)).toEqual({ todo: 1, doing: 2, done: 0 });
-      // Original columns remain untouched.
       expect(columns[0]?.cards).toHaveLength(2);
       expect(columns[1]?.cards).toHaveLength(1);
     });
@@ -304,25 +301,21 @@ describe("@applied-entropy/core/planning", () => {
         locale: "en-GB",
       });
 
-      // 4 full days = 96 hours.
       expect(layout.ticks).toHaveLength(4);
       expect(layout.ticks[0]?.leftPct).toBe(0);
       expect(layout.ticks[0]?.widthPct).toBe(25);
 
       const loadIn = layout.rows[0]!;
-      // 8h / 96h = 8.333...%, width 4h / 96h = 4.166...%
       expect(loadIn.leftPct).toBeCloseTo(8.333, 2);
       expect(loadIn.widthPct).toBeCloseTo(4.167, 2);
       expect(loadIn.milestone).toBe(false);
       expect(loadIn.category).toBe(3);
 
       const milestone = layout.rows[2]!;
-      // Dec 18 16:00 = 40h / 96h = 41.667%
       expect(milestone.milestone).toBe(true);
       expect(milestone.leftPct).toBeCloseTo(41.667, 2);
       expect(milestone.widthPct).toBe(0);
 
-      // Today = Dec 18 12:00 = 36h / 96h = 37.5%
       expect(layout.todayPct).toBeCloseTo(37.5, 2);
     });
 

@@ -1,0 +1,18 @@
+@layer ae.components {
+  .ae-footnotes {
+    margin-top: var(--ae-space-7);
+    padding-top: var(--ae-space-4);
+    border-top: 1px solid var(--ae-border);
+    font-size: var(--ae-text-small);
+    color: var(--ae-muted);
+  }
+
+  .ae-footnotes ol {
+    margin: 0;
+  }
+
+  .ae-footnotes li:target {
+    background: var(--ae-selected);
+    border-radius: var(--ae-radius-xs);
+  }
+}

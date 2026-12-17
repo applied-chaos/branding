@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { AeDrawerSide, AeDrawerSize } from "@applied-entropy/core";
-import { computed, onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from "vue";
+import { computed, useId, useTemplateRef } from "vue";
 import AeIcon from "./AeIcon.vue";
+import { useDialog } from "./composables/useDialog.js";
 
 export interface AeDrawerProps {
   title?: string;
@@ -34,7 +35,6 @@ const emit = defineEmits<{
 
 const dialogRef = useTemplateRef<HTMLDialogElement>("dialogEl");
 const uid = useId();
-let opener: HTMLElement | null = null;
 
 const classes = computed(() => [
   "ae-drawer",
@@ -42,80 +42,13 @@ const classes = computed(() => [
   props.size !== "md" ? `ae-drawer--${props.size}` : undefined,
 ]);
 
-function restoreOpener(): void {
-  const target = opener;
-  opener = null;
-  if (target && target.isConnected) {
-    target.focus();
-  }
-}
-
-function syncDialog(nextOpen: boolean): void {
-  const dialog = dialogRef.value;
-  if (!dialog || dialog.open === nextOpen) {
-    return;
-  }
-  if (nextOpen) {
-    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (active && !dialog.contains(active)) {
-      opener = active;
-    }
-    dialog.showModal();
-  } else {
-    dialog.close();
-    restoreOpener();
-  }
-}
-
-function show(): void {
-  open.value = true;
-}
-
-function hide(returnValue?: string): void {
-  const dialog = dialogRef.value;
-  if (dialog && dialog.open) {
-    dialog.close(returnValue);
-    restoreOpener();
-  }
-  open.value = false;
-}
-
-function handleBackdropClick(event: MouseEvent): void {
-  if (!props.persistent && props.lightDismiss && event.target === dialogRef.value) {
-    hide("dismiss");
-  }
-}
-
-function handleCancel(event: Event): void {
-  if (props.persistent) {
-    event.preventDefault();
-    return;
-  }
-  emit("cancel");
-}
-
-function handleClose(): void {
-  open.value = false;
-  restoreOpener();
-  emit("close", dialogRef.value?.returnValue ?? "");
-}
-
-watch(open, (nextOpen) => {
-  syncDialog(nextOpen);
-});
-
-onMounted(() => {
-  if (open.value) {
-    syncDialog(true);
-  }
-});
-
-onBeforeUnmount(() => {
-  const dialog = dialogRef.value;
-  if (dialog && dialog.open) {
-    dialog.close();
-  }
-  opener = null;
+const { show, hide, handleBackdropClick, handleCancel, handleClose } = useDialog({
+  dialogRef,
+  open,
+  persistent: () => props.persistent,
+  canLightDismiss: () => !props.persistent && props.lightDismiss,
+  onCancel: () => emit("cancel"),
+  onClose: (returnValue) => emit("close", returnValue),
 });
 
 defineExpose({

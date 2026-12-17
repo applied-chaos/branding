@@ -107,6 +107,13 @@ export function evaluateMeterTone(options: AeMeterOptions): AeMeterTone {
   return "warning";
 }
 
+const SVG_TOP_DEG = -90;
+const SVG_BOTTOM_DEG = 90;
+
+function computeArcStartAngle(sweepAngle: number): number {
+  return sweepAngle >= 360 ? SVG_TOP_DEG : SVG_BOTTOM_DEG + (360 - sweepAngle) / 2;
+}
+
 export function computeGaugeGeometry(options: AeGaugeGeometryOptions): AeGaugeGeometry {
   const min = options.min ?? 0;
   const max = options.max ?? 100;
@@ -123,8 +130,7 @@ export function computeGaugeGeometry(options: AeGaugeGeometryOptions): AeGaugeGe
   const circumference = 2 * Math.PI * radius;
   const arcLength = circumference * (sweepAngle / 360);
   const dashOffset = arcLength * (1 - ratio);
-  // Centre open arcs symmetrically around the bottom gap; full rings start at 12 o'clock.
-  const startAngle = sweepAngle >= 360 ? -90 : 90 + (360 - sweepAngle) / 2;
+  const startAngle = computeArcStartAngle(sweepAngle);
   const hasFill = ratio > 0;
 
   return {

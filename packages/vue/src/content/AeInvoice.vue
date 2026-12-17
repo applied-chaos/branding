@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getDefaultLocale } from "@applied-entropy/core";
 import {
   calculateInvoiceTotals,
   formatCurrency,
@@ -44,7 +45,7 @@ const props = withDefaults(defineProps<AeInvoiceProps>(), {
   subtotalLabel: "Subtotal",
   totalLabel: "Amount due",
   currency: "GBP",
-  locale: "en-GB",
+  locale: undefined,
   note: undefined,
   printable: true,
   printLabel: "Print or save as PDF",
@@ -75,8 +76,10 @@ const partyHeadingTag = computed<"h2" | "h3" | "h4">(() => {
   return "h4";
 });
 
+const resolvedLocale = computed(() => props.locale ?? getDefaultLocale());
+
 function money(amount: number): string {
-  return formatCurrency(amount, props.currency, props.locale);
+  return formatCurrency(amount, props.currency, resolvedLocale.value);
 }
 
 function handlePrint(): void {
@@ -102,9 +105,8 @@ function handlePrint(): void {
         <slot name="actions">
           <button
             v-if="printable"
-            class="ae-btn ae-btn--ghost ae-btn--sm"
+            class="ae-btn ae-btn--ghost ae-btn--sm ae-invoice__print"
             type="button"
-            data-ae-print
             @click="handlePrint"
           >
             <AeIcon name="download" />{{ printLabel }}

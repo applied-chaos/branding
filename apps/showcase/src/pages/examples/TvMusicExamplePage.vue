@@ -278,8 +278,8 @@ onBeforeUnmount(() => {
       <div class="ae-cluster">
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': ambient }"
+          class="ae-btn ae-btn--sm"
+          :class="ambient ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-ambient-toggle
           @click="setAmbient(!ambient)"
         >

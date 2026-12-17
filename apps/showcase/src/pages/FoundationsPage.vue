@@ -492,7 +492,7 @@ import { useTheme } from "@applied-entropy/vue";</code></pre>
           id="icon-search-input"
           v-model="iconQuery"
           type="search"
-          class="sc-input sc-icon-search"
+          class="ae-input sc-icon-search"
           placeholder="Filter icons (e.g. flask, arrow, chart)..."
           data-icon-search
         />
@@ -527,7 +527,7 @@ import { useTheme } from "@applied-entropy/vue";</code></pre>
         <button
           v-if="iconQuery"
           type="button"
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           data-icon-clear
           @click="clearIconSearch"
         >
@@ -569,7 +569,7 @@ import { useTheme } from "@applied-entropy/vue";</code></pre>
         </li>
       </ul>
 
-      <div v-else class="sc-card" data-icon-empty>
+      <div v-else class="ae-card" data-icon-empty>
         <p style="margin: 0">
           No icons match <code>{{ iconQuery }}</code>.
         </p>

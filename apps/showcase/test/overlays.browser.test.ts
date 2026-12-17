@@ -82,7 +82,6 @@ describe("Showcase Tier 1 overlay pages", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Open Vue modal and trigger top-layer toast from inside it.
     const vueModalBtn = wrapper.find('[data-stage-pane="vue"] button');
     await vueModalBtn.trigger("click");
     await nextTick();
@@ -97,7 +96,6 @@ describe("Showcase Tier 1 overlay pages", () => {
     const vueToastRegion = wrapper.find(".ae-toasts").element as HTMLElement;
     expect(vueToastRegion.matches(":popover-open")).toBe(true);
 
-    // Close modal, then run Vue unified confirm flow.
     vueDialog.close();
     await nextTick();
 

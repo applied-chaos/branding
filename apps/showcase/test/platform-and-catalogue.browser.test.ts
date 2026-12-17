@@ -101,7 +101,6 @@ describe("Components catalogue, Examples index, and Platform Kits", () => {
     expect(rootPlatform.attributes("data-os")).toBe("win");
     expect(rootPlatform.attributes("data-phone")).toBe("android");
 
-    // Covers all desktop/mobile kits and TV/Broadcast specialist pointer.
     for (const kit of [
       "SwiftUI",
       "WinUI",

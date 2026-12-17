@@ -1,0 +1,56 @@
+@layer ae.components {
+  .ae-howto {
+    display: grid;
+    gap: var(--ae-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ae-howto;
+    max-width: 64ch;
+  }
+
+  .ae-howto > li {
+    position: relative;
+    min-width: 0;
+    padding-inline-start: 44px;
+    counter-increment: ae-howto;
+  }
+
+  .ae-howto > li::before {
+    content: counter(ae-howto);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ae-border-strong);
+    border-radius: 50%;
+    background: var(--ae-panel);
+    font: 800 14px / 1 var(--ae-font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-howto > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 34px;
+    bottom: calc(var(--ae-space-5) * -1 + 6px);
+    width: 1px;
+    background: var(--ae-border-strong);
+  }
+
+  .ae-howto h3 {
+    margin: 0 0 2px;
+    font: 700 var(--ae-text-label) / 1.4 var(--ae-font-text);
+    letter-spacing: 0;
+  }
+
+  .ae-howto p {
+    margin: 0;
+    color: var(--ae-muted);
+    font-size: var(--ae-text-ui);
+  }
+}

@@ -1,4 +1,6 @@
-import { normalizeLocale } from "./locale.js";
+import { getDefaultLocale, normalizeLocale } from "./locale.js";
+
+export { getDefaultLocale };
 
 export type AeIsoDate = string;
 
@@ -53,13 +55,7 @@ const DISPLAY_MONTHS = [
   "dec",
 ] as const;
 
-// 2024-01-07 is a known Sunday in UTC; offsetting by weekStartsOn yields any weekday cleanly.
-const REFERENCE_SUNDAY = "2024-01-07";
-
-export function getDefaultLocale(): string {
-  const docLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
-  return normalizeLocale(docLang);
-}
+const REFERENCE_SUNDAY_UTC = "2024-01-07";
 
 export function parseIsoDate(iso: string): Date | null {
   const match = ISO_DATE_PATTERN.exec(iso.trim());
@@ -307,7 +303,7 @@ export function getWeekdayLabels(
   format: "narrow" | "short" | "long" = "short",
 ): string[] {
   const resolvedLocale = normalizeLocale(locale);
-  const firstDay = addDays(REFERENCE_SUNDAY, weekStartsOn);
+  const firstDay = addDays(REFERENCE_SUNDAY_UTC, weekStartsOn);
   return Array.from({ length: 7 }, (_, index) => {
     const d = parseIsoDate(addDays(firstDay, index))!;
     return d.toLocaleDateString(resolvedLocale, { timeZone: "UTC", weekday: format });

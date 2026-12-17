@@ -193,7 +193,6 @@ describe("AeModal & AeDrawer", () => {
     const modalOpener = fixture.root.querySelector<HTMLButtonElement>("#modal-opener")!;
     const modalEl = fixture.root.querySelector<HTMLDialogElement>(".ae-modal")!;
 
-    // Standard modal closes on backdrop click and returns focus.
     modalOpener.focus();
     modalOpen.value = true;
     await nextTick();
@@ -205,7 +204,6 @@ describe("AeModal & AeDrawer", () => {
     expect(modalOpen.value).toBe(false);
     expect(document.activeElement).toBe(modalOpener);
 
-    // Alert + persistent blocks backdrop click and Escape cancel event.
     modalAlert.value = true;
     modalPersistent.value = true;
     modalOpener.focus();
@@ -226,7 +224,6 @@ describe("AeModal & AeDrawer", () => {
     expect(modalEl.open).toBe(false);
     expect(document.activeElement).toBe(modalOpener);
 
-    // Drawer opens on left side and returns focus on backdrop close.
     const drawerOpener = fixture.root.querySelector<HTMLButtonElement>("#drawer-opener")!;
     const drawerEl = fixture.root.querySelector<HTMLDialogElement>(".ae-drawer")!;
     drawerOpener.focus();
@@ -279,7 +276,6 @@ describe("AeToasts & useToast()", () => {
     expect(modalEl.open).toBe(true);
 
     const { toast } = useToast();
-    // Push an initial toast while modal is open, then push a second to confirm re-promotion stays open in top layer.
     toast({ title: "Preparing", tone: "info", timeout: 0 });
     await nextTick();
     toast({
@@ -304,14 +300,12 @@ describe("AeToasts & useToast()", () => {
 
     await assertAccessible(region);
 
-    // Close modal -> elementFromPoint directly hits the top-layer toast.
     modalOpen.value = false;
     await nextTick();
     const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
     expect(hit).toBeTruthy();
     expect(toastEl.contains(hit)).toBe(true);
 
-    // Capped queue: pushing 4 more drops earlier toasts and keeps the 4 newest.
     for (let i = 1; i <= 4; i += 1) {
       toast({ title: `Vue toast ${i}`, tone: "info", timeout: 0 });
     }
@@ -319,7 +313,6 @@ describe("AeToasts & useToast()", () => {
     const titles = [...region.querySelectorAll(".ae-toast strong")].map((el) => el.textContent);
     expect(titles).toEqual(["Vue toast 1", "Vue toast 2", "Vue toast 3", "Vue toast 4"]);
 
-    // Hover pause preserves auto-dismiss toast while hovered.
     useToast().clear();
     await nextTick();
     expect(region.matches(":popover-open")).toBe(false);
@@ -331,7 +324,6 @@ describe("AeToasts & useToast()", () => {
     await new Promise((resolve) => setTimeout(resolve, 130));
     expect(region.querySelectorAll(".ae-toast")).toHaveLength(1);
 
-    // Manual dismiss hides popover when last toast is removed.
     hovered.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!.click();
     await nextTick();
     expect(region.querySelectorAll(".ae-toast")).toHaveLength(0);
@@ -396,7 +388,6 @@ describe("AeConfirmHost & useConfirm()", () => {
     const opener = fixture.root.querySelector<HTMLButtonElement>("#vue-opener")!;
     const { confirm } = useConfirm();
 
-    // 1. Confirm click -> true
     opener.focus();
     const pConfirm = confirm({
       title: "Purge cache?",
@@ -420,7 +411,6 @@ describe("AeConfirmHost & useConfirm()", () => {
     await nextTick();
     expect(document.activeElement).toBe(opener);
 
-    // 2. Cancel click -> false
     opener.focus();
     const pCancel = confirm({ title: "Restart service?", tone: "warning" });
     await nextTick();
@@ -429,7 +419,6 @@ describe("AeConfirmHost & useConfirm()", () => {
     await nextTick();
     expect(document.activeElement).toBe(opener);
 
-    // 3. Backdrop click -> false
     opener.focus();
     const pBackdrop = confirm({ title: "Discard draft?" });
     await nextTick();
@@ -438,7 +427,6 @@ describe("AeConfirmHost & useConfirm()", () => {
     await nextTick();
     expect(document.activeElement).toBe(opener);
 
-    // 4. Escape (cancel event) -> false
     opener.focus();
     const pEscape = confirm({ title: "Sign out?" });
     await nextTick();

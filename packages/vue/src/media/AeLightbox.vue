@@ -250,13 +250,7 @@ defineExpose({
   >
     <div class="ae-lightbox__bar">
       <span class="ae-lightbox__count" aria-live="polite">{{ counterText }}</span>
-      <button
-        class="ae-btn ae-btn--icon"
-        type="button"
-        data-ae-lightbox-close
-        :aria-label="closeLabel"
-        @click="hide"
-      >
+      <button class="ae-btn ae-btn--icon" type="button" :aria-label="closeLabel" @click="hide">
         <AeIcon name="x" />
       </button>
     </div>
@@ -264,7 +258,6 @@ defineExpose({
     <button
       class="ae-btn ae-btn--icon ae-lightbox__nav ae-lightbox__nav--prev"
       type="button"
-      data-ae-lightbox-prev
       :aria-label="prevLabel"
       :disabled="prevDisabled"
       @click="step(-1)"
@@ -288,7 +281,6 @@ defineExpose({
     <button
       class="ae-btn ae-btn--icon ae-lightbox__nav ae-lightbox__nav--next"
       type="button"
-      data-ae-lightbox-next
       :aria-label="nextLabel"
       :disabled="nextDisabled"
       @click="step(1)"

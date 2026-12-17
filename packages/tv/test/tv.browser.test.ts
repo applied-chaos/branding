@@ -69,7 +69,6 @@ describe("@applied-entropy/tv", () => {
     expect(svg?.getAttribute("viewBox")).toBe("0 0 1920 1080");
     expect(wavesEl.querySelectorAll("svg path").length).toBe(6);
 
-    // Calling lift eases towards the new target without throwing.
     expect(() => lift(wavesEl, 60)).not.toThrow();
   });
 
@@ -107,7 +106,6 @@ describe("@applied-entropy/tv", () => {
     expect(focus.current).toBe(a1);
     expect(a1.classList.contains("is-focused")).toBe(true);
 
-    // Move right to A2, then down to B2, then up should restore A2 via zone memory.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
     expect(focus.current).toBe(a2);
 
@@ -120,13 +118,11 @@ describe("@applied-entropy/tv", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
     expect(focus.current).toBe(a2);
 
-    // Enter activates click on focused element.
     const clicked = vi.fn();
     a2.addEventListener("click", clicked);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(clicked).toHaveBeenCalledTimes(1);
 
-    // Back and Menu events bubble from focused element.
     const backSpy = vi.fn();
     const menuSpy = vi.fn();
     fixture.root.addEventListener("ae-tv:back", backSpy);
@@ -137,13 +133,11 @@ describe("@applied-entropy/tv", () => {
     expect(backSpy).toHaveBeenCalledTimes(1);
     expect(menuSpy).toHaveBeenCalledTimes(1);
 
-    // Back key detection includes webOS (461) and Tizen (10009).
     expect(isBack({ key: "GoBack" })).toBe(true);
     expect(isBack({ key: "Unidentified", keyCode: 461 })).toBe(true);
     expect(isBack({ key: "Unidentified", keyCode: 10009 })).toBe(true);
     expect(isBack({ key: "ArrowRight", keyCode: 39 })).toBe(false);
 
-    // Trap confines focus to drawer and restores A2 on release.
     drawer.inert = false;
     drawer.classList.add("is-open");
     const release = focus.trap(drawer);
@@ -191,7 +185,6 @@ describe("@applied-entropy/tv", () => {
     expect(wakeEvent.defaultPrevented).toBe(true);
     expect(downstreamSpy).not.toHaveBeenCalled();
 
-    // Hints, toast, and placeholder artwork helpers.
     hints(
       [
         ["OK", "Play"],

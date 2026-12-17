@@ -112,20 +112,17 @@ describe("Native Helpers: Table", () => {
     const handle = createTable(table);
     cleanups.push(() => handle.destroy());
 
-    // Initial sync: 1 of 3 checked -> indeterminate master, visible bulk bar
     expect(selectAll.checked).toBe(false);
     expect(selectAll.indeterminate).toBe(true);
     expect(bulkBar.hidden).toBe(false);
     expect(countEl.textContent).toBe("1 selected");
 
-    // Check all via master checkbox
     selectAll.click();
     expect(selectAll.checked).toBe(true);
     expect(selectAll.indeterminate).toBe(false);
     expect(rowChecks.every((c) => c.checked)).toBe(true);
     expect(countEl.textContent).toBe("3 selected");
 
-    // Uncheck all via master checkbox -> bulk bar hides
     selectAll.click();
     expect(selectAll.checked).toBe(false);
     expect(selectAll.indeterminate).toBe(false);
@@ -133,7 +130,6 @@ describe("Native Helpers: Table", () => {
     expect(bulkBar.hidden).toBe(true);
     expect(countEl.textContent).toBe("0 selected");
 
-    // Check single row via user click -> bulk bar reappears, master indeterminate
     rowChecks[0]!.click();
     expect(bulkBar.hidden).toBe(false);
     expect(selectAll.indeterminate).toBe(true);
@@ -254,7 +250,6 @@ describe("Native Helpers: Tree", () => {
     const key = (el: HTMLElement, k: string) =>
       el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
-    // Focus root and step down through visible items
     row("lancache").focus();
     key(row("lancache"), "ArrowDown");
     expect(document.activeElement).toBe(row("config"));
@@ -262,27 +257,22 @@ describe("Native Helpers: Tree", () => {
     key(row("config"), "ArrowLeft");
     expect((row("config").parentElement as HTMLDetailsElement).open).toBe(false);
 
-    // ArrowDown skips collapsed children of config and goes to scripts
     key(row("config"), "ArrowDown");
     expect(document.activeElement).toBe(row("scripts"));
 
-    // ArrowRight expands scripts, second ArrowRight enters prefill.sh
     key(row("scripts"), "ArrowRight");
     expect((row("scripts").parentElement as HTMLDetailsElement).open).toBe(true);
     key(row("scripts"), "ArrowRight");
     expect(document.activeElement).toBe(row("prefill"));
 
-    // ArrowLeft on file moves focus back to parent folder
     key(row("prefill"), "ArrowLeft");
     expect(document.activeElement).toBe(row("scripts"));
 
-    // End / Home
     key(row("scripts"), "End");
     expect(document.activeElement).toBe(row("readme"));
     key(row("readme"), "Home");
     expect(document.activeElement).toBe(row("lancache"));
 
-    // Click selects and updates aria-current
     row("readme").click();
     expect(row("readme").getAttribute("aria-current")).toBe("true");
     expect(row("nginx").getAttribute("aria-current")).toBeNull();
@@ -310,7 +300,6 @@ describe("Native Helpers: Tree", () => {
     expect(input.selectionStart).toBe(0);
     expect(input.selectionEnd).toBe(5);
 
-    // Escape cancels rename
     input.value = "discarded.conf";
     input.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
@@ -319,7 +308,6 @@ describe("Native Helpers: Tree", () => {
     expect(nginx.querySelector(".ae-tree__name")?.textContent).toBe("nginx.conf");
     expect(renames).toHaveLength(0);
 
-    // Double-click opens rename, Enter commits
     nginx.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
     const input2 = nginx.querySelector<HTMLInputElement>("input.ae-tree__input")!;
     input2.value = "proxy.conf";
@@ -330,7 +318,6 @@ describe("Native Helpers: Tree", () => {
     expect(document.activeElement).toBe(nginx);
     expect(renames).toEqual([{ oldLabel: "nginx.conf", newLabel: "proxy.conf" }]);
 
-    // Blank value reverts to previous label
     nginx.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
     const input3 = nginx.querySelector<HTMLInputElement>("input.ae-tree__input")!;
     input3.value = "   ";

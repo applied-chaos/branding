@@ -465,8 +465,8 @@ const contrastRows = [
           <div class="ae-stack">
             <figure class="sc-figure">
               <div class="sc-footer-preview sc-footer-preview--light">
-                <div class="sc-footer__row">
-                  <span class="sc-footer__credit" style="color: #4b5563">
+                <div class="ae-footer__row">
+                  <span class="ae-footer__credit" style="color: #4b5563">
                     <img :src="brandAssets.markSmall" alt="" width="20" height="24" />
                     An Applied Entropy project
                   </span>
@@ -582,8 +582,8 @@ const contrastRows = [
                   <td>{{ row.ratio }}</td>
                   <td>
                     <span
-                      class="sc-badge"
-                      :class="row.pass ? 'sc-badge--success' : 'sc-badge--danger'"
+                      class="ae-badge"
+                      :class="row.pass ? 'ae-badge--success' : 'ae-badge--danger'"
                     >
                       {{ row.result }}
                     </span>

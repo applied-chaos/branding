@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Vertical by default; horizontal from 601px unless --vertical. */
   .ae-steps {
     display: grid;
     margin: 0;

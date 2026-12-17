@@ -30,9 +30,7 @@ function queryMatchingElements(root: ParentNode, selector: string): HTMLElement[
 
 export type { AeAuditEntry, AeBuildLine, AeBuildStatus, AeBuildStep, AeLogEntry, AeLogLevel };
 
-export interface AeLogsInitHandle {
-  destroy: () => void;
-}
+export type AeLogsInitHandle = AeHandle;
 
 export interface AeLogViewerOptions {
   maxLines?: number;
@@ -672,28 +670,42 @@ export function createAuditLog(
 }
 
 export function initLogs(root: ParentNode = document): AeLogsInitHandle {
-  const handles: Array<{ destroy: () => void }> = [];
+  const handles = new Set<AeHandle>();
 
-  for (const el of queryMatchingElements(root, "[data-ae-log-viewer]")) {
-    handles.push(createLogViewer(el));
+  function scan(): void {
+    for (const el of queryMatchingElements(root, "[data-ae-log-viewer]")) {
+      handles.add(createLogViewer(el));
+    }
+    for (const el of queryMatchingElements(root, "[data-ae-build-log]")) {
+      handles.add(createBuildLog(el));
+    }
+    for (const el of queryMatchingElements(root, "[data-ae-audit-log]")) {
+      handles.add(createAuditLog(el));
+    }
   }
-  for (const el of queryMatchingElements(root, "[data-ae-build-log]")) {
-    handles.push(createBuildLog(el));
-  }
-  for (const el of queryMatchingElements(root, "[data-ae-audit-log]")) {
-    handles.push(createAuditLog(el));
-  }
+
+  scan();
 
   let destroyed = false;
   return {
+    update() {
+      if (destroyed) {
+        return;
+      }
+      scan();
+      for (const handle of handles) {
+        handle.update();
+      }
+    },
     destroy() {
       if (destroyed) {
         return;
       }
       destroyed = true;
-      while (handles.length > 0) {
-        handles.pop()?.destroy();
+      for (const handle of handles) {
+        handle.destroy();
       }
+      handles.clear();
     },
   };
 }

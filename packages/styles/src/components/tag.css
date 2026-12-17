@@ -24,7 +24,6 @@
     color: var(--ae-muted);
   }
 
-  /* Interactive tags (links & toggle buttons) */
   :is(button, a).ae-tag {
     min-height: 28px;
     padding: 0 10px;
@@ -42,7 +41,6 @@
     pointer-events: none;
   }
 
-  /* Sizes */
   .ae-tag--sm {
     min-height: 22px;
     padding: 0 6px;
@@ -65,7 +63,6 @@
     height: 16px;
   }
 
-  /* Tones */
   .ae-tag--info {
     --ae-tag-tone: var(--ae-info);
     --ae-tag-tone-bg: var(--ae-info-bg);
@@ -99,7 +96,6 @@
     color: currentcolor;
   }
 
-  /* Remove button */
   .ae-tag__remove {
     position: relative;
     display: inline-grid;

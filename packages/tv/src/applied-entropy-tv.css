@@ -1,5 +1,3 @@
-/* Applied Entropy TV (10-foot) stylesheet. Load after Core Styles and icons. Prefix: ae-tv-. */
-
 @layer ae.tokens {
   :root {
     --ae-tv-safe-x: 96px;
@@ -30,7 +28,6 @@
 }
 
 @layer ae.components {
-  /* Stage */
   .ae-tv-viewport {
     position: relative;
     overflow: hidden;
@@ -119,7 +116,6 @@
     right: var(--ae-tv-safe-x);
   }
 
-  /* Waves */
   .ae-tv-waves {
     position: absolute;
     inset: 0;
@@ -141,7 +137,6 @@
     opacity: 0;
   }
 
-  /* Chrome: status, hints, header, titles */
   .ae-tv-status {
     position: absolute;
     right: var(--ae-tv-safe-x);
@@ -340,7 +335,6 @@
     max-width: none;
   }
 
-  /* Buttons */
   .ae-tv-btn {
     height: 72px;
     padding: 0 32px;
@@ -418,7 +412,6 @@
     color: var(--ae-tv-text);
   }
 
-  /* List item (line focus): cross bar items, drawer options, queue rows */
   .ae-tv-item {
     position: relative;
     display: flex;
@@ -497,7 +490,6 @@
     min-width: 0;
   }
 
-  /* Cross bar */
   .ae-tv-xmb {
     position: absolute;
     inset: 0;
@@ -590,7 +582,6 @@
     color: var(--ae-tv-muted);
   }
 
-  /* Shelves, cards, poster grid, A-Z rail */
   .ae-tv-shelves {
     position: absolute;
     left: calc(var(--ae-tv-safe-x) - 10px);
@@ -783,7 +774,6 @@
     color: var(--ae-ink);
   }
 
-  /* Backdrop, hero, details */
   .ae-tv-backdrop {
     position: absolute;
     right: 0;
@@ -892,7 +882,6 @@
     }
   }
 
-  /* Drawer, toast */
   .ae-tv-drawer {
     position: absolute;
     top: 0;
@@ -953,7 +942,6 @@
     transform: translate(-50%, 0);
   }
 
-  /* Seek bar (music and video) */
   .ae-tv-seek__track {
     height: 8px;
     border-radius: 999px;
@@ -1029,7 +1017,6 @@
     height: 24px;
   }
 
-  /* Music */
   .ae-tv-cover {
     border-radius: var(--ae-tv-radius-tile);
     overflow: hidden;
@@ -1181,7 +1168,6 @@
     opacity: 1;
   }
 
-  /* Video OSD */
   .ae-tv-picture {
     position: absolute;
     inset: -40px;
@@ -1395,7 +1381,6 @@
     letter-spacing: -0.02em;
   }
 
-  /* Sign-in */
   .ae-tv-signin {
     position: absolute;
     left: var(--ae-tv-safe-x);
@@ -1541,7 +1526,6 @@
     margin-top: 48px;
   }
 
-  /* Focus and state overrides */
   .ae-tv-cat.is-current > .ae-i {
     font-size: 76px;
     opacity: 1;

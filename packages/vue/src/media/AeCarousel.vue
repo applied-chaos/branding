@@ -221,7 +221,6 @@ defineExpose({
         <button
           class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm"
           type="button"
-          data-ae-carousel-prev
           :aria-label="prevLabel"
           :disabled="prevDisabled"
           @click="step(-1)"
@@ -231,7 +230,6 @@ defineExpose({
         <button
           class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm"
           type="button"
-          data-ae-carousel-next
           :aria-label="nextLabel"
           :disabled="nextDisabled"
           @click="step(1)"

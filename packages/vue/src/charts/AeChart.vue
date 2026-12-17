@@ -227,7 +227,6 @@ const sparkViewBox = computed(
     `0 0 ${resolvedWidth.value ?? 240} ${resolvedHeight.value ?? 40}`,
 );
 
-// Self-contained tooltip and cursor state (zero dependency on @applied-entropy/web).
 const figureRef = ref<HTMLElement | null>(null);
 const tipRef = ref<HTMLElement | null>(null);
 const activeTip = ref<AeChartTooltipData | null>(null);

@@ -103,10 +103,11 @@ import {
   type AeCharacterCounterOptions,
 } from "./counter.js";
 import {
-  init,
+  hasWidget,
+  init as initRegistry,
   isInitialized,
   markInitialized,
-  observe,
+  observe as observeRegistry,
   queryAllMatching,
   registerWidget,
   type AeInitContext,
@@ -229,48 +230,74 @@ import {
 } from "./userMenu.js";
 import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
-registerWidget("theme-toggle", initThemeToggles);
-registerWidget("press", initPressButtons);
-registerWidget("copy", initCopyButtons);
-registerWidget("tag", initTags);
-registerWidget("dismiss", initDismiss);
-registerWidget("accordion", initAccordions);
-registerWidget("gauge", initGauges);
-registerWidget("toolbar", initToolbars);
-registerWidget("popover", initPopovers);
-registerWidget("tooltip", initTooltips);
-registerWidget("modal", initModals);
-registerWidget("drawer", initDrawers);
-registerWidget("toast", initToasts);
-registerWidget("user-menu", initUserMenus);
-registerWidget("menu", initMenus);
-registerWidget("notifications", initNotifications);
-registerWidget("context-menu", initContextMenus);
-registerWidget("command", initCommandPalettes);
-registerWidget("toggle", initToggles);
-registerWidget("app-shell", initAppShells);
-registerWidget("tabs", initTabs);
-registerWidget("anchor-nav", initAnchorNavs);
-registerWidget("wizard", initWizards);
-registerWidget("password-reveal", initPasswordReveals);
-registerWidget("search-clear", initSearches);
-registerWidget("autogrow", initAutoGrow);
-registerWidget("counter", initCounters);
-registerWidget("check-all", initCheckAllGroups);
-registerWidget("range", initRanges);
-registerWidget("savebar", initSaveBars);
-registerWidget("stepper", initSteppers);
-registerWidget("color-input", initColorInputs);
-registerWidget("tags-input", initTagsInputs);
-registerWidget("combobox", initComboboxes);
-registerWidget("filter-select", initFilterSelects);
-registerWidget("otp", initOtpInputs);
-registerWidget("rating", initRatings);
-registerWidget("file-input", initFileInputs);
-registerWidget("dropzone", initDropzones);
-registerWidget("date-picker", initDatePickers);
-registerWidget("table", initTables);
-registerWidget("tree", initTrees);
+const DEFAULT_WIDGETS: ReadonlyArray<readonly [string, AeWidgetInitializer]> = [
+  ["theme-toggle", initThemeToggles],
+  ["press", initPressButtons],
+  ["copy", initCopyButtons],
+  ["tag", initTags],
+  ["dismiss", initDismiss],
+  ["accordion", initAccordions],
+  ["gauge", initGauges],
+  ["toolbar", initToolbars],
+  ["popover", initPopovers],
+  ["tooltip", initTooltips],
+  ["modal", initModals],
+  ["drawer", initDrawers],
+  ["toast", initToasts],
+  ["user-menu", initUserMenus],
+  ["menu", initMenus],
+  ["notifications", initNotifications],
+  ["context-menu", initContextMenus],
+  ["command", initCommandPalettes],
+  ["toggle", initToggles],
+  ["app-shell", initAppShells],
+  ["tabs", initTabs],
+  ["anchor-nav", initAnchorNavs],
+  ["wizard", initWizards],
+  ["password-reveal", initPasswordReveals],
+  ["search-clear", initSearches],
+  ["autogrow", initAutoGrow],
+  ["counter", initCounters],
+  ["check-all", initCheckAllGroups],
+  ["range", initRanges],
+  ["savebar", initSaveBars],
+  ["stepper", initSteppers],
+  ["color-input", initColorInputs],
+  ["tags-input", initTagsInputs],
+  ["combobox", initComboboxes],
+  ["filter-select", initFilterSelects],
+  ["otp", initOtpInputs],
+  ["rating", initRatings],
+  ["file-input", initFileInputs],
+  ["dropzone", initDropzones],
+  ["date-picker", initDatePickers],
+  ["table", initTables],
+  ["tree", initTrees],
+];
+
+let defaultWidgetsRegistered = false;
+
+function ensureDefaultWidgetsRegistered(): void {
+  if (defaultWidgetsRegistered) {
+    return;
+  }
+  defaultWidgetsRegistered = true;
+  for (const [name, initializer] of DEFAULT_WIDGETS) {
+    if (!hasWidget(name)) {
+      registerWidget(name, initializer);
+    }
+  }
+}
+
+function init(root?: ParentNode, options?: AeInitOptions): AeInitHandle {
+  ensureDefaultWidgetsRegistered();
+  return initRegistry(root, options);
+}
+
+function observe(root?: Node, options?: AeObserveOptions): () => void {
+  ensureDefaultWidgetsRegistered();
+  return observeRegistry(root, options);
+}
 
 export {
   announce,

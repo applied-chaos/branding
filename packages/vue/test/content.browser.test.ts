@@ -29,7 +29,7 @@ import {
   AeSection,
 } from "../src/content.js";
 import { type AeChatMessage } from "@applied-entropy/core/content";
-import { mountQrCode } from "@applied-entropy/web/content";
+import { initContent, mountQrCode } from "@applied-entropy/web/content";
 
 const cleanups: Array<() => void> = [];
 
@@ -536,17 +536,14 @@ describe("@applied-entropy/vue/content self-contained interactive components", (
 
     const textarea = wrapper.find("textarea");
 
-    // Empty/whitespace does not submit
     await textarea.setValue("   ");
     await textarea.trigger("keydown", { key: "Enter" });
     expect(sent).toEqual([]);
 
-    // Shift+Enter does not submit
     await textarea.setValue("Line 1");
     await textarea.trigger("keydown", { key: "Enter", shiftKey: true });
     expect(sent).toEqual([]);
 
-    // Enter submits trimmed text
     await textarea.setValue("  Looks healthy  ");
     await textarea.trigger("keydown", { key: "Enter" });
     await nextTick();
@@ -610,7 +607,6 @@ describe("@applied-entropy/vue/content self-contained interactive components", (
       { id: "confirmed", pressed: true, count: 3 },
     ]);
 
-    // Standalone AeReactions also toggles cleanly
     const standalone = mount(AeReactions, {
       props: {
         items: [{ id: "heart", label: "Like", icon: "heart", count: 1, pressed: false }],
@@ -656,11 +652,37 @@ describe("@applied-entropy/vue/content self-contained interactive components", (
     expect(wrapper.text()).toContain("£12.80");
     expect(wrapper.text()).toContain("£76.80");
 
-    await wrapper.find("button[data-ae-print]").trigger("click");
+    const nativeHandle = initContent(fixture.root);
+    cleanups.push(() => nativeHandle.destroy());
+
+    expect(wrapper.find("[data-ae-print]").exists()).toBe(false);
+    await wrapper.find("button.ae-invoice__print").trigger("click");
     expect(printSpy).toHaveBeenCalledTimes(1);
     expect(onPrint).toHaveBeenCalledTimes(1);
 
     await assertAccessible(fixture.root);
+  });
+
+  it("defaults omitted AeInvoice locale from document.documentElement.lang", () => {
+    const previousLang = document.documentElement.lang;
+    document.documentElement.lang = "fr-FR";
+    cleanups.push(() => {
+      document.documentElement.lang = previousLang;
+    });
+
+    const fixture = mountFixture(`<main id="host"></main>`);
+    cleanups.push(fixture.cleanup);
+
+    const wrapper = mount(AeInvoice, {
+      props: {
+        currency: "EUR",
+        items: [{ description: "Plan", quantity: 1, unitPrice: 1234.5 }],
+      },
+      attachTo: fixture.root.querySelector("#host")!,
+    });
+    cleanups.push(() => wrapper.unmount());
+
+    expect(wrapper.text()).toContain("1\u202f234,50");
   });
 
   it("switches AePricing billing interval and updates AeQrCode reactively", async () => {

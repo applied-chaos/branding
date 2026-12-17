@@ -1,3 +1,4 @@
+import type { AeHandle } from "@applied-entropy/core";
 import {
   createCalendar,
   type AeCalendarHandle,
@@ -52,9 +53,7 @@ export type {
   AeTaskListOptions,
 };
 
-export interface AePlanningInitHandle {
-  destroy: () => void;
-}
+export type AePlanningInitHandle = AeHandle;
 
 function queryMatchingElements(root: ParentNode, selector: string): HTMLElement[] {
   const results: HTMLElement[] = [];
@@ -68,31 +67,45 @@ function queryMatchingElements(root: ParentNode, selector: string): HTMLElement[
 }
 
 export function initPlanning(root: ParentNode = document): AePlanningInitHandle {
-  const handles: Array<{ destroy: () => void }> = [];
+  const handles = new Set<AeHandle>();
 
-  for (const el of queryMatchingElements(root, "[data-ae-calendar]")) {
-    handles.push(createCalendar(el));
+  function scan(): void {
+    for (const el of queryMatchingElements(root, "[data-ae-calendar]")) {
+      handles.add(createCalendar(el));
+    }
+    for (const el of queryMatchingElements(root, "[data-ae-kanban]")) {
+      handles.add(createKanban(el));
+    }
+    for (const el of queryMatchingElements(root, "[data-ae-tasks]")) {
+      handles.add(createTaskList(el));
+    }
+    for (const el of queryMatchingElements(root, "[data-ae-gantt]")) {
+      handles.add(createGantt(el));
+    }
   }
-  for (const el of queryMatchingElements(root, "[data-ae-kanban]")) {
-    handles.push(createKanban(el));
-  }
-  for (const el of queryMatchingElements(root, "[data-ae-tasks]")) {
-    handles.push(createTaskList(el));
-  }
-  for (const el of queryMatchingElements(root, "[data-ae-gantt]")) {
-    handles.push(createGantt(el));
-  }
+
+  scan();
 
   let destroyed = false;
   return {
+    update() {
+      if (destroyed) {
+        return;
+      }
+      scan();
+      for (const handle of handles) {
+        handle.update();
+      }
+    },
     destroy() {
       if (destroyed) {
         return;
       }
       destroyed = true;
-      while (handles.length > 0) {
-        handles.pop()?.destroy();
+      for (const handle of handles) {
+        handle.destroy();
       }
+      handles.clear();
     },
   };
 }

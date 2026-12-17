@@ -65,6 +65,10 @@ export function registerWidget(name: string, initializer: AeWidgetInitializer): 
   widgetRegistry.set(name, initializer);
 }
 
+export function hasWidget(name: string): boolean {
+  return widgetRegistry.has(name);
+}
+
 export function init(root: ParentNode = document, options: AeInitOptions = {}): AeInitHandle {
   const docLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
   const context: AeInitContext = {

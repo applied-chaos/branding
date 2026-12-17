@@ -5,3 +5,8 @@ export function normalizeLocale(lang?: string | null): string {
   }
   return trimmed;
 }
+
+export function getDefaultLocale(): string {
+  const docLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
+  return normalizeLocale(docLang);
+}

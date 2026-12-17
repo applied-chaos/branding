@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import {
-  attachAnchorPositioning,
   formatCount,
   formatNotificationsBellLabel,
-  type AeAnchorHandle,
   type AeNotificationItem,
   type AePlacement,
 } from "@applied-entropy/core";
-import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from "vue";
+import { computed, useId, useTemplateRef } from "vue";
 import AeIcon from "./AeIcon.vue";
+import { useAnchoredPopover } from "./composables/useAnchoredPopover.js";
 import { useLinkComponent } from "./composables/useLinkComponent.js";
 
 export interface AeNotificationsProps {
@@ -57,9 +56,6 @@ const hostRef = useTemplateRef<HTMLElement>("host");
 const panelRef = useTemplateRef<HTMLElement>("panelEl");
 const uid = useId();
 const linkComponent = useLinkComponent();
-const mode = ref<"native" | "fallback">("native");
-let anchorHandle: AeAnchorHandle | null = null;
-let lastTrigger: HTMLElement | null = null;
 
 const unreadCount = computed(() => props.items.filter((item) => item.unread).length);
 const formattedCount = computed(() => formatCount(unreadCount.value));
@@ -72,151 +68,18 @@ const triggerAttrs = computed(() => ({
   "aria-label": bellAriaLabel.value,
 }));
 
-function resolveTrigger(): HTMLElement | null {
-  const host = hostRef.value;
-  if (!host) {
-    return null;
-  }
-  const byTarget = host.querySelector<HTMLElement>(`[popovertarget="${uid}"]`);
-  if (byTarget) {
-    return byTarget;
-  }
-  for (const child of host.children) {
-    if (child instanceof HTMLElement && child !== panelRef.value) {
-      return child;
-    }
-  }
-  return null;
-}
-
-function attachAnchor(): void {
-  anchorHandle?.destroy();
-  anchorHandle = null;
-  const trigger = resolveTrigger();
-  const panel = panelRef.value;
-  if (!trigger || !panel) {
-    return;
-  }
-  anchorHandle = attachAnchorPositioning(trigger, panel, {
-    placement: props.placement,
-    offset: props.offset,
-    margin: props.margin,
-    forceFallback: props.forceFallback,
-  });
-  mode.value = anchorHandle.mode;
-}
-
-function syncPopoverState(nextOpen: boolean): void {
-  const panel = panelRef.value;
-  if (!panel || typeof panel.showPopover !== "function") {
-    return;
-  }
-  const currentlyOpen = panel.matches(":popover-open");
-  if (nextOpen && !currentlyOpen) {
-    const active = document.activeElement;
-    lastTrigger =
-      active instanceof HTMLElement &&
-      active !== document.body &&
-      active !== document.documentElement &&
-      !panel.contains(active)
-        ? active
-        : resolveTrigger();
-    panel.showPopover();
-    anchorHandle?.update({
-      placement: props.placement,
-      offset: props.offset,
-      margin: props.margin,
-    });
-  } else if (!nextOpen && currentlyOpen) {
-    panel.hidePopover();
-  }
-}
-
-function show(): void {
-  open.value = true;
-}
-
-function hide(): void {
-  open.value = false;
-}
-
-function toggle(): void {
-  open.value = !open.value;
-}
-
-function handleBeforeToggle(event: Event): void {
-  if ("newState" in event) {
-    const nextOpen = (event as ToggleEvent).newState === "open";
-    if (nextOpen && !lastTrigger) {
-      const active = document.activeElement;
-      lastTrigger =
-        active instanceof HTMLElement &&
-        active !== document.body &&
-        active !== document.documentElement &&
-        !panelRef.value?.contains(active)
-          ? active
-          : resolveTrigger();
-    }
-    if (open.value !== nextOpen) {
-      open.value = nextOpen;
-    }
-  }
-}
-
-function handleToggle(event: Event): void {
-  const panel = panelRef.value;
-  const nextOpen =
-    "newState" in event
-      ? (event as ToggleEvent).newState === "open"
-      : Boolean(panel?.matches(":popover-open"));
-  if (open.value !== nextOpen) {
-    open.value = nextOpen;
-  }
-  if (nextOpen) {
-    anchorHandle?.update({
-      placement: props.placement,
-      offset: props.offset,
-      margin: props.margin,
-    });
+const { mode, show, hide, toggle, handleBeforeToggle, handleToggle } = useAnchoredPopover({
+  hostRef,
+  popoverRef: panelRef,
+  open,
+  uid,
+  placement: () => props.placement,
+  offset: () => props.offset,
+  margin: () => props.margin,
+  forceFallback: () => props.forceFallback,
+  onOpen: (panel) => {
     panel?.querySelector<HTMLElement>("[autofocus]")?.focus();
-  } else if (
-    lastTrigger &&
-    lastTrigger.isConnected &&
-    (document.activeElement === document.body || document.activeElement === null)
-  ) {
-    lastTrigger.focus();
-    lastTrigger = null;
-  }
-}
-
-watch(open, (nextOpen) => {
-  syncPopoverState(nextOpen);
-});
-
-watch(
-  () => [props.placement, props.offset, props.margin, props.forceFallback] as const,
-  () => {
-    attachAnchor();
-    if (open.value) {
-      anchorHandle?.update({
-        placement: props.placement,
-        offset: props.offset,
-        margin: props.margin,
-      });
-    }
   },
-);
-
-onMounted(() => {
-  attachAnchor();
-  if (open.value) {
-    syncPopoverState(true);
-  }
-});
-
-onBeforeUnmount(() => {
-  anchorHandle?.destroy();
-  anchorHandle = null;
 });
 
 defineExpose({

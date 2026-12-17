@@ -1,3 +1,4 @@
+import { getDefaultLocale, normalizeLocale } from "./locale.js";
 import { clamp } from "./math.js";
 
 export const AE_CHART_TYPES = [
@@ -386,20 +387,11 @@ export interface AeChartOptions {
   emptyText?: string;
 }
 
-const f1 = (n: number): string => n.toFixed(1);
-const f2 = (n: number): string => n.toFixed(2);
-
-function normalizeChartLocale(lang?: string | null): string {
-  const trimmed = lang?.trim();
-  if (!trimmed || trimmed.toLowerCase() === "en") {
-    return "en-GB";
-  }
-  return trimmed;
-}
+const formatOneDecimal = (n: number): string => n.toFixed(1);
+const formatTwoDecimals = (n: number): string => n.toFixed(2);
 
 export function resolveChartLocale(locale?: string | null): string {
-  const docLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
-  return normalizeChartLocale(locale ?? docLang);
+  return locale != null && locale.trim() ? normalizeLocale(locale) : getDefaultLocale();
 }
 
 export function resolveChartType(
@@ -579,10 +571,12 @@ export function buildLinePath(coords: readonly AeChartCoord[], smooth = false): 
     return "";
   }
   if (coords.length === 1) {
-    return `M${f1(coords[0]!.x)} ${f1(coords[0]!.y)}`;
+    return `M${formatOneDecimal(coords[0]!.x)} ${formatOneDecimal(coords[0]!.y)}`;
   }
   if (!smooth || coords.length === 2) {
-    return coords.map((p, idx) => `${idx === 0 ? "M" : "L"}${f1(p.x)} ${f1(p.y)}`).join("");
+    return coords
+      .map((p, idx) => `${idx === 0 ? "M" : "L"}${formatOneDecimal(p.x)} ${formatOneDecimal(p.y)}`)
+      .join("");
   }
 
   const n = coords.length;
@@ -624,7 +618,7 @@ export function buildLinePath(coords: readonly AeChartCoord[], smooth = false): 
     }
   }
 
-  let d = `M${f1(coords[0]!.x)} ${f1(coords[0]!.y)}`;
+  let d = `M${formatOneDecimal(coords[0]!.x)} ${formatOneDecimal(coords[0]!.y)}`;
   for (let i = 0; i < n - 1; i++) {
     const p0 = coords[i]!;
     const p1 = coords[i + 1]!;
@@ -633,7 +627,7 @@ export function buildLinePath(coords: readonly AeChartCoord[], smooth = false): 
     const c1y = p0.y + tangents[i]! * step;
     const c2x = p1.x - step;
     const c2y = p1.y - tangents[i + 1]! * step;
-    d += `C${f1(c1x)} ${f1(c1y)} ${f1(c2x)} ${f1(c2y)} ${f1(p1.x)} ${f1(p1.y)}`;
+    d += `C${formatOneDecimal(c1x)} ${formatOneDecimal(c1y)} ${formatOneDecimal(c2x)} ${formatOneDecimal(c2y)} ${formatOneDecimal(p1.x)} ${formatOneDecimal(p1.y)}`;
   }
   return d;
 }
@@ -649,7 +643,7 @@ export function buildAreaPath(
   const line = buildLinePath(coords, smooth);
   const first = coords[0]!;
   const last = coords[coords.length - 1]!;
-  return `${line}L${f1(last.x)} ${f1(baselineY)}L${f1(first.x)} ${f1(baselineY)}Z`;
+  return `${line}L${formatOneDecimal(last.x)} ${formatOneDecimal(baselineY)}L${formatOneDecimal(first.x)} ${formatOneDecimal(baselineY)}Z`;
 }
 
 export function buildRoundedTopBarPath(
@@ -661,15 +655,15 @@ export function buildRoundedTopBarPath(
 ): string {
   const height = Math.max(0, bottomY - topY);
   if (height <= 0 || width <= 0) {
-    return `M${f1(x)} ${f1(bottomY)}H${f1(x + width)}Z`;
+    return `M${formatOneDecimal(x)} ${formatOneDecimal(bottomY)}H${formatOneDecimal(x + width)}Z`;
   }
   const r = Math.min(radius, height / 2, width / 2);
   const x1 = x + width;
-  return `M${f1(x)} ${f1(bottomY)}V${f1(topY + r)}Q${f1(x)} ${f1(topY)} ${f1(x + r)} ${f1(topY)}H${f1(x1 - r)}Q${f1(x1)} ${f1(topY)} ${f1(x1)} ${f1(topY + r)}V${f1(bottomY)}Z`;
+  return `M${formatOneDecimal(x)} ${formatOneDecimal(bottomY)}V${formatOneDecimal(topY + r)}Q${formatOneDecimal(x)} ${formatOneDecimal(topY)} ${formatOneDecimal(x + r)} ${formatOneDecimal(topY)}H${formatOneDecimal(x1 - r)}Q${formatOneDecimal(x1)} ${formatOneDecimal(topY)} ${formatOneDecimal(x1)} ${formatOneDecimal(topY + r)}V${formatOneDecimal(bottomY)}Z`;
 }
 
 export function buildRectPath(x: number, topY: number, width: number, bottomY: number): string {
-  return `M${f1(x)} ${f1(topY)}H${f1(x + width)}V${f1(bottomY)}H${f1(x)}Z`;
+  return `M${formatOneDecimal(x)} ${formatOneDecimal(topY)}H${formatOneDecimal(x + width)}V${formatOneDecimal(bottomY)}H${formatOneDecimal(x)}Z`;
 }
 
 export function computeCartesianChart(
@@ -734,7 +728,6 @@ export function computeCartesianChart(
 
   const times = [...new Set(allTimes)].sort((a, b) => a - b);
 
-  // Compute maximum Y across single values, bands, or stacked totals.
   let maxV = 0;
   if (type === "stacked-bar") {
     for (const t of times) {
@@ -797,7 +790,7 @@ export function computeCartesianChart(
   const yTicks: AeCartesianTick[] = isSpark
     ? []
     : yAxis.ticks.map((val) => ({
-        pos: f1(y(val)),
+        pos: formatOneDecimal(y(val)),
         label: formatAxisVal(val),
       }));
 
@@ -810,7 +803,7 @@ export function computeCartesianChart(
         .map((label, idx) => ({ label, idx }))
         .filter(({ idx }) => idx % stride === 0)
         .map(({ label, idx }) => ({
-          pos: f1(xForIndex(idx)),
+          pos: formatOneDecimal(xForIndex(idx)),
           label,
           anchor: "middle" as const,
         }));
@@ -818,7 +811,7 @@ export function computeCartesianChart(
       xTicks = [0, 1, 2, 3, 4].map((i) => {
         const t = from + (i / 4) * span;
         return {
-          pos: f1(xTime(t)),
+          pos: formatOneDecimal(xTime(t)),
           label: longSpan
             ? formatChartDate(t, "day", { locale, timeZone })
             : formatChartDate(t, "clock", { locale, timeZone }),
@@ -855,7 +848,7 @@ export function computeCartesianChart(
         if (seg.length === 1) {
           const p = seg[0]!;
           const px = isCategorical ? xForIndex(p.t) : xTime(p.t);
-          dots.push({ x: f1(px), y: f1(y(p.v)) });
+          dots.push({ x: formatOneDecimal(px), y: formatOneDecimal(y(p.v)) });
         } else if (seg.length > 1) {
           const coords = seg.map((p) => ({
             x: isCategorical ? xForIndex(p.t) : xTime(p.t),
@@ -869,12 +862,12 @@ export function computeCartesianChart(
             const upper = seg.map((p, idx) => {
               const cx = isCategorical ? xForIndex(p.t) : xTime(p.t);
               const hi = bandAt.get(p.t)?.hi ?? p.v;
-              return `${idx === 0 ? "M" : "L"}${f1(cx)} ${f1(y(hi))}`;
+              return `${idx === 0 ? "M" : "L"}${formatOneDecimal(cx)} ${formatOneDecimal(y(hi))}`;
             });
             const lower = [...seg].reverse().map((p) => {
               const cx = isCategorical ? xForIndex(p.t) : xTime(p.t);
               const lo = bandAt.get(p.t)?.lo ?? p.v;
-              return `L${f1(cx)} ${f1(y(lo))}`;
+              return `L${formatOneDecimal(cx)} ${formatOneDecimal(y(lo))}`;
             });
             bandPath += `${bandPath ? " " : ""}${upper.join("")}${lower.join("")}Z`;
           }
@@ -897,10 +890,10 @@ export function computeCartesianChart(
         const lx = isCategorical ? xForIndex(lastPt.t) : xTime(lastPt.t);
         const ly = y(lastPt.v);
         if (showEndDots && s.points.length > 1) {
-          dots.push({ x: f1(lx), y: f1(ly) });
+          dots.push({ x: formatOneDecimal(lx), y: formatOneDecimal(ly) });
         }
         if (options.showEndLabels) {
-          endLabel = { x: f1(lx + 10), y: f1(ly + 4), text: s.name };
+          endLabel = { x: formatOneDecimal(lx + 10), y: formatOneDecimal(ly + 4), text: s.name };
         }
       }
 
@@ -928,9 +921,9 @@ export function computeCartesianChart(
         });
         const tip: AeChartTooltipData = { title: labelForTime(t), rows };
         hits.push({
-          x: f1(lo),
-          w: f1(Math.max(1, hi - lo)),
-          xc: f1(xc),
+          x: formatOneDecimal(lo),
+          w: formatOneDecimal(Math.max(1, hi - lo)),
+          xc: formatOneDecimal(xc),
           tip,
           tipText: formatTipString(tip),
           ariaLabel: formatTipAriaLabel(tip),
@@ -938,7 +931,6 @@ export function computeCartesianChart(
       }
     }
   } else {
-    // Bar, Grouped Bar, and Stacked Bar geometries
     const barGapRatio = type === "grouped-bar" ? 0.72 : 0.58;
     const groupW = Math.max(4, slotWidth * barGapRatio);
     let bestPeak: { val: number; x: number; y: number } | null = null;
@@ -1000,7 +992,6 @@ export function computeCartesianChart(
         }
       }
     } else {
-      // stacked-bar
       const barW = Math.min(48, Math.max(6, groupW));
       for (let idx = 0; idx < times.length; idx++) {
         const t = times[idx]!;
@@ -1065,8 +1056,8 @@ export function computeCartesianChart(
 
     if (options.peakLabel && bestPeak) {
       peak = {
-        x: f1(bestPeak.x),
-        y: f1(Math.max(12, bestPeak.y - 6)),
+        x: formatOneDecimal(bestPeak.x),
+        y: formatOneDecimal(Math.max(12, bestPeak.y - 6)),
         text: formatVal(bestPeak.val),
       };
     }
@@ -1087,8 +1078,8 @@ export function computeCartesianChart(
             ],
           };
           return {
-            x: f1(gx0),
-            w: f1(Math.max(1, gx1 - gx0)),
+            x: formatOneDecimal(gx0),
+            w: formatOneDecimal(Math.max(1, gx1 - gx0)),
             tip,
             tipText: formatTipString(tip),
             ariaLabel: formatTipAriaLabel(tip),
@@ -1116,12 +1107,12 @@ export function computeCartesianChart(
     height,
     viewBox: `0 0 ${width} ${height}`,
     plot: {
-      left: f1(left),
-      right: f1(right),
-      top: f1(top),
-      bottom: f1(bottom),
-      width: f1(plotW),
-      height: f1(plotH),
+      left: formatOneDecimal(left),
+      right: formatOneDecimal(right),
+      top: formatOneDecimal(top),
+      bottom: formatOneDecimal(bottom),
+      width: formatOneDecimal(plotW),
+      height: formatOneDecimal(plotH),
     },
     yTicks,
     xTicks,
@@ -1197,8 +1188,8 @@ export function computeDonutChart(options: AeDonutOptions): AeDonutLayout | null
     const rawPct = (seg.value / total) * 100;
     const visiblePct = Math.max(0, rawPct - gap);
     const remainder = Math.max(0, 100 - visiblePct);
-    const dashArray = `${f2(visiblePct)} ${f2(remainder)}`;
-    const dashOffset = offset === 0 ? "0.00" : `-${f2(offset)}`;
+    const dashArray = `${formatTwoDecimals(visiblePct)} ${formatTwoDecimals(remainder)}`;
+    const dashOffset = offset === 0 ? "0.00" : `-${formatTwoDecimals(offset)}`;
     offset += rawPct;
 
     const sharePercent = Math.round(rawPct);

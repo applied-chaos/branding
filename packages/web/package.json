@@ -4,7 +4,9 @@
   "description": "HTML-first Native Helpers progressive enhancement and programmatic runtime for Applied Entropy.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/ae.iife.js"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/applied-chaos/branding.git",

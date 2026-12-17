@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Clean-slate 1.0 rename replacing legacy .ae-files / .ae-file to avoid colliding with Tier 1 .ae-file-input. */
   .ae-attachments {
     margin: 0;
     padding: 0;

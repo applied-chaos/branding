@@ -16,7 +16,6 @@
     height: 12px;
   }
 
-  /* Sizes (app UI never drops below 12px per DESIGN.md) */
   .ae-badge--sm {
     padding: 2px 6px;
     font-size: var(--ae-text-micro);
@@ -32,7 +31,6 @@
     height: 14px;
   }
 
-  /* Tones */
   .ae-badge--accent,
   .ae-badge--info {
     --ae-badge-tone: var(--ae-info);
@@ -80,7 +78,6 @@
     border-color: color-mix(in srgb, var(--ae-badge-tone) 55%, transparent);
   }
 
-  /* Status dot */
   .ae-badge--dot::before {
     content: "";
     width: 7px;
@@ -89,7 +86,6 @@
     background: var(--ae-badge-tone, var(--ae-neutral));
   }
 
-  /* Bare dot: empty element with no whitespace inside. */
   .ae-badge--dot:empty {
     width: 8px;
     height: 8px;
@@ -102,7 +98,6 @@
     display: none;
   }
 
-  /* Count */
   .ae-badge--count {
     justify-content: center;
     min-width: 18px;
@@ -124,7 +119,6 @@
     border-color: transparent;
   }
 
-  /* Caps */
   .ae-badge--caps {
     font-family: var(--ae-font-display);
     font-weight: 800;
@@ -132,7 +126,6 @@
     text-transform: uppercase;
   }
 
-  /* Inside buttons: flip to high-contrast pill */
   .ae-btn .ae-badge {
     height: 18px;
     padding: 0 6px;

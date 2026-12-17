@@ -57,13 +57,17 @@ const brandSwatches = [
         <div class="ae-spectrum-bar sc-board-hero__bar" role="presentation" />
         <div class="ae-cluster" style="margin-top: var(--ae-space-5)">
           <a
-            class="sc-btn sc-btn--primary"
+            class="ae-btn ae-btn--primary"
             href="#/guidelines"
             @click.prevent="emit('navigate', '/guidelines')"
           >
             Read Brand Guidelines
           </a>
-          <a class="sc-btn" href="#/foundations" @click.prevent="emit('navigate', '/foundations')">
+          <a
+            class="ae-btn ae-btn--ghost"
+            href="#/foundations"
+            @click.prevent="emit('navigate', '/foundations')"
+          >
             Explore Foundations
           </a>
         </div>
@@ -282,8 +286,8 @@ const brandSwatches = [
       </div>
 
       <div class="ae-cluster" style="margin-top: var(--ae-space-5)">
-        <a class="sc-btn sc-btn--primary" href="https://github.com/mintopia">View projects</a>
-        <a class="sc-btn" href="https://mintopia.net">mintopia.net</a>
+        <a class="ae-btn ae-btn--primary" href="https://github.com/mintopia">View projects</a>
+        <a class="ae-btn ae-btn--ghost" href="https://mintopia.net">mintopia.net</a>
         <span>Flagship: <a href="https://lancache.net">lancache</a></span>
       </div>
     </section>

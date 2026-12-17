@@ -403,8 +403,8 @@ onBeforeUnmount(() => {
       <div class="ae-cluster">
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': shell === 'xmb' }"
+          class="ae-btn ae-btn--sm"
+          :class="shell === 'xmb' ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-shell="xmb"
           @click="switchShell('xmb')"
         >
@@ -412,8 +412,8 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': shell === 'single' }"
+          class="ae-btn ae-btn--sm"
+          :class="shell === 'single' ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-shell="single"
           @click="switchShell('single')"
         >
@@ -422,7 +422,7 @@ onBeforeUnmount(() => {
         <button
           v-if="shell === 'single'"
           type="button"
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           data-tv-drawer-toggle
           @click="drawerOpen ? closeDrawer() : openDrawer()"
         >

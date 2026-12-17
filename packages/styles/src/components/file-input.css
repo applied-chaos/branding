@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Clean-slate 1.0 rename from .ae-file to eliminate collision with media attachments. */
   .ae-file-input {
     padding: 0 12px 0 0;
     line-height: 34px;

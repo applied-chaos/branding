@@ -216,7 +216,7 @@ const classesApi: ApiClassRow[] = [
         <select
           id="pop-placement-select"
           v-model="popoverPlacement"
-          class="sc-input"
+          class="ae-select"
           style="max-width: 170px"
         >
           <option value="bottom-start">bottom-start</option>
@@ -267,7 +267,7 @@ const classesApi: ApiClassRow[] = [
         <select
           id="tip-placement-select"
           v-model="tooltipPlacement"
-          class="sc-input"
+          class="ae-select"
           style="max-width: 140px"
         >
           <option value="top">top</option>

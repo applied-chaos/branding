@@ -223,21 +223,21 @@ const fontInstallRows = [
                         <td>14:36</td>
                         <td>Brighton</td>
                         <td>
-                          <span class="sc-badge sc-badge--success sc-badge--dot">On time</span>
+                          <span class="ae-badge ae-badge--success ae-badge--dot">On time</span>
                         </td>
                       </tr>
                       <tr>
                         <td>14:41</td>
                         <td>Horsham</td>
                         <td>
-                          <span class="sc-badge sc-badge--warning sc-badge--dot">Exp 14:47</span>
+                          <span class="ae-badge ae-badge--warning ae-badge--dot">Exp 14:47</span>
                         </td>
                       </tr>
                       <tr>
                         <td>14:48</td>
                         <td>East Grinstead</td>
                         <td>
-                          <span class="sc-badge sc-badge--success sc-badge--dot">On time</span>
+                          <span class="ae-badge ae-badge--success ae-badge--dot">On time</span>
                         </td>
                       </tr>
                     </tbody>
@@ -307,15 +307,15 @@ const fontInstallRows = [
                   <p class="ae-muted" style="font-size: var(--ae-text-micro); margin-bottom: 10px">
                     Departures, updated 14:32
                   </p>
-                  <div class="sc-card" style="padding: 10px; font-size: var(--ae-text-caption)">
+                  <div class="ae-card" style="padding: 10px; font-size: var(--ae-text-caption)">
                     <div class="ae-row">
                       <strong>14:36 Brighton</strong>
-                      <span class="sc-badge sc-badge--success">On time</span>
+                      <span class="ae-badge ae-badge--success">On time</span>
                     </div>
                     <hr style="margin: 8px 0" />
                     <div class="ae-row">
                       <strong>14:41 Horsham</strong>
-                      <span class="sc-badge sc-badge--warning">Exp 14:47</span>
+                      <span class="ae-badge ae-badge--warning">Exp 14:47</span>
                     </div>
                   </div>
                 </div>
@@ -514,7 +514,7 @@ const fontInstallRows = [
         this workspace rather than part of the public web UI root entrypoints.
       </p>
       <div class="ae-grid--2" style="margin-top: var(--ae-space-4)">
-        <div class="sc-card">
+        <div class="ae-card">
           <h3 style="margin-top: 0">TV (10-foot)</h3>
           <p class="ae-muted">
             Always-dark 1920 × 1080 scaled stage, 96 × 54 safe area, spatial remote focus, drifting
@@ -525,14 +525,16 @@ const fontInstallRows = [
             kits: <code>platforms/compose-tv/</code>, <code>platforms/tv-web/</code>
           </p>
           <div class="ae-cluster">
-            <a class="sc-btn sc-btn--sm sc-btn--primary" href="#/components/tv">
+            <a class="ae-btn ae-btn--primary ae-btn--sm" href="#/components/tv">
               TV (10-foot) reference
             </a>
-            <a class="sc-btn sc-btn--sm" href="#/examples/tv-menu">TV screen examples</a>
+            <a class="ae-btn ae-btn--ghost ae-btn--sm" href="#/examples/tv-menu"
+              >TV screen examples</a
+            >
           </div>
         </div>
 
-        <div class="sc-card">
+        <div class="ae-card">
           <h3 style="margin-top: 0">Broadcast</h3>
           <p class="ae-muted">
             Passive 1920 × 1080 stream graphics layered over TV primitives: title cards, schedules,

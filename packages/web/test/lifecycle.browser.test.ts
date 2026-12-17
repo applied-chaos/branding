@@ -85,4 +85,22 @@ describe("@applied-entropy/web DOM lifecycle", () => {
     await Promise.resolve();
     expect(seen).toEqual(["dynamic-1"]);
   });
+
+  it("registers default Tier 1 widgets lazily on init() without clobbering custom registrations", () => {
+    const fixture = mountFixture(`
+      <button id="lazy-press" type="button" class="ae-btn" data-ae-press aria-pressed="false">Pin</button>
+      <button id="lazy-theme" type="button" class="ae-btn" data-ae-theme-toggle>Theme</button>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+
+    const pressBtn = fixture.root.querySelector<HTMLButtonElement>("#lazy-press")!;
+    pressBtn.click();
+    expect(pressBtn.getAttribute("aria-pressed")).toBe("true");
+
+    const themeBtn = fixture.root.querySelector<HTMLButtonElement>("#lazy-theme")!;
+    expect(themeBtn.hasAttribute("aria-pressed")).toBe(true);
+  });
 });

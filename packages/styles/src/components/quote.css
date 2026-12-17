@@ -1,0 +1,40 @@
+@layer ae.components {
+  .ae-quote {
+    display: grid;
+    gap: var(--ae-space-3);
+    margin: 0;
+    padding: var(--ae-space-5);
+    background: var(--ae-panel);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-quote__text {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--ae-fg);
+    font: 500 19px / 1.5 var(--ae-font-text);
+    text-wrap: pretty;
+  }
+
+  :where(.ae-quote__text) > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-quote__cite {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    margin: 0;
+    font-style: normal;
+    font-size: var(--ae-text-small);
+    color: var(--ae-muted);
+  }
+
+  .ae-quote__cite b {
+    display: block;
+    color: var(--ae-fg);
+    font-size: var(--ae-text-ui);
+  }
+}

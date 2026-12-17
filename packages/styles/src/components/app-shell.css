@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Application frame: --sidebar (default), --frame (user menu in header), --navbar (no sidebar). */
   .ae-app {
     container: ae-app / inline-size;
     position: relative;
@@ -117,7 +116,6 @@
     margin-bottom: var(--ae-app-pad);
   }
 
-  /* Footer inside main: pinned to the bottom of a short page, after content on a long one. */
   .ae-app__main:has(> .ae-app__footer) {
     display: flex;
     flex-direction: column;
@@ -132,7 +130,6 @@
     margin-bottom: var(--ae-space-5);
   }
 
-  /* Strip: full-width band above header and sidebar for environment or role status. */
   .ae-app:has(> .ae-app__strip) {
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
@@ -262,7 +259,6 @@
     }
   }
 
-  /* Collapsible sidebar rail on wide screens: --rail, [data-rail="on"], or [data-rail-auto]. */
   @container ae-app (width >= 861px) {
     .ae-app--rail .ae-sidebar__tools {
       display: none;

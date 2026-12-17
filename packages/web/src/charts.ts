@@ -752,34 +752,56 @@ function readChartConfig(el: HTMLElement): AeChartOptions | null {
 export function initCharts(
   root: ParentNode = document,
   options: AeInitChartsOptions = {},
-): () => void {
-  const handles: AeChartHandle[] = [];
-  const targets: HTMLElement[] = [];
-  if (root instanceof HTMLElement && root.matches("[data-ae-chart]")) {
-    targets.push(root);
-  }
-  root.querySelectorAll<HTMLElement>("[data-ae-chart]").forEach((el) => {
-    targets.push(el);
-  });
+): AeHandle {
+  const handles = new Map<HTMLElement, AeChartHandle>();
 
-  for (const el of targets) {
-    const config = readChartConfig(el);
-    if (!config) continue;
-    handles.push(
-      mountChart(el, {
+  function scan(): void {
+    const targets: HTMLElement[] = [];
+    if (root instanceof HTMLElement && root.matches("[data-ae-chart]")) {
+      targets.push(root);
+    }
+    root.querySelectorAll<HTMLElement>("[data-ae-chart]").forEach((el) => {
+      targets.push(el);
+    });
+
+    for (const el of targets) {
+      const config = readChartConfig(el);
+      if (!config) continue;
+      const merged: AeChartOptions = {
         ...config,
         locale: config.locale ?? options.locale,
         timeZone: config.timeZone ?? options.timeZone,
-      }),
-    );
+      };
+      const existing = handles.get(el);
+      if (existing) {
+        existing.update(merged);
+      } else {
+        handles.set(el, mountChart(el, merged));
+      }
+    }
   }
 
+  scan();
   const detachStaticTooltips = attachChartTooltips(root);
 
-  return () => {
-    detachStaticTooltips();
-    while (handles.length > 0) {
-      handles.pop()?.destroy();
-    }
+  let destroyed = false;
+  return {
+    update() {
+      if (destroyed) {
+        return;
+      }
+      scan();
+    },
+    destroy() {
+      if (destroyed) {
+        return;
+      }
+      destroyed = true;
+      detachStaticTooltips();
+      for (const handle of handles.values()) {
+        handle.destroy();
+      }
+      handles.clear();
+    },
   };
 }

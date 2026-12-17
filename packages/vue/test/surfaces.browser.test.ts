@@ -141,7 +141,6 @@ describe("AeCard, AeDivider, AeAccordion, and AeAccordionItem", () => {
         acc.unmount();
       });
 
-      // Cards must stay flat (no box shadow).
       expect(getComputedStyle(card.element).boxShadow).toBe("none");
 
       assertVisualParity(fixture.root.querySelector("#native-card .ae-card")!, card.element);
@@ -215,18 +214,15 @@ describe("AeCard, AeDivider, AeAccordion, and AeAccordionItem", () => {
     const details = wrapper.findAll("details");
     const summaries = wrapper.findAll("summary");
 
-    // Both details share the exclusive group name attribute.
     const nameA = details[0]!.attributes("name");
     const nameB = details[1]!.attributes("name");
     expect(nameA).toBeTruthy();
     expect(nameA).toBe(nameB);
 
-    // Keyboard roving focus across summaries.
     (summaries[0]!.element as HTMLElement).focus();
     await summaries[0]!.trigger("keydown", { key: "ArrowDown" });
     expect(document.activeElement).toBe(summaries[1]!.element);
 
-    // Opening second closes first via native exclusive details name.
     (summaries[1]!.element as HTMLElement).click();
     await nextTick();
     await new Promise((r) => setTimeout(r, 20));

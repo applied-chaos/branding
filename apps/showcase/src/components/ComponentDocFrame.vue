@@ -71,7 +71,7 @@ const hasApiContent = computed(
         <h1>{{ title }}</h1>
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           data-doc-theme-toggle
           :aria-pressed="isDark ? 'true' : 'false'"
           @click="toggleTheme()"

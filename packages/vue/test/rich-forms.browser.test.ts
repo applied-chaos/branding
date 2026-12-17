@@ -287,7 +287,6 @@ describe("Vue rich form controls", () => {
     await nextTick();
 
     const fields = w.findAll(".ae-field");
-    // Stepper
     const stLabel = fields[0]!.find("label");
     const stInput = fields[0]!.find("input");
     expect(stLabel.attributes("for")).toBe(stInput.attributes("id"));
@@ -295,27 +294,22 @@ describe("Vue rich form controls", () => {
     expect(stInput.attributes("aria-describedby")).toContain("-error");
     expect(fields[0]!.find(".ae-stepper").classes()).toContain("ae-stepper--lg");
 
-    // ColorInput
     const coInput = fields[1]!.find('input:not([type="color"])');
     expect(fields[1]!.find("label").attributes("for")).toBe(coInput.attributes("id"));
     expect(coInput.attributes("aria-invalid")).toBe("true");
 
-    // TagsInput
     const tgInput = fields[2]!.find(".ae-tags-input__field");
     expect(fields[2]!.find("label").attributes("for")).toBe(tgInput.attributes("id"));
     expect(tgInput.attributes("aria-describedby")).toContain("-help");
 
-    // Combobox
     const cbInput = fields[3]!.find('[role="combobox"]');
     expect(fields[3]!.find("label").attributes("for")).toBe(cbInput.attributes("id"));
     expect(cbInput.attributes("required")).toBeDefined();
 
-    // FileInput
     const flInput = fields[4]!.find('input[type="file"]');
     expect(flInput.classes()).toContain("ae-file-input");
     expect(flInput.attributes("disabled")).toBeDefined();
 
-    // DatePicker
     const dpInput = fields[5]!.find("input");
     expect(fields[5]!.find("label").attributes("for")).toBe(dpInput.attributes("id"));
     expect(dpInput.attributes("aria-describedby")).toContain("-help");
@@ -386,19 +380,16 @@ describe("Vue rich form controls", () => {
     );
     cleanups.push(() => w.unmount());
 
-    // Stepper
     await w.find(".ae-stepper button:last-child").trigger("click");
     expect(seats.value).toBe(16);
     await w.find(".ae-stepper input").trigger("keydown", { key: "Home" });
     expect(seats.value).toBe(0);
 
-    // ColorInput
     const hexInput = w.find<HTMLInputElement>('.ae-color-input input:not([type="color"])');
     await hexInput.setValue("#0af");
     await hexInput.trigger("change");
     expect(colour.value).toBe("#00AAFF");
 
-    // TagsInput
     const tagField = w.find<HTMLInputElement>(".ae-tags-input__field");
     await tagField.setValue("waytoolongtag");
     await tagField.trigger("keydown", { key: "Enter" });
@@ -409,7 +400,6 @@ describe("Vue rich form controls", () => {
     expect(tags.value).toEqual(["lancache", "aperture"]);
     expect(w.find(".ae-tags-input__error").exists()).toBe(false);
 
-    // OtpInput paste
     const otpFirst = w.find<HTMLInputElement>(".ae-otp__digit");
     const paste = new ClipboardEvent("paste", {
       bubbles: true,
@@ -422,7 +412,6 @@ describe("Vue rich form controls", () => {
     expect(otp.value).toBe("7391");
     expect(otpCompleted.value).toBe("7391");
 
-    // Dropzone validation
     const dzInput = w.find<HTMLInputElement>('.ae-dropzone input[type="file"]');
     assignFiles(dzInput.element, [new File(["x"], "bad.txt", { type: "text/plain" })]);
     await dzInput.trigger("change");
@@ -492,14 +481,12 @@ describe("Vue rich form controls", () => {
     cleanups.push(() => w.unmount());
     await nextTick();
 
-    // Combobox keyboard nav & generic number selection
     const cbInput = w.find<HTMLInputElement>('[role="combobox"]');
     await cbInput.setValue("gw");
     await cbInput.trigger("keydown", { key: "ArrowDown" });
     await cbInput.trigger("keydown", { key: "Enter" });
     expect(selectedNode.value).toBe(2);
 
-    // FilterSelect indeterminate group toggle + clear
     const groupAll = w.find<HTMLInputElement>(".ae-filter-select__all");
     expect(groupAll.element.indeterminate).toBe(true);
     await groupAll.setValue(true);
@@ -509,7 +496,6 @@ describe("Vue rich form controls", () => {
     await w.find(".ae-filter-select__clear").trigger("click");
     expect(filterValues.value).toEqual([]);
 
-    // DatePicker inline range keyboard nav & pick
     const activeDay = w.find<HTMLButtonElement>('.ae-date-picker__day[tabindex="0"]');
     expect(activeDay.attributes("data-date")).toBe("2026-12-18");
     await activeDay.trigger("keydown", { key: "ArrowRight" });

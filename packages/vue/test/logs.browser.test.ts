@@ -361,30 +361,25 @@ describe("@applied-entropy/vue/logs", () => {
     expect(wrapper.findAll(".ae-log-viewer__line")).toHaveLength(8);
     expect(wrapper.find(".ae-log-viewer__count").text()).toBe("8 / 8");
 
-    // Toggle off info and debug chips.
     await wrapper.find('[data-level="info"]').trigger("click");
     await wrapper.find('[data-level="debug"]').trigger("click");
     expect(wrapper.findAll(".ae-log-viewer__line")).toHaveLength(2);
     expect(wrapper.find(".ae-log-viewer__count").text()).toBe("2 / 8");
 
-    // Search highlights matching substring across visible lines.
     const search = wrapper.find<HTMLInputElement>(".ae-log-viewer__search");
     await search.setValue("UPSTREAM");
     expect(wrapper.findAll(".ae-log-viewer__line")).toHaveLength(2);
     expect(wrapper.findAll(".ae-log-viewer__msg mark")).toHaveLength(2);
 
-    // Unmatched search shows empty filtered state.
     await search.setValue("nonexistent-pattern");
     expect(wrapper.findAll(".ae-log-viewer__line")).toHaveLength(0);
     expect(wrapper.find(".ae-log-viewer__empty").text()).toContain("No lines match");
 
-    // Clear search and restore all levels.
     await search.setValue("");
     await wrapper.find('[data-level="info"]').trigger("click");
     await wrapper.find('[data-level="debug"]').trigger("click");
     expect(wrapper.findAll(".ae-log-viewer__line")).toHaveLength(8);
 
-    // Pause follow by scrolling to top, then append a new entry.
     const bodyEl = wrapper.find<HTMLElement>(".ae-log-viewer__body").element;
     bodyEl.scrollTop = 0;
     bodyEl.dispatchEvent(new Event("scroll"));
@@ -472,7 +467,6 @@ describe("@applied-entropy/vue/logs", () => {
     expect(details()[1]?.open).toBe(true);
     expect(details()[2]?.open).toBe(false);
 
-    // Expand all and collapse all buttons.
     const buttons = wrapper.findAll(".ae-build-log__actions button");
     await buttons[0]!.trigger("click");
     expect(details().every((d) => d.open)).toBe(true);
@@ -480,7 +474,6 @@ describe("@applied-entropy/vue/logs", () => {
     await buttons[1]!.trigger("click");
     expect(details().every((d) => !d.open)).toBe(true);
 
-    // Exposed expandFailed method re-opens failed step.
     wrapper.vm.expandFailed();
     await nextTick();
     expect(details()[1]?.open).toBe(true);

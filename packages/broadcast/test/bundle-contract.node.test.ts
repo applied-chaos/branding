@@ -38,7 +38,6 @@ describe("@applied-entropy/broadcast workspace & NodeCG bundle contract", () => 
     expect(pkg.dependencies["@applied-entropy/styles"]).toBe("workspace:*");
     expect(pkg.dependencies["@applied-entropy/tv"]).toBe("workspace:*");
 
-    // NodeCG mounts must never escape the package via relative parent directories.
     expect(pkg.nodecg.mount.length).toBeGreaterThanOrEqual(4);
     for (const mount of pkg.nodecg.mount) {
       expect(mount.directory).not.toContain("..");
@@ -92,7 +91,6 @@ describe("@applied-entropy/broadcast workspace & NodeCG bundle contract", () => 
       checkHtmlAssets(join(pkgRoot, "dashboard", panel.file));
     }
 
-    // Required brand artwork SVGs and woff2 fonts are staged inside mounted directories.
     const assetsDir = mountMap.get("assets")!;
     for (const svg of ["mark-small-reversed.svg", "mark-reversed.svg", "lockup-stacked-dark.svg"]) {
       expect(existsSync(join(assetsDir, svg))).toBe(true);
@@ -136,7 +134,6 @@ describe("@applied-entropy/broadcast workspace & NodeCG bundle contract", () => 
     expect(replicants.has("rehearsal")).toBe(true);
     expect(listeners.has("resetEvent")).toBe(true);
 
-    // Mutate event replicant and verify resetEvent restores from event.json.
     const eventRep = replicants.get("event")!;
     const originalTitle = (eventRep.value as { event: { title: string } }).event.title;
     eventRep.value = { event: { title: "Mutated" }, schedule: [] };

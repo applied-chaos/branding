@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Split: list, detail and optional aside panes. */
   .ae-split {
     display: grid;
     grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);

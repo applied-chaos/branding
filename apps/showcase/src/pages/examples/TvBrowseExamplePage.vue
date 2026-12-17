@@ -344,8 +344,8 @@ onBeforeUnmount(() => {
       <div class="ae-cluster">
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': screen === 'landing' }"
+          class="ae-btn ae-btn--sm"
+          :class="screen === 'landing' ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-view="landing"
           @click="showScreen('landing')"
         >
@@ -353,8 +353,8 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': screen === 'library' }"
+          class="ae-btn ae-btn--sm"
+          :class="screen === 'library' ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-view="library"
           @click="showScreen('library')"
         >
@@ -362,8 +362,8 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
-          :class="{ 'sc-btn--primary': screen === 'details' }"
+          class="ae-btn ae-btn--sm"
+          :class="screen === 'details' ? 'ae-btn--primary' : 'ae-btn--ghost'"
           data-tv-view="details"
           @click="openDetails(ITEMS[3]!, 'Video / Films')"
         >

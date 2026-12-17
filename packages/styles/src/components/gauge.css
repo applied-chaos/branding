@@ -94,7 +94,6 @@
     text-align: center;
   }
 
-  /* Linear label row above a progress bar or meter. */
   .ae-gauge--linear,
   .ae-gauge:has(> .ae-gauge__head) {
     display: grid;

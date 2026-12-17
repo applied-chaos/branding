@@ -114,25 +114,21 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     const railBtn = fixture.root.querySelector<HTMLButtonElement>("#rail-btn")!;
     const sideLink = fixture.root.querySelector<HTMLAnchorElement>("#side-link")!;
 
-    // Click toggle collapses to rail and stores "on" under ae-rail:lancache-test
     railBtn.click();
     expect(app.dataset.rail).toBe("on");
     expect(localStorage.getItem("ae-rail:lancache-test")).toBe("on");
     expect(railBtn.querySelector(".ae-sidebar__label")?.textContent).toBe("Expand sidebar");
     expect(railBtn.hasAttribute("aria-expanded")).toBe(false);
 
-    // Nopeek adds tooltips when collapsed, removes when expanded
     app.classList.add("ae-app--rail-nopeek");
     await new Promise((r) => setTimeout(r, 20));
     expect(sideLink.title).toBe("Overview");
 
-    // "[" keyboard shortcut expands back and persists "off"
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "[", bubbles: true }));
     expect(app.dataset.rail).toBe("off");
     expect(localStorage.getItem("ae-rail:lancache-test")).toBe("off");
     expect(sideLink.hasAttribute("title")).toBe(false);
 
-    // Auto-collapse between 861px and 1279px measured against viewport width
     app.classList.remove("ae-app--rail-nopeek");
     delete app.dataset.rail;
     app.classList.add("ae-app--rail-auto");
@@ -145,7 +141,6 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     window.dispatchEvent(new Event("resize"));
     expect(app.hasAttribute("data-rail-auto")).toBe(false);
 
-    // Programmatic handle API
     const progApp = createAppShell(app, { railKey: "prog-shell" });
     cleanups.push(() => progApp.destroy());
     progApp.setCollapsed(true);
@@ -190,18 +185,15 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
 
     t0.focus();
     t0.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-    // Skips disabled t1 and activates t2
     expect(document.activeElement).toBe(t2);
     expect(t2.getAttribute("aria-selected")).toBe("true");
     expect(p0.hidden).toBe(true);
     expect(p2.hidden).toBe(false);
 
-    // Home returns to t0
     t2.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
     expect(document.activeElement).toBe(t0);
     expect(t0.getAttribute("aria-selected")).toBe("true");
 
-    // Vertical tabs respond to ArrowDown
     const vt0 = fixture.root.querySelector<HTMLButtonElement>("#vt0")!;
     const vt1 = fixture.root.querySelector<HTMLButtonElement>("#vt1")!;
     vt0.focus();
@@ -209,7 +201,6 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     expect(document.activeElement).toBe(vt1);
     expect(vt1.getAttribute("aria-selected")).toBe("true");
 
-    // Programmatic handle
     const hTabs = fixture.root.querySelector<HTMLElement>("#h-tabs")!;
     const tabHandle = createTabs(hTabs);
     cleanups.push(() => tabHandle.destroy());
@@ -311,12 +302,10 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     const wz = createWizard(form);
     cleanups.push(() => wz.destroy());
 
-    // Empty required input blocks Next and marks step 0 as error
     expect(wz.next()).toBe(false);
     expect(form.querySelectorAll(".ae-wizard__step")[0]?.getAttribute("data-state")).toBe("error");
     expect(form.querySelector("#wz-host")?.getAttribute("aria-invalid")).toBe("true");
 
-    // Fill input, advance to review
     const hostInput = form.querySelector<HTMLInputElement>("#wz-host")!;
     hostInput.value = "lancache-01";
     hostInput.dispatchEvent(new Event("input", { bubbles: true }));
@@ -325,12 +314,10 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     expect(form.querySelector("[data-ae-wizard-summary]")?.textContent).toContain("lancache-01");
     expect(form.querySelector("[data-ae-wizard-next]")?.textContent).toBe("Create node");
 
-    // Final Next completes wizard
     expect(wz.next()).toBe(true);
     expect(doneFired).toBe(true);
     expect(form.querySelector<HTMLElement>("[data-ae-wizard-success]")?.hidden).toBe(false);
 
-    // Reset returns to step 0
     wz.reset();
     expect(wz.getIndex()).toBe(0);
     expect(form.querySelector<HTMLElement>("[data-ae-wizard-success]")?.hidden).toBe(true);

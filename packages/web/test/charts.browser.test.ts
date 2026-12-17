@@ -99,7 +99,6 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(host.querySelectorAll("rect.ae-chart__area")).toHaveLength(1);
     expect(host.querySelectorAll(".ae-legend li").length).toBe(3);
 
-    // Focus hit column -> tooltip opens and cursor moves.
     const hit = host.querySelector<SVGRectElement>(".ae-chart__hit")!;
     hit.focus();
     const tip = document.querySelector<HTMLElement>(".ae-chart-tip");
@@ -112,12 +111,10 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(cursor.style.opacity).toBe("1");
     expect(cursor.getAttribute("x1")).toBe(hit.dataset.x);
 
-    // Escape dismisses tooltip and hides cursor.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(tip?.hasAttribute("data-open")).toBe(false);
     expect(cursor.style.opacity).toBe("0");
 
-    // Open "View as table" disclosure.
     const details = host.querySelector<HTMLDetailsElement>(".ae-chart__table")!;
     expect(details.open).toBe(false);
     details.querySelector("summary")!.click();
@@ -126,7 +123,6 @@ describe("@applied-entropy/web/charts mountChart", () => {
 
     await assertAccessible(fixture.root);
 
-    // Update transitions cleanly to empty state with default copy ("No data available").
     handle.update({
       title: "Latency and throughput",
       type: "line",
@@ -137,7 +133,6 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(host.querySelector(".ae-chart-empty")?.textContent).toContain("No data available");
     expect(host.textContent?.toLowerCase()).not.toContain("bridge");
 
-    // Update to loading skeleton state.
     handle.update({
       title: "Latency and throughput",
       loading: true,
@@ -145,7 +140,6 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(host.querySelector(".ae-chart-skeleton")).toBeTruthy();
     expect(host.querySelectorAll(".ae-chart-skeleton > .ae-skeleton").length).toBeGreaterThan(0);
 
-    // Destroy cleans up DOM and floating tooltip.
     handle.destroy();
     expect(host.innerHTML).toBe("");
     expect(document.querySelector(".ae-chart-tip")).toBeNull();
@@ -262,10 +256,20 @@ describe("@applied-entropy/web/charts mountChart", () => {
     `);
     cleanups.push(fixture.cleanup);
 
-    const teardown = initCharts(fixture.root);
-    cleanups.push(teardown);
+    const handle = initCharts(fixture.root);
+    cleanups.push(() => handle.destroy());
 
+    expect(typeof handle.update).toBe("function");
+    expect(typeof handle.destroy).toBe("function");
     expect(fixture.root.querySelectorAll("#decl .ae-chart__bar")).toHaveLength(2);
+
+    const lateChart = document.createElement("div");
+    lateChart.id = "decl-late";
+    lateChart.setAttribute("data-ae-chart", "");
+    lateChart.innerHTML = `<script type="application/json">{"title":"Late bar","type":"bar","categories":["X"],"series":[{"name":"Hits","values":[5]}]}</script>`;
+    fixture.root.querySelector("main")!.append(lateChart);
+    handle.update();
+    expect(fixture.root.querySelectorAll("#decl-late .ae-chart__bar")).toHaveLength(1);
 
     const staticMark = fixture.root.querySelector<HTMLButtonElement>("#static-mark")!;
     staticMark.focus();
@@ -273,11 +277,10 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(tip?.hasAttribute("data-open")).toBe(true);
     expect(tip?.textContent).toContain("42");
 
-    teardown();
+    handle.destroy();
     expect(document.querySelector(".ae-chart-tip")).toBeNull();
     staticMark.blur();
 
-    // attachChartTooltips works independently and cleans up on teardown.
     const detach = attachChartTooltips(fixture.root);
     staticMark.focus();
     expect(document.querySelector(".ae-chart-tip[data-open]")).toBeTruthy();

@@ -387,7 +387,6 @@ describe("@applied-entropy/vue/planning", () => {
 
     expect(wrapper.find(".ae-calendar__title").text()).toBe("December 2026");
 
-    // Keyboard ArrowRight moves focus to 19 Dec.
     const day18 = wrapper.find<HTMLButtonElement>('.ae-calendar__num[data-date="2026-12-18"]');
     day18.element.focus();
     await day18.trigger("keydown", { key: "ArrowRight" });
@@ -395,7 +394,6 @@ describe("@applied-entropy/vue/planning", () => {
     expect(focus.value).toBe("2026-12-19");
     expect(document.activeElement?.getAttribute("data-date")).toBe("2026-12-19");
 
-    // Next month & Today.
     await wrapper.find('[data-cal-nav="next"]').trigger("click");
     await nextTick();
     expect(wrapper.find(".ae-calendar__title").text()).toBe("January 2027");
@@ -403,7 +401,6 @@ describe("@applied-entropy/vue/planning", () => {
     await nextTick();
     expect(focus.value).toBe("2026-12-13");
 
-    // Clicking "+1 more" switches to week view on 17 Dec.
     await wrapper.find('[data-more="2026-12-17"]').trigger("click");
     await nextTick();
     expect(view.value).toBe("week");
@@ -435,7 +432,6 @@ describe("@applied-entropy/vue/planning", () => {
     const colCounts = () => wrapper.findAll(".ae-kanban__count").map((el) => el.text());
     expect(colCounts()).toEqual(["2", "1", "0"]);
 
-    // 1. Keyboard Alt+ArrowRight moves c1 to doing and retains focus.
     const card1 = wrapper.find<HTMLElement>('[data-card="c1"]');
     card1.element.focus();
     await card1.trigger("keydown", { key: "ArrowRight", altKey: true });
@@ -446,14 +442,12 @@ describe("@applied-entropy/vue/planning", () => {
     );
     expect(document.activeElement?.getAttribute("data-card")).toBe("c1");
 
-    // 2. Keyboard Alt+ArrowUp reorders c1 to position 1 within doing.
     await wrapper
       .find<HTMLElement>('[data-card="c1"]')
       .trigger("keydown", { key: "ArrowUp", altKey: true });
     await nextTick();
     expect(columns.value[1]?.cards.map((c) => c.id)).toEqual(["c1", "c3"]);
 
-    // 3. Accessible popover "Move to" menu moves c1 to Done.
     const moveBtn = wrapper.find<HTMLButtonElement>('[data-card="c1"] .ae-kanban__move');
     await moveBtn.trigger("click");
     await nextTick();
@@ -469,7 +463,6 @@ describe("@applied-entropy/vue/planning", () => {
     expect(columns.value[2]?.cards.map((c) => c.id)).toEqual(["c1"]);
     expect(wrapper.find(".ae-kanban__live").text()).toBe("Moved Confirm catering numbers to Done");
 
-    // 4. HTML5 drag-and-drop moves c2 to Done.
     const card2 = wrapper.find<HTMLElement>('[data-card="c2"]');
     const doneCol = wrapper.find<HTMLElement>('[data-col="done"]');
     const dt = new DataTransfer();

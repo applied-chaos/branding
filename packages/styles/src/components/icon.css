@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Custom SVG escape hatch for AeIcon (#icon / default slot) without CSS mask clipping. */
   .ae-i--custom {
     display: inline-flex;
     align-items: center;

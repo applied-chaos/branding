@@ -22,18 +22,19 @@ function stripFencedCodeBlocks(content: string): string {
   return content.replace(/```[\s\S]*?```/g, "");
 }
 
+const MARKDOWN_LINK_RE = /!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+const HTML_LINK_ATTR_RE = /\b(?:href|src|srcset)=["']([^"']+)["']/gi;
+
 function extractLocalLinks(filePath: string, content: string): string[] {
   const prose = filePath.endsWith(".md") ? stripFencedCodeBlocks(content) : content;
   const targets: string[] = [];
 
-  // Markdown links and images: [text](target)
-  for (const match of prose.matchAll(/!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+  for (const match of prose.matchAll(MARKDOWN_LINK_RE)) {
     const raw = match[1];
     if (raw) targets.push(raw);
   }
 
-  // HTML attributes: href="...", src="...", srcset="..."
-  for (const match of prose.matchAll(/\b(?:href|src|srcset)=["']([^"']+)["']/gi)) {
+  for (const match of prose.matchAll(HTML_LINK_ATTR_RE)) {
     const raw = match[1];
     if (!raw) continue;
     for (const part of raw.split(",")) {
@@ -217,12 +218,10 @@ describe("1.0 documentation, migration guide, and Platform Kits", () => {
 
     const migration = readFileSync(migrationPath, "utf8");
 
-    // No em dashes in updated 1.0 docs
     expect(readme).not.toContain("\u2014");
     expect(design).not.toContain("\u2014");
     expect(migration).not.toContain("\u2014");
 
-    // Canonical GLOSSARY.md terminology in README and DESIGN
     for (const term of [
       "Core Styles",
       "Headless Core",
@@ -234,7 +233,6 @@ describe("1.0 documentation, migration guide, and Platform Kits", () => {
       expect(design).toContain(term);
     }
 
-    // All required migration guide topics and APIs
     const requiredTopics = [
       "@applied-entropy/styles",
       "@applied-entropy/core",
@@ -315,6 +313,8 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
 
       if (pkg.isStyles) {
         expect(manifest.sideEffects).toEqual(["**/*.css"]);
+      } else if (pkg.name === "@applied-entropy/web") {
+        expect(manifest.sideEffects).toEqual(["./dist/ae.iife.js"]);
       } else {
         expect(manifest.sideEffects).toBe(false);
       }
@@ -347,7 +347,6 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
         }
       }
 
-      // Ensure no tracer stub leaks into any built dist/ file
       const distFiles = walkFiles(resolve(REPO_ROOT, pkg.dir, "dist"), [".js", ".css", ".d.ts"]);
       for (const distFile of distFiles) {
         expect(distFile.toLowerCase()).not.toContain("tracer");
@@ -368,6 +367,7 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       "applied-entropy.css",
       "index.css",
       "all.css",
+      "icons.css",
       "charts.css",
       "logs.css",
       "media.css",
@@ -375,9 +375,15 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       "content.css",
     ]) {
       const css = readFileSync(resolve(stylesDist, cssFile), "utf8");
-      expect(css, `${cssFile} missing Cascade Layer order`).toContain(
-        "@layer ae.tokens, ae.base, ae.components, ae.utilities;",
-      );
+      const layerOrderIdx = css.indexOf("@layer ae.tokens, ae.base, ae.components, ae.utilities;");
+      expect(layerOrderIdx, `${cssFile} missing Cascade Layer order`).toBeGreaterThanOrEqual(0);
+      const componentsLayerIdx = css.indexOf("@layer ae.components");
+      if (componentsLayerIdx >= 0) {
+        expect(
+          layerOrderIdx,
+          `${cssFile} layer order must precede @layer ae.components`,
+        ).toBeLessThan(componentsLayerIdx);
+      }
     }
 
     const allDistFiles = walkFiles(stylesDist, [""]);
@@ -427,7 +433,6 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       expect(changesetConfig.ignore).toContain(name);
     }
 
-    // Pending 1.0.0 major changeset exists for develop -> main cutover
     const changesetFiles = readdirSync(resolve(REPO_ROOT, ".changeset")).filter(
       (file) => file.endsWith(".md") && file !== "README.md",
     );
@@ -437,11 +442,9 @@ describe("1.0 package release contract and CI/Changesets readiness", () => {
       .join("\n");
     expect(changesetBody).toMatch(/"@applied-entropy\/styles":\s*major/);
 
-    // Static Showcase build ready for GitHub Pages (index.html + 404.html)
     expect(existsSync(resolve(REPO_ROOT, "apps/showcase/dist/index.html"))).toBe(true);
     expect(existsSync(resolve(REPO_ROOT, "apps/showcase/dist/404.html"))).toBe(true);
 
-    // GitHub Actions CI & Release workflows match workspace scripts and Pages artifact path
     const ciYml = readFileSync(resolve(REPO_ROOT, ".github/workflows/ci.yml"), "utf8");
     expect(ciYml).toContain("- develop");
     expect(ciYml).toContain("pnpm build");

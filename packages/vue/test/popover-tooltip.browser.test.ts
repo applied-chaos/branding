@@ -133,13 +133,11 @@ describe("AePopover", () => {
     expect(pop.matches(":popover-open")).toBe(true);
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
 
-    // Flipped above trigger and clamped inside right viewport margin.
     const triggerRect = trigger.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
     expect(popRect.bottom).toBeLessThanOrEqual(triggerRect.top - 5);
     expect(popRect.right).toBeLessThanOrEqual(window.innerWidth - 7);
 
-    // Closing updates v-model:open and returns focus.
     open.value = false;
     await nextTick();
     expect(pop.matches(":popover-open")).toBe(false);
@@ -222,12 +220,10 @@ describe("AeTooltip", () => {
     btn.focus();
     await nextTick();
     expect(tip.hasAttribute("data-open")).toBe(true);
-    // Near top edge with forceFallback -> flipped below trigger.
     expect(tip.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       btn.getBoundingClientRect().bottom + 6,
     );
 
-    // Escape dismisses tooltip cleanly while keeping focus on trigger.
     btn.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await nextTick();
     expect(wrapper.element.hasAttribute("data-ae-dismissed")).toBe(true);

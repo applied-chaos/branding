@@ -170,7 +170,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Selected: checked checkbox (CSS-only) or explicit data-selected. */
   .ae-table tbody tr[data-selected] > *,
   .ae-table tbody tr:has(.ae-table__check input:checked) > * {
     background: var(--ae-selected);
@@ -191,7 +190,6 @@
     text-align: end;
   }
 
-  /* Sortable header button inside th[aria-sort]. */
   .ae-table__sort {
     display: inline-flex;
     align-items: center;
@@ -258,7 +256,6 @@
     margin-inline-end: auto;
   }
 
-  /* Linked rows stretch the semibold text-colour link across the row; controls stay above it. */
   .ae-table--links tbody tr {
     position: relative;
     cursor: pointer;

@@ -81,12 +81,10 @@ describe("@applied-entropy/web Modal & Drawer", () => {
     expect(basicDialog.open).toBe(true);
     await assertAccessible(fixture.root);
 
-    // Backdrop click closes light-dismiss modal and restores focus to opener.
     basicDialog.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(basicDialog.open).toBe(false);
     expect(document.activeElement).toBe(openBtn);
 
-    // Alertdialog disables light dismiss even when data-ae-light-dismiss is present.
     const alertTrigger = fixture.root.querySelector<HTMLButtonElement>("#open-alert")!;
     const alertDialog = fixture.root.querySelector<HTMLDialogElement>("#dlg-alert")!;
     const alertHandle = createModal(alertDialog, { alert: true, persistent: true });
@@ -96,17 +94,14 @@ describe("@applied-entropy/web Modal & Drawer", () => {
     alertHandle.open();
     expect(alertDialog.open).toBe(true);
 
-    // Backdrop click does NOT close alertdialog.
     alertDialog.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(alertDialog.open).toBe(true);
 
-    // Cancel event (Escape) is prevented when persistent: true.
     const cancelEvent = new Event("cancel", { cancelable: true });
     alertDialog.dispatchEvent(cancelEvent);
     expect(cancelEvent.defaultPrevented).toBe(true);
     expect(alertDialog.open).toBe(true);
 
-    // Typed confirmation enables action only when value matches.
     const input = fixture.root.querySelector<HTMLInputElement>("#typed-name")!;
     const deleteBtn = fixture.root.querySelector<HTMLButtonElement>("#alert-delete")!;
     expect(deleteBtn.disabled).toBe(true);
@@ -160,13 +155,11 @@ describe("@applied-entropy/web Modal & Drawer", () => {
 
     await assertAccessible(fixture.root);
 
-    // Switch side dynamically to right.
     drawerHandle.update({ side: "right", size: "md" });
     drawer.getAnimations().forEach((anim) => anim.finish());
     expect(drawer.classList.contains("ae-drawer--left")).toBe(false);
     expect(Math.round(drawer.getBoundingClientRect().right)).toBe(window.innerWidth);
 
-    // Backdrop click closes and restores focus.
     drawer.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(drawer.open).toBe(false);
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -189,7 +182,6 @@ describe("@applied-entropy/web Toasts", () => {
     cleanups.push(fixture.cleanup);
 
     const dialog = fixture.root.querySelector<HTMLDialogElement>("#blocking-modal")!;
-    // Trigger an earlier toast before the modal opens, then open the modal and push another toast to verify re-promotion.
     toast({ title: "Earlier toast", tone: "info", timeout: 0 });
     dialog.showModal();
     expect(dialog.open).toBe(true);
@@ -210,7 +202,6 @@ describe("@applied-entropy/web Toasts", () => {
     expect(toastEl).toBeTruthy();
     toastEl.getAnimations().forEach((anim) => anim.finish());
 
-    // Manual popover is open in the browser top layer and renders with full visible geometry above the modal backdrop.
     expect(getComputedStyle(region).display).toBe("flex");
     const rect = toastEl.getBoundingClientRect();
     expect(rect.width).toBeGreaterThan(100);
@@ -244,7 +235,6 @@ describe("@applied-entropy/web Toasts", () => {
     expect(document.querySelectorAll(".ae-toasts .ae-toast")).toHaveLength(1);
     expect(document.querySelector(".ae-toast--warning")?.textContent).toContain("Declarative");
 
-    // Push 4 more so total would be 5 -> oldest dropped, capped at 4.
     for (let i = 1; i <= 4; i += 1) {
       toast({ title: `Item ${i}`, tone: "info", timeout: 0 });
     }
@@ -253,7 +243,6 @@ describe("@applied-entropy/web Toasts", () => {
     );
     expect(items).toEqual(["Item 1", "Item 2", "Item 3", "Item 4"]);
 
-    // Dedicated region testing hover pause & manual dismiss.
     const region = createToastRegion({ exitDuration: 0 });
     cleanups.push(() => region.destroy());
 
@@ -263,7 +252,6 @@ describe("@applied-entropy/web Toasts", () => {
     await new Promise((resolve) => setTimeout(resolve, 130));
     expect(region.element.querySelectorAll(".ae-toast")).toHaveLength(1);
 
-    // Manual dismiss removes toast and closes manual popover.
     toastEl.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!.click();
     expect(region.element.querySelectorAll(".ae-toast")).toHaveLength(0);
     expect(region.element.matches(":popover-open")).toBe(false);
@@ -281,7 +269,6 @@ describe("@applied-entropy/web Unified confirm()", () => {
 
     const opener = fixture.root.querySelector<HTMLButtonElement>("#opener")!;
 
-    // 1. Confirm click -> true
     opener.focus();
     const pConfirm = confirm({
       title: "Purge cache?",
@@ -303,7 +290,6 @@ describe("@applied-entropy/web Unified confirm()", () => {
     await expect(pConfirm).resolves.toBe(true);
     expect(document.activeElement).toBe(opener);
 
-    // 2. Cancel click -> false
     opener.focus();
     const pCancel = confirm({ title: "Restart service?", tone: "warning" });
     const dialog2 = document.querySelector<HTMLDialogElement>("dialog[data-ae-confirm-dialog]")!;
@@ -311,7 +297,6 @@ describe("@applied-entropy/web Unified confirm()", () => {
     await expect(pCancel).resolves.toBe(false);
     expect(document.activeElement).toBe(opener);
 
-    // 3. Backdrop click -> false
     opener.focus();
     const pBackdrop = confirm({ title: "Discard draft?" });
     const dialog3 = document.querySelector<HTMLDialogElement>("dialog[data-ae-confirm-dialog]")!;
@@ -319,7 +304,6 @@ describe("@applied-entropy/web Unified confirm()", () => {
     await expect(pBackdrop).resolves.toBe(false);
     expect(document.activeElement).toBe(opener);
 
-    // 4. Escape (cancel event -> close) -> false
     opener.focus();
     const pEscape = confirm({ title: "Sign out?" });
     const dialog4 = document.querySelector<HTMLDialogElement>("dialog[data-ae-confirm-dialog]")!;

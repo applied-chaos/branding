@@ -35,7 +35,6 @@
     margin-inline: -2px;
   }
 
-  /* Variants */
   .ae-btn--primary {
     --ae-btn-divider: color-mix(in srgb, var(--ae-accent-fg) 28%, transparent);
 
@@ -69,6 +68,9 @@
     color: var(--ae-fg);
     border-color: var(--ae-border-strong);
     box-shadow: var(--ae-shadow-control);
+    transition:
+      border-color var(--ae-duration) var(--ae-ease),
+      transform var(--ae-duration-fast) var(--ae-ease);
   }
 
   .ae-btn--ghost:hover {
@@ -140,7 +142,6 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 22%, transparent);
   }
 
-  /* Sizes */
   .ae-btn--sm {
     min-height: var(--ae-control-sm);
     padding: 0 10px;
@@ -163,7 +164,6 @@
     height: 20px;
   }
 
-  /* Block & icon-only */
   .ae-btn--block {
     display: flex;
     width: 100%;
@@ -206,7 +206,6 @@
     color: var(--ae-fg);
   }
 
-  /* States: disabled, busy, pressed */
   .ae-btn:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.45;
     cursor: not-allowed;
@@ -242,7 +241,6 @@
     color: var(--ae-info);
   }
 
-  /* Count chip */
   .ae-btn__count {
     display: inline-flex;
     align-items: center;

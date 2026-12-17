@@ -100,7 +100,6 @@ describe("AeButton, AeButtonGroup, and AeSplitButton", () => {
       assertVisualParity(fixture.root.querySelector("#native-group .ae-btn-group")!, group.element);
       assertVisualParity(fixture.root.querySelector("#native-split .ae-split-btn")!, split.element);
 
-      // Ink-on-Cyan rule: primary button always carries Ink (#0b0d17 -> rgb(11, 13, 23)) text.
       expect(getComputedStyle(primary.element).color).toBe("rgb(11, 13, 23)");
 
       await assertAccessible(fixture.root);

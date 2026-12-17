@@ -37,7 +37,6 @@ describe("Native Helpers: buttons, press groups, copy, tags, and toolbar", () =>
     `);
     cleanups.push(fixture.cleanup);
 
-    // Double init must remain idempotent (no double-flipping back to original state).
     const h1 = init(fixture.root);
     const h2 = init(fixture.root);
     cleanups.push(() => {
@@ -239,7 +238,6 @@ describe("Native Helpers: buttons, press groups, copy, tags, and toolbar", () =>
     rm1.click();
     expect(removedFired).toBe(true);
     expect(tag1.hidden).toBe(true);
-    // Focus moves cleanly to the remaining removable tag button.
     expect(document.activeElement).toBe(rm2);
 
     selTag.click();
@@ -253,7 +251,6 @@ describe("Native Helpers: buttons, press groups, copy, tags, and toolbar", () =>
     progTag.click();
     expect(progTag.getAttribute("aria-pressed")).toBe("false");
 
-    // Dynamically inserted tag works via observe().
     const dynamicTag = document.createElement("button");
     dynamicTag.type = "button";
     dynamicTag.className = "ae-tag";

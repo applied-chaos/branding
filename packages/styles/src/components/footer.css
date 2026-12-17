@@ -49,7 +49,7 @@
     list-style: none;
   }
 
-  .ae-footer__links li + li {
+  .ae-footer__links > li {
     margin: 0;
   }
 
@@ -95,6 +95,14 @@
     --ae-weight-display: 740;
 
     color-scheme: dark;
+  }
+
+  .ae-footer--ink .ae-logo--light {
+    display: none;
+  }
+
+  .ae-footer--ink .ae-logo--dark {
+    display: block;
   }
 
   @media (width <= 719px) {

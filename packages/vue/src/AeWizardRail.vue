@@ -75,14 +75,17 @@ function resolveStepControl(step: AeWizardStep) {
   };
 }
 
+function isModifiedClick(event: MouseEvent): boolean {
+  return event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
 function handleClick(event: MouseEvent, step: AeWizardStep): void {
   if (isStepDisabled(step)) {
     event.preventDefault();
     return;
   }
   if (isInteractiveLink(step)) {
-    // Plain clicks notify Vue listeners; modified clicks preserve browser navigation.
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    if (isModifiedClick(event)) {
       return;
     }
     event.preventDefault();

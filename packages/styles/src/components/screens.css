@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Standalone full-viewport screens (sign-in, recovery, error and maintenance pages). */
   .ae-screen {
     min-height: 100dvh;
     display: flex;

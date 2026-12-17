@@ -67,7 +67,6 @@
     --ae-modal-width: 1040px;
   }
 
-  /* Centre over the main area inside an .ae-app with a visible sidebar or rail. */
   @container ae-app (min-width: 861px) {
     .ae-modal {
       inset-inline-start: var(--ae-sidebar);
@@ -134,7 +133,6 @@
     margin-bottom: 0;
   }
 
-  /* :where keeps classed headings in charge of their own spacing. */
   .ae-modal__body :where(h3, h4) {
     margin: 20px 0 6px;
     font: var(--ae-weight-display) 16px / 1.3 var(--ae-font-display);

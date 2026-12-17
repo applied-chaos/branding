@@ -90,7 +90,6 @@ describe("Showcase Tier 1 primitives pages", () => {
     await nextTick();
     expect(vueCopy.attributes("data-copied")).toBe("");
 
-    // Navigate to Badges and tags and exercise removable/selectable tags.
     window.location.hash = "#/components/badges-tags";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();

@@ -419,7 +419,6 @@
     padding-inline-start: 0;
   }
 
-  /* Rail: icons only at 72px. Every link carries title and aria-label. */
   .ae-sidebar--rail {
     width: var(--ae-rail);
   }

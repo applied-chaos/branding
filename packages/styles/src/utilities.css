@@ -1,5 +1,4 @@
 @layer ae.utilities {
-  /* Layout & containers */
   .ae-container {
     max-width: var(--ae-container);
     margin-inline: auto;
@@ -109,7 +108,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* Reading measure cap lives strictly on .ae-prose, never on global paragraphs (DESIGN.md). */
   .ae-prose {
     max-width: 70ch;
     font-size: var(--ae-text-body);
@@ -272,7 +270,6 @@
     border-radius: var(--ae-radius-xs);
   }
 
-  /* Brand dividers and theme-aware logos */
   .ae-spectrum-bar {
     height: 14px;
     border-radius: var(--ae-radius-pill);
@@ -308,7 +305,6 @@
     display: block;
   }
 
-  /* Typography & accessibility utilities */
   .ae-visually-hidden,
   .ae-sr-only {
     position: absolute;

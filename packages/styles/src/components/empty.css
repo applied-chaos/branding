@@ -26,7 +26,6 @@
     color: var(--ae-fg);
   }
 
-  /* Empty-state copy keeps a narrow centred line length (DESIGN.md reading-measure exception). */
   .ae-empty__text {
     margin: 0;
     max-width: 44ch;

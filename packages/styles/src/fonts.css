@@ -20,7 +20,6 @@
     font-display: swap;
   }
 
-  /* Width-matched local fallbacks prevent layout shift before Red Hat web fonts swap in. */
   @font-face {
     font-family: "Red Hat Display Fallback";
     src: local("Arial"), local("Liberation Sans");

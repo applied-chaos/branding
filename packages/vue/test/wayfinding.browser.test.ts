@@ -222,7 +222,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
         rail.element,
       );
 
-      // Verify 2px cyan current indicators on Tabs and AnchorNav
       const activeTab = tabs.find('[aria-selected="true"]').element;
       expect(getComputedStyle(activeTab, "::after").height).toBe("2px");
       const activeAnchor = anchor.find('a[aria-current="location"]').element;
@@ -236,7 +235,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     const fixture = mountFixture(`<main id="host"></main>`);
     cleanups.push(fixture.cleanup);
 
-    // Panel mode roving focus (skipping disabled)
     const active = ref("a");
     const panelTabs = mount(
       defineComponent({
@@ -271,7 +269,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     expect(document.activeElement).toBe(buttons[2]!.element);
     panelTabs.unmount();
 
-    // Link resolution: 1) createAppliedEntropy({ linkComponent }), 2) RouterLink, 3) <a> fallback
     const CustomLink = defineComponent({
       name: "CustomLink",
       props: { to: { type: [String, Object], required: true } },
@@ -354,7 +351,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     const firstStepLink = railFallback.find("a.ae-wizard__tab");
     expect(firstStepLink.attributes("href")).toBe("/setup/verify");
     expect(firstStepLink.attributes("to")).toBeUndefined();
-    // Non-icon step starts numbering at 1
     expect(railFallback.findAll(".ae-wizard__num")[1]?.text()).toBe("1");
     railFallback.unmount();
   });
@@ -377,7 +373,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     `);
     cleanups.push(fixture.cleanup);
 
-    // Breadcrumb collapsed -> expand
     const bc = mount(AeBreadcrumb, {
       props: {
         maxItems: 3,
@@ -397,7 +392,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     expect(bc.find(".ae-breadcrumb__more").exists()).toBe(false);
     expect(bc.findAll(".ae-breadcrumb__item")).toHaveLength(5);
 
-    // Pagination page change
     const page = ref(1);
     const pg = mount(AePagination, {
       props: {
@@ -416,7 +410,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     await pg.find('button[aria-label="Next page"]').trigger("click");
     expect(page.value).toBe(2);
 
-    // AnchorNav scroll spy
     const activeSection = ref("v-sec-1");
     const pane = fixture.root.querySelector<HTMLElement>("#v-pane")!;
     const anchor = mount(AeAnchorNav, {
@@ -439,7 +432,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     await nextTick();
     expect(activeSection.value).toBe("v-sec-2");
 
-    // Steps with #description and #actions slots
     const steps = mount(AeSteps, {
       props: {
         label: "Deploy steps",
@@ -456,7 +448,6 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
     expect(steps.find("code").text()).toBe("config.toml");
     expect(steps.find(".ae-steps__action button").text()).toBe("Run check");
 
-    // Wizard multi-step validation, error, complete, reset
     let allowStep1 = false;
     let completed = false;
     const wz = mount(AeWizard, {

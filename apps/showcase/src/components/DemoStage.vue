@@ -160,7 +160,12 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <button type="button" class="sc-btn sc-btn--sm" data-code-copy @click="handleCopy">
+        <button
+          type="button"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
+          data-code-copy
+          @click="handleCopy"
+        >
           <i
             class="ae-i ae-i--sm"
             :class="copyState === 'copied' ? 'ae-i-check' : 'ae-i-copy'"

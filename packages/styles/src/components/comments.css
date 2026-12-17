@@ -1,0 +1,119 @@
+@layer ae.components {
+  .ae-comments {
+    display: grid;
+    gap: var(--ae-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-comments > li {
+    margin: 0;
+  }
+
+  .ae-comment {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--ae-space-3);
+  }
+
+  .ae-comment__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px var(--ae-space-2);
+    font-size: var(--ae-text-small);
+    color: var(--ae-muted);
+  }
+
+  .ae-comment__author {
+    font-weight: 700;
+    font-size: var(--ae-text-ui);
+    color: var(--ae-fg);
+  }
+
+  .ae-comment__body {
+    margin: 2px 0 0;
+    font-size: var(--ae-text-ui);
+    line-height: 1.5;
+  }
+
+  .ae-comment__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-comment__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-1) var(--ae-space-2);
+    margin-top: var(--ae-space-2);
+  }
+
+  .ae-comment__actions .ae-btn--quiet {
+    color: var(--ae-muted);
+  }
+
+  .ae-comment__actions .ae-btn--quiet:hover {
+    color: var(--ae-fg);
+  }
+
+  .ae-comment__replies {
+    grid-column: 2;
+    display: grid;
+    gap: var(--ae-space-4);
+    margin: var(--ae-space-3) 0 0;
+    padding: 0 0 0 var(--ae-space-4);
+    list-style: none;
+    border-inline-start: 1px solid var(--ae-border);
+  }
+
+  .ae-comment__replies > li {
+    margin: 0;
+  }
+
+  .ae-reactions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-1) var(--ae-space-2);
+  }
+
+  .ae-reaction {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 0 9px;
+    background: var(--ae-panel);
+    border: 1px solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-pill);
+    color: var(--ae-muted);
+    font: 600 var(--ae-text-caption) / 1 var(--ae-font-text);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      border-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-reaction:hover {
+    background: var(--ae-hover);
+    color: var(--ae-fg);
+  }
+
+  .ae-reaction[aria-pressed="true"] {
+    background: var(--ae-selected);
+    border-color: var(--ae-accent);
+    color: var(--ae-info);
+  }
+
+  .ae-reaction .ae-i {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .ae-reaction:focus-visible {
+    outline-offset: 2px;
+  }
+}

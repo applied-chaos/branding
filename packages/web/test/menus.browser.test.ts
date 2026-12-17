@@ -76,27 +76,22 @@ describe("@applied-entropy/web Menu", () => {
       expect(document.activeElement).toBe(fixture.root.querySelector("#mi-rename"));
     });
 
-    // ArrowDown skips aria-disabled="true" item ("Restart node") -> "Duplicate".
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#mi-dup"));
 
-    // End jumps to last enabled item ("Remove node"); Home jumps back to "Rename".
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#mi-remove"));
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#mi-rename"));
 
-    // Type-ahead "r" from "Rename" skips disabled "Restart node" -> "Rate" (index 5).
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "r", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#mi-r2"));
 
-    // Checkable checkbox toggles aria-checked and keeps menu open.
     const cb = fixture.root.querySelector<HTMLButtonElement>("#mi-cb")!;
     cb.click();
     expect(cb.getAttribute("aria-checked")).toBe("true");
     expect(handle.isOpen()).toBe(true);
 
-    // Checkable radio toggles exclusively within its group and keeps menu open.
     const r1 = fixture.root.querySelector<HTMLButtonElement>("#mi-r1")!;
     const r2 = fixture.root.querySelector<HTMLButtonElement>("#mi-r2")!;
     r2.click();
@@ -104,7 +99,6 @@ describe("@applied-entropy/web Menu", () => {
     expect(r2.getAttribute("aria-checked")).toBe("true");
     expect(handle.isOpen()).toBe(true);
 
-    // Clicking disabled item does nothing.
     onSelect.mockClear();
     fixture.root.querySelector<HTMLButtonElement>("#mi-disabled")!.click();
     expect(onSelect).not.toHaveBeenCalled();
@@ -112,13 +106,11 @@ describe("@applied-entropy/web Menu", () => {
 
     await assertAccessible(fixture.root);
 
-    // Choosing regular menuitem closes popover and invokes onSelect.
     fixture.root.querySelector<HTMLButtonElement>("#mi-dup")!.click();
     expect(handle.isOpen()).toBe(false);
     expect(onSelect).toHaveBeenCalledWith(fixture.root.querySelector("#mi-dup"));
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
 
-    // Destroy cleans up listeners cleanly.
     handle.destroy();
     onSelect.mockClear();
     menu.showPopover();
@@ -210,7 +202,6 @@ describe("@applied-entropy/web Notifications", () => {
     expect(handle.isOpen()).toBe(true);
     await assertAccessible(fixture.root);
 
-    // Click first unread item -> unread count drops to 1.
     const item1 = fixture.root.querySelector<HTMLButtonElement>("#n-item-1")!;
     item1.click();
     expect(onItemClick).toHaveBeenCalledWith(item1);
@@ -219,7 +210,6 @@ describe("@applied-entropy/web Notifications", () => {
     expect(bell.getAttribute("aria-label")).toBe("Notifications, 1 unread");
     expect(bell.querySelector(".ae-notifications__count")?.textContent).toBe("1");
 
-    // Mark all read -> unread count drops to 0, count badge hidden, button disabled.
     markAll.click();
     expect(onMarkAllRead).toHaveBeenCalledTimes(1);
     expect(handle.getUnreadCount()).toBe(0);
@@ -250,7 +240,6 @@ describe("@applied-entropy/web ContextMenu", () => {
     const handle = createContextMenu(area, menu);
     cleanups.push(() => handle.destroy());
 
-    // Right-click near bottom-right corner clamps inside viewport.
     area.dispatchEvent(
       new MouseEvent("contextmenu", {
         bubbles: true,
@@ -266,25 +255,21 @@ describe("@applied-entropy/web ContextMenu", () => {
     expect(rect.right).toBeLessThanOrEqual(window.innerWidth - 7);
     expect(rect.bottom).toBeLessThanOrEqual(window.innerHeight - 7);
 
-    // ArrowDown skips disabled item.
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#cm-purge"));
 
     await assertAccessible(fixture.root);
 
-    // Escape closes and returns focus to target area.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(handle.isOpen()).toBe(false);
     expect(document.activeElement).toBe(area);
 
-    // Shift+F10 opens at area corner clamped to viewport.
     area.focus();
     area.dispatchEvent(
       new KeyboardEvent("keydown", { key: "F10", shiftKey: true, bubbles: true, cancelable: true }),
     );
     expect(handle.isOpen()).toBe(true);
 
-    // Destroy cleans up all listeners and prevents reopening.
     const spyRemove = vi.spyOn(document, "removeEventListener");
     handle.destroy();
     expect(handle.isOpen()).toBe(false);
@@ -339,20 +324,17 @@ describe("@applied-entropy/web CommandPalette", () => {
     const handle = createCommandPalette(dlg, { onSelect });
     cleanups.push(() => handle.destroy());
 
-    // Open with Ctrl+K.
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }),
     );
     expect(dlg.open).toBe(true);
 
-    // ArrowDown from input moves to first enabled item; next ArrowDown skips disabled item -> Parties.
     input.focus();
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#ci-nodes"));
     dlg.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(fixture.root.querySelector("#ci-parties"));
 
-    // Live filtering hides non-matching items and shows empty state when none match.
     input.focus();
     input.value = "zzznomatch";
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -366,14 +348,12 @@ describe("@applied-entropy/web CommandPalette", () => {
 
     await assertAccessible(fixture.root);
 
-    // Enter in input activates first visible enabled match and resets query on close.
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(onSelect).toHaveBeenCalledWith("parties", fixture.root.querySelector("#ci-parties"));
     expect(dlg.open).toBe(false);
     expect(input.value).toBe("");
     expect(fixture.root.querySelector<HTMLElement>("#ci-nodes")!.hidden).toBe(false);
 
-    // Destroy removes global Ctrl+K listener cleanly.
     handle.destroy();
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }),

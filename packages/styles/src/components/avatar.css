@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Size modifiers also work on .ae-avatar-stack, cascading --ae-avatar-size to children. */
   .ae-avatar--xs {
     --ae-avatar-size: 20px;
   }
@@ -85,7 +84,6 @@
     background: var(--ae-neutral);
   }
 
-  /* Set --ae-avatar-ring to the surface colour when the stack sits on a panel. */
   .ae-avatar-stack {
     display: inline-flex;
     vertical-align: middle;

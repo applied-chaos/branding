@@ -66,7 +66,8 @@
 
   .ae-filter-select__meta {
     color: var(--ae-muted);
-    font: 500 var(--ae-text-caption) / 1 var(--ae-font-mono);
+    font: 500 var(--ae-text-caption) / 1 var(--ae-font-text);
+    font-variant-numeric: tabular-nums;
   }
 
   .ae-filter-select__empty {

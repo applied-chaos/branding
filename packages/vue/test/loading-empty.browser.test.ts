@@ -195,7 +195,6 @@ describe("AeSpinner, AeWait, AeEmpty, and AeSkeleton", () => {
       expect(spinLg.text()).toBe("Syncing");
       expect(waitBlock.attributes("role")).toBe("status");
 
-      // Ignore opacity on animating skeletons because keyframes drift slightly between mount times.
       assertVisualParity(
         fixture.root.querySelector("#native-spin-sm .ae-spinner")!,
         spinSm.element,
