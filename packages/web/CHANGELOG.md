@@ -1,5 +1,13 @@
 # @applied-entropy/web
 
+## 1.0.1
+
+### Patch Changes
+
+- f152f32: Add package `README.md` documentation and MIT `LICENSE` files to all published packages.
+- Updated dependencies [f152f32]
+  - @applied-entropy/core@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

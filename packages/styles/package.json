@@ -1,6 +1,6 @@
 {
   "name": "@applied-entropy/styles",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Core Styles for the Applied Entropy design system.",
   "license": "MIT",
   "type": "module",
