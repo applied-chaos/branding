@@ -1,0 +1,98 @@
+@layer ae.components {
+  .ae-segmented {
+    display: inline-flex;
+    justify-self: start;
+    max-width: 100%;
+    padding: 3px;
+    gap: 2px;
+    overflow-x: auto;
+    background: var(--ae-panel-sunken);
+    border: 0;
+    border-radius: var(--ae-radius-control);
+  }
+
+  .ae-segmented--block {
+    display: flex;
+    justify-self: stretch;
+  }
+
+  .ae-segmented > label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ae-muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-segmented--block > label {
+    flex: 1 1 0;
+  }
+
+  .ae-segmented input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    appearance: none;
+  }
+
+  .ae-segmented > label:has(input:checked) {
+    background: var(--ae-panel);
+    color: var(--ae-fg);
+    font-weight: 600;
+    box-shadow:
+      0 1px 2px rgb(11 13 23 / 12%),
+      0 0 0 1px var(--ae-border);
+  }
+
+  .ae-segmented > label:has(input:focus-visible) {
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-segmented > label:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ae-segmented > label:hover:not(:has(:disabled, :checked)) {
+    color: var(--ae-fg);
+  }
+
+  .ae-segmented > label:has(input:checked:focus-visible) {
+    box-shadow:
+      0 1px 2px rgb(11 13 23 / 12%),
+      0 0 0 1px var(--ae-border),
+      var(--ae-ring);
+  }
+
+  .ae-segmented > label > .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (forced-colors: active) {
+    .ae-segmented {
+      border: 1px solid canvastext;
+    }
+
+    .ae-segmented > label:has(input:checked) {
+      outline: 2px solid highlight;
+      outline-offset: -2px;
+    }
+  }
+}

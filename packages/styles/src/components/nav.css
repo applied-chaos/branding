@@ -1,0 +1,94 @@
+@layer ae.components {
+  /* Compact site navigation bar (used on brand and marketing pages). */
+  .ae-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-5);
+    padding-block: var(--ae-space-4);
+  }
+
+  .ae-nav__brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .ae-nav__brand img {
+    height: 32px;
+    width: auto;
+  }
+
+  .ae-nav__links {
+    display: flex;
+    gap: var(--ae-space-1);
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ae-nav__links li + li {
+    margin: 0;
+  }
+
+  .ae-nav__links a {
+    color: var(--ae-fg);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: var(--ae-radius-sm);
+    white-space: nowrap;
+  }
+
+  .ae-nav__links a:hover {
+    background: var(--ae-panel-sunken);
+  }
+
+  .ae-nav__links a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--ae-accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+
+  @media (width <= 600px) {
+    .ae-nav {
+      flex-wrap: wrap;
+      row-gap: var(--ae-space-2);
+    }
+
+    .ae-nav__links {
+      order: 3;
+      width: 100%;
+      margin-inline-start: -12px;
+      overflow-x: auto;
+    }
+
+    .ae-nav > .ae-btn {
+      margin-inline-start: auto;
+    }
+  }
+
+  @media (width <= 720px) {
+    .ae-nav--compact {
+      flex-wrap: nowrap;
+      gap: var(--ae-space-2);
+    }
+
+    .ae-nav--compact .ae-nav__links {
+      order: 0;
+      width: auto;
+      margin-inline-start: auto;
+      overflow: visible;
+    }
+
+    .ae-nav--compact .ae-nav__links li:not(:last-child) {
+      display: none;
+    }
+
+    .ae-nav--compact > .ae-btn {
+      order: 3;
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+}

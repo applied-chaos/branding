@@ -1,0 +1,34 @@
+@layer ae.components {
+  .ae-fieldset {
+    display: grid;
+    gap: var(--ae-space-2);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :where(.ae-fieldset) {
+    margin: 0;
+  }
+
+  legend.ae-legend {
+    padding: 0;
+    margin-bottom: var(--ae-space-1);
+    font: 600 13.5px / 1.4 var(--ae-font-text);
+  }
+
+  .ae-fieldset > .ae-help {
+    margin-top: calc(var(--ae-space-1) * -1);
+  }
+
+  .ae-fieldset--boxed {
+    padding: var(--ae-space-4);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-fieldset--boxed > .ae-legend {
+    padding-inline: var(--ae-space-2);
+    margin-bottom: 0;
+  }
+}
