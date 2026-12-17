@@ -10,6 +10,7 @@ export interface AeInputGroupProps {
   leadingIcon?: AeIconName;
   trailingIcon?: AeIconName;
   insetAction?: boolean;
+  autoWidth?: boolean;
 }
 
 const props = withDefaults(defineProps<AeInputGroupProps>(), {
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<AeInputGroupProps>(), {
   leadingIcon: undefined,
   trailingIcon: undefined,
   insetAction: false,
+  autoWidth: false,
 });
 
 const slots = useSlots();
@@ -27,6 +29,7 @@ const classes = computed(() => [
   "ae-input-group",
   props.size === "sm" ? "ae-input-group--sm" : undefined,
   props.insetAction ? "ae-input-group--inset-action" : undefined,
+  props.autoWidth ? "ae-input-group--auto" : undefined,
 ]);
 
 const hasPrefix = computed(() => Boolean(props.prefix) || Boolean(slots.prefix));

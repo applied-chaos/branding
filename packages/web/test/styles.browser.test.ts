@@ -73,4 +73,40 @@ describe("@applied-entropy/styles Core Styles", () => {
     expect(getComputedStyle(bareParagraph).maxWidth).toBe("none");
     expect(getComputedStyle(rule).backgroundImage).toContain("linear-gradient");
   });
+
+  it("lets .ae-input-group--auto share an ae-cluster row with selects and a button", () => {
+    const fixture = mountFixture(`
+      <div class="ae-cluster" style="width: 800px">
+        <div class="ae-input-group ae-input-group--auto"><input class="ae-input" type="search" /></div>
+        <select class="ae-select ae-select--auto"><option>All</option></select>
+        <button class="ae-btn" type="button">Go</button>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const group = fixture.root.querySelector<HTMLElement>(".ae-input-group")!;
+    const button = fixture.root.querySelector<HTMLElement>(".ae-btn")!;
+    expect(
+      Math.abs(group.getBoundingClientRect().top - button.getBoundingClientRect().top),
+    ).toBeLessThan(group.getBoundingClientRect().height);
+    expect(group.getBoundingClientRect().width).toBeGreaterThan(256);
+  });
+
+  it("keeps td.ae-truncate a table cell with ellipsis", () => {
+    const fixture = mountFixture(`
+      <table class="ae-table"><tbody><tr>
+        <td class="ae-truncate">A very long value that should be cut off with an ellipsis eventually, well past twenty rem of width</td>
+        <td>Other</td>
+      </tr></tbody></table>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const cell = fixture.root.querySelector<HTMLElement>("td.ae-truncate")!;
+    const style = getComputedStyle(cell);
+    expect(style.display).toBe("table-cell");
+    expect(style.textOverflow).toBe("ellipsis");
+    expect(cell.nextElementSibling!.getBoundingClientRect().top).toBe(
+      cell.getBoundingClientRect().top,
+    );
+  });
 });

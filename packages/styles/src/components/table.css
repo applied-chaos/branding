@@ -123,10 +123,6 @@
     max-width: 20rem;
   }
 
-  .ae-table :is(td, th).ae-truncate {
-    display: table-cell;
-  }
-
   .ae-table .ae-muted {
     font-weight: 400;
   }

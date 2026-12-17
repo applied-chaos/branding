@@ -488,4 +488,10 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
 
     await assertAccessible(fixture.root);
   });
+
+  it("AeInputGroup autoWidth renders ae-input-group--auto", () => {
+    const wrapper = mount(AeInputGroup, { props: { autoWidth: true } });
+    expect(wrapper.classes()).toContain("ae-input-group--auto");
+    expect(mount(AeInputGroup).classes()).not.toContain("ae-input-group--auto");
+  });
 });

@@ -257,6 +257,11 @@ const slotsApi: ApiSlotRow[] = [
     name: "AeInputGroup: default / prefix / suffix / action",
     description: "Combines addons, inset icons, inputs, and inline buttons with shared borders.",
   },
+  {
+    name: "AeInputGroup: autoWidth",
+    description:
+      "Adds ae-input-group--auto so the group grows to fill a wrapping ae-cluster row beside selects and buttons instead of taking a full row.",
+  },
 ];
 
 const attributesApi: ApiAttributeRow[] = [
