@@ -1,0 +1,97 @@
+@layer ae.components {
+  .ae-banner {
+    padding: 8px var(--ae-gutter);
+    border-bottom: var(--ae-border-width) solid color-mix(in srgb, currentcolor 55%, transparent);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ae-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-1) var(--ae-space-3);
+    max-width: var(--ae-container);
+    margin-inline: auto;
+  }
+
+  .ae-banner__icon {
+    flex: none;
+  }
+
+  .ae-banner__text {
+    flex: 1 1 18rem;
+    min-width: 0;
+    margin: 0;
+    color: var(--ae-fg);
+  }
+
+  .ae-banner__text strong {
+    color: inherit;
+  }
+
+  .ae-banner__link {
+    font-weight: 600;
+  }
+
+  .ae-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ae-space-2);
+  }
+
+  .ae-banner__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--ae-control-sm);
+    height: var(--ae-control-sm);
+    margin: -4px -6px -4px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ae-radius-control);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-banner__close:hover {
+    background: color-mix(in srgb, currentcolor 14%, transparent);
+  }
+
+  .ae-banner__close:active {
+    background: color-mix(in srgb, currentcolor 22%, transparent);
+  }
+
+  .ae-banner--info {
+    color: var(--ae-info);
+    background: var(--ae-info-bg);
+  }
+
+  .ae-banner--warning {
+    color: var(--ae-warning);
+    background: var(--ae-warning-bg);
+  }
+
+  .ae-banner--maintenance {
+    color: var(--ae-bg);
+    background: var(--ae-fg);
+    border-bottom-color: transparent;
+  }
+
+  .ae-banner--maintenance .ae-banner__text {
+    color: inherit;
+  }
+
+  .ae-banner--maintenance a {
+    color: inherit;
+    text-decoration-color: currentcolor;
+  }
+
+  .ae-banner--maintenance :focus-visible {
+    outline-color: var(--ae-accent);
+  }
+}

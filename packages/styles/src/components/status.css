@@ -1,0 +1,44 @@
+@layer ae.components {
+  /* Flat 7px dot + label with zero halo ring (DESIGN.md distilled rule). */
+  .ae-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ae-status::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ae-status, var(--ae-muted));
+  }
+
+  .ae-status--online {
+    --ae-status: var(--ae-success);
+  }
+
+  .ae-status--degraded {
+    --ae-status: var(--ae-warning);
+  }
+
+  .ae-status--down {
+    --ae-status: var(--ae-danger);
+  }
+
+  .ae-status--maintenance {
+    --ae-status: var(--ae-info);
+  }
+
+  .ae-status--unknown::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--ae-muted);
+  }
+
+  @media (forced-colors: active) {
+    .ae-status::before {
+      border: 1px solid canvastext;
+    }
+  }
+}
