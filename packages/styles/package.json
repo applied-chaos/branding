@@ -1,0 +1,39 @@
+{
+  "name": "@applied-entropy/styles",
+  "version": "0.0.0",
+  "description": "Core Styles for the Applied Entropy design system.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/applied-chaos/branding.git",
+    "directory": "packages/styles"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/applied-entropy.css",
+    "./all.css": "./dist/all.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./icons.css": "./dist/icons.css",
+    "./charts": "./dist/charts.css",
+    "./logs": "./dist/logs.css",
+    "./media": "./dist/media.css",
+    "./planning": "./dist/planning.css",
+    "./content": "./dist/content.css",
+    "./components/*": "./dist/components/*.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node -e \"process.exit(0)\"",
+    "test": "node -e \"process.exit(0)\""
+  }
+}

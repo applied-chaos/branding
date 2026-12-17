@@ -1,0 +1,26 @@
+{
+  "name": "@applied-entropy/tv",
+  "version": "0.0.0",
+  "private": true,
+  "description": "10-foot TV specialist layer for Applied Entropy.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@applied-entropy/styles": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/applied-entropy-tv.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
+  }
+}

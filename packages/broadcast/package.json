@@ -1,0 +1,27 @@
+{
+  "name": "@applied-entropy/broadcast",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Broadcast and NodeCG specialist layer for Applied Entropy.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@applied-entropy/styles": "workspace:*",
+    "@applied-entropy/tv": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/applied-entropy-broadcast.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
+  }
+}
