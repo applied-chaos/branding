@@ -36,23 +36,23 @@ describe("@applied-entropy/styles Core Styles", () => {
   it("lets unlayered consumer styles override layered component rules without !important", () => {
     const style = document.createElement("style");
     style.textContent = `
-      .ae-tracer { padding: 20px; background: rgb(10, 20, 30); }
+      .ae-badge { padding: 20px; background: rgb(10, 20, 30); }
       .ae-i { width: 32px; height: 32px; }
     `;
     document.head.append(style);
     cleanups.push(() => style.remove());
 
     const fixture = mountFixture(`
-      <span class="ae-tracer">Override check</span>
+      <span class="ae-badge">Override check</span>
       <i class="ae-i ae-i-flask" aria-hidden="true"></i>
     `);
     cleanups.push(fixture.cleanup);
 
-    const tracer = fixture.root.querySelector<HTMLElement>(".ae-tracer")!;
+    const badge = fixture.root.querySelector<HTMLElement>(".ae-badge")!;
     const icon = fixture.root.querySelector<HTMLElement>(".ae-i")!;
 
-    expect(getComputedStyle(tracer).paddingTop).toBe("20px");
-    expect(getComputedStyle(tracer).backgroundColor).toBe("rgb(10, 20, 30)");
+    expect(getComputedStyle(badge).paddingTop).toBe("20px");
+    expect(getComputedStyle(badge).backgroundColor).toBe("rgb(10, 20, 30)");
     expect(getComputedStyle(icon).width).toBe("32px");
     expect(getComputedStyle(icon).maskImage).toContain("data:image/svg+xml");
   });

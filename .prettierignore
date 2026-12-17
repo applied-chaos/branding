@@ -4,26 +4,14 @@ coverage/
 pnpm-lock.yaml
 /.changeset/
 
-# Legacy root files and existing docs stay untouched in #1
-/assets/
+# Brand assets/tools, non-web Platform Kits, and curated prose docs
 /brand/
-/broadcast/
-/components/
-/css/
-/fonts/
-/js/
 /platforms/
-/print/
-/tools/
-/vue/
 /docs/
 /.impeccable/
 /.grill/
 /.visual-companion/
 /.claude/
-/index.html
-/guidelines.html
-/styleguide.html
 /DESIGN.md
 /GLOSSARY.md
 /PRODUCT.md

@@ -22,7 +22,7 @@ import androidx.compose.foundation.Image
 
 private val Ink = Color(0xFF0B0D17)
 
-// res/font/red_hat_display.ttf and red_hat_text.ttf (variable fonts from fonts/, renamed to snake_case).
+// res/font/red_hat_display.ttf and red_hat_text.ttf (variable fonts from brand/fonts/, renamed to snake_case).
 // Variable axes need API 26+.
 private fun variable(res: Int, weight: Int) =
     Font(res, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))

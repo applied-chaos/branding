@@ -15,7 +15,7 @@ Not compiled here (no Windows toolchain); the XAML is checked as well-formed XML
 </Application.Resources>
 ```
 
-2. Add the Red Hat TTFs to `Fonts/` (Content, copy always).
+2. Add the Red Hat TTFs from `brand/fonts/` to `Fonts/` (Content, copy always).
 3. Native frame, brand content: system caption buttons stay; content runs under the title bar.
 
 ```csharp

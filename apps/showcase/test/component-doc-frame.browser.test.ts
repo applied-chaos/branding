@@ -1,5 +1,5 @@
 import "@applied-entropy/styles/all.css";
-import { AeTracer } from "@applied-entropy/vue";
+import { AeButton } from "@applied-entropy/vue";
 import { registerWidget } from "@applied-entropy/web";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -49,43 +49,43 @@ describe("ComponentDocFrame & DemoStage", () => {
           h(
             ComponentDocFrame,
             {
-              title: "Tracer",
+              title: "Button",
               description: "Reference component comparing Native Helpers and Vue Components.",
               packagePath: "@applied-entropy/vue",
               demoTitle: "Live parity preview",
-              nativeHtml: `<span class="ae-tracer" data-ae-tracer data-doc-probe>${label.value}</span>`,
-              vueCode: `<AeTracer label="${label.value}" />`,
+              nativeHtml: `<button type="button" class="ae-btn ae-btn--primary" data-ae-press aria-pressed="false" data-doc-probe>${label.value}</button>`,
+              vueCode: `<AeButton variant="primary">${label.value}</AeButton>`,
               propsApi: [
                 {
-                  name: "label",
+                  name: "variant",
                   type: "string",
-                  default: '"Applied Entropy"',
-                  description: "Visible text label inside the tracer.",
+                  default: '"default"',
+                  description: "Visual button variant.",
                 },
               ],
               eventsApi: [
                 {
-                  name: "update:label",
-                  payload: "string",
-                  description: "Emitted when the label changes.",
+                  name: "click",
+                  payload: "MouseEvent",
+                  description: "Emitted when the button is clicked.",
                 },
               ],
               slotsApi: [
                 {
                   name: "default",
-                  description: "Optional custom content inside the tracer.",
+                  description: "Visible button label content.",
                 },
               ],
               attributesApi: [
                 {
-                  attribute: "data-ae-tracer",
-                  description: "Marks a tracer element for Native Helpers initialisation.",
+                  attribute: "data-ae-press",
+                  description: "Marks a toggle button for Native Helpers initialisation.",
                 },
               ],
               classesApi: [
                 {
-                  className: ".ae-tracer",
-                  description: "Applies Core Styles token styling to the tracer badge.",
+                  className: ".ae-btn",
+                  description: "Applies Core Styles token styling to the button.",
                 },
               ],
             },
@@ -102,7 +102,7 @@ describe("ComponentDocFrame & DemoStage", () => {
                   },
                   "Change label",
                 ),
-              vue: () => h(AeTracer, { label: label.value }),
+              vue: () => h(AeButton, { variant: "primary" }, () => label.value),
             },
           );
       },
@@ -121,13 +121,13 @@ describe("ComponentDocFrame & DemoStage", () => {
     expect(vuePane.exists()).toBe(true);
 
     // Native pane ran @applied-entropy/web init() on the fragment.
-    const nativeEl = nativePane.element.querySelector("[data-ae-tracer]");
+    const nativeEl = nativePane.element.querySelector("[data-ae-press]");
     expect(nativeEl?.textContent).toBe("Alpha status");
     expect(nativeEl?.getAttribute("data-ae-init")).toBe("1");
     expect(nativeEl?.getAttribute("data-probe-mounted")).toBe("yes");
 
-    // Vue pane rendered AeTracer independently without Native Helpers init().
-    const vueEl = vuePane.element.querySelector(".ae-tracer");
+    // Vue pane rendered AeButton independently without Native Helpers init().
+    const vueEl = vuePane.element.querySelector(".ae-btn");
     expect(vueEl?.textContent).toBe("Alpha status");
     expect(vueEl?.getAttribute("data-ae-init")).toBeNull();
 
@@ -135,18 +135,20 @@ describe("ComponentDocFrame & DemoStage", () => {
     await wrapper.find("[data-test-toggle-label]").trigger("click");
     await nextTick();
     expect(cleanupCalls).toBe(1);
-    expect(nativePane.element.querySelector("[data-ae-tracer]")?.textContent).toBe("Beta status");
-    expect(vuePane.element.querySelector(".ae-tracer")?.textContent).toBe("Beta status");
+    expect(nativePane.element.querySelector("[data-ae-press]")?.textContent).toBe("Beta status");
+    expect(vuePane.element.querySelector(".ae-btn")?.textContent).toBe("Beta status");
 
     // Code tabs show HTML by default and switch to Vue code.
     const htmlTab = wrapper.find('button[role="tab"][data-code-tab="html"]');
     const vueTab = wrapper.find('button[role="tab"][data-code-tab="vue"]');
     expect(htmlTab.attributes("aria-selected")).toBe("true");
-    expect(wrapper.find("[data-code-panel]").text()).toContain("data-ae-tracer");
+    expect(wrapper.find("[data-code-panel]").text()).toContain("data-ae-press");
 
     await vueTab.trigger("click");
     expect(vueTab.attributes("aria-selected")).toBe("true");
-    expect(wrapper.find("[data-code-panel]").text()).toContain('<AeTracer label="Beta status" />');
+    expect(wrapper.find("[data-code-panel]").text()).toContain(
+      '<AeButton variant="primary">Beta status</AeButton>',
+    );
 
     // Structured API tables render all five sections.
     expect(wrapper.text()).toContain("Props");
@@ -154,16 +156,17 @@ describe("ComponentDocFrame & DemoStage", () => {
     expect(wrapper.text()).toContain("Slots");
     expect(wrapper.text()).toContain("data-ae-* Attributes");
     expect(wrapper.text()).toContain("CSS Classes");
-    expect(wrapper.text()).toContain(".ae-tracer");
+    expect(wrapper.text()).toContain(".ae-btn");
 
     // Passes axe-core in light theme.
     await assertAccessible(fixture.root);
 
-    // Theme toggle switches to dark and passes axe-core in dark theme.
+    // Theme toggle switches to dark and passes axe-core once theme transitions settle.
     const themeToggle = wrapper.find("[data-doc-theme-toggle]");
     await themeToggle.trigger("click");
     await nextTick();
     expect(document.documentElement.dataset.theme).toBe("dark");
+    await Promise.all(fixture.root.getAnimations({ subtree: true }).map((a) => a.finished));
     await assertAccessible(fixture.root);
 
     // Unmounting cleans up the active Native Helpers handle.

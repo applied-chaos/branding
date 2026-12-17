@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 describe("Components catalogue, Examples index, and Platform Kits", () => {
-  it("lists auto-discovered component pages and opens the live Tracer side-by-side doc page", async () => {
+  it("lists auto-discovered component pages and opens the live Buttons side-by-side doc page", async () => {
     window.location.hash = "#/components";
     const fixture = mountFixture(`<div id="app-host"></div>`);
     cleanups.push(fixture.cleanup);
@@ -41,18 +41,16 @@ describe("Components catalogue, Examples index, and Platform Kits", () => {
     await nextTick();
 
     expect(wrapper.find("h1").text()).toBe("Components");
-    const tracerLink = wrapper.find('a[href="#/components/tracer"]');
-    expect(tracerLink.exists()).toBe(true);
+    const buttonsLink = wrapper.find('a[href="#/components/buttons"]');
+    expect(buttonsLink.exists()).toBe(true);
     await assertAccessible(fixture.root);
 
-    await tracerLink.trigger("click");
+    await buttonsLink.trigger("click");
     await nextTick();
 
-    expect(window.location.hash).toBe("#/components/tracer");
-    expect(
-      wrapper.find('[data-stage-pane="native"] [data-ae-tracer]').attributes("data-ae-init"),
-    ).toBe("1");
-    expect(wrapper.find('[data-stage-pane="vue"] .ae-tracer').exists()).toBe(true);
+    expect(window.location.hash).toBe("#/components/buttons");
+    expect(wrapper.find('[data-stage-pane="native"] .ae-btn').exists()).toBe(true);
+    expect(wrapper.find('[data-stage-pane="vue"] .ae-btn').exists()).toBe(true);
     await assertAccessible(fixture.root);
   });
 

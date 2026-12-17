@@ -229,12 +229,6 @@ import {
 } from "./userMenu.js";
 import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
-registerWidget("tracer", (root) => {
-  for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-tracer]")) {
-    markInitialized(el, "tracer");
-  }
-});
-
 registerWidget("theme-toggle", initThemeToggles);
 registerWidget("press", initPressButtons);
 registerWidget("copy", initCopyButtons);
