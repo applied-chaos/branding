@@ -26,6 +26,10 @@
       "types": "./dist/charts.d.ts",
       "import": "./dist/charts.js"
     },
+    "./content": {
+      "types": "./dist/content.d.ts",
+      "import": "./dist/content.js"
+    },
     "./media": {
       "types": "./dist/media.d.ts",
       "import": "./dist/media.js"
