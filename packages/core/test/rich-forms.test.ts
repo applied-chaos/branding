@@ -7,7 +7,7 @@ import {
   computeGroupSelectionState,
   distributeOtpValue,
   filterSelectableOptions,
-  formatFileSize,
+  formatDropzoneFileSize,
   formatFilterSelectSummary,
   formatRatingLabel,
   getHighlightSegments,
@@ -239,7 +239,7 @@ describe("rich form helpers", () => {
       expect(parseByteSize("512 KB")).toBe(512 * 1024);
       expect(parseByteSize(2048)).toBe(2048);
       expect(parseByteSize(undefined)).toBe(Number.POSITIVE_INFINITY);
-      expect(formatFileSize(2048, "en-GB")).toBe("2 KB");
+      expect(formatDropzoneFileSize(2048, "en-GB")).toBe("2 KB");
     });
 
     it("checks accept patterns for extensions, wildcards, and exact MIME types", () => {

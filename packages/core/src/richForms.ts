@@ -462,7 +462,7 @@ export function parseByteSize(input: number | string | null | undefined): number
   return power < 0 || !Number.isFinite(value) ? Number.POSITIVE_INFINITY : value * 1024 ** power;
 }
 
-export function formatFileSize(bytes: number, locale?: string | null): string {
+export function formatDropzoneFileSize(bytes: number, locale?: string | null): string {
   const resolvedLocale = normalizeLocale(locale);
   const kb = Math.max(1, Math.ceil(bytes / 1024));
   return `${kb.toLocaleString(resolvedLocale)} KB`;
@@ -522,7 +522,9 @@ export function validateFiles(
     const oversized = files.find((file) => file.size > maxBytes);
     if (oversized) {
       const limitLabel =
-        typeof options.maxSize === "string" ? options.maxSize.trim() : formatFileSize(maxBytes);
+        typeof options.maxSize === "string"
+          ? options.maxSize.trim()
+          : formatDropzoneFileSize(maxBytes);
       return {
         valid: false,
         error: `${oversized.name} is over the ${limitLabel} limit. Choose a smaller file.`,

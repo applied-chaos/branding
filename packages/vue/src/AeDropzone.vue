@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  formatFileSize,
+  formatDropzoneFileSize,
   getDefaultLocale,
   validateFiles,
   type AeIconName,
@@ -86,7 +86,7 @@ const statusText = computed(() => {
   }
   const locale = getDefaultLocale();
   return model.value
-    .map((file) => `${file.name} (${formatFileSize(file.size, locale)})`)
+    .map((file) => `${file.name} (${formatDropzoneFileSize(file.size, locale)})`)
     .join(", ");
 });
 

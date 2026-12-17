@@ -1,5 +1,5 @@
 import {
-  formatFileSize,
+  formatDropzoneFileSize,
   getDefaultLocale,
   validateFiles,
   type AeFileValidationOptions,
@@ -77,7 +77,7 @@ export function createDropzone(
     }
     const locale = current.locale ?? getDefaultLocale();
     statusEl.textContent = files
-      .map((file) => `${file.name} (${formatFileSize(file.size, locale)})`)
+      .map((file) => `${file.name} (${formatDropzoneFileSize(file.size, locale)})`)
       .join(", ");
   };
 

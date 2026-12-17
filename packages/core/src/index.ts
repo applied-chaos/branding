@@ -205,7 +205,7 @@ export {
   computeGroupSelectionState,
   distributeOtpValue,
   filterSelectableOptions,
-  formatFileSize,
+  formatDropzoneFileSize,
   formatFilterSelectSummary,
   formatRatingLabel,
   getHighlightSegments,
