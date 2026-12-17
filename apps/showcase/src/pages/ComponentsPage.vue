@@ -13,6 +13,7 @@ const emit = defineEmits<{
 const activePage = computed(() => (props.slug ? findComponentPage(props.slug) : undefined));
 const tier1Pages = computed(() => componentPages.filter((page) => page.tier === 1));
 const tier2Pages = computed(() => componentPages.filter((page) => page.tier === 2));
+const specialistPages = computed(() => componentPages.filter((page) => page.tier === "specialist"));
 
 const plannedGroups = [
   {
@@ -143,6 +144,21 @@ const plannedGroups = [
             </li>
           </ul>
         </template>
+
+        <template v-if="specialistPages.length > 0">
+          <p class="sc-toc__heading" style="margin-top: var(--ae-space-4)">Specialist</p>
+          <ul>
+            <li v-for="page in specialistPages" :key="page.slug">
+              <a
+                :href="`#/components/${page.slug}`"
+                :aria-current="slug === page.slug ? 'page' : undefined"
+                @click.prevent="emit('navigate', `/components/${page.slug}`)"
+              >
+                {{ page.title }}
+              </a>
+            </li>
+          </ul>
+        </template>
       </nav>
 
       <div>
@@ -193,7 +209,13 @@ const plannedGroups = [
                       {{ page.title }}
                     </span>
                     <span class="sc-badge sc-badge--info">
-                      {{ page.subpath ? `Tier 2 · ${page.subpath}` : `Tier ${page.tier}` }}
+                      {{
+                        page.tier === "specialist"
+                          ? "Specialist"
+                          : page.subpath
+                            ? `Tier 2 · ${page.subpath}`
+                            : `Tier ${page.tier}`
+                      }}
                     </span>
                   </div>
                   <p class="sc-catalogue__summary">{{ page.summary }}</p>

@@ -8,6 +8,7 @@
   "dependencies": {
     "@applied-entropy/core": "workspace:*",
     "@applied-entropy/styles": "workspace:*",
+    "@applied-entropy/tv": "workspace:*",
     "@applied-entropy/vue": "workspace:*",
     "@applied-entropy/web": "workspace:*",
     "vue": "^3.5.47"

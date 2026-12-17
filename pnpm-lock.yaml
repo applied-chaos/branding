@@ -86,6 +86,9 @@ importers:
       '@applied-entropy/styles':
         specifier: workspace:*
         version: link:../../packages/styles
+      '@applied-entropy/tv':
+        specifier: workspace:*
+        version: link:../../packages/tv
       '@applied-entropy/vue':
         specifier: workspace:*
         version: link:../../packages/vue
