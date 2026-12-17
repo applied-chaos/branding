@@ -1,0 +1,26 @@
+@layer ae.components {
+  .ae-context-menu-host {
+    display: contents;
+  }
+
+  /* Positioned at the pointer or target corner by script, so anchoring is disabled. */
+  .ae-context-menu {
+    position-area: none;
+    position-try-fallbacks: none;
+    margin: 0;
+  }
+
+  .ae-context-area {
+    display: grid;
+    gap: var(--ae-space-1);
+    width: 100%;
+    padding: var(--ae-space-5);
+    background: var(--ae-panel);
+    border: 1px dashed var(--ae-border-strong);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-context-area:hover {
+    border-color: var(--ae-border-strong);
+  }
+}

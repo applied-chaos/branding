@@ -39,7 +39,9 @@ export {
 } from "./AeChoiceCard.vue";
 export { default as AeChoiceGrid, type AeChoiceGridProps } from "./AeChoiceGrid.vue";
 export { default as AeCodeBlock, type AeCodeBlockProps } from "./AeCodeBlock.vue";
+export { default as AeCommand, type AeCommandProps } from "./AeCommand.vue";
 export { default as AeConfirmHost } from "./AeConfirmHost.vue";
+export { default as AeContextMenu, type AeContextMenuProps } from "./AeContextMenu.vue";
 export { default as AeCopyButton, type AeCopyButtonProps } from "./AeCopyButton.vue";
 export {
   default as AeDescriptionList,
@@ -61,9 +63,18 @@ export { default as AeInputGroup, type AeInputGroupProps } from "./AeInputGroup.
 export { default as AeKbd, type AeKbdKey, type AeKbdKeyObject, type AeKbdProps } from "./AeKbd.vue";
 export { default as AeList, type AeListProps } from "./AeList.vue";
 export { default as AeListItem, type AeListCurrent, type AeListItemProps } from "./AeListItem.vue";
+export {
+  default as AeMenu,
+  type AeMenuDividerEntry,
+  type AeMenuEntry,
+  type AeMenuHeaderEntry,
+  type AeMenuItemEntry,
+  type AeMenuProps,
+} from "./AeMenu.vue";
 export { default as AeMeter, type AeMeterProps } from "./AeMeter.vue";
 export { default as AeModal, type AeModalProps } from "./AeModal.vue";
 export { default as AeNavbar, type AeNavItem, type AeNavbarProps } from "./AeNavbar.vue";
+export { default as AeNotifications, type AeNotificationsProps } from "./AeNotifications.vue";
 export { default as AePagination, type AePaginationProps } from "./AePagination.vue";
 export { default as AePasswordReveal, type AePasswordRevealProps } from "./AePasswordReveal.vue";
 export { default as AePopover, type AePopoverProps } from "./AePopover.vue";
@@ -119,6 +130,7 @@ export {
   type AeTreeRenamePayload,
   type AeTreeTogglePayload,
 } from "./AeTree.vue";
+export { default as AeUserMenu, type AeUserMenuProps } from "./AeUserMenu.vue";
 export { default as AeWait, type AeWaitProps } from "./AeWait.vue";
 export {
   default as AeWizard,
@@ -134,6 +146,7 @@ export {
 } from "./AeWizardRail.vue";
 export { AE_APP_SHELL_KEY, type AeAppShellContext } from "./composables/appShellContext.js";
 export { useCheckAll, type UseCheckAllReturn } from "./composables/useCheckAll.js";
+export { useCommand, type UseCommandReturn } from "./composables/useCommand.js";
 export { useConfirm, type UseConfirmReturn } from "./composables/useConfirm.js";
 export {
   useDirtyForm,
