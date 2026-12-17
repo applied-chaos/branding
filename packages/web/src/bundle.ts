@@ -1,6 +1,12 @@
 import {
   announce,
+  createAccordion,
+  createAlert,
+  createBanner,
+  createCodeBlock,
   createCopyButton,
+  createDismissible,
+  createGauge,
   createPressGroup,
   createTag,
   createToggleButton,
@@ -16,7 +22,13 @@ import {
 
 export {
   announce,
+  createAccordion,
+  createAlert,
+  createBanner,
+  createCodeBlock,
   createCopyButton,
+  createDismissible,
+  createGauge,
   createPressGroup,
   createTag,
   createToggleButton,

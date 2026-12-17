@@ -197,15 +197,11 @@ export function initTags(root: ParentNode, _context: AeInitContext): () => void 
       if (dismissBtn && !isDisabled(dismissBtn)) {
         const selector = dismissBtn.dataset.aeDismiss;
         const container = selector ? dismissBtn.closest<HTMLElement>(selector) : null;
-        if (container) {
+        if (container && container.classList.contains("ae-tag")) {
           handledTagClicks.add(event);
-          if (container.classList.contains("ae-tag")) {
-            removeTagElement(container, false);
-          } else {
-            container.hidden = true;
-          }
+          removeTagElement(container, false);
+          return;
         }
-        return;
       }
 
       const toggleTag = rawTarget.closest<HTMLElement>("[data-ae-tag-toggle]");

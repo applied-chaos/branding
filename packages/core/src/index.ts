@@ -6,7 +6,32 @@ export {
   type AeCopyOptions,
   type AeIdLookup,
 } from "./clipboard.js";
+export {
+  AE_ALERT_TONES,
+  AE_BANNER_TONES,
+  getAlertDefaultIcon,
+  getAlertRole,
+  getBannerDefaultIcon,
+  getBannerDefaultLabel,
+  type AeAlertTone,
+  type AeBannerTone,
+} from "./feedback.js";
 export { AE_ICON_NAMES, isAeIconName, type AeIconName } from "./icons.generated.js";
+export {
+  AE_SKELETON_VARIANTS,
+  AE_STATUS_STATES,
+  computeGaugeGeometry,
+  computeMeterPercent,
+  computeProgressPercent,
+  evaluateMeterTone,
+  getStatusDefaultLabel,
+  type AeGaugeGeometry,
+  type AeGaugeGeometryOptions,
+  type AeMeterOptions,
+  type AeMeterTone,
+  type AeSkeletonVariant,
+  type AeStatusState,
+} from "./indicators.js";
 export { clamp } from "./math.js";
 export {
   attachAnchorPositioning,

@@ -1,0 +1,24 @@
+@layer ae.components {
+  .ae-divider {
+    border: 0;
+    border-top: var(--ae-border-width) solid var(--ae-border);
+    margin: var(--ae-space-5) 0;
+  }
+
+  .ae-divider--label {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    border: 0;
+    color: var(--ae-muted);
+    font-size: var(--ae-text-small);
+    font-weight: 600;
+  }
+
+  .ae-divider--label::before,
+  .ae-divider--label::after {
+    content: "";
+    flex: 1;
+    border-top: var(--ae-border-width) solid var(--ae-border);
+  }
+}
