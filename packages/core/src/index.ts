@@ -7,6 +7,16 @@ export {
   type AeIdLookup,
 } from "./clipboard.js";
 export {
+  AE_ALERT_TONES,
+  AE_BANNER_TONES,
+  getAlertDefaultIcon,
+  getAlertRole,
+  getBannerDefaultIcon,
+  getBannerDefaultLabel,
+  type AeAlertTone,
+  type AeBannerTone,
+} from "./feedback.js";
+export {
   computeCheckAllState,
   computeRangePercent,
   createUniqueId,
@@ -24,19 +34,69 @@ export {
   type AeFormSnapshotValue,
 } from "./forms.js";
 export { AE_ICON_NAMES, isAeIconName, type AeIconName } from "./icons.generated.js";
+export {
+  AE_SKELETON_VARIANTS,
+  AE_STATUS_STATES,
+  computeGaugeGeometry,
+  computeMeterPercent,
+  computeProgressPercent,
+  evaluateMeterTone,
+  getStatusDefaultLabel,
+  type AeGaugeGeometry,
+  type AeGaugeGeometryOptions,
+  type AeMeterOptions,
+  type AeMeterTone,
+  type AeSkeletonVariant,
+  type AeStatusState,
+} from "./indicators.js";
 export { normalizeLocale } from "./locale.js";
 export { clamp } from "./math.js";
 export {
+  AE_DRAWER_SIDES,
+  AE_DRAWER_SIZES,
+  AE_MODAL_SIZES,
+  AE_TOAST_ICONS,
+  AE_TOAST_TONES,
+  DEFAULT_TOAST_TIMEOUT,
+  MAX_TOASTS,
+  createConfirmQueue,
+  createToastQueue,
+  normalizeToastTone,
+  resolveConfirmOptions,
+  type AeConfirmListener,
+  type AeConfirmOptions,
+  type AeConfirmQueue,
+  type AeConfirmRequest,
+  type AeDrawerSide,
+  type AeDrawerSize,
+  type AeModalSize,
+  type AeResolvedConfirmOptions,
+  type AeToastItem,
+  type AeToastListener,
+  type AeToastOptions,
+  type AeToastPushResult,
+  type AeToastQueue,
+  type AeToastQueueOptions,
+  type AeToastTone,
+} from "./overlays.js";
+export {
   attachAnchorPositioning,
+  attachTooltipPositioning,
   computeAnchorPosition,
+  computeTooltipPosition,
   supportsAnchorPositioning,
   type AeAnchorHandle,
   type AeAnchorPositionOptions,
   type AeAnchorPositionResult,
   type AeAnchorRect,
   type AeAttachAnchorOptions,
+  type AeAttachTooltipOptions,
   type AeFloatingSize,
   type AePlacement,
+  type AeTooltipAnchorHandle,
+  type AeTooltipPlacement,
+  type AeTooltipPositionOptions,
+  type AeTooltipPositionResult,
   type AeViewportSize,
 } from "./positioning.js";
 export {

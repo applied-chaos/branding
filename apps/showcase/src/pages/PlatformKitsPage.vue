@@ -520,10 +520,16 @@ const fontInstallRows = [
             Always-dark 1920 × 1080 scaled stage, 96 × 54 safe area, spatial remote focus, drifting
             waves, cross bar, shelves, music, video and device-code sign-in.
           </p>
-          <p style="margin: 0; font-size: var(--ae-text-small)">
+          <p style="margin: 0 0 var(--ae-space-3); font-size: var(--ae-text-small)">
             Workspace package: <code>@applied-entropy/tv</code> (<code>packages/tv</code>) · Native
             kits: <code>platforms/compose-tv/</code>, <code>platforms/tv-web/</code>
           </p>
+          <div class="ae-cluster">
+            <a class="sc-btn sc-btn--sm sc-btn--primary" href="#/components/tv">
+              TV (10-foot) reference
+            </a>
+            <a class="sc-btn sc-btn--sm" href="#/examples/tv-menu">TV screen examples</a>
+          </div>
         </div>
 
         <div class="sc-card">

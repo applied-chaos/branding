@@ -1508,3 +1508,41 @@ a.sc-catalogue__card:hover {
   color: var(--ae-fg);
   text-decoration: underline;
 }
+
+/* TV 10-foot preview stages inside Showcase */
+.sc-tv-frame {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--ae-radius-card);
+  border: 1px solid var(--ae-border-strong);
+}
+
+.sc-tv-pair {
+  display: grid;
+  gap: var(--ae-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  margin-top: var(--ae-space-4);
+}
+
+.sc-tv-pair > div {
+  min-width: 0;
+}
+
+.sc-tv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ae-space-3);
+  margin-bottom: var(--ae-space-4);
+}
+
+.sc-tv-stage-card {
+  margin-top: var(--ae-space-4);
+}
+
+.sc-tv-hint-note {
+  margin-top: var(--ae-space-3);
+  font-size: var(--ae-text-small);
+  color: var(--ae-muted);
+}

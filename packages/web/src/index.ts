@@ -1,3 +1,12 @@
+import { confirm } from "./confirm.js";
+import {
+  createAccordion,
+  initAccordions,
+  type AeAccordionHandle,
+  type AeAccordionOptions,
+  type AeAccordionToggleDetail,
+} from "./accordion.js";
+import { createCodeBlock, type AeCodeBlockHandle, type AeCodeBlockOptions } from "./codeBlock.js";
 import {
   createCheckAllGroup,
   initCheckAllGroups,
@@ -10,6 +19,20 @@ import {
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
 } from "./copy.js";
+import { createDrawer, initDrawers, type AeDrawerHandle, type AeDrawerOptions } from "./drawer.js";
+import {
+  createAlert,
+  createBanner,
+  createDismissible,
+  initDismiss,
+  type AeAlertHandle,
+  type AeAlertOptions,
+  type AeBannerHandle,
+  type AeBannerOptions,
+  type AeDismissHandle,
+  type AeDismissOptions,
+} from "./dismiss.js";
+import { createGauge, initGauges, type AeGaugeHandle, type AeGaugeOptions } from "./gauge.js";
 import {
   createCharacterCounter,
   initCounters,
@@ -30,6 +53,13 @@ import {
   type AeWidgetInitializer,
 } from "./lifecycle.js";
 import { announce, type AeLivePoliteness } from "./liveRegion.js";
+import { createModal, initModals, type AeModalHandle, type AeModalOptions } from "./modal.js";
+import {
+  createPopover,
+  initPopovers,
+  type AePopoverHandle,
+  type AePopoverOptions,
+} from "./popover.js";
 import {
   createPasswordReveal,
   initPasswordReveals,
@@ -69,7 +99,22 @@ import {
   toggleTheme,
   type AeThemeOptions,
 } from "./theme.js";
+import {
+  clearToasts,
+  createToastRegion,
+  dismissToast,
+  initToasts,
+  toast,
+  type AeToastRegionHandle,
+  type AeToastRegionOptions,
+} from "./toast.js";
 import { createToolbar, initToolbars, type AeToolbarOptions } from "./toolbar.js";
+import {
+  createTooltip,
+  initTooltips,
+  type AeTooltipHandle,
+  type AeTooltipOptions,
+} from "./tooltip.js";
 
 registerWidget("tracer", (root) => {
   for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-tracer]")) {
@@ -81,7 +126,15 @@ registerWidget("theme-toggle", initThemeToggles);
 registerWidget("press", initPressButtons);
 registerWidget("copy", initCopyButtons);
 registerWidget("tag", initTags);
+registerWidget("dismiss", initDismiss);
+registerWidget("accordion", initAccordions);
+registerWidget("gauge", initGauges);
 registerWidget("toolbar", initToolbars);
+registerWidget("popover", initPopovers);
+registerWidget("tooltip", initTooltips);
+registerWidget("modal", initModals);
+registerWidget("drawer", initDrawers);
+registerWidget("toast", initToasts);
 registerWidget("password-reveal", initPasswordReveals);
 registerWidget("search-clear", initSearches);
 registerWidget("autogrow", initAutoGrow);
@@ -93,18 +146,32 @@ registerWidget("savebar", initSaveBars);
 export {
   announce,
   captureFormSnapshot,
+  clearToasts,
+  confirm,
+  createAccordion,
+  createAlert,
   createAutoGrow,
+  createBanner,
   createCharacterCounter,
   createCheckAllGroup,
+  createCodeBlock,
   createCopyButton,
+  createDismissible,
+  createDrawer,
+  createGauge,
+  createModal,
   createPasswordReveal,
+  createPopover,
   createPressGroup,
   createRange,
   createSaveBar,
   createSearch,
   createTag,
+  createToastRegion,
   createToggleButton,
   createToolbar,
+  createTooltip,
+  dismissToast,
   getTheme,
   init,
   isInitialized,
@@ -114,22 +181,42 @@ export {
   registerWidget,
   setTheme,
   syncThemeToggles,
+  toast,
   toggleTheme,
+  type AeAccordionHandle,
+  type AeAccordionOptions,
+  type AeAccordionToggleDetail,
+  type AeAlertHandle,
+  type AeAlertOptions,
   type AeAutoGrowHandle,
   type AeAutoGrowOptions,
+  type AeBannerHandle,
+  type AeBannerOptions,
   type AeCharacterCounterHandle,
   type AeCharacterCounterOptions,
   type AeCheckAllGroupHandle,
   type AeCheckAllGroupOptions,
+  type AeCodeBlockHandle,
+  type AeCodeBlockOptions,
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
+  type AeDismissHandle,
+  type AeDismissOptions,
+  type AeDrawerHandle,
+  type AeDrawerOptions,
+  type AeGaugeHandle,
+  type AeGaugeOptions,
   type AeInitContext,
   type AeInitHandle,
   type AeInitOptions,
   type AeLivePoliteness,
+  type AeModalHandle,
+  type AeModalOptions,
   type AeObserveOptions,
   type AePasswordRevealHandle,
   type AePasswordRevealOptions,
+  type AePopoverHandle,
+  type AePopoverOptions,
   type AePressGroupHandle,
   type AePressGroupOptions,
   type AeRangeHandle,
@@ -141,8 +228,12 @@ export {
   type AeTagHandle,
   type AeTagOptions,
   type AeThemeOptions,
+  type AeToastRegionHandle,
+  type AeToastRegionOptions,
   type AeToggleButtonHandle,
   type AeToggleButtonOptions,
   type AeToolbarOptions,
+  type AeTooltipHandle,
+  type AeTooltipOptions,
   type AeWidgetInitializer,
 };

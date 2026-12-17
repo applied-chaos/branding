@@ -3,11 +3,13 @@ import type { Component } from "vue";
 
 export type Tier2Subpath = "/charts" | "/logs" | "/media" | "/planning" | "/content";
 
+export type ComponentTier = 1 | 2 | "specialist";
+
 export interface ShowcaseComponentPage {
   slug: string;
   title: string;
   summary: string;
-  tier: 1 | 2;
+  tier: ComponentTier;
   subpath?: Tier2Subpath;
   category: string;
   icon: AeIconName;
