@@ -1,0 +1,119 @@
+@layer ae.components {
+  .ae-tooltip-host {
+    position: relative;
+    display: inline-flex;
+    anchor-name: --ae-tip;
+    anchor-scope: --ae-tip;
+  }
+
+  .ae-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    translate: -50% 0;
+    z-index: var(--ae-z-overlay);
+    width: max-content;
+    max-width: 240px;
+    padding: 4px 8px;
+    background: var(--ae-fg);
+    color: var(--ae-bg);
+    border: 1px solid color-mix(in srgb, var(--ae-bg) 16%, transparent);
+    border-radius: var(--ae-radius-sm);
+    box-shadow: var(--ae-shadow-overlay);
+    font: 500 var(--ae-text-caption) / 1.4 var(--ae-font-text);
+    text-align: start;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--ae-duration-fast) var(--ae-ease),
+      visibility 0s linear var(--ae-duration-fast);
+  }
+
+  /* Invisible hover bridge so pointer can move from trigger to tooltip without dismissing. */
+  .ae-tooltip::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .ae-tooltip-host:hover > .ae-tooltip,
+  .ae-tooltip-host:focus-within > .ae-tooltip,
+  .ae-tooltip[data-open] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--ae-duration-fast) var(--ae-ease),
+      visibility 0s;
+  }
+
+  .ae-tooltip-host[data-ae-dismissed] > .ae-tooltip,
+  .ae-tooltip[data-ae-dismissed] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .ae-tooltip kbd {
+    padding: 0 4px;
+    border-color: currentcolor;
+    background: transparent;
+    color: inherit;
+    font-size: var(--ae-text-micro);
+    opacity: 0.85;
+  }
+
+  .ae-tooltip--bottom {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+
+  .ae-tooltip--start {
+    inset: 50% calc(100% + 8px) auto auto;
+    translate: 0 -50%;
+  }
+
+  .ae-tooltip--end {
+    top: 50%;
+    left: calc(100% + 8px);
+    bottom: auto;
+    translate: 0 -50%;
+  }
+
+  @supports (anchor-scope: --a) {
+    .ae-tooltip-host > .ae-tooltip {
+      position: fixed;
+      inset: auto;
+      margin: 8px 0;
+      translate: none;
+      position-anchor: --ae-tip;
+      position-area: top;
+      position-try-fallbacks: flip-block;
+    }
+
+    .ae-tooltip-host > .ae-tooltip--bottom {
+      position-area: bottom;
+      position-try-fallbacks: flip-block;
+    }
+
+    .ae-tooltip-host > .ae-tooltip--start {
+      position-area: left;
+      margin: 0 8px;
+      position-try-fallbacks: flip-inline;
+    }
+
+    .ae-tooltip-host > .ae-tooltip--end {
+      position-area: right;
+      margin: 0 8px;
+      position-try-fallbacks: flip-inline;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ae-tooltip {
+      border-color: canvasText;
+    }
+  }
+}

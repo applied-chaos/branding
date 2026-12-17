@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../css/all.css" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="ae-field">
+      <label class="ae-label" for="now">Rehearsal time</label>
+      <div class="p-row">
+        <input class="ae-input" type="datetime-local" id="now" aria-describedby="now-help" />
+        <button class="ae-btn ae-btn--secondary" type="button" id="live">Use real time</button>
+      </div>
+      <p class="ae-help" id="now-help">
+        Clocks, countdowns and the schedule run from this time. Empty is the real time.
+      </p>
+    </div>
+    <div class="ae-field">
+      <label class="ae-label" for="json">Event data</label>
+      <textarea
+        class="ae-textarea ae-input--mono"
+        id="json"
+        spellcheck="false"
+        aria-describedby="status"
+      ></textarea>
+      <p class="ae-help" id="status" role="status">
+        Title, schedule, holding message, people and credits. The schedule, title card and holding
+        frame update as soon as you save.
+      </p>
+    </div>
+    <div class="p-row">
+      <button class="ae-btn ae-btn--primary" type="button" id="save">Save</button>
+      <button class="ae-btn ae-btn--ghost" type="button" id="reset">Reset to event.json</button>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const event = nodecg.Replicant("event");
+      const rehearsal = nodecg.Replicant("rehearsal");
+      const say = (text, bad) => {
+        $("status").textContent = text;
+        $("status").className = bad ? "ae-error" : "ae-help";
+      };
+      let dirty = false;
+
+      event.on("change", (v) => {
+        if (!dirty) $("json").value = JSON.stringify(v, null, 2);
+      });
+      rehearsal.on("change", (v) => {
+        $("now").value = v;
+      });
+      $("json").addEventListener("input", () => {
+        dirty = true;
+      });
+      $("now").addEventListener("change", (e) => {
+        rehearsal.value = e.target.value;
+      });
+      $("live").addEventListener("click", () => {
+        rehearsal.value = "";
+      });
+      $("save").addEventListener("click", () => {
+        try {
+          event.value = JSON.parse($("json").value);
+          dirty = false;
+          say("Saved.");
+        } catch (e) {
+          say(`Not saved: ${e.message}`, true);
+        }
+      });
+      $("reset").addEventListener("click", () => {
+        dirty = false;
+        nodecg.sendMessage("resetEvent").then(
+          () => say("Reset to event.json."),
+          (e) => say(`Not reset: ${e.message}`, true),
+        );
+      });
+    </script>
+  </body>
+</html>

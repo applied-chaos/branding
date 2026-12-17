@@ -16,11 +16,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/applied-entropy-tv.css"
+    "./styles.css": "./dist/applied-entropy-tv.css",
+    "./bundle": "./dist/ae-tv.iife.js"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
+    "build": "vite build && vite build --config vite.bundle.config.ts && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
+    "test": "vitest run"
   }
 }

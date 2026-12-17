@@ -1,0 +1,32 @@
+@layer ae.components {
+  .ae-wait {
+    display: flex;
+    align-items: center;
+    gap: var(--ae-space-3);
+    padding: var(--ae-space-3) var(--ae-space-4);
+    background: var(--ae-panel-sunken);
+    border-radius: var(--ae-radius-card);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .ae-wait--inline {
+    display: inline-flex;
+    gap: var(--ae-space-2);
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .ae-wait > :not(.ae-spinner) {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .ae-wait__detail,
+  .ae-wait .ae-help {
+    display: block;
+    font-size: var(--ae-text-caption);
+    color: var(--ae-muted);
+  }
+}

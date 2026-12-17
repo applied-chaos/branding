@@ -1,0 +1,125 @@
+@layer ae.components {
+  .ae-gauge {
+    --ae-gauge-size: 96px;
+    --ae-gauge-fill: var(--ae-info);
+    --ae-gauge-track: color-mix(in srgb, var(--ae-fg) 10%, transparent);
+
+    display: inline-grid;
+    justify-items: center;
+    gap: var(--ae-space-2);
+  }
+
+  .ae-gauge--sm {
+    --ae-gauge-size: 64px;
+  }
+
+  .ae-gauge--lg {
+    --ae-gauge-size: 132px;
+  }
+
+  .ae-gauge--info {
+    --ae-gauge-fill: var(--ae-info);
+  }
+
+  .ae-gauge--success {
+    --ae-gauge-fill: var(--ae-success);
+  }
+
+  .ae-gauge--warning {
+    --ae-gauge-fill: var(--ae-warning);
+  }
+
+  .ae-gauge--danger {
+    --ae-gauge-fill: var(--ae-danger);
+  }
+
+  .ae-gauge__dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--ae-gauge-size);
+    height: var(--ae-gauge-size);
+  }
+
+  .ae-gauge__svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ae-gauge__track {
+    fill: none;
+    stroke: var(--ae-gauge-track);
+    stroke-linecap: round;
+  }
+
+  .ae-gauge__arc {
+    fill: none;
+    stroke: var(--ae-gauge-fill);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--ae-duration) var(--ae-ease);
+  }
+
+  .ae-gauge__readout {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .ae-gauge__value {
+    font-family: var(--ae-font-display);
+    font-weight: var(--ae-weight-display);
+    font-size: calc(var(--ae-gauge-size) * 0.23);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ae-fg);
+  }
+
+  .ae-gauge__unit {
+    font-family: var(--ae-font-text);
+    font-weight: 500;
+    font-size: var(--ae-text-micro);
+    line-height: 1;
+    color: var(--ae-muted);
+  }
+
+  .ae-gauge__label {
+    font-size: var(--ae-text-caption);
+    font-weight: 600;
+    color: var(--ae-muted);
+    text-align: center;
+  }
+
+  /* Linear label row above a progress bar or meter. */
+  .ae-gauge--linear,
+  .ae-gauge:has(> .ae-gauge__head) {
+    display: grid;
+    justify-items: stretch;
+    gap: 6px;
+  }
+
+  .ae-gauge__head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ae-space-3);
+    font-size: 14px;
+  }
+
+  .ae-gauge__head > .ae-gauge__label {
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--ae-fg);
+    text-align: start;
+  }
+
+  .ae-gauge__head > .ae-gauge__value {
+    font: 400 14px / 1.4 var(--ae-font-text);
+    letter-spacing: 0;
+    color: var(--ae-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
