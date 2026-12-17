@@ -152,7 +152,7 @@ function syncFormDirty(form: HTMLFormElement, options: AeSaveBarOptions = {}): A
   return diff;
 }
 
-function resyncFormDependentWidgets(form: HTMLFormElement): void {
+function dispatchInputAfterFormReset(form: HTMLFormElement): void {
   for (const el of form.querySelectorAll<HTMLElement>(
     'input[type="range"].ae-range, [data-ae-counter], textarea[data-ae-autogrow]',
   )) {
@@ -180,8 +180,7 @@ export function createSaveBar(
 
   const discard = (): void => {
     form.reset();
-    // Native form.reset() restores control values synchronously; resync dependent widgets after.
-    resyncFormDependentWidgets(form);
+    dispatchInputAfterFormReset(form);
     const diff = sync();
     form.dispatchEvent(new CustomEvent("ae:savebar-discard", { bubbles: true, detail: diff }));
     current.onDiscard?.();
@@ -203,7 +202,7 @@ export function createSaveBar(
     "reset",
     () => {
       setTimeout(() => {
-        resyncFormDependentWidgets(form);
+        dispatchInputAfterFormReset(form);
         sync();
       });
     },
@@ -294,7 +293,7 @@ export function initSaveBars(root: ParentNode, _context: AeInitContext): () => v
       const form = event.target;
       if (form instanceof HTMLFormElement && form.matches(DIRTY_FORM_SELECTOR)) {
         setTimeout(() => {
-          resyncFormDependentWidgets(form);
+          dispatchInputAfterFormReset(form);
           syncFormDirty(form);
         });
       }
@@ -330,7 +329,7 @@ export function initSaveBars(root: ParentNode, _context: AeInitContext): () => v
       handledDiscardClicks.add(event);
       form.reset();
       setTimeout(() => {
-        resyncFormDependentWidgets(form);
+        dispatchInputAfterFormReset(form);
         const diff = syncFormDirty(form);
         form.dispatchEvent(new CustomEvent("ae:savebar-discard", { bubbles: true, detail: diff }));
       });

@@ -163,10 +163,10 @@ export function createToastRegion(options: AeToastRegionOptions = {}): AeToastRe
       }
     }
 
+    const evictedByCapacity = added;
     for (const [id] of elements) {
       if (!activeIds.has(id)) {
-        // Evict immediately when a new toast pushes an older one past the max cap.
-        if (added) {
+        if (evictedByCapacity) {
           removeElementImmediately(id);
         } else {
           animateOut(id);

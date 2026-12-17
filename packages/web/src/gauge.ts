@@ -85,6 +85,8 @@ function syncGaugeElement(el: HTMLElement, options: AeGaugeOptions = {}): void {
   }
 }
 
+const noop = (): void => {};
+
 export function createGauge(el: HTMLElement, options: AeGaugeOptions = {}): AeGaugeHandle {
   let current: AeGaugeOptions = { ...options };
   syncGaugeElement(el, current);
@@ -102,9 +104,7 @@ export function createGauge(el: HTMLElement, options: AeGaugeOptions = {}): AeGa
       current = { ...current, ...nextOptions };
       syncGaugeElement(el, current);
     },
-    destroy() {
-      // No listeners attached; geometry attributes remain cleanly rendered.
-    },
+    destroy: noop,
   };
 }
 

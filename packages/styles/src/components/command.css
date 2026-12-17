@@ -87,7 +87,6 @@
     opacity: 1;
   }
 
-  /* stylelint-disable-next-line selector-no-vendor-prefix */
   .ae-command__input::-webkit-search-cancel-button {
     display: none;
   }

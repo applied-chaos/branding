@@ -109,7 +109,7 @@ export function createTooltip(
 
   const restoreDescribedBy = addDescribedBy(trigger, tooltip.id);
   const host = trigger.closest<HTMLElement>(".ae-tooltip-host");
-  const isInsideHost = host !== null && host.contains(tooltip);
+  const hasScopedAnchorHost = host !== null && host.contains(tooltip);
 
   let placement = parseTooltipPlacement(
     current.placement ?? trigger.dataset.aeTooltipPlacement,
@@ -117,11 +117,10 @@ export function createTooltip(
   );
   applyTooltipPlacementClasses(tooltip, placement);
 
-  // Generated tooltips live on document.body (outside .ae-tooltip-host), so they always use JS coordinates.
-  const shouldForceFallback = (): boolean => Boolean(current.forceFallback) || !isInsideHost;
+  const shouldForceFallback = (): boolean => Boolean(current.forceFallback) || !hasScopedAnchorHost;
 
   let anchorHandle: AeTooltipAnchorHandle = attachTooltipPositioning(
-    isInsideHost ? host : trigger,
+    hasScopedAnchorHost ? host : trigger,
     tooltip,
     {
       placement,
@@ -164,7 +163,7 @@ export function createTooltip(
 
   const clearDismissedIfInactive = (): void => {
     requestAnimationFrame(() => {
-      const target = isInsideHost ? host : trigger;
+      const target = hasScopedAnchorHost ? host : trigger;
       if (!target.matches(":hover, :focus-within") && !tooltip.matches(":hover")) {
         dismissed = false;
         tooltip.removeAttribute("data-ae-dismissed");
@@ -192,7 +191,7 @@ export function createTooltip(
     if (
       open ||
       trigger.matches(":hover, :focus-within") ||
-      (isInsideHost && host.matches(":hover, :focus-within"))
+      (hasScopedAnchorHost && host.matches(":hover, :focus-within"))
     ) {
       dismiss();
     }
@@ -229,7 +228,7 @@ export function createTooltip(
       applyTooltipPlacementClasses(tooltip, placement);
       if (shouldForceFallback() !== prevForce) {
         anchorHandle.destroy();
-        anchorHandle = attachTooltipPositioning(isInsideHost ? host : trigger, tooltip, {
+        anchorHandle = attachTooltipPositioning(hasScopedAnchorHost ? host : trigger, tooltip, {
           placement,
           offset: current.offset,
           margin: current.margin,

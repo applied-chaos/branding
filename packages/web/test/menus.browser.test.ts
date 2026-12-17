@@ -14,12 +14,14 @@ const cleanups: Array<() => void> = [];
 
 beforeEach(() => {
   document.documentElement.dataset.theme = "light";
+  document.documentElement.style.setProperty("--ae-duration-fast", "0ms");
 });
 
 afterEach(() => {
   while (cleanups.length > 0) {
     cleanups.pop()?.();
   }
+  document.documentElement.style.removeProperty("--ae-duration-fast");
   delete document.documentElement.dataset.theme;
 });
 

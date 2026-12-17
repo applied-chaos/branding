@@ -295,6 +295,8 @@ export function computeTooltipPosition(
   return { top, left: clamp(left, margin, maxLeft), placement: resolved };
 }
 
+const noop = (): void => {};
+
 export function attachTooltipPositioning(
   anchor: HTMLElement,
   tooltip: HTMLElement,
@@ -309,12 +311,8 @@ export function attachTooltipPositioning(
   if (supportsScopedAnchor && !options.forceFallback) {
     return {
       mode: "native",
-      update() {
-        // Native anchor-scope handles placement directly in CSS.
-      },
-      destroy() {
-        // Nothing to clear in native mode.
-      },
+      update: noop,
+      destroy: noop,
     };
   }
 

@@ -280,6 +280,20 @@ export function buildPlanningMonthGrid(options: AeCalendarMonthGridOptions): AeC
   };
 }
 
+function assignOverlappingEventLanes(
+  timed: readonly { startMinutes: number; endMinutes: number }[],
+): number[] {
+  const laneEnds: number[] = [];
+  return timed.map((item) => {
+    let laneIndex = laneEnds.findIndex((endTime) => endTime <= item.startMinutes);
+    if (laneIndex < 0) {
+      laneIndex = laneEnds.length;
+    }
+    laneEnds[laneIndex] = item.endMinutes;
+    return laneIndex;
+  });
+}
+
 export function buildPlanningWeekGrid(options: AeCalendarWeekGridOptions): AeCalendarWeekView {
   const safeFocus = isIsoDate(options.focusDate) ? options.focusDate : getTodayIso();
   const weekStartsOn = options.weekStartsOn ?? 1;
@@ -308,16 +322,7 @@ export function buildPlanningWeekGrid(options: AeCalendarWeekGridOptions): AeCal
       return { event, startMinutes, endMinutes };
     });
 
-    // Greedy interval lane assignment so overlapping events sit side by side cleanly.
-    const laneEnds: number[] = [];
-    const laneByItem = timed.map((item) => {
-      let laneIndex = laneEnds.findIndex((endTime) => endTime <= item.startMinutes);
-      if (laneIndex < 0) {
-        laneIndex = laneEnds.length;
-      }
-      laneEnds[laneIndex] = item.endMinutes;
-      return laneIndex;
-    });
+    const laneByItem = assignOverlappingEventLanes(timed);
 
     const blocks: AeCalendarWeekBlock[] = timed.map((item, idx) => {
       let maxLane = laneByItem[idx]!;
@@ -776,12 +781,23 @@ function formatGanttTickLabel(iso: AeIsoDate, locale: string, totalDays: number)
   });
 }
 
+function chooseGanttTickStepDays(totalDays: number): number {
+  if (totalDays <= 8) {
+    return 1;
+  }
+  if (totalDays <= 16) {
+    return 2;
+  }
+  if (totalDays <= 42) {
+    return 7;
+  }
+  return Math.ceil(totalDays / 8);
+}
+
 function buildGanttTicks(startMs: number, endMs: number, locale: string): AeGanttTick[] {
   const spanMs = Math.max(DAY_MS, endMs - startMs);
   const totalDays = Math.max(1, Math.round(spanMs / DAY_MS));
-  // Keep tick columns readable by grouping into 1, 2, 7, or ~ceil(totalDays/8) day steps.
-  const stepDays =
-    totalDays <= 8 ? 1 : totalDays <= 16 ? 2 : totalDays <= 42 ? 7 : Math.ceil(totalDays / 8);
+  const stepDays = chooseGanttTickStepDays(totalDays);
 
   const ticks: AeGanttTick[] = [];
   const startIso = formatIsoDate(new Date(startMs));
