@@ -1290,8 +1290,8 @@ export function computeHeatmapChart(options: AeHeatmapOptions): AeHeatmapLayout 
       const col = Math.floor(idx / 7) + 1;
       if (mLabel !== lastMonth) {
         const prev = months[months.length - 1];
-        // Avoid overlapping adjacent month labels in the same column.
-        if (!prev || prev.column < col) {
+        const isColumnFreeForMonthLabel = !prev || prev.column < col;
+        if (isColumnFreeForMonthLabel) {
           months.push({ label: mLabel, column: col });
         }
         lastMonth = mLabel;

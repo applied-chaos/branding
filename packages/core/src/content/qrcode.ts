@@ -170,6 +170,8 @@ function selectVersion(byteLength: number, ecLevel: AeQrErrorCorrection): number
   );
 }
 
+const BYTE_MODE_INDICATOR = 0b0100;
+
 function buildDataCodewords(
   bytes: Uint8Array,
   version: number,
@@ -182,9 +184,9 @@ function buildDataCodewords(
     }
   };
 
-  // Byte mode indicator (0100) + character count.
-  pushBits(0b0100, 4);
-  pushBits(bytes.length, version <= 9 ? 8 : 16);
+  const charCountBitLength = version <= 9 ? 8 : 16;
+  pushBits(BYTE_MODE_INDICATOR, 4);
+  pushBits(bytes.length, charCountBitLength);
   for (const b of bytes) {
     pushBits(b, 8);
   }
@@ -277,21 +279,9 @@ function createGrid(size: number): boolean[][] {
   return Array.from({ length: size }, () => Array<boolean>(size).fill(false));
 }
 
-function placeFunctionPatterns(
-  version: number,
-  modules: boolean[][],
-  isFunction: boolean[][],
-): void {
-  const size = modules.length;
-  const setFn = (row: number, col: number, dark: boolean): void => {
-    if (row < 0 || col < 0 || row >= size || col >= size) {
-      return;
-    }
-    modules[row]![col] = dark;
-    isFunction[row]![col] = true;
-  };
+type SetFunctionModule = (row: number, col: number, dark: boolean) => void;
 
-  // Finder patterns + 1-module separators.
+function placeFinderPatternsWithSeparators(size: number, setFn: SetFunctionModule): void {
   const drawFinder = (top: number, left: number): void => {
     for (let r = -1; r <= 7; r += 1) {
       for (let c = -1; c <= 7; c += 1) {
@@ -305,15 +295,17 @@ function placeFunctionPatterns(
   drawFinder(0, 0);
   drawFinder(0, size - 7);
   drawFinder(size - 7, 0);
+}
 
-  // Timing patterns.
+function placeTimingPatterns(size: number, setFn: SetFunctionModule): void {
   for (let i = 8; i < size - 8; i += 1) {
     const dark = i % 2 === 0;
     setFn(6, i, dark);
     setFn(i, 6, dark);
   }
+}
 
-  // Alignment patterns (versions >= 2).
+function placeAlignmentPatterns(version: number, size: number, setFn: SetFunctionModule): void {
   const centres = ALIGNMENT_CENTRES[version - 1] ?? [];
   for (const cr of centres) {
     for (const cc of centres) {
@@ -330,8 +322,13 @@ function placeFunctionPatterns(
       }
     }
   }
+}
 
-  // Reserve format info strips and dark module.
+function reserveFormatInfoAndDarkModule(
+  version: number,
+  size: number,
+  setFn: SetFunctionModule,
+): void {
   for (let i = 0; i <= 8; i += 1) {
     if (i !== 6) {
       setFn(8, i, false);
@@ -345,55 +342,83 @@ function placeFunctionPatterns(
     setFn(size - 1 - i, 8, false);
   }
   setFn(4 * version + 9, 8, true);
+}
 
-  // Version info blocks (versions >= 7).
-  if (version >= 7) {
-    const bits = computeVersionBits(version);
-    for (let i = 0; i < 18; i += 1) {
-      const dark = ((bits >>> i) & 1) === 1;
-      const a = Math.floor(i / 3);
-      const b = size - 11 + (i % 3);
-      setFn(a, b, dark);
-      setFn(b, a, dark);
-    }
+function placeVersionInfoBlocks(version: number, size: number, setFn: SetFunctionModule): void {
+  if (version < 7) {
+    return;
+  }
+  const bits = computeVersionBits(version);
+  for (let i = 0; i < 18; i += 1) {
+    const dark = ((bits >>> i) & 1) === 1;
+    const a = Math.floor(i / 3);
+    const b = size - 11 + (i % 3);
+    setFn(a, b, dark);
+    setFn(b, a, dark);
   }
 }
 
-function drawFormatBits(modules: boolean[][], ecLevel: AeQrErrorCorrection, mask: number): void {
+function placeFunctionPatterns(
+  version: number,
+  modules: boolean[][],
+  isFunction: boolean[][],
+): void {
   const size = modules.length;
-  const bits = computeFormatBits(ecLevel, mask);
+  const setFn: SetFunctionModule = (row, col, dark) => {
+    if (row < 0 || col < 0 || row >= size || col >= size) {
+      return;
+    }
+    modules[row]![col] = dark;
+    isFunction[row]![col] = true;
+  };
 
-  // Top-left copy (MSB at (8,0) .. LSB at (0,8), skipping timing row/col 6).
-  const tlCoords: readonly [number, number][] = [
-    [8, 0],
-    [8, 1],
-    [8, 2],
-    [8, 3],
-    [8, 4],
-    [8, 5],
-    [8, 7],
-    [8, 8],
-    [7, 8],
-    [5, 8],
-    [4, 8],
-    [3, 8],
-    [2, 8],
-    [1, 8],
-    [0, 8],
-  ];
+  placeFinderPatternsWithSeparators(size, setFn);
+  placeTimingPatterns(size, setFn);
+  placeAlignmentPatterns(version, size, setFn);
+  reserveFormatInfoAndDarkModule(version, size, setFn);
+  placeVersionInfoBlocks(version, size, setFn);
+}
+
+const TOP_LEFT_FORMAT_BIT_COORDS: readonly [number, number][] = [
+  [8, 0],
+  [8, 1],
+  [8, 2],
+  [8, 3],
+  [8, 4],
+  [8, 5],
+  [8, 7],
+  [8, 8],
+  [7, 8],
+  [5, 8],
+  [4, 8],
+  [3, 8],
+  [2, 8],
+  [1, 8],
+  [0, 8],
+];
+
+function drawTopLeftFormatCopy(modules: boolean[][], bits: number): void {
   for (let i = 0; i < 15; i += 1) {
     const dark = ((bits >>> (14 - i)) & 1) === 1;
-    const [r, c] = tlCoords[i]!;
+    const [r, c] = TOP_LEFT_FORMAT_BIT_COORDS[i]!;
     modules[r]![c] = dark;
   }
+}
 
-  // Split bottom-left (bits 14..8) and top-right (bits 7..0) copy.
+function drawSplitFormatCopy(modules: boolean[][], bits: number): void {
+  const size = modules.length;
   for (let i = 0; i < 7; i += 1) {
     modules[size - 1 - i]![8] = ((bits >>> (14 - i)) & 1) === 1;
   }
   for (let i = 0; i < 8; i += 1) {
     modules[8]![size - 8 + i] = ((bits >>> (7 - i)) & 1) === 1;
   }
+}
+
+function drawFormatBits(modules: boolean[][], ecLevel: AeQrErrorCorrection, mask: number): void {
+  const bits = computeFormatBits(ecLevel, mask);
+  drawTopLeftFormatCopy(modules, bits);
+  drawSplitFormatCopy(modules, bits);
 }
 
 function placeDataCodewords(
@@ -466,11 +491,36 @@ function applyMask(
   return masked;
 }
 
-function evaluatePenalty(modules: boolean[][]): number {
-  const size = modules.length;
-  let penalty = 0;
+const FINDER_LIKE_TRAILING_QUIET = [
+  true,
+  false,
+  true,
+  true,
+  true,
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+] as const;
 
-  // Rule 1: runs of 5+ same-colour modules in rows and columns.
+const FINDER_LIKE_LEADING_QUIET = [
+  false,
+  false,
+  false,
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  false,
+  true,
+] as const;
+
+function scoreAdjacentRunPenalty(modules: boolean[][]): number {
+  const size = modules.length;
   const scoreLine = (get: (i: number) => boolean): number => {
     let linePenalty = 0;
     let runColour = get(0);
@@ -493,12 +543,17 @@ function evaluatePenalty(modules: boolean[][]): number {
     return linePenalty;
   };
 
+  let penalty = 0;
   for (let i = 0; i < size; i += 1) {
     penalty += scoreLine((c) => modules[i]![c]!);
     penalty += scoreLine((r) => modules[r]![i]!);
   }
+  return penalty;
+}
 
-  // Rule 2: 2x2 blocks of the same colour.
+function scoreSameColourBlockPenalty(modules: boolean[][]): number {
+  const size = modules.length;
+  let penalty = 0;
   for (let r = 0; r < size - 1; r += 1) {
     for (let c = 0; c < size - 1; c += 1) {
       const colour = modules[r]![c]!;
@@ -511,36 +566,42 @@ function evaluatePenalty(modules: boolean[][]): number {
       }
     }
   }
+  return penalty;
+}
 
-  // Rule 3: finder-like 1:1:3:1:1 patterns bordered by 4 light modules.
-  const patternA = [true, false, true, true, true, false, true, false, false, false, false];
-  const patternB = [false, false, false, false, true, false, true, true, true, false, true];
+function scoreFinderLikePatternPenalty(modules: boolean[][]): number {
+  const size = modules.length;
   const countFinderLike = (get: (i: number) => boolean): number => {
     let matches = 0;
     for (let start = 0; start <= size - 11; start += 1) {
-      let matchA = true;
-      let matchB = true;
+      let matchTrailing = true;
+      let matchLeading = true;
       for (let k = 0; k < 11; k += 1) {
         const v = get(start + k);
-        if (v !== patternA[k]) {
-          matchA = false;
+        if (v !== FINDER_LIKE_TRAILING_QUIET[k]) {
+          matchTrailing = false;
         }
-        if (v !== patternB[k]) {
-          matchB = false;
+        if (v !== FINDER_LIKE_LEADING_QUIET[k]) {
+          matchLeading = false;
         }
       }
-      if (matchA || matchB) {
+      if (matchTrailing || matchLeading) {
         matches += 1;
       }
     }
     return matches * 40;
   };
+
+  let penalty = 0;
   for (let i = 0; i < size; i += 1) {
     penalty += countFinderLike((c) => modules[i]![c]!);
     penalty += countFinderLike((r) => modules[r]![i]!);
   }
+  return penalty;
+}
 
-  // Rule 4: balance of dark vs light modules.
+function scoreDarkLightBalancePenalty(modules: boolean[][]): number {
+  const size = modules.length;
   let darkCount = 0;
   for (let r = 0; r < size; r += 1) {
     for (let c = 0; c < size; c += 1) {
@@ -551,9 +612,16 @@ function evaluatePenalty(modules: boolean[][]): number {
   }
   const percent = (darkCount * 100) / (size * size);
   const k = Math.floor(Math.abs(percent - 50) / 5);
-  penalty += k * 10;
+  return k * 10;
+}
 
-  return penalty;
+function evaluatePenalty(modules: boolean[][]): number {
+  return (
+    scoreAdjacentRunPenalty(modules) +
+    scoreSameColourBlockPenalty(modules) +
+    scoreFinderLikePatternPenalty(modules) +
+    scoreDarkLightBalancePenalty(modules)
+  );
 }
 
 export function encodeQrCode(text: string, options: AeQrEncodeOptions = {}): AeQrMatrix {

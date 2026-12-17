@@ -91,12 +91,15 @@ function syncAppRailDom(app: HTMLElement): boolean {
   return collapsed;
 }
 
+function destroyExistingShell(app: HTMLElement): void {
+  activeShells.get(app)?.destroy();
+}
+
 export function createAppShell(
   app: HTMLElement,
   options: AeAppShellOptions = {},
 ): AeAppShellHandle {
-  // Replace any previously registered handle on this app element to stay idempotent.
-  activeShells.get(app)?.destroy();
+  destroyExistingShell(app);
 
   let current: AeAppShellOptions = { ...options };
   const controller = new AbortController();

@@ -498,14 +498,15 @@ const SCENARIOS: Record<ScenarioKey, { label: string; live: readonly StatusRecor
   maintenance: { label: "Maintenance", live: [LIVE.tickets] },
 };
 
-// Seeded 90-day uptime history per component for deterministic display across reloads.
+const DETERMINISTIC_HISTORY_SEED = 0xae90;
+
 interface DaySlot {
   min: Record<Exclude<ServiceState, "operational">, number>;
   items: { title: string; minutes: number; st: ServiceState }[];
 }
 
-function buildBaselineHistory(): Record<string, DaySlot[]> {
-  let seed = 0xae90;
+function buildDeterministicNinetyDayHistory(): Record<string, DaySlot[]> {
+  let seed = DETERMINISTIC_HISTORY_SEED;
   const rng = () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -556,7 +557,7 @@ function buildBaselineHistory(): Record<string, DaySlot[]> {
   return map;
 }
 
-const baselineHistory = buildBaselineHistory();
+const baselineHistory = buildDeterministicNinetyDayHistory();
 
 const scenario = ref<ScenarioKey>("degraded");
 const activeDrawerRecord = ref<StatusRecord | null>(null);

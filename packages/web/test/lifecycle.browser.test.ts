@@ -68,8 +68,8 @@ describe("@applied-entropy/web DOM lifecycle", () => {
     `;
     host.append(fragment);
 
-    // Wait one microtask tick for MutationObserver delivery.
-    await Promise.resolve();
+    const flushMutationObserver = (): Promise<void> => Promise.resolve();
+    await flushMutationObserver();
 
     expect(seen).toEqual(["dynamic-1"]);
     const toggleBtn = host.querySelector<HTMLButtonElement>("#dynamic-toggle")!;
@@ -82,7 +82,7 @@ describe("@applied-entropy/web DOM lifecycle", () => {
     afterDisconnect.setAttribute("data-ae-observed", "");
     host.append(afterDisconnect);
 
-    await Promise.resolve();
+    await flushMutationObserver();
     expect(seen).toEqual(["dynamic-1"]);
   });
 
