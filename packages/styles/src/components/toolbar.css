@@ -1,0 +1,37 @@
+@layer ae.components {
+  .ae-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: var(--ae-panel);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-toolbar__group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .ae-toolbar__sep {
+    align-self: stretch;
+    width: 1px;
+    margin-block: 4px;
+    margin-inline: var(--ae-space-1);
+    background: var(--ae-border-strong);
+  }
+
+  .ae-toolbar__spacer {
+    flex: 1 1 auto;
+  }
+
+  /* Separators dangle at the end of a wrapped row, so drop them on small screens. */
+  @media (width <= 480px) {
+    .ae-toolbar__sep {
+      display: none;
+    }
+  }
+}
