@@ -3,4 +3,13 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./components/tracer.css";
+@import "./components/icon.css";
+@import "./components/button.css";
+@import "./components/button-group.css";
+@import "./components/copy-button.css";
+@import "./components/toolbar.css";
+@import "./components/kbd.css";
+@import "./components/badge.css";
+@import "./components/tag.css";
+@import "./components/avatar.css";
 @import "./utilities.css";

@@ -1,0 +1,103 @@
+@layer ae.components {
+  /* Size modifiers also work on .ae-avatar-stack, cascading --ae-avatar-size to children. */
+  .ae-avatar--xs {
+    --ae-avatar-size: 20px;
+  }
+
+  .ae-avatar--sm {
+    --ae-avatar-size: 26px;
+  }
+
+  .ae-avatar--lg {
+    --ae-avatar-size: 44px;
+  }
+
+  .ae-avatar--xl {
+    --ae-avatar-size: 64px;
+  }
+
+  .ae-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: var(--ae-avatar-size, 32px);
+    height: var(--ae-avatar-size, 32px);
+    border-radius: var(--ae-radius-pill);
+    background: var(--ae-panel-sunken);
+    color: var(--ae-fg);
+    box-shadow: inset 0 0 0 1px var(--ae-border);
+    font: 600 max(9px, calc(var(--ae-avatar-size, 32px) * 0.36)) / 1 var(--ae-font-text);
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  img.ae-avatar {
+    display: block;
+    object-fit: cover;
+  }
+
+  .ae-avatar > img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .ae-avatar--accent {
+    background: var(--ae-info-bg);
+    color: var(--ae-info);
+  }
+
+  .ae-avatar--more {
+    background: var(--ae-panel-sunken);
+    color: var(--ae-muted);
+    font-size: max(9px, calc(var(--ae-avatar-size, 32px) * 0.32));
+  }
+
+  .ae-avatar__status {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    box-sizing: border-box;
+    width: max(8px, calc(var(--ae-avatar-size, 32px) * 0.26));
+    height: max(8px, calc(var(--ae-avatar-size, 32px) * 0.26));
+    border: 2px solid var(--ae-avatar-ring, var(--ae-bg));
+    border-radius: 50%;
+    background: var(--ae-neutral);
+  }
+
+  .ae-avatar__status--online {
+    background: var(--ae-success);
+  }
+
+  .ae-avatar__status--away {
+    background: var(--ae-warning);
+  }
+
+  .ae-avatar__status--busy {
+    background: var(--ae-danger);
+  }
+
+  .ae-avatar__status--offline {
+    background: var(--ae-neutral);
+  }
+
+  /* Set --ae-avatar-ring to the surface colour when the stack sits on a panel. */
+  .ae-avatar-stack {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .ae-avatar-stack > .ae-avatar {
+    box-sizing: border-box;
+    border: 2px solid var(--ae-avatar-ring, var(--ae-bg));
+    box-shadow: none;
+  }
+
+  .ae-avatar-stack > .ae-avatar + .ae-avatar {
+    margin-inline-start: calc(var(--ae-avatar-size, 32px) * -0.2);
+  }
+}

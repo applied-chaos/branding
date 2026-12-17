@@ -1,0 +1,39 @@
+@layer ae.components {
+  .ae-btn-group,
+  .ae-btn-split,
+  .ae-split-btn {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn) > .ae-btn {
+    position: relative;
+    border-radius: 0;
+  }
+
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn) > .ae-btn + .ae-btn {
+    margin-inline-start: calc(var(--ae-control-border) * -1);
+  }
+
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn)
+    > .ae-btn:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    z-index: 1;
+  }
+
+  /* Keep end caps rounded even when a sibling popover menu sits inside the split container. */
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn) > .ae-btn:not(:has(~ .ae-btn)) {
+    border-start-end-radius: var(--ae-radius-control);
+    border-end-end-radius: var(--ae-radius-control);
+  }
+
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn) > .ae-btn:not(.ae-btn ~ .ae-btn) {
+    border-start-start-radius: var(--ae-radius-control);
+    border-end-start-radius: var(--ae-radius-control);
+  }
+
+  :is(.ae-btn-group, .ae-btn-split, .ae-split-btn)
+    > .ae-btn
+    + :is(.ae-btn--primary, .ae-btn--secondary, .ae-btn--danger) {
+    border-inline-start-color: var(--ae-btn-divider);
+  }
+}

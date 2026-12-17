@@ -1,0 +1,157 @@
+@layer ae.components {
+  .ae-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-pill);
+    background: var(--ae-panel-sunken);
+    color: var(--ae-muted);
+    font: 600 var(--ae-text-micro) / 1 var(--ae-font-text);
+  }
+
+  .ae-badge > .ae-i {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Sizes (app UI never drops below 12px per DESIGN.md) */
+  .ae-badge--sm {
+    padding: 2px 6px;
+    font-size: var(--ae-text-micro);
+  }
+
+  .ae-badge--lg {
+    padding: 4px 10px;
+    font-size: var(--ae-text-caption);
+  }
+
+  .ae-badge--lg > .ae-i {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Tones */
+  .ae-badge--accent,
+  .ae-badge--info {
+    --ae-badge-tone: var(--ae-info);
+    --ae-badge-tone-bg: var(--ae-info-bg);
+  }
+
+  .ae-badge--success {
+    --ae-badge-tone: var(--ae-success);
+    --ae-badge-tone-bg: var(--ae-success-bg);
+  }
+
+  .ae-badge--warning {
+    --ae-badge-tone: var(--ae-warning);
+    --ae-badge-tone-bg: var(--ae-warning-bg);
+  }
+
+  .ae-badge--danger {
+    --ae-badge-tone: var(--ae-danger);
+    --ae-badge-tone-bg: var(--ae-danger-bg);
+  }
+
+  .ae-badge--accent,
+  .ae-badge--info,
+  .ae-badge--success,
+  .ae-badge--warning,
+  .ae-badge--danger {
+    background: var(--ae-badge-tone-bg);
+    color: var(--ae-badge-tone);
+    border-color: color-mix(in srgb, var(--ae-badge-tone) 22%, transparent);
+  }
+
+  .ae-badge--outline {
+    background: transparent;
+    border-color: var(--ae-border-strong);
+  }
+
+  .ae-badge--outline:is(
+    .ae-badge--accent,
+    .ae-badge--info,
+    .ae-badge--success,
+    .ae-badge--warning,
+    .ae-badge--danger
+  ) {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--ae-badge-tone) 55%, transparent);
+  }
+
+  /* Status dot */
+  .ae-badge--dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ae-badge-tone, var(--ae-neutral));
+  }
+
+  /* Bare dot: empty element with no whitespace inside. */
+  .ae-badge--dot:empty {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    background: var(--ae-badge-tone, var(--ae-neutral));
+  }
+
+  .ae-badge--dot:empty::before {
+    display: none;
+  }
+
+  /* Count */
+  .ae-badge--count {
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: var(--ae-text-micro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ae-badge--count.ae-badge--accent {
+    background: var(--ae-accent);
+    color: var(--ae-accent-fg);
+    border-color: transparent;
+  }
+
+  .ae-badge--count.ae-badge--danger {
+    background: var(--ae-danger);
+    color: var(--ae-danger-fg);
+    border-color: transparent;
+  }
+
+  /* Caps */
+  .ae-badge--caps {
+    font-family: var(--ae-font-display);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Inside buttons: flip to high-contrast pill */
+  .ae-btn .ae-badge {
+    height: 18px;
+    padding: 0 6px;
+    font-size: var(--ae-text-micro);
+  }
+
+  .ae-btn--primary .ae-badge {
+    background: var(--ae-accent-fg);
+    color: var(--ae-accent);
+    border-color: transparent;
+  }
+
+  .ae-btn--danger .ae-badge {
+    background: var(--ae-danger-fg);
+    color: var(--ae-danger);
+    border-color: transparent;
+  }
+
+  .ae-btn--secondary .ae-badge {
+    background: var(--ae-panel);
+  }
+}
