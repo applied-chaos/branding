@@ -323,11 +323,14 @@
   }
 
   .ae-truncate {
-    display: block;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .ae-truncate:not(td, th) {
+    display: block;
   }
 
   .ae-nowrap {
