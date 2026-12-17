@@ -474,7 +474,7 @@ const fontInstallRows = [
               </td>
               <td>{{ kit.platforms }}</td>
               <td>
-                <code>{{ kit.folder }}</code>
+                <code class="sc-nowrap">{{ kit.folder }}</code>
               </td>
               <td>{{ kit.contents }}</td>
             </tr>
@@ -515,35 +515,39 @@ const fontInstallRows = [
       </p>
       <div class="ae-grid--2" style="margin-top: var(--ae-space-4)">
         <div class="ae-card">
-          <h3 style="margin-top: 0">TV (10-foot)</h3>
-          <p class="ae-muted">
-            Always-dark 1920 × 1080 scaled stage, 96 × 54 safe area, spatial remote focus, drifting
-            waves, cross bar, shelves, music, video and device-code sign-in.
-          </p>
-          <p style="margin: 0 0 var(--ae-space-3); font-size: var(--ae-text-small)">
-            Workspace package: <code>@applied-entropy/tv</code> (<code>packages/tv</code>) · Native
-            kits: <code>platforms/compose-tv/</code>, <code>platforms/tv-web/</code>
-          </p>
-          <div class="ae-cluster">
-            <a class="ae-btn ae-btn--primary ae-btn--sm" href="#/components/tv">
-              TV (10-foot) reference
-            </a>
-            <a class="ae-btn ae-btn--ghost ae-btn--sm" href="#/examples/tv-menu"
-              >TV screen examples</a
-            >
+          <div class="ae-card__body">
+            <h3>TV (10-foot)</h3>
+            <p class="ae-muted">
+              Always-dark 1920 × 1080 scaled stage, 96 × 54 safe area, spatial remote focus,
+              drifting waves, cross bar, shelves, music, video and device-code sign-in.
+            </p>
+            <p style="margin: 0 0 var(--ae-space-3); font-size: var(--ae-text-small)">
+              Workspace package: <code>@applied-entropy/tv</code> (<code>packages/tv</code>) ·
+              Native kits: <code>platforms/compose-tv/</code>, <code>platforms/tv-web/</code>
+            </p>
+            <div class="ae-cluster">
+              <a class="ae-btn ae-btn--primary ae-btn--sm" href="#/components/tv">
+                TV (10-foot) reference
+              </a>
+              <a class="ae-btn ae-btn--ghost ae-btn--sm" href="#/examples/tv-menu"
+                >TV screen examples</a
+              >
+            </div>
           </div>
         </div>
 
         <div class="ae-card">
-          <h3 style="margin-top: 0">Broadcast</h3>
-          <p class="ae-muted">
-            Passive 1920 × 1080 stream graphics layered over TV primitives: title cards, schedules,
-            holding frames, lower thirds and end credits driven by a NodeCG dashboard.
-          </p>
-          <p style="margin: 0; font-size: var(--ae-text-small)">
-            Workspace package:
-            <code>@applied-entropy/broadcast</code> (<code>packages/broadcast</code>)
-          </p>
+          <div class="ae-card__body">
+            <h3>Broadcast</h3>
+            <p class="ae-muted">
+              Passive 1920 × 1080 stream graphics layered over TV primitives: title cards,
+              schedules, holding frames, lower thirds and end credits driven by a NodeCG dashboard.
+            </p>
+            <p style="margin: 0; font-size: var(--ae-text-small)">
+              Workspace package:
+              <code>@applied-entropy/broadcast</code> (<code>packages/broadcast</code>)
+            </p>
+          </div>
         </div>
       </div>
     </section>

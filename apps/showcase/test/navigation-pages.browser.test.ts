@@ -2,6 +2,7 @@ import "@applied-entropy/styles/all.css";
 import { createAppliedEntropy } from "@applied-entropy/vue";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { page } from "vitest/browser";
 import { nextTick } from "vue";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import App from "../src/App.vue";
@@ -86,5 +87,40 @@ describe("Showcase Tier 1 navigation and shell pages", () => {
     expect(nativeTabs.length).toBeGreaterThanOrEqual(2);
     await nativeTabs[1]!.trigger("click");
     expect(nativeTabs[1]!.attributes("aria-selected")).toBe("true");
+  });
+
+  it("gives desktop Showcase docs enough width so App Shell sidebars and Navbars stay expanded", async () => {
+    const prevWidth = window.innerWidth;
+    const prevHeight = window.innerHeight;
+    await page.viewport(1440, 900);
+    cleanups.push(() => {
+      void page.viewport(prevWidth, prevHeight);
+    });
+
+    window.location.hash = "#/components/app-shell";
+    const fixture = mountFixture(`<div id="app-host"></div>`);
+    cleanups.push(fixture.cleanup);
+
+    const wrapper = mount(App, {
+      attachTo: fixture.root.querySelector("#app-host")!,
+      global: {
+        plugins: [createAppliedEntropy()],
+      },
+    });
+    cleanups.push(() => wrapper.unmount());
+    await nextTick();
+
+    const navbarToggles = wrapper.findAll(".ae-navbar__toggle");
+    expect(navbarToggles.length).toBeGreaterThan(0);
+    for (const toggle of navbarToggles) {
+      expect(getComputedStyle(toggle.element).display).toBe("none");
+    }
+
+    const appSidebars = wrapper.findAll(".ae-app__sidebar");
+    expect(appSidebars.length).toBeGreaterThan(0);
+    for (const sidebar of appSidebars) {
+      expect(getComputedStyle(sidebar.element).position).toBe("relative");
+      expect(sidebar.element.getBoundingClientRect().width).toBeGreaterThanOrEqual(200);
+    }
   });
 });

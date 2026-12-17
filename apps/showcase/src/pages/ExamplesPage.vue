@@ -59,17 +59,19 @@ function examplesForCategory(category: ExampleCategory) {
     </template>
 
     <div v-else-if="slug" class="ae-card">
-      <h1>Example not found</h1>
-      <p class="ae-muted">
-        No example page is registered for <code>{{ slug }}</code>.
-      </p>
-      <a
-        class="ae-btn ae-btn--primary"
-        href="#/examples"
-        @click.prevent="emit('navigate', '/examples')"
-      >
-        Back to examples
-      </a>
+      <div class="ae-card__body">
+        <h1>Example not found</h1>
+        <p class="ae-muted">
+          No example page is registered for <code>{{ slug }}</code>.
+        </p>
+        <a
+          class="ae-btn ae-btn--primary"
+          href="#/examples"
+          @click.prevent="emit('navigate', '/examples')"
+        >
+          Back to examples
+        </a>
+      </div>
     </div>
 
     <template v-else>
