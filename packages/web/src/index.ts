@@ -26,6 +26,18 @@ import {
   type AeCheckAllGroupOptions,
 } from "./checkAll.js";
 import {
+  createColorInput,
+  initColorInputs,
+  type AeColorInputHandle,
+  type AeColorInputOptions,
+} from "./colorInput.js";
+import {
+  createCombobox,
+  initComboboxes,
+  type AeComboboxHandle,
+  type AeComboboxOptions,
+} from "./combobox.js";
+import {
   createCommandPalette,
   initCommandPalettes,
   type AeCommandPaletteHandle,
@@ -43,7 +55,20 @@ import {
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
 } from "./copy.js";
+import {
+  createDatePicker,
+  initDatePickers,
+  type AeDatePickerHandle,
+  type AeDatePickerOptions,
+  type AeDatePickerValue,
+} from "./datePicker.js";
 import { createDrawer, initDrawers, type AeDrawerHandle, type AeDrawerOptions } from "./drawer.js";
+import {
+  createDropzone,
+  initDropzones,
+  type AeDropzoneHandle,
+  type AeDropzoneOptions,
+} from "./dropzone.js";
 import {
   createAlert,
   createBanner,
@@ -56,6 +81,20 @@ import {
   type AeDismissHandle,
   type AeDismissOptions,
 } from "./dismiss.js";
+import {
+  createFileInput,
+  initFileInputs,
+  type AeFileInputHandle,
+  type AeFileInputOptions,
+} from "./fileInput.js";
+import {
+  createFilterSelect,
+  initFilterSelects,
+  mountFilterSelect,
+  type AeFilterSelectHandle,
+  type AeFilterSelectOption,
+  type AeFilterSelectOptions,
+} from "./filterSelect.js";
 import { createGauge, initGauges, type AeGaugeHandle, type AeGaugeOptions } from "./gauge.js";
 import {
   createCharacterCounter,
@@ -86,6 +125,12 @@ import {
   type AeNotificationsOptions,
 } from "./notifications.js";
 import {
+  createOtpInput,
+  initOtpInputs,
+  type AeOtpInputHandle,
+  type AeOtpInputOptions,
+} from "./otpInput.js";
+import {
   createPopover,
   initPopovers,
   type AePopoverHandle,
@@ -107,6 +152,7 @@ import {
   type AeToggleButtonOptions,
 } from "./press.js";
 import { createRange, initRanges, type AeRangeHandle, type AeRangeOptions } from "./range.js";
+import { createRating, initRatings, type AeRatingHandle, type AeRatingOptions } from "./rating.js";
 import {
   captureFormSnapshot,
   createSaveBar,
@@ -115,9 +161,21 @@ import {
   type AeSaveBarOptions,
 } from "./savebar.js";
 import { createSearch, initSearches, type AeSearchHandle, type AeSearchOptions } from "./search.js";
+import {
+  createStepper,
+  initSteppers,
+  type AeStepperHandle,
+  type AeStepperOptions,
+} from "./stepper.js";
 import { createTabs, initTabs, type AeTabsHandle, type AeTabsOptions } from "./tabs.js";
 import { createTable, initTables, type AeTableHandle, type AeTableOptions } from "./table.js";
 import { createTag, initTags, type AeTagHandle, type AeTagOptions } from "./tag.js";
+import {
+  createTagsInput,
+  initTagsInputs,
+  type AeTagsInputHandle,
+  type AeTagsInputOptions,
+} from "./tagsInput.js";
 import {
   createAutoGrow,
   initAutoGrow,
@@ -207,6 +265,16 @@ registerWidget("counter", initCounters);
 registerWidget("check-all", initCheckAllGroups);
 registerWidget("range", initRanges);
 registerWidget("savebar", initSaveBars);
+registerWidget("stepper", initSteppers);
+registerWidget("color-input", initColorInputs);
+registerWidget("tags-input", initTagsInputs);
+registerWidget("combobox", initComboboxes);
+registerWidget("filter-select", initFilterSelects);
+registerWidget("otp", initOtpInputs);
+registerWidget("rating", initRatings);
+registerWidget("file-input", initFileInputs);
+registerWidget("dropzone", initDropzones);
+registerWidget("date-picker", initDatePickers);
 registerWidget("table", initTables);
 registerWidget("tree", initTrees);
 
@@ -224,25 +292,35 @@ export {
   createCharacterCounter,
   createCheckAllGroup,
   createCodeBlock,
+  createColorInput,
+  createCombobox,
   createCommandPalette,
   createContextMenu,
   createCopyButton,
+  createDatePicker,
   createDisclosureToggle,
   createDismissible,
   createDrawer,
+  createDropzone,
+  createFileInput,
+  createFilterSelect,
   createGauge,
   createMenu,
   createModal,
   createNotifications,
+  createOtpInput,
   createPasswordReveal,
   createPopover,
   createPressGroup,
   createRange,
+  createRating,
   createSaveBar,
   createSearch,
+  createStepper,
   createTable,
   createTabs,
   createTag,
+  createTagsInput,
   createToastRegion,
   createToggleButton,
   createToolbar,
@@ -255,6 +333,7 @@ export {
   init,
   isInitialized,
   markInitialized,
+  mountFilterSelect,
   observe,
   queryAllMatching,
   registerWidget,
@@ -281,18 +360,32 @@ export {
   type AeCheckAllGroupOptions,
   type AeCodeBlockHandle,
   type AeCodeBlockOptions,
+  type AeColorInputHandle,
+  type AeColorInputOptions,
+  type AeComboboxHandle,
+  type AeComboboxOptions,
   type AeCommandPaletteHandle,
   type AeCommandPaletteOptions,
   type AeContextMenuHandle,
   type AeContextMenuOptions,
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
+  type AeDatePickerHandle,
+  type AeDatePickerOptions,
+  type AeDatePickerValue,
   type AeDisclosureToggleHandle,
   type AeDisclosureToggleOptions,
   type AeDismissHandle,
   type AeDismissOptions,
   type AeDrawerHandle,
   type AeDrawerOptions,
+  type AeDropzoneHandle,
+  type AeDropzoneOptions,
+  type AeFileInputHandle,
+  type AeFileInputOptions,
+  type AeFilterSelectHandle,
+  type AeFilterSelectOption,
+  type AeFilterSelectOptions,
   type AeGaugeHandle,
   type AeGaugeOptions,
   type AeInitContext,
@@ -306,6 +399,8 @@ export {
   type AeNotificationsHandle,
   type AeNotificationsOptions,
   type AeObserveOptions,
+  type AeOtpInputHandle,
+  type AeOtpInputOptions,
   type AePasswordRevealHandle,
   type AePasswordRevealOptions,
   type AePopoverHandle,
@@ -314,16 +409,22 @@ export {
   type AePressGroupOptions,
   type AeRangeHandle,
   type AeRangeOptions,
+  type AeRatingHandle,
+  type AeRatingOptions,
   type AeSaveBarHandle,
   type AeSaveBarOptions,
   type AeSearchHandle,
   type AeSearchOptions,
+  type AeStepperHandle,
+  type AeStepperOptions,
   type AeTableHandle,
   type AeTableOptions,
   type AeTabsHandle,
   type AeTabsOptions,
   type AeTagHandle,
   type AeTagOptions,
+  type AeTagsInputHandle,
+  type AeTagsInputOptions,
   type AeThemeOptions,
   type AeToastRegionHandle,
   type AeToastRegionOptions,

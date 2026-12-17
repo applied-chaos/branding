@@ -39,10 +39,21 @@ export {
 } from "./AeChoiceCard.vue";
 export { default as AeChoiceGrid, type AeChoiceGridProps } from "./AeChoiceGrid.vue";
 export { default as AeCodeBlock, type AeCodeBlockProps } from "./AeCodeBlock.vue";
+export { default as AeColorInput, type AeColorInputProps } from "./AeColorInput.vue";
+export {
+  default as AeCombobox,
+  type AeComboboxOption,
+  type AeComboboxProps,
+} from "./AeCombobox.vue";
 export { default as AeCommand, type AeCommandProps } from "./AeCommand.vue";
 export { default as AeConfirmHost } from "./AeConfirmHost.vue";
 export { default as AeContextMenu, type AeContextMenuProps } from "./AeContextMenu.vue";
 export { default as AeCopyButton, type AeCopyButtonProps } from "./AeCopyButton.vue";
+export {
+  default as AeDatePicker,
+  type AeDatePickerModel,
+  type AeDatePickerProps,
+} from "./AeDatePicker.vue";
 export {
   default as AeDescriptionList,
   type AeDescriptionItem,
@@ -50,9 +61,16 @@ export {
 } from "./AeDescriptionList.vue";
 export { default as AeDivider, type AeDividerProps } from "./AeDivider.vue";
 export { default as AeDrawer, type AeDrawerProps } from "./AeDrawer.vue";
+export { default as AeDropzone, type AeDropzoneProps } from "./AeDropzone.vue";
 export { default as AeEmpty, type AeEmptyProps, type AeEmptyVariant } from "./AeEmpty.vue";
 export { default as AeField, type AeFieldProps } from "./AeField.vue";
 export { default as AeFieldset, type AeFieldsetProps } from "./AeFieldset.vue";
+export { default as AeFileInput, type AeFileInputProps } from "./AeFileInput.vue";
+export {
+  default as AeFilterSelect,
+  type AeFilterOption,
+  type AeFilterSelectProps,
+} from "./AeFilterSelect.vue";
 export { default as AeFormActions, type AeFormActionsProps } from "./AeFormActions.vue";
 export { default as AeFormGrid, type AeFormGridProps } from "./AeFormGrid.vue";
 export { default as AeFormSection, type AeFormSectionProps } from "./AeFormSection.vue";
@@ -75,12 +93,14 @@ export { default as AeMeter, type AeMeterProps } from "./AeMeter.vue";
 export { default as AeModal, type AeModalProps } from "./AeModal.vue";
 export { default as AeNavbar, type AeNavItem, type AeNavbarProps } from "./AeNavbar.vue";
 export { default as AeNotifications, type AeNotificationsProps } from "./AeNotifications.vue";
+export { default as AeOtpInput, type AeOtpInputProps } from "./AeOtpInput.vue";
 export { default as AePagination, type AePaginationProps } from "./AePagination.vue";
 export { default as AePasswordReveal, type AePasswordRevealProps } from "./AePasswordReveal.vue";
 export { default as AePopover, type AePopoverProps } from "./AePopover.vue";
 export { default as AeProgress, type AeProgressProps } from "./AeProgress.vue";
 export { default as AeRadio, type AeRadioProps } from "./AeRadio.vue";
 export { default as AeRange, type AeRangeProps } from "./AeRange.vue";
+export { default as AeRating, type AeRatingProps } from "./AeRating.vue";
 export { default as AeSaveBar, type AeSaveBarProps } from "./AeSaveBar.vue";
 export { default as AeSearch, type AeSearchProps } from "./AeSearch.vue";
 export {
@@ -107,12 +127,14 @@ export {
 } from "./AeStat.vue";
 export { default as AeStats, type AeStatsProps } from "./AeStats.vue";
 export { default as AeStatus, type AeStatusProps } from "./AeStatus.vue";
+export { default as AeStepper, type AeStepperProps } from "./AeStepper.vue";
 export { default as AeSteps, type AeStep, type AeStepsProps } from "./AeSteps.vue";
 export { default as AeSubnav, type AeSubnavProps } from "./AeSubnav.vue";
 export { default as AeSwitch, type AeSwitchProps } from "./AeSwitch.vue";
 export { default as AeTable, type AeTableColumn, type AeTableProps } from "./AeTable.vue";
 export { default as AeTabs, type AeTabItem, type AeTabsProps } from "./AeTabs.vue";
 export { default as AeTag, type AeTagProps } from "./AeTag.vue";
+export { default as AeTagsInput, type AeTagsInputProps } from "./AeTagsInput.vue";
 export { default as AeTextarea, type AeTextareaProps } from "./AeTextarea.vue";
 export { default as AeTimeline, type AeTimelineProps } from "./AeTimeline.vue";
 export {

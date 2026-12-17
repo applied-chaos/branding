@@ -235,7 +235,9 @@ export function initPopovers(root: ParentNode, _context: AeInitContext): () => v
     const popover = doc.getElementById(targetId);
     if (
       !popover ||
-      popover.matches("dialog, .ae-toasts, .ae-context-menu, .ae-menu, .ae-notifications") ||
+      popover.matches(
+        "dialog, .ae-toasts, .ae-context-menu, .ae-menu, .ae-notifications, .ae-filter-select__popover, .ae-date-picker__popover",
+      ) ||
       activePopovers.has(popover)
     ) {
       return;

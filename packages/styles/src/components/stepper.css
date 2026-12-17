@@ -1,0 +1,129 @@
+@layer ae.components {
+  .ae-stepper {
+    display: inline-flex;
+    align-items: stretch;
+    height: var(--ae-control-md);
+    width: max-content;
+    max-width: 100%;
+    background: var(--ae-panel);
+    border: var(--ae-control-border) solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+    box-shadow: var(--ae-shadow-control);
+    overflow: hidden;
+    transition:
+      border-color var(--ae-duration-fast) var(--ae-ease),
+      box-shadow var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-stepper:hover {
+    border-color: color-mix(in srgb, var(--ae-fg) 30%, transparent);
+  }
+
+  .ae-stepper:focus-within {
+    border-color: var(--ae-accent);
+    box-shadow: var(--ae-ring);
+  }
+
+  .ae-stepper:has(input[aria-invalid="true"]) {
+    border-color: var(--ae-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 14%, transparent);
+  }
+
+  .ae-stepper:has(input:disabled) {
+    background: var(--ae-panel-sunken);
+    box-shadow: none;
+    opacity: 0.6;
+  }
+
+  .ae-stepper > input {
+    width: 64px;
+    min-width: 0;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--ae-fg);
+    text-align: center;
+    outline: none;
+    font: 500 var(--ae-text-ui) / 1 var(--ae-font-text);
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+  }
+
+  .ae-stepper > input::-webkit-inner-spin-button,
+  .ae-stepper > input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .ae-stepper > button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ae-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--ae-duration-fast) var(--ae-ease),
+      color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-stepper--sm {
+    height: var(--ae-control-sm);
+  }
+
+  .ae-stepper--sm > button {
+    width: 28px;
+  }
+
+  .ae-stepper--sm > input {
+    width: 52px;
+    font-size: 13.5px;
+  }
+
+  .ae-stepper--lg {
+    height: var(--ae-control-lg);
+  }
+
+  .ae-stepper--lg > button {
+    width: 42px;
+  }
+
+  .ae-stepper--lg > input {
+    width: 76px;
+    font-size: 16px;
+  }
+
+  .ae-stepper > button:first-child {
+    border-inline-end: 1px solid var(--ae-border);
+  }
+
+  .ae-stepper > button:last-child {
+    border-inline-start: 1px solid var(--ae-border);
+  }
+
+  .ae-stepper > button > .ae-i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ae-stepper > button:focus-visible {
+    outline: 2px solid var(--ae-focus);
+    outline-offset: -2px;
+  }
+
+  .ae-stepper > button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ae-stepper > button:hover:not(:disabled) {
+    background: var(--ae-hover);
+    color: var(--ae-fg);
+  }
+
+  .ae-stepper > button:active:not(:disabled) {
+    background: var(--ae-border);
+  }
+}

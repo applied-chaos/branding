@@ -1,0 +1,50 @@
+@layer ae.components {
+  /* Clean-slate 1.0 rename from .ae-file to eliminate collision with media attachments. */
+  .ae-file-input {
+    padding: 0 12px 0 0;
+    line-height: 34px;
+    color: var(--ae-muted);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .ae-file-input::file-selector-button {
+    margin-inline-end: 12px;
+    padding: 0 14px;
+    border: 0;
+    border-inline-end: var(--ae-control-border) solid var(--ae-border-strong);
+    background: var(--ae-panel-sunken);
+    color: var(--ae-fg);
+    font: 600 14px / 34px var(--ae-font-text);
+    cursor: pointer;
+    transition: background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-file-input:disabled::file-selector-button {
+    cursor: not-allowed;
+  }
+
+  .ae-file-input:hover:not(:disabled)::file-selector-button {
+    background: var(--ae-hover);
+  }
+
+  .ae-file-input.ae-input--sm {
+    line-height: 28px;
+  }
+
+  .ae-file-input.ae-input--sm::file-selector-button {
+    line-height: 28px;
+    padding: 0 10px;
+    font-size: var(--ae-text-caption);
+  }
+
+  .ae-file-input.ae-input--lg {
+    line-height: 42px;
+  }
+
+  .ae-file-input.ae-input--lg::file-selector-button {
+    line-height: 42px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+}
