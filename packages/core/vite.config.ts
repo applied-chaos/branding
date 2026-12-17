@@ -6,6 +6,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(import.meta.dirname, "src/index.ts"),
+        charts: resolve(import.meta.dirname, "src/charts.ts"),
         media: resolve(import.meta.dirname, "src/media.ts"),
       },
       formats: ["es"],
