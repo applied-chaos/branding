@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.0.1
+
+### Patch Changes
+
+- f152f32: Add package `README.md` documentation and MIT `LICENSE` files to all published packages.
+
 ## 1.0.0
 
 ### Major Changes
