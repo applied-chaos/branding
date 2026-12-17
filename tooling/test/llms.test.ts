@@ -23,7 +23,7 @@ describe("Showcase llms.txt and LLM-friendly Markdown outputs", () => {
     expect(llmsTxt).toContain("## Components (Tier 2");
     expect(llmsTxt).toContain("## Specialist");
 
-    const linkRe = /\]\((https:\/\/applied-chaos\.github\.io\/branding\/([^)\s]+))\)/g;
+    const linkRe = /\]\((https:\/\/branding\.appliedentropy\.dev\/([^)\s]+))\)/g;
     const links = [...llmsTxt.matchAll(linkRe)];
     expect(links.length).toBeGreaterThanOrEqual(40);
 

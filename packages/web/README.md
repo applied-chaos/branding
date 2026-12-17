@@ -2,7 +2,7 @@
 
 **Native Helpers** for the Applied Entropy **Design System**: HTML-first progressive enhancement (`init`, `observe`), programmatic factories, `confirm()`, `toast()`, theme bootstrap scripts, Tier 2 subpaths, and a zero-build IIFE drop-in bundle.
 
-- **Showcase:** https://applied-chaos.github.io/branding/
+- **Showcase:** https://branding.appliedentropy.dev/
 - **Repository:** https://github.com/applied-chaos/branding
 
 ## Installation

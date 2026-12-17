@@ -2,7 +2,7 @@
 
 Framework-agnostic **Headless Core** logic and shared TypeScript types for the Applied Entropy **Design System**. Zero runtime dependencies; consumed by both **Native Helpers** (`@applied-entropy/web`) and **Vue Components** (`@applied-entropy/vue`).
 
-- **Showcase:** https://applied-chaos.github.io/branding/
+- **Showcase:** https://branding.appliedentropy.dev/
 - **Repository:** https://github.com/applied-chaos/branding
 
 ## Installation
