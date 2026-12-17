@@ -762,12 +762,12 @@ export function computeCartesianChart(
   const xTime = (t: number): number =>
     span <= 0 ? left : clamp(left + ((t - from) / span) * plotW, left, right);
 
-  // Bars centre each slot inside equal columns so edge bars never clip against the Y axis.
   const catCount = isCategorical ? options.categories!.length : times.length;
-  const slotWidth = catCount > 0 ? plotW / catCount : plotW;
+  const barColumnWidth = catCount > 0 ? plotW / catCount : plotW;
+  const barColumnCenterX = (idx: number): number => left + barColumnWidth * (idx + 0.5);
   const xForIndex = (idx: number): number => {
     if (isBar) {
-      return left + slotWidth * (idx + 0.5);
+      return barColumnCenterX(idx);
     }
     if (isCategorical) {
       return catCount <= 1 ? left + plotW / 2 : left + (idx / (catCount - 1)) * plotW;
@@ -932,7 +932,7 @@ export function computeCartesianChart(
     }
   } else {
     const barGapRatio = type === "grouped-bar" ? 0.72 : 0.58;
-    const groupW = Math.max(4, slotWidth * barGapRatio);
+    const groupW = Math.max(4, barColumnWidth * barGapRatio);
     let bestPeak: { val: number; x: number; y: number } | null = null;
 
     if (type === "bar") {

@@ -164,8 +164,7 @@ const notificationsVueCode = `<AeNotifications
   @mark-all-read="markAllRead"
 />`;
 
-// Native demo opts out of global Ctrl+K on this page so the Vue AeCommand owns Ctrl+K cleanly.
-const commandNativeHtml = `<div class="ae-cluster">
+const commandNativeHtmlWithoutGlobalHotkey = `<div class="ae-cluster">
   <button class="ae-btn ae-btn--ghost" type="button" command="show-modal" commandfor="sc-cmd-native">
     <i class="ae-i ae-i-search" aria-hidden="true"></i>Command palette <kbd>Ctrl K</kbd>
   </button>
@@ -341,7 +340,7 @@ const classesApi: ApiClassRow[] = [
     <DemoStage
       title="Command palette"
       description="100% self-contained in Vue with Ctrl/Cmd+K, live multi-token filtering, disabled-item skipping, and useCommand(). Native Helpers provide matching data-ae-command and createCommandPalette()."
-      :native-html="commandNativeHtml"
+      :native-html="commandNativeHtmlWithoutGlobalHotkey"
       :vue-code="commandVueCode"
     >
       <template #vue>

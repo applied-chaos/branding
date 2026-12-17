@@ -60,6 +60,10 @@ function isDisabled(el: HTMLElement): boolean {
   return el.getAttribute("aria-disabled") === "true";
 }
 
+function isHandledByTagWidget(container: HTMLElement): boolean {
+  return container.classList.contains("ae-tag");
+}
+
 function findNextFocusTarget(container: HTMLElement): HTMLElement | null {
   const parent = container.parentElement;
   if (!parent) {
@@ -322,8 +326,7 @@ export function initDismiss(root: ParentNode, _context: AeInitContext): () => vo
       }
       const selector = trigger.dataset.aeDismiss?.trim() || ".ae-alert, .ae-banner";
       const container = trigger.closest<HTMLElement>(selector);
-      // Tag removal is owned by initTags so ae:remove semantics remain unchanged.
-      if (!container || container.classList.contains("ae-tag")) {
+      if (!container || isHandledByTagWidget(container)) {
         return;
       }
       handledDismissClicks.add(event);
