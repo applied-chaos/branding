@@ -59,4 +59,10 @@
 @import "./components/segmented.css";
 @import "./components/range.css";
 @import "./components/savebar.css";
+@import "./components/table.css";
+@import "./components/list.css";
+@import "./components/description-list.css";
+@import "./components/stats.css";
+@import "./components/timeline.css";
+@import "./components/tree.css";
 @import "./utilities.css";

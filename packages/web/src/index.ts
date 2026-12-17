@@ -97,6 +97,7 @@ import {
 } from "./savebar.js";
 import { createSearch, initSearches, type AeSearchHandle, type AeSearchOptions } from "./search.js";
 import { createTabs, initTabs, type AeTabsHandle, type AeTabsOptions } from "./tabs.js";
+import { createTable, initTables, type AeTableHandle, type AeTableOptions } from "./table.js";
 import { createTag, initTags, type AeTagHandle, type AeTagOptions } from "./tag.js";
 import {
   createAutoGrow,
@@ -134,6 +135,15 @@ import {
   type AeTooltipHandle,
   type AeTooltipOptions,
 } from "./tooltip.js";
+import {
+  createTree,
+  initTrees,
+  type AeTreeHandle,
+  type AeTreeOptions,
+  type AeTreeRenameDetail,
+  type AeTreeSelectDetail,
+  type AeTreeToggleDetail,
+} from "./tree.js";
 import { createWizard, initWizards, type AeWizardHandle, type AeWizardOptions } from "./wizard.js";
 
 registerWidget("tracer", (root) => {
@@ -167,6 +177,8 @@ registerWidget("counter", initCounters);
 registerWidget("check-all", initCheckAllGroups);
 registerWidget("range", initRanges);
 registerWidget("savebar", initSaveBars);
+registerWidget("table", initTables);
+registerWidget("tree", initTrees);
 
 export {
   announce,
@@ -194,12 +206,14 @@ export {
   createRange,
   createSaveBar,
   createSearch,
+  createTable,
   createTabs,
   createTag,
   createToastRegion,
   createToggleButton,
   createToolbar,
   createTooltip,
+  createTree,
   createWizard,
   dismissToast,
   getTheme,
@@ -261,6 +275,8 @@ export {
   type AeSaveBarOptions,
   type AeSearchHandle,
   type AeSearchOptions,
+  type AeTableHandle,
+  type AeTableOptions,
   type AeTabsHandle,
   type AeTabsOptions,
   type AeTagHandle,
@@ -273,6 +289,11 @@ export {
   type AeToolbarOptions,
   type AeTooltipHandle,
   type AeTooltipOptions,
+  type AeTreeHandle,
+  type AeTreeOptions,
+  type AeTreeRenameDetail,
+  type AeTreeSelectDetail,
+  type AeTreeToggleDetail,
   type AeWidgetInitializer,
   type AeWizardHandle,
   type AeWizardOptions,
