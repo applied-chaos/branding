@@ -155,42 +155,40 @@ describe("invoice maths", () => {
   });
 });
 
+function assertTopLeftFinderPattern(modules: readonly (readonly boolean[])[]): void {
+  for (let i = 0; i < 7; i += 1) {
+    expect(modules[0]?.[i]).toBe(true);
+    expect(modules[6]?.[i]).toBe(true);
+    expect(modules[i]?.[0]).toBe(true);
+    expect(modules[i]?.[6]).toBe(true);
+  }
+  expect(modules[1]?.[1]).toBe(false);
+  expect(modules[3]?.[3]).toBe(true);
+  for (let i = 0; i < 8; i += 1) {
+    expect(modules[7]?.[i]).toBe(false);
+    expect(modules[i]?.[7]).toBe(false);
+  }
+}
+
+function assertTimingPatterns(modules: readonly (readonly boolean[])[], size: number): void {
+  for (let i = 8; i < size - 8; i += 1) {
+    expect(modules[6]?.[i]).toBe(i % 2 === 0);
+    expect(modules[i]?.[6]).toBe(i % 2 === 0);
+  }
+}
+
 describe("QR code generator", () => {
   it("encodes a short URL into a valid Version 2/3 QR matrix with finder, timing, and dark module", () => {
     const matrix = encodeQrCode("https://appliedentropy.dev", { ecLevel: "M" });
-    // 26 UTF-8 bytes at EC M fits in Version 2 (28 byte capacity -> 25x25)
     expect(matrix.version).toBe(2);
     expect(matrix.size).toBe(25);
     expect(matrix.modules.length).toBe(25);
     expect(matrix.modules.every((row) => row.length === 25)).toBe(true);
 
-    // Top-left 7x7 finder pattern outer ring is dark, 5x5 ring is light, 3x3 centre is dark
-    for (let i = 0; i < 7; i += 1) {
-      expect(matrix.modules[0]?.[i]).toBe(true);
-      expect(matrix.modules[6]?.[i]).toBe(true);
-      expect(matrix.modules[i]?.[0]).toBe(true);
-      expect(matrix.modules[i]?.[6]).toBe(true);
-    }
-    expect(matrix.modules[1]?.[1]).toBe(false);
-    expect(matrix.modules[3]?.[3]).toBe(true);
-
-    // Top-right and bottom-left finder centres
+    assertTopLeftFinderPattern(matrix.modules);
     expect(matrix.modules[3]?.[matrix.size - 4]).toBe(true);
     expect(matrix.modules[matrix.size - 4]?.[3]).toBe(true);
-
-    // Separator around top-left finder is light
-    for (let i = 0; i < 8; i += 1) {
-      expect(matrix.modules[7]?.[i]).toBe(false);
-      expect(matrix.modules[i]?.[7]).toBe(false);
-    }
-
-    // Timing patterns alternate dark/light starting with dark at (6, 8)
-    for (let i = 8; i < matrix.size - 8; i += 1) {
-      expect(matrix.modules[6]?.[i]).toBe(i % 2 === 0);
-      expect(matrix.modules[i]?.[6]).toBe(i % 2 === 0);
-    }
-
-    // Always-dark module at (4*version + 9, 8)
+    assertTimingPatterns(matrix.modules, matrix.size);
     expect(matrix.modules[4 * matrix.version + 9]?.[8]).toBe(true);
   });
 
@@ -199,14 +197,12 @@ describe("QR code generator", () => {
     expect(shortV1.version).toBe(1);
     expect(shortV1.size).toBe(21);
 
-    // Version 5 M requires 2 blocks; test multi-block interleaving cleanly
     const longUrl =
       "otpauth://totp/AppliedEntropy:sam@appliedentropy.dev?secret=JBSWY3DPEHPK3PXP&issuer=AppliedEntropy";
     const multiBlock = encodeQrCode(longUrl, { ecLevel: "M" });
     expect(multiBlock.version).toBeGreaterThanOrEqual(5);
     expect(multiBlock.size).toBe(multiBlock.version * 4 + 17);
 
-    // Version 7+ includes 18-bit version info blocks
     const veryLong = "https://appliedentropy.dev/device/verify?code=".padEnd(140, "x");
     const v7Plus = encodeQrCode(veryLong, { ecLevel: "M" });
     expect(v7Plus.version).toBeGreaterThanOrEqual(7);

@@ -51,7 +51,6 @@ describe("Native Helpers: dismissible alert/banner, accordion, code block, and g
     `);
     cleanups.push(fixture.cleanup);
 
-    // Double init must remain idempotent.
     const h1 = init(fixture.root);
     const h2 = init(fixture.root);
     cleanups.push(() => {
@@ -82,7 +81,6 @@ describe("Native Helpers: dismissible alert/banner, accordion, code block, and g
     alertClose.click();
     expect(dismissCount).toBe(2);
     expect(alertEl.hidden).toBe(true);
-    // Focus should not remain stranded on the hidden button.
     expect(document.activeElement).not.toBe(alertClose);
 
     const live = document.querySelector("[data-ae-live-region='polite']");
@@ -199,7 +197,6 @@ describe("Native Helpers: dismissible alert/banner, accordion, code block, and g
     s3.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
     expect(document.activeElement).toBe(s1);
 
-    // Programmatic open on exclusive group opens item 1 and native name closes item 0.
     accHandle.open(1);
     await new Promise((r) => setTimeout(r, 20));
     expect(d2.open).toBe(true);

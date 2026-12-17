@@ -1,27 +1,7 @@
-/* Showcase application chrome only. Strictly consumes --ae-* tokens from Core Styles. */
-
 .sc-shell {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-}
-
-.sc-skip-link {
-  position: fixed;
-  top: var(--ae-space-2);
-  left: var(--ae-space-2);
-  z-index: var(--ae-z-toast);
-  padding: var(--ae-space-2) var(--ae-space-4);
-  border-radius: var(--ae-radius-control);
-  background: var(--ae-accent);
-  color: var(--ae-accent-fg);
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.sc-skip-link:focus {
-  transform: translateY(0);
 }
 
 .sc-topbar {
@@ -85,7 +65,6 @@
   color: var(--ae-fg);
 }
 
-/* DESIGN.md: current nav item uses a 2px cyan line and 600 weight, never a filled tint. */
 .sc-nav__link[aria-current="page"] {
   color: var(--ae-fg);
   font-weight: 600;
@@ -113,127 +92,11 @@
   flex: 1;
 }
 
-/* Buttons & form primitives for showcase chrome (before Tier 1 .ae-btn/.ae-input ship in #4/#8). */
-.sc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ae-space-2);
-  height: var(--ae-control-md);
-  padding: 0 14px;
-  border: var(--ae-control-border) solid var(--ae-border-strong);
-  border-radius: var(--ae-radius-control);
-  background: var(--ae-panel);
-  color: var(--ae-fg);
-  box-shadow: var(--ae-shadow-control);
-  font: 600 14.5px / 1 var(--ae-font-text);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color var(--ae-duration-fast) var(--ae-ease);
-}
-
-.sc-btn:hover {
-  background: var(--ae-hover);
-}
-
-.sc-btn--sm {
-  height: var(--ae-control-sm);
-  padding: 0 10px;
-  font-size: var(--ae-text-caption);
-}
-
-.sc-btn--primary {
-  background: var(--ae-accent);
-  color: var(--ae-accent-fg);
-  border-color: color-mix(in srgb, var(--ae-accent) 70%, var(--ae-ink));
-  box-shadow: var(--ae-shadow-control), var(--ae-highlight);
-}
-
-.sc-btn--primary:hover {
-  background: var(--ae-accent-hover);
-}
-
-.sc-btn--ghost-ink {
-  background: transparent;
-  color: var(--ae-fg-on-ink);
-  border-color: rgb(255 255 255 / 22%);
-}
-
-.sc-btn--ghost-ink:hover {
-  background: rgb(255 255 255 / 10%);
-}
-
-.sc-input {
-  height: var(--ae-control-md);
-  padding: 0 var(--ae-space-3);
-  border: var(--ae-control-border) solid var(--ae-border-strong);
-  border-radius: var(--ae-radius-control);
-  background: var(--ae-panel);
-  color: var(--ae-fg);
-  box-shadow: var(--ae-shadow-control);
-  font: 400 var(--ae-text-ui) / 1.4 var(--ae-font-text);
-}
-
-.sc-input:focus {
-  outline: none;
-  border-color: var(--ae-accent);
-  box-shadow: var(--ae-shadow-control), var(--ae-ring);
-}
-
-.sc-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 10px;
-  border-radius: var(--ae-radius-pill);
-  background: var(--ae-panel-sunken);
-  color: var(--ae-fg);
-  font: 600 var(--ae-text-micro) / 1.5 var(--ae-font-text);
-  white-space: nowrap;
-}
-
-.sc-badge--success {
-  background: var(--ae-success-bg);
-  color: var(--ae-success);
-}
-
-.sc-badge--warning {
-  background: var(--ae-warning-bg);
-  color: var(--ae-warning);
-}
-
-.sc-badge--danger {
-  background: var(--ae-danger-bg);
-  color: var(--ae-danger);
-}
-
-.sc-badge--info {
-  background: var(--ae-info-bg);
-  color: var(--ae-info);
-}
-
-.sc-badge--dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: var(--ae-radius-pill);
-  background: currentcolor;
-}
-
-.sc-card {
-  border: 1px solid var(--ae-border);
-  border-radius: var(--ae-radius-card);
-  background: var(--ae-panel);
-  padding: var(--ae-card-pad);
-}
-
 .sc-table-wrap {
   overflow-x: auto;
   margin-bottom: var(--ae-space-4);
 }
 
-/* ComponentDocFrame & DemoStage */
 .sc-doc {
   display: grid;
   gap: var(--ae-space-7);
@@ -443,7 +306,6 @@
   margin: 0 0 var(--ae-space-3);
 }
 
-/* Shared page layouts */
 .sc-page-wrap {
   padding-block: var(--ae-space-7) var(--ae-space-9);
 }
@@ -466,7 +328,6 @@
   margin-top: 0;
 }
 
-/* Brand Board */
 .sc-board-hero {
   padding: var(--ae-space-7) 0 var(--ae-space-8);
   display: grid;
@@ -787,7 +648,6 @@
   outline: 1px solid var(--ae-border);
 }
 
-/* Brand Guidelines two-column layout + TOC */
 .sc-two-col {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -988,7 +848,6 @@
   font-weight: 740;
 }
 
-/* Foundations: space ladder & icon browser */
 .sc-space-list {
   display: grid;
   gap: var(--ae-space-2);
@@ -1076,7 +935,6 @@
   background: var(--ae-selected);
 }
 
-/* Catalogue cards (Components & Examples) */
 .sc-catalogue {
   display: grid;
   gap: var(--ae-space-4);
@@ -1128,7 +986,6 @@ a.sc-catalogue__card:hover {
   color: var(--ae-muted);
 }
 
-/* Platform Kits switcher & live OS mockups */
 .sc-segmented {
   display: inline-flex;
   padding: 2px;
@@ -1450,66 +1307,6 @@ a.sc-catalogue__card:hover {
   font-weight: 600;
 }
 
-/* Compact studio footer (DESIGN.md footer spec). */
-.sc-footer {
-  border-top: 1px solid var(--ae-border);
-  padding: var(--ae-space-6) 0 var(--ae-space-4);
-  color: var(--ae-muted);
-  font-size: var(--ae-text-small);
-}
-
-.sc-footer__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ae-space-3) var(--ae-space-5);
-}
-
-.sc-footer__credit {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ae-space-2);
-  color: var(--ae-muted);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.sc-footer__credit:hover {
-  color: var(--ae-fg);
-  text-decoration: underline;
-}
-
-.sc-footer__credit img {
-  height: 24px;
-  width: auto;
-}
-
-.sc-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ae-space-4);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.sc-footer__links li {
-  margin: 0;
-}
-
-.sc-footer__link {
-  color: var(--ae-muted);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.sc-footer__link:hover {
-  color: var(--ae-fg);
-  text-decoration: underline;
-}
-
-/* TV 10-foot preview stages inside Showcase */
 .sc-tv-frame {
   aspect-ratio: 16 / 9;
   width: 100%;
@@ -1547,7 +1344,6 @@ a.sc-catalogue__card:hover {
   color: var(--ae-muted);
 }
 
-/* Full-page example preview frame inside Showcase */
 .sc-fullpage-host {
   min-height: 100dvh;
   display: flex;
@@ -1601,7 +1397,6 @@ a.sc-catalogue__card:hover {
   min-height: calc(100dvh - 45px);
 }
 
-/* Cover sign-in 2-column layout */
 .sc-ex-cover {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1642,7 +1437,6 @@ a.sc-catalogue__card:hover {
 
 .sc-ex-cover__ctx {
   margin: var(--ae-space-3) 0 0;
-  max-width: 36ch;
   color: color-mix(in srgb, var(--ae-fg-on-ink) 72%, transparent);
   font-size: var(--ae-text-ui);
   line-height: 1.5;
@@ -1699,7 +1493,6 @@ a.sc-catalogue__card:hover {
   }
 }
 
-/* Lock screen centred card form */
 .sc-ex-lock {
   display: grid;
   justify-items: center;
@@ -1725,7 +1518,6 @@ a.sc-catalogue__card:hover {
   height: 60px;
 }
 
-/* Standalone page flow (pricing, status) */
 .sc-ex-page-flow {
   display: flex;
   flex-direction: column;
@@ -1795,7 +1587,6 @@ a.sc-catalogue__card:hover {
   margin-bottom: var(--ae-space-4);
 }
 
-/* Search & Files layouts */
 .sc-ex-search-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1829,7 +1620,6 @@ a.sc-catalogue__card:hover {
   }
 }
 
-/* Support inbox chat layout */
 .sc-ex-inbox .ae-chat {
   border: 0;
   border-radius: 0;
@@ -1872,7 +1662,6 @@ a.sc-catalogue__card:hover {
   }
 }
 
-/* Music queue track cell & media card ratio */
 .sc-ex-track-cell {
   display: flex;
   align-items: center;
@@ -1888,7 +1677,6 @@ a.sc-catalogue__card:hover {
   aspect-ratio: 21 / 9;
 }
 
-/* Onboarding full-page wizard header */
 .sc-ex-onboarding {
   display: flex;
   flex-direction: column;
@@ -1946,7 +1734,6 @@ a.sc-catalogue__card:hover {
   }
 }
 
-/* Status page uptime bars and scenario controls */
 .sc-ex-status-main {
   padding-block: var(--ae-space-5) var(--ae-space-8);
 }

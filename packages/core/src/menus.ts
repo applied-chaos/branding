@@ -174,8 +174,8 @@ export function createTypeAheadMatcher(
         return findTypeAheadIndex(items, buffer, currentIndex);
       }
 
-      // Repeated same single character cycles through items starting with that letter.
-      if (buffer.length === 1 && buffer === trimmed) {
+      const isRepeatedSingleChar = buffer.length === 1 && buffer === trimmed;
+      if (isRepeatedSingleChar) {
         return findTypeAheadIndex(items, trimmed, currentIndex);
       }
 

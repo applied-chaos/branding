@@ -213,12 +213,10 @@ describe("Showcase full-page web examples", () => {
       expect(wrapper.find("h1").text()).toContain(ex.expectedHeading);
       expect(wrapper.text()).toContain(ex.expectedText);
 
-      // Exactly one top-level <main> landmark and zero nested <main> landmarks.
       const mains = fixture.root.querySelectorAll("main");
       expect(mains.length).toBe(1);
       expect(fixture.root.querySelector("main main")).toBeNull();
 
-      // Zero legacy root CSS/JS/asset references.
       const html = fixture.root.innerHTML;
       expect(html).not.toContain("css/applied-entropy.css");
       expect(html).not.toContain("js/ae.js");
@@ -227,7 +225,6 @@ describe("Showcase full-page web examples", () => {
       await waitForImages(fixture.root);
       await assertAccessible(fixture.root);
 
-      // Switch to dark theme via Showcase preview bar and wait for CSS transitions to settle.
       const themeToggle = wrapper.find("[data-shell-theme-toggle]");
       expect(themeToggle.exists()).toBe(true);
       await themeToggle.trigger("click");
@@ -263,7 +260,6 @@ describe("Showcase full-page web examples", () => {
     await nextTick();
     expect(appEl?.dataset.rail).toBe("off");
 
-    // Clear saved preference and verify narrow desktop viewport (1024px) auto-collapses the rail.
     localStorage.removeItem("ae-rail:lancache");
     await page.viewport(1024, 800);
     const narrowRun = mountShowcase("#/examples/dashboard", 1024);
@@ -277,7 +273,6 @@ describe("Showcase full-page web examples", () => {
   });
 
   it("verifies live interactive flows across search, sign-in, status and settings", async () => {
-    // 1. Search empty-state preview toggle.
     const searchRun = mountShowcase("#/examples/search");
     await nextTick();
     expect(searchRun.wrapper.text()).toContain("steam-deck-14");
@@ -286,7 +281,6 @@ describe("Showcase full-page web examples", () => {
     expect(searchRun.wrapper.text()).toContain("No results for");
     expect(searchRun.errorSpy).not.toHaveBeenCalled();
 
-    // 2. Sign-in error preview toggle.
     const signInRun = mountShowcase("#/examples/sign-in");
     await nextTick();
     expect(signInRun.wrapper.find(".ae-alert--danger").exists()).toBe(false);
@@ -295,7 +289,6 @@ describe("Showcase full-page web examples", () => {
     expect(signInRun.wrapper.find(".ae-alert--danger").exists()).toBe(true);
     expect(signInRun.errorSpy).not.toHaveBeenCalled();
 
-    // 3. Status scenario switcher (degraded -> major outage -> all operational).
     const statusRun = mountShowcase("#/examples/status");
     await nextTick();
     expect(statusRun.wrapper.text()).toContain("Some systems degraded");
@@ -306,7 +299,6 @@ describe("Showcase full-page web examples", () => {
     expect(statusRun.wrapper.text()).toContain("Wi-Fi sign-in unavailable");
     expect(statusRun.errorSpy).not.toHaveBeenCalled();
 
-    // 4. Settings dirty form triggers AeSaveBar.
     const settingsRun = mountShowcase("#/examples/settings");
     await nextTick();
     const savebar = settingsRun.fixture.root.querySelector<HTMLElement>(".ae-savebar");

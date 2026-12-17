@@ -74,20 +74,17 @@ describe("Showcase Tier 2 /planning page", () => {
     await planningLink.trigger("click");
     await nextTick();
 
-    // Native Calendar switches from month to week view.
     const nativeCal = wrapper.find('[data-stage-pane="native"] .ae-calendar');
     expect(nativeCal.find(".ae-calendar__month").exists()).toBe(true);
     await nativeCal.find('input[value="week"]').setValue(true);
     expect(nativeCal.find(".ae-calendar__week").exists()).toBe(true);
 
-    // Vue Calendar switches from month to week view.
     const vueCal = wrapper.find('[data-stage-pane="vue"] .ae-calendar');
     expect(vueCal.find(".ae-calendar__month").exists()).toBe(true);
     await vueCal.find('input[value="week"]').setValue(true);
     await nextTick();
     expect(vueCal.find(".ae-calendar__week").exists()).toBe(true);
 
-    // Vue Kanban moves a card via Alt+ArrowRight.
     const vueKanban = wrapper.find('[data-stage-pane="vue"] .ae-kanban');
     const firstCard = vueKanban.find<HTMLElement>(".ae-kanban__card");
     firstCard.element.focus();
@@ -95,7 +92,6 @@ describe("Showcase Tier 2 /planning page", () => {
     await nextTick();
     expect(vueKanban.find(".ae-kanban__live").text()).toContain("Moved");
 
-    // Vue TaskList updates progress when toggling a checkbox.
     const vueTasks = wrapper.find('[data-stage-pane="vue"] .ae-tasks');
     const progressBefore = vueTasks.find(".ae-tasks__progress").text();
     const unchecked = vueTasks.find<HTMLInputElement>('input[type="checkbox"]:not(:checked)');

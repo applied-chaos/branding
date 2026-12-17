@@ -142,7 +142,6 @@ describe("AeBadge and AeTag", () => {
       assertVisualParity(fixture.root.querySelector("#native-tag-rm .ae-tag")!, tagRm.element);
       assertVisualParity(fixture.root.querySelector("#native-tag-sel .ae-tag")!, tagSel.element);
 
-      // Ink-on-Cyan check for solid accent count badge.
       expect(getComputedStyle(badgeCount.element).color).toBe("rgb(11, 13, 23)");
       expect(badgeBare.element.childNodes).toHaveLength(0);
 

@@ -296,7 +296,6 @@ describe("@applied-entropy/web/media", () => {
       expect(muteBtn.getAttribute("aria-label")).toBe("Unmute");
 
       const rows = tracklistEl.querySelectorAll<HTMLButtonElement>(".ae-tracklist__row");
-      // Clicking the active track pauses it; clicking the second makes it active and playing.
       rows[0]!.click();
       expect(tracklistEl.hasAttribute("data-paused")).toBe(true);
       expect(tracklist.getState()).toEqual({ activeIndex: 0, paused: true });

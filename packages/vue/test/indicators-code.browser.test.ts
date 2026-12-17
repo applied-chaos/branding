@@ -145,20 +145,16 @@ describe("AeStatus, AeProgress, AeMeter, AeGauge, and AeCodeBlock", () => {
         codeWrap.unmount();
       });
 
-      // Status dot must have zero halo ring (no box-shadow on online status).
       expect(getComputedStyle(statusOnline.element, "::before").boxShadow).toBe("none");
 
-      // Progress bar keeps pill radius.
       expect(getComputedStyle(progress.element).borderTopLeftRadius).toBe("999px");
 
-      // Gauge uses tabular numerals and accessible meter semantics.
       expect(gauge.attributes("role")).toBe("meter");
       expect(gauge.attributes("aria-valuenow")).toBe("72");
       expect(getComputedStyle(gauge.find(".ae-gauge__value").element).fontVariantNumeric).toContain(
         "tabular-nums",
       );
 
-      // CodeBlock uses Red Hat Mono.
       expect(getComputedStyle(code.find("pre").element).fontFamily).toContain("Red Hat Mono");
 
       assertVisualParity(

@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
     <header class="sc-doc__header">
       <div class="sc-doc__head-row">
         <h1>TV (10-foot)</h1>
-        <span class="sc-badge sc-badge--info">@applied-entropy/tv</span>
+        <span class="ae-badge ae-badge--info">@applied-entropy/tv</span>
       </div>
       <p class="ae-lead" style="margin: 0">
         Screens for a remote and a couch: a 1920 × 1080 stage that scales whole to 720p and 4K,
@@ -953,7 +953,7 @@ onBeforeUnmount(() => {
           <a class="sc-catalogue__card" :href="`#/examples/${example.slug}`">
             <div class="sc-catalogue__head">
               <span class="sc-catalogue__title">{{ example.title }}</span>
-              <span class="sc-badge sc-badge--success">Live</span>
+              <span class="ae-badge ae-badge--success">Live</span>
             </div>
             <p class="sc-catalogue__summary">{{ example.summary }}</p>
           </a>

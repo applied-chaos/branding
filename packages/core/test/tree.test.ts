@@ -88,7 +88,6 @@ describe("Headless Core: tree helpers", () => {
       id: "readme",
     });
 
-    // ArrowRight on collapsed folder expands it; on expanded folder moves to first child; on file does nothing.
     expect(resolveTreeKeyAction(items, "scripts", "ArrowRight")).toEqual({
       type: "expand",
       id: "scripts",
@@ -99,7 +98,6 @@ describe("Headless Core: tree helpers", () => {
     });
     expect(resolveTreeKeyAction(items, "nginx", "ArrowRight")).toEqual({ type: "none" });
 
-    // ArrowLeft on expanded folder collapses it; on child or collapsed folder moves to parent; on root does nothing.
     expect(resolveTreeKeyAction(items, "config", "ArrowLeft")).toEqual({
       type: "collapse",
       id: "config",
@@ -116,7 +114,6 @@ describe("Headless Core: tree helpers", () => {
     const rootCollapsed = flattenVisibleTree(SAMPLE_TREE, new Set());
     expect(resolveTreeKeyAction(rootCollapsed, "lancache", "ArrowLeft")).toEqual({ type: "none" });
 
-    // F2 renames; Enter selects files.
     expect(resolveTreeKeyAction(items, "nginx", "F2")).toEqual({ type: "rename", id: "nginx" });
     expect(resolveTreeKeyAction(items, "nginx", "Enter")).toEqual({ type: "select", id: "nginx" });
     expect(resolveTreeKeyAction(items, "config", "Enter")).toEqual({ type: "none" });

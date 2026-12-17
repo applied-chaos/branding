@@ -49,6 +49,7 @@
 @import "./components/breadcrumb.css";
 @import "./components/pagination.css";
 @import "./components/anchor-nav.css";
+@import "./components/doc.css";
 @import "./components/steps.css";
 @import "./components/wizard.css";
 @import "./components/field.css";

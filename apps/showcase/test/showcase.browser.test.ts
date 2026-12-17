@@ -39,7 +39,6 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // 3px spectrum rule and all six top-level navigation destinations exist.
     expect(wrapper.find(".ae-spectrum-rule").exists()).toBe(true);
     const navLinks = wrapper.findAll("header nav a.sc-nav__link");
     expect(navLinks.map((link) => link.text().trim())).toEqual([
@@ -51,7 +50,6 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
       "Platform Kits",
     ]);
 
-    // Brand Board is active by default with aria-current="page".
     expect(navLinks[0]?.attributes("aria-current")).toBe("page");
     expect(wrapper.find("h1").text()).toContain("Making something useful out of chaos.");
     expect(wrapper.text()).toContain("Lockups");
@@ -62,7 +60,6 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
 
     await assertAccessible(fixture.root);
 
-    // Toggle theme via shell theme button and verify dark mode accessibility.
     await wrapper.find("[data-shell-theme-toggle]").trigger("click");
     await nextTick();
     expect(document.documentElement.dataset.theme).toBe("dark");
@@ -102,7 +99,6 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
 
     await assertAccessible(fixture.root);
 
-    // Also verify Brand Guidelines in dark theme.
     await wrapper.find("[data-shell-theme-toggle]").trigger("click");
     await nextTick();
     expect(document.documentElement.dataset.theme).toBe("dark");

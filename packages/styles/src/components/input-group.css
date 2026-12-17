@@ -141,7 +141,6 @@
     box-shadow: var(--ae-ring);
   }
 
-  /* Button inside the field's right edge ("Verify", "Apply"). */
   .ae-input-group--inset-action > .ae-btn {
     position: absolute;
     top: 3px;

@@ -66,7 +66,6 @@
     background: var(--ae-accent);
   }
 
-  /* Preview hovered rating by resetting higher stars, then tinting up to the hovered star. */
   .ae-rating:has(> label:hover) > label:not(:hover)::before {
     background: var(--ae-border-strong);
   }

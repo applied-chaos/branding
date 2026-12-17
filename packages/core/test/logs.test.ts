@@ -113,7 +113,6 @@ describe("@applied-entropy/core/logs", () => {
       });
       expect(warnAndError.matchCount).toBe(2);
       expect(warnAndError.entries.map((entry) => entry.level)).toEqual(["warn", "error"]);
-      // Level counts still reflect total stream counts so chip badges stay informative.
       expect(warnAndError.levelCounts).toEqual({ debug: 1, info: 1, warn: 1, error: 1 });
 
       const bySource = filterLogEntries(SAMPLE_LOGS, {

@@ -79,21 +79,18 @@ describe("rail persistence and viewport auto-collapse", () => {
   });
 
   it("resolves rail state across mobile, always, auto, and user preference overrides", () => {
-    // Below or equal to 860px: mobile drawer, never rail
     expect(resolveRailState({ viewportWidth: 860, mode: "always", preference: "on" })).toEqual({
       isMobile: true,
       isAutoCollapsed: false,
       isCollapsed: false,
     });
 
-    // Always rail on wide screen
     expect(resolveRailState({ viewportWidth: 1440, mode: "always", preference: "off" })).toEqual({
       isMobile: false,
       isAutoCollapsed: false,
       isCollapsed: true,
     });
 
-    // Auto rail at 1024px collapses unless user explicitly expanded ("off")
     expect(resolveRailState({ viewportWidth: 1024, mode: "auto", preference: null })).toEqual({
       isMobile: false,
       isAutoCollapsed: true,
@@ -105,7 +102,6 @@ describe("rail persistence and viewport auto-collapse", () => {
       isCollapsed: false,
     });
 
-    // At 1280px auto rail stays open unless user toggled "on"
     expect(resolveRailState({ viewportWidth: 1280, mode: "auto", preference: null })).toEqual({
       isMobile: false,
       isAutoCollapsed: false,
@@ -160,7 +156,6 @@ describe("pagination range and summary", () => {
       12,
     ]);
 
-    // Clamps out-of-range page and handles zero/negative totalPages
     expect(
       computePaginationRange({ page: 99, totalPages: 4 }).filter(
         (t) => t.type === "page" && t.current,

@@ -43,7 +43,6 @@ describe("@applied-entropy/web theme-init & theme plumbing", () => {
     new Function(customSnippet)();
     expect(document.documentElement.dataset.theme).toBe("light");
 
-    // When storage is empty, snippet resolves from prefers-color-scheme.
     localStorage.clear();
     delete document.documentElement.dataset.theme;
     const expected = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

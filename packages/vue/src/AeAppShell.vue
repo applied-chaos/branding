@@ -272,7 +272,6 @@ provide(AE_APP_SHELL_KEY, {
       railMode === 'auto' ? 'ae-app--rail-auto' : undefined,
       noPeek ? 'ae-app--rail-nopeek' : undefined,
     ]"
-    :data-ae-rail-key="railKey"
     :data-rail="dataRailAttr"
     :data-rail-auto="dataRailAutoAttr"
     :data-peek="peekBy ?? undefined"

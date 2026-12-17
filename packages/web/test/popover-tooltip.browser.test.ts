@@ -60,17 +60,14 @@ describe("@applied-entropy/web Popover", () => {
       );
     }
 
-    // Popover must carry overlay shadow per DESIGN.md Floating Layer Exception.
     expect(getComputedStyle(pop).boxShadow).not.toBe("none");
 
     await assertAccessible(fixture.root);
 
-    // Dismiss via hide button and verify aria-expanded + focus return.
     fixture.root.querySelector<HTMLButtonElement>("#pop-close")!.click();
     expect(pop.matches(":popover-open")).toBe(false);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
 
-    // Exercise forceFallback: true via createPopover near bottom-right corner.
     const fbTrigger = fixture.root.querySelector<HTMLButtonElement>("#fb-trigger")!;
     const fbPop = fixture.root.querySelector<HTMLElement>("#fb-pop")!;
     const fbHandle = createPopover(fbTrigger, fbPop, {
@@ -88,7 +85,6 @@ describe("@applied-entropy/web Popover", () => {
 
     const triggerRect = fbTrigger.getBoundingClientRect();
     const popRect = fbPop.getBoundingClientRect();
-    // Flipped above trigger and clamped inside right viewport margin.
     expect(popRect.bottom).toBeLessThanOrEqual(triggerRect.top - 5);
     expect(popRect.right).toBeLessThanOrEqual(window.innerWidth - 7);
 
@@ -128,18 +124,15 @@ describe("@applied-entropy/web Tooltip", () => {
     btn1.focus();
     expect(getComputedStyle(tt1).visibility).toBe("visible");
 
-    // Pressing Escape dismisses tooltip while keeping focus on trigger (no focus/pointer trap).
     btn1.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(host1.hasAttribute("data-ae-dismissed")).toBe(true);
     expect(getComputedStyle(tt1).visibility).toBe("hidden");
     expect(document.activeElement).toBe(btn1);
 
-    // Blur clears dismissed state on next frame.
     btn1.blur();
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(host1.hasAttribute("data-ae-dismissed")).toBe(false);
 
-    // Shorthand data-ae-tooltip links aria-describedby and toggles on focus/Escape.
     const btn2 = fixture.root.querySelector<HTMLButtonElement>("#tip-btn-2")!;
     const tip2Id = btn2.getAttribute("aria-describedby");
     expect(tip2Id).toBeTruthy();
@@ -153,7 +146,6 @@ describe("@applied-entropy/web Tooltip", () => {
     expect(tip2.hasAttribute("data-open")).toBe(false);
     btn2.blur();
 
-    // Programmatic createTooltip with forceFallback flips near top edge.
     const btn3 = fixture.root.querySelector<HTMLButtonElement>("#tip-btn-3")!;
     const tipHandle = createTooltip(btn3, {
       content: "Flipped below top edge",

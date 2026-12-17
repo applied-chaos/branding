@@ -268,7 +268,7 @@ const classesApi: ApiClassRow[] = [
     >
       <template #controls>
         <label for="btn-size-select" style="font-weight: 600">Size</label>
-        <select id="btn-size-select" v-model="size" class="sc-input" style="max-width: 140px">
+        <select id="btn-size-select" v-model="size" class="ae-select" style="max-width: 140px">
           <option value="sm">sm (30px)</option>
           <option value="md">md (36px)</option>
           <option value="lg">lg (44px)</option>

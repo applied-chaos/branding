@@ -120,7 +120,10 @@ describe("@applied-entropy/styles/content DESIGN.md rules", () => {
       const handle = initContent(fixture.root);
       cleanups.push(() => handle.destroy());
 
-      // Hero, ink band, profile cover, and ink footer are always dark Ink (#0b0d17)
+      expect(typeof handle.update).toBe("function");
+      expect(typeof handle.destroy).toBe("function");
+      handle.update();
+
       const hero = fixture.root.querySelector<HTMLElement>(".ae-hero")!;
       const band = fixture.root.querySelector<HTMLElement>(".ae-band--ink")!;
       const cover = fixture.root.querySelector<HTMLElement>(".ae-profile__cover")!;
@@ -131,7 +134,6 @@ describe("@applied-entropy/styles/content DESIGN.md rules", () => {
       expect(getComputedStyle(cover).backgroundColor).toBe("rgb(11, 13, 23)");
       expect(getComputedStyle(footerInk).backgroundColor).toBe("rgb(11, 13, 23)");
 
-      // Spectrum never behind text
       for (const selector of [
         ".ae-plan",
         ".ae-profile__cover",
@@ -144,23 +146,19 @@ describe("@applied-entropy/styles/content DESIGN.md rules", () => {
         expect(getComputedStyle(el).backgroundImage).toBe("none");
       }
 
-      // Ink-on-Cyan rule for accent ribbon
       const ribbon = fixture.root.querySelector<HTMLElement>(".ae-ribbon--accent")!;
       expect(getComputedStyle(ribbon).color).toBe("rgb(11, 13, 23)");
 
-      // Flat surfaces (no drop shadow on plan/quote/profile)
       const quote = fixture.root.querySelector<HTMLElement>(".ae-quote")!;
       const profile = fixture.root.querySelector<HTMLElement>(".ae-profile")!;
       expect(getComputedStyle(quote).boxShadow).toBe("none");
       expect(getComputedStyle(profile).boxShadow).toBe("none");
 
-      // Reading measure cap on .ae-prose only, NOT on .ae-quote or .ae-plan__desc
       const prose = fixture.root.querySelector<HTMLElement>(".ae-prose")!;
       const planDesc = fixture.root.querySelector<HTMLElement>(".ae-plan__desc")!;
       expect(getComputedStyle(prose).maxWidth).not.toBe("none");
       expect(getComputedStyle(planDesc).maxWidth).toBe("none");
 
-      // QR code SVG always dark on white in both light and dark themes
       const qrSvg = fixture.root.querySelector<SVGSVGElement>(".ae-qr svg")!;
       expect(qrSvg).toBeTruthy();
       expect(getComputedStyle(qrSvg).backgroundColor).toBe("rgb(255, 255, 255)");
@@ -189,7 +187,6 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
     `);
     cleanups.push(fixture.cleanup);
 
-    // Calling initContent twice must remain idempotent
     const h1 = initContent(fixture.root);
     const h2 = initContent(fixture.root);
     cleanups.push(() => {
@@ -206,7 +203,6 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
       submitted.push((event as CustomEvent<{ text: string }>).detail.text);
     });
 
-    // Whitespace-only input must not submit
     textarea.value = "   \n  ";
     textarea.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
@@ -214,7 +210,6 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
     expect(submitted).toEqual([]);
     expect(thread.querySelectorAll(".ae-chat__msg--out").length).toBe(0);
 
-    // Shift+Enter must NOT submit
     textarea.value = "Line one";
     const shiftEvent = new KeyboardEvent("keydown", {
       key: "Enter",
@@ -226,7 +221,6 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
     expect(shiftEvent.defaultPrevented).toBe(false);
     expect(submitted).toEqual([]);
 
-    // Plain Enter submits trimmed text and inserts before typing indicator
     textarea.value = "  Hit ratio is 92%  ";
     textarea.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
@@ -238,10 +232,8 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
     const outgoing = thread.querySelectorAll(".ae-chat__msg--out");
     expect(outgoing.length).toBe(1);
     expect(outgoing[0]?.querySelector(".ae-chat__bubble")?.textContent).toBe("Hit ratio is 92%");
-    // Typing indicator remains last item in thread
     expect(items.at(-1)?.querySelector(".ae-chat__typing")).toBeTruthy();
 
-    // Programmatic createChatComposer also works cleanly with update/destroy
     const manualForm = document.createElement("form");
     manualForm.innerHTML = `<textarea aria-label="Reply"></textarea><button type="submit">Send</button>`;
     fixture.root.append(manualForm);
@@ -303,13 +295,11 @@ describe("@applied-entropy/web/content interactive Native Helpers", () => {
     expect(helpful).toBeTruthy();
     expect(confirmed).toBeTruthy();
 
-    // Toggling off decrements once (no double toggle despite both initContent + createReactions)
     helpful!.click();
     expect(helpful!.getAttribute("aria-pressed")).toBe("false");
     expect(helpful!.querySelector(".ae-reaction__n")?.textContent).toBe("3");
     expect(events).toEqual([{ pressed: false, count: 3 }]);
 
-    // Toggling on increments once
     confirmed!.click();
     expect(confirmed!.getAttribute("aria-pressed")).toBe("true");
     expect(confirmed!.querySelector(".ae-reaction__n")?.textContent).toBe("3");

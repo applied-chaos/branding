@@ -213,6 +213,10 @@ describe("@applied-entropy/web/planning", () => {
     const handle = initPlanning(fixture.root);
     cleanups.push(() => handle.destroy());
 
+    expect(typeof handle.update).toBe("function");
+    expect(typeof handle.destroy).toBe("function");
+    handle.update();
+
     const root = fixture.root.querySelector<HTMLElement>(".ae-calendar")!;
     const title = root.querySelector<HTMLElement>(".ae-calendar__title")!;
 
@@ -222,11 +226,9 @@ describe("@applied-entropy/web/planning", () => {
       root.querySelector('.ae-calendar__num[aria-current="date"]')?.getAttribute("data-date"),
     ).toBe("2026-12-13");
 
-    // 17 Dec has 4 events -> 3 visible chips + "+1 more".
     const moreBtn = root.querySelector<HTMLButtonElement>('[data-more="2026-12-17"]')!;
     expect(moreBtn.textContent).toBe("+1 more");
 
-    // Keyboard ArrowRight moves focus from 18 Dec to 19 Dec.
     const day18 = root.querySelector<HTMLButtonElement>(
       '.ae-calendar__num[data-date="2026-12-18"]',
     )!;
@@ -234,13 +236,11 @@ describe("@applied-entropy/web/planning", () => {
     day18.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
     expect(document.activeElement?.getAttribute("data-date")).toBe("2026-12-19");
 
-    // Clicking Next month advances to January 2027; Today jumps back to Dec 2026.
     root.querySelector<HTMLButtonElement>('[data-cal-nav="next"]')!.click();
     expect(title.textContent).toBe("January 2027");
     root.querySelector<HTMLButtonElement>('[data-cal-nav="today"]')!.click();
     expect(title.textContent).toBe("December 2026");
 
-    // Clicking "+1 more" switches into week view for 17 Dec.
     root.querySelector<HTMLButtonElement>('[data-more="2026-12-17"]')!.click();
     expect(root.querySelector(".ae-calendar__week")).not.toBeNull();
     expect(root.querySelectorAll(".ae-calendar__block").length).toBe(5);
@@ -248,7 +248,6 @@ describe("@applied-entropy/web/planning", () => {
 
     await assertAccessible(fixture.root);
 
-    // Programmatic handle API and clean destroy.
     const cal = createCalendar(root);
     cal.setView("month");
     expect(cal.getState().view).toBe("month");
@@ -271,7 +270,6 @@ describe("@applied-entropy/web/planning", () => {
 
     expect(colCounts()).toEqual(["2", "1", "0"]);
 
-    // 1. Keyboard Alt+ArrowRight moves c1 from todo -> doing and keeps focus.
     const card1 = board.querySelector<HTMLElement>('[data-card="c1"]')!;
     card1.focus();
     card1.dispatchEvent(
@@ -282,7 +280,6 @@ describe("@applied-entropy/web/planning", () => {
     expect(document.activeElement).toBe(card1);
     expect(live.textContent).toBe("Moved Confirm catering numbers to In progress");
 
-    // 2. Keyboard Alt+ArrowUp reorders c1 above c3 within doing.
     card1.dispatchEvent(
       new KeyboardEvent("keydown", { key: "ArrowUp", altKey: true, bubbles: true }),
     );
@@ -292,7 +289,6 @@ describe("@applied-entropy/web/planning", () => {
     expect(doingOrder).toEqual(["c1", "c3"]);
     expect(live.textContent).toContain("position 1");
 
-    // 3. Accessible popover "Move to" menu moves c1 to Done.
     const moveBtn = card1.querySelector<HTMLButtonElement>(".ae-kanban__move")!;
     moveBtn.click();
     const menu = document.querySelector<HTMLElement>('.ae-menu[role="menu"]:popover-open')!;
@@ -301,13 +297,11 @@ describe("@applied-entropy/web/planning", () => {
     expect(items).toHaveLength(3);
     expect(items[1]?.getAttribute("aria-disabled")).toBe("true");
 
-    // Click "Done".
     items[2]!.click();
     expect(colCounts()).toEqual(["1", "1", "1"]);
     expect(card1.closest<HTMLElement>(".ae-kanban__col")?.dataset.col).toBe("done");
     expect(live.textContent).toBe("Moved Confirm catering numbers to Done");
 
-    // 4. Mouse HTML5 drag-and-drop moves c2 from todo -> done.
     const card2 = board.querySelector<HTMLElement>('[data-card="c2"]')!;
     const doneCol = board.querySelector<HTMLElement>('[data-col="done"]')!;
     const dt = new DataTransfer();

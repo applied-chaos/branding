@@ -120,7 +120,7 @@ describe("@applied-entropy/vue/media", () => {
       await nextTick();
       expect(dialog.querySelector(".ae-lightbox__count")?.textContent).toBe("1 / 3");
 
-      await wrapper.find("[data-ae-lightbox-close]").trigger("click");
+      await wrapper.find('.ae-lightbox__bar button[aria-label="Close"]').trigger("click");
       await nextTick();
       expect(dialog.open).toBe(false);
       expect(document.activeElement).toBe(opener);
@@ -169,7 +169,7 @@ describe("@applied-entropy/vue/media", () => {
       expect(wrapper.findAll(".ae-carousel__dot")).toHaveLength(3);
       expect(wrapper.findAll(".ae-carousel__dot")[0]?.attributes("aria-current")).toBe("true");
 
-      await wrapper.find("[data-ae-carousel-next]").trigger("click");
+      await wrapper.find('.ae-carousel__buttons button[aria-label="Next slide"]').trigger("click");
       expect(scrollToSpy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
       expect(wrapper.findAll(".ae-carousel__dot")[1]?.attributes("aria-current")).toBe("true");
 
@@ -250,24 +250,25 @@ describe("@applied-entropy/vue/media", () => {
       cleanups.push(() => wrapper.unmount());
       await nextTick();
 
-      await wrapper.find("[data-ae-audio-play]").trigger("click");
-      expect(wrapper.find("[data-ae-audio-play]").attributes("aria-pressed")).toBe("true");
-      expect(wrapper.find("[data-ae-audio-play]").attributes("aria-label")).toBe("Pause");
+      await wrapper.find('.ae-audio__controls button[aria-label="Play"]').trigger("click");
+      const pauseBtn = wrapper.find('.ae-audio__controls button[aria-label="Pause"]');
+      expect(pauseBtn.attributes("aria-pressed")).toBe("true");
+      expect(pauseBtn.attributes("aria-label")).toBe("Pause");
 
-      const seek = wrapper.find<HTMLInputElement>("[data-ae-audio-seek]");
+      const seek = wrapper.find<HTMLInputElement>(".ae-audio__seek");
       seek.element.value = "50";
       await seek.trigger("input");
-      expect(wrapper.find("[data-ae-audio-current]").text()).toBe("1:51");
+      expect(wrapper.find(".ae-audio__time").text()).toBe("1:51");
 
-      await wrapper.find("[data-ae-audio-mute]").trigger("click");
-      expect(wrapper.find("[data-ae-audio-mute]").attributes("aria-pressed")).toBe("true");
+      await wrapper.find('.ae-audio__controls button[aria-label="Mute"]').trigger("click");
+      expect(
+        wrapper.find('.ae-audio__controls button[aria-label="Unmute"]').attributes("aria-pressed"),
+      ).toBe("true");
 
-      // Select track 2 in queue.
       await wrapper.findAll(".ae-tracklist__row")[1]!.trigger("click");
       expect(wrapper.find(".ae-audio__title").text()).toBe("Cache Hit");
       expect(wrapper.findAll(".ae-tracklist__item")[1]?.attributes("aria-current")).toBe("true");
 
-      // Re-clicking active track toggles paused state.
       await wrapper.findAll(".ae-tracklist__row")[1]!.trigger("click");
       expect(wrapper.find(".ae-tracklist").attributes("data-paused")).toBeDefined();
     });
@@ -309,15 +310,29 @@ describe("@applied-entropy/vue/media", () => {
       });
       cleanups.push(() => wrapper.unmount());
 
-      await wrapper.find("[data-ae-upload-cancel]").trigger("click");
-      await wrapper.find("[data-ae-upload-retry]").trigger("click");
-      await wrapper.find("[data-ae-upload-remove]").trigger("click");
+      const nativeHandle = initMedia(fixture.root);
+      cleanups.push(() => nativeHandle.destroy());
+
+      const nativeEvents: string[] = [];
+      for (const evtName of ["ae-upload:cancel", "ae-upload:retry", "ae-upload:remove"]) {
+        fixture.root.addEventListener(evtName, () => nativeEvents.push(evtName));
+      }
+
+      expect(wrapper.find("[data-ae-upload-cancel]").exists()).toBe(false);
+      expect(wrapper.find("[data-ae-upload-retry]").exists()).toBe(false);
+      expect(wrapper.find("[data-ae-upload-remove]").exists()).toBe(false);
+
+      const buttons = wrapper.findAll(".ae-upload__actions button");
+      await buttons.find((btn) => btn.text() === "Cancel")!.trigger("click");
+      await buttons.find((btn) => btn.text() === "Retry")!.trigger("click");
+      await buttons.find((btn) => btn.text() === "Remove")!.trigger("click");
       await wrapper.find(".ae-upload--add").trigger("click");
 
       expect(wrapper.emitted("cancel")?.[0]?.[0]).toMatchObject({ id: "u1" });
       expect(wrapper.emitted("retry")?.[0]?.[0]).toMatchObject({ id: "u2" });
       expect(wrapper.emitted("remove")?.[0]?.[0]).toMatchObject({ id: "u2" });
       expect(wrapper.emitted("add")).toHaveLength(1);
+      expect(nativeEvents).toEqual([]);
     });
   });
 
@@ -535,7 +550,6 @@ describe("@applied-entropy/vue/media", () => {
 
         await assertAccessible(fixture.root);
 
-        // Verify Lightbox dialog visual parity in open state.
         const lbItems = [
           { src: SVG_ONE, alt: "Frame 1", caption: "Caption 1" },
           { src: SVG_TWO, alt: "Frame 2", caption: "Caption 2" },

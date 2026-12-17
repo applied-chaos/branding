@@ -223,7 +223,6 @@ defineExpose({
         v-if="showTrackNav && hasTracks"
         class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm"
         type="button"
-        data-ae-audio-prev
         aria-label="Previous track"
         :disabled="prevDisabled"
         @click="stepTrack(-1)"
@@ -234,7 +233,6 @@ defineExpose({
       <button
         class="ae-btn ae-btn--icon ae-btn--sm"
         type="button"
-        data-ae-audio-play
         :aria-label="playing ? 'Pause' : 'Play'"
         :aria-pressed="playing ? 'true' : 'false'"
         @click="toggle"
@@ -246,7 +244,6 @@ defineExpose({
         v-if="showTrackNav && hasTracks"
         class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm"
         type="button"
-        data-ae-audio-next
         aria-label="Next track"
         :disabled="nextDisabled"
         @click="stepTrack(1)"
@@ -255,7 +252,7 @@ defineExpose({
       </button>
 
       <div class="ae-audio__timeline">
-        <span class="ae-audio__time" data-ae-audio-current>{{ formattedCurrent }}</span>
+        <span class="ae-audio__time">{{ formattedCurrent }}</span>
         <input
           class="ae-audio__seek"
           type="range"
@@ -265,18 +262,14 @@ defineExpose({
           :value="seekPercent"
           aria-label="Seek"
           :aria-valuetext="formattedCurrent"
-          data-ae-audio-seek
           @input="handleSeekInput"
         />
-        <span class="ae-audio__time ae-audio__time--end" data-ae-audio-duration>{{
-          formattedDuration
-        }}</span>
+        <span class="ae-audio__time ae-audio__time--end">{{ formattedDuration }}</span>
       </div>
 
       <button
         class="ae-btn ae-btn--ghost ae-btn--icon ae-btn--sm"
         type="button"
-        data-ae-audio-mute
         :aria-label="muted ? 'Unmute' : 'Mute'"
         :aria-pressed="muted ? 'true' : 'false'"
         @click="toggleMute"

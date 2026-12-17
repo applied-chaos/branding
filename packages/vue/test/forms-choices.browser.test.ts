@@ -218,7 +218,6 @@ describe("Vue selection controls, Range, and SaveBar", () => {
         vSaveBar.element,
       );
 
-      // SaveBar stays ink surface in both themes with Ink-on-Cyan primary button.
       expect(getComputedStyle(vSaveBar.find(".ae-btn--primary").element).color).toBe(
         "rgb(11, 13, 23)",
       );
@@ -274,14 +273,12 @@ describe("Vue selection controls, Range, and SaveBar", () => {
     expect(masterInput.checked).toBe(false);
     expect(masterInput.indeterminate).toBe(true);
 
-    // Clicking master from indeterminate selects all
     await wrapper.find("#master").setValue(true);
     await nextTick();
     expect(selected.value).toEqual(["steam", "epic", "bnet"]);
     expect(masterInput.checked).toBe(true);
     expect(masterInput.indeterminate).toBe(false);
 
-    // Clicking master from checked clears all
     await wrapper.find("#master").setValue(false);
     await nextTick();
     expect(selected.value).toEqual([]);
@@ -384,7 +381,6 @@ describe("Vue selection controls, Range, and SaveBar", () => {
     const bar = wrapper.find<HTMLElement>(".ae-savebar");
     expect(bar.element.hidden).toBe(true);
 
-    // Edit input + range + switch
     const input = wrapper.find<HTMLInputElement>('input[name="name"]');
     await input.setValue("lancache-02");
     const range = wrapper.find<HTMLInputElement>('input[type="range"]');
@@ -395,20 +391,17 @@ describe("Vue selection controls, Range, and SaveBar", () => {
     expect(bar.find(".ae-savebar__text").text()).toBe("2 unsaved changes");
     expect(wrapper.find(".ae-range__value").text()).toBe("12 TB");
 
-    // Verify segmented auto-wired aria-labelledby from AeField labelTag="span"
     const seg = wrapper.find(".ae-segmented");
     const segLabelId = seg.attributes("aria-labelledby");
     expect(segLabelId).toBeTruthy();
     expect(wrapper.find(`#${segLabelId}`).text()).toBe("Slice size");
 
-    // Discard restores all fields and hides savebar
     await bar.find(".ae-btn--ghost").trigger("click");
     await nextTick();
     expect(input.element.value).toBe("lancache-01");
     expect(range.element.value).toBe("6");
     expect(bar.element.hidden).toBe(true);
 
-    // Edit again and save (commit)
     await input.setValue("lancache-03");
     await nextTick();
     expect(bar.element.hidden).toBe(false);
@@ -417,7 +410,6 @@ describe("Vue selection controls, Range, and SaveBar", () => {
     expect(bar.element.hidden).toBe(true);
     expect(input.element.value).toBe("lancache-03");
 
-    // Submit form and confirm FormData
     await wrapper.find("form").trigger("submit");
     expect(savedPayload).toEqual({
       name: "lancache-03",

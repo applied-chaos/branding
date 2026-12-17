@@ -71,7 +71,6 @@ describe("Showcase Tier 1 data display pages", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Sort in Native and Vue panes
     const nativeSortBtn = wrapper.find('[data-stage-pane="native"] .ae-table__sort');
     expect(nativeSortBtn.element.closest("th")?.getAttribute("aria-sort")).toBe("none");
     await nativeSortBtn.trigger("click");
@@ -83,7 +82,6 @@ describe("Showcase Tier 1 data display pages", () => {
     await nextTick();
     expect(vueSortBtn.element.closest("th")?.getAttribute("aria-sort")).toBe("ascending");
 
-    // Navigate to tree page and exercise F2 inline rename in both panes
     window.location.hash = "#/components/tree";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();

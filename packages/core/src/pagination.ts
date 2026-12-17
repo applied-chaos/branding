@@ -36,8 +36,8 @@ export function computePaginationRange(options: AePaginationRangeOptions): AePag
   const siblingCount = Math.max(0, Math.floor(options.siblingCount ?? 1));
   const boundaryCount = Math.max(1, Math.floor(options.boundaryCount ?? 1));
 
-  // Total slots: boundary*2 + sibling*2 + current + 2 gaps
-  const totalVisible = boundaryCount * 2 + siblingCount * 2 + 3;
+  const CURRENT_AND_GAP_SLOTS = 3;
+  const totalVisible = boundaryCount * 2 + siblingCount * 2 + CURRENT_AND_GAP_SLOTS;
 
   let items: Array<number | "gap-start" | "gap-end">;
 

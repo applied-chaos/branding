@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import {
-  computeContextMenuPosition,
-  createTypeAheadMatcher,
-  findNextEnabledIndex,
-  resolveContextMenuPoint,
-} from "@applied-entropy/core";
+import { computeContextMenuPosition, resolveContextMenuPoint } from "@applied-entropy/core";
 import { onBeforeUnmount, useId, useTemplateRef, watch } from "vue";
 import AeIcon from "./AeIcon.vue";
-import type { AeMenuEntry, AeMenuItemEntry } from "./AeMenu.vue";
+import type { AeMenuEntry } from "./AeMenu.vue";
 import { useLinkComponent } from "./composables/useLinkComponent.js";
+import { useMenuItems } from "./composables/useMenuItems.js";
 
 export interface AeContextMenuProps {
   items?: readonly AeMenuEntry[];
@@ -38,40 +34,23 @@ const targetRef = useTemplateRef<HTMLElement>("targetEl");
 const menuRef = useTemplateRef<HTMLElement>("menuEl");
 const uid = useId();
 const linkComponent = useLinkComponent();
-const typeAhead = createTypeAheadMatcher();
 
 let openController: AbortController | null = null;
 let lastFocus: HTMLElement | null = null;
 let openedByKeyTimestamp = 0;
 
-function resolveItemRole(item: AeMenuItemEntry): "menuitem" | "menuitemcheckbox" | "menuitemradio" {
-  if (item.role) {
-    return item.role;
-  }
-  if (item.checked !== undefined) {
-    return item.group !== undefined ? "menuitemradio" : "menuitemcheckbox";
-  }
-  return "menuitem";
-}
-
-function getMenuItems(): HTMLElement[] {
-  const menu = menuRef.value;
-  if (!menu) {
-    return [];
-  }
-  return Array.from(menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([hidden])'));
-}
-
-function isElementDisabled(el: HTMLElement): boolean {
-  return (
-    el.getAttribute("aria-disabled") === "true" || (el instanceof HTMLButtonElement && el.disabled)
-  );
-}
-
-function focusFirstEnabled(): void {
-  const first = getMenuItems().find((el) => !isElementDisabled(el));
-  first?.focus();
-}
+const {
+  resolveItemRole,
+  focusFirstEnabled,
+  resetTypeAhead,
+  handleKeydown: handleMenuKeydown,
+  handleItemClick,
+} = useMenuItems({
+  menuRef,
+  onSelect: (id) => emit("select", id),
+  onToggleItem: (id, checked) => emit("toggleItem", id, checked),
+  onClose: close,
+});
 
 function teardownOpenListeners(): void {
   openController?.abort();
@@ -100,7 +79,7 @@ function close(): void {
     menu.hidePopover();
   }
   open.value = false;
-  typeAhead.reset();
+  resetTypeAhead();
   restoreFocus();
 }
 
@@ -126,7 +105,7 @@ function openAt(x: number, y: number): void {
 
   menu.showPopover();
   open.value = true;
-  typeAhead.reset();
+  resetTypeAhead();
 
   const rect = menu.getBoundingClientRect();
   const width = menu.offsetWidth || rect.width;
@@ -213,64 +192,6 @@ function handleTargetKeydown(event: KeyboardEvent): void {
     props.keyboardInset,
   );
   openAt(point.x, point.y);
-}
-
-function handleMenuKeydown(event: KeyboardEvent): void {
-  const items = getMenuItems();
-  if (items.length === 0) {
-    return;
-  }
-  const activeIndex =
-    document.activeElement instanceof HTMLElement ? items.indexOf(document.activeElement) : -1;
-
-  const nextIndex = findNextEnabledIndex(
-    items.map((el) => ({ disabled: isElementDisabled(el) })),
-    activeIndex,
-    event.key,
-  );
-  if (nextIndex !== null) {
-    event.preventDefault();
-    items[nextIndex]?.focus();
-    return;
-  }
-
-  if (
-    event.key.length === 1 &&
-    /\S/.test(event.key) &&
-    !event.ctrlKey &&
-    !event.metaKey &&
-    !event.altKey
-  ) {
-    const hit = typeAhead.match(
-      items.map((el) => ({ label: el.textContent ?? "", disabled: isElementDisabled(el) })),
-      event.key,
-      activeIndex,
-    );
-    if (hit >= 0) {
-      event.preventDefault();
-      items[hit]?.focus();
-    }
-  }
-}
-
-function handleItemClick(item: AeMenuItemEntry, event: MouseEvent): void {
-  if (item.disabled) {
-    event.preventDefault();
-    return;
-  }
-  const role = resolveItemRole(item);
-  if (role === "menuitemcheckbox") {
-    emit("toggleItem", item.id, !(item.checked ?? false));
-    emit("select", item.id);
-    return;
-  }
-  if (role === "menuitemradio") {
-    emit("toggleItem", item.id, true);
-    emit("select", item.id);
-    return;
-  }
-  close();
-  emit("select", item.id);
 }
 
 watch(open, (nextOpen) => {

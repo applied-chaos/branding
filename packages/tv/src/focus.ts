@@ -22,6 +22,8 @@ const DIRECTION_KEYS: Record<string, TvDirection> = {
   ArrowDown: "down",
 };
 const BACK_KEYS = new Set(["Escape", "Backspace", "GoBack", "BrowserBack"]);
+const WEBOS_BACK_KEY_CODE = 461;
+const TIZEN_RETURN_KEY_CODE = 10009;
 const MENU_KEYS = new Set(["ContextMenu", "m", "M"]);
 
 const zoneMemory = new WeakMap<Element, HTMLElement>();
@@ -29,11 +31,10 @@ let currentEl: HTMLElement | null = null;
 let scopeRoot: ParentNode = typeof document !== "undefined" ? document : ({} as ParentNode);
 
 export function isBack(event: TvBackKeyEvent): boolean {
-  // 461 is webOS Remote Back; 10009 is Tizen Remote Return.
   return (
     (event.key !== undefined && BACK_KEYS.has(event.key)) ||
-    event.keyCode === 461 ||
-    event.keyCode === 10009
+    event.keyCode === WEBOS_BACK_KEY_CODE ||
+    event.keyCode === TIZEN_RETURN_KEY_CODE
   );
 }
 

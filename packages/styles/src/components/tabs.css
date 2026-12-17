@@ -54,7 +54,6 @@
     background: var(--ae-border-strong);
   }
 
-  /* Link tabs mark the current page with aria-current="page" instead of aria-selected. */
   .ae-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
     color: var(--ae-fg);
     font-weight: 600;

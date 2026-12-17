@@ -16,7 +16,7 @@ import {
   type AeInitOptions,
 } from "./lifecycle.js";
 
-export const AE_WEB_CONTENT_READY = true;
+export interface AeContentInitHandle extends AeInitHandle, AeHandle {}
 
 export interface AeChatSubmitDetail {
   text: string;
@@ -430,39 +430,44 @@ export function mountQrCode(container: HTMLElement, options: AeQrCodeMountOption
 export function initContent(
   root: ParentNode = document,
   options: AeInitOptions = {},
-): AeInitHandle {
+): AeContentInitHandle {
   const docLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
   const locale = normalizeLocale(options.locale ?? docLang);
   const storageKey = options.storageKey ?? DEFAULT_THEME_STORAGE_KEY;
 
   const qrHandles: AeQrCodeHandle[] = [];
-  for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-qr]")) {
-    if (!markInitialized(el, "content-qr")) {
-      continue;
+
+  function scan(): void {
+    for (const el of queryAllMatching<HTMLElement>(root, "[data-ae-qr]")) {
+      if (!markInitialized(el, "content-qr")) {
+        continue;
+      }
+      const value = el.dataset.aeQr ?? "";
+      if (!value) {
+        continue;
+      }
+      const parsedSize = el.dataset.aeQrSize ? Number(el.dataset.aeQrSize) : undefined;
+      qrHandles.push(
+        mountQrCode(el, {
+          value,
+          size: parsedSize && Number.isFinite(parsedSize) ? parsedSize : undefined,
+          ecLevel: parseQrEcLevel(el.dataset.aeQrEc),
+          label: el.dataset.aeQrLabel,
+          caption: el.dataset.aeQrCaption,
+          secret: el.dataset.aeQrSecret,
+        }),
+      );
     }
-    const value = el.dataset.aeQr ?? "";
-    if (!value) {
-      continue;
+
+    for (const el of queryAllMatching<HTMLElement>(
+      root,
+      "[data-ae-print], [data-ae-reaction], form[data-ae-chat]",
+    )) {
+      markInitialized(el, "content");
     }
-    const parsedSize = el.dataset.aeQrSize ? Number(el.dataset.aeQrSize) : undefined;
-    qrHandles.push(
-      mountQrCode(el, {
-        value,
-        size: parsedSize && Number.isFinite(parsedSize) ? parsedSize : undefined,
-        ecLevel: parseQrEcLevel(el.dataset.aeQrEc),
-        label: el.dataset.aeQrLabel,
-        caption: el.dataset.aeQrCaption,
-        secret: el.dataset.aeQrSecret,
-      }),
-    );
   }
 
-  for (const el of queryAllMatching<HTMLElement>(
-    root,
-    "[data-ae-print], [data-ae-reaction], form[data-ae-chat]",
-  )) {
-    markInitialized(el, "content");
-  }
+  scan();
 
   const target: EventTarget = root;
   let entry = boundContentRoots.get(target);
@@ -555,6 +560,12 @@ export function initContent(
   return {
     locale,
     storageKey,
+    update() {
+      if (destroyed) {
+        return;
+      }
+      scan();
+    },
     destroy() {
       if (destroyed) {
         return;

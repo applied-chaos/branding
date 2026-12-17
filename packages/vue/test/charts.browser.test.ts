@@ -75,11 +75,9 @@ describe("@applied-entropy/vue/charts", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Legend precedes plot.
     const kids = [...wrapper.find("figure").element.children].map((el) => el.className);
     expect(kids.indexOf("ae-legend ae-legend--lines")).toBeLessThan(kids.indexOf("ae-chart__plot"));
 
-    // Self-contained focus tooltip & cursor movement.
     const hit = wrapper.find(".ae-chart__hit").element as SVGRectElement;
     hit.focus();
     await nextTick();
@@ -94,13 +92,11 @@ describe("@applied-entropy/vue/charts", () => {
     expect(cursor.style.opacity).toBe("1");
     expect(cursor.getAttribute("x1")).toBe(hit.dataset.x);
 
-    // Escape closes tooltip and hides cursor.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await nextTick();
     expect(document.querySelector(".ae-chart-tip")).toBeNull();
     expect(cursor.style.opacity).toBe("0");
 
-    // Table disclosure opens cleanly.
     const details = wrapper.find(".ae-chart__table").element as HTMLDetailsElement;
     details.querySelector("summary")!.click();
     await nextTick();
@@ -109,7 +105,6 @@ describe("@applied-entropy/vue/charts", () => {
 
     await assertAccessible(fixture.root);
 
-    // Empty state copy has zero "Bridge" wording.
     await wrapper.setProps({ series: [{ name: "p50", points: [] }] });
     await nextTick();
     expect(wrapper.find(".ae-chart-empty").text()).toContain("No data available");
@@ -384,7 +379,6 @@ describe("@applied-entropy/vue/charts", () => {
         expect(nativeRoot.tagName, variant.name).toBe(vueRoot.tagName);
         assertVisualParity(nativeRoot, vueRoot);
 
-        // Also check inner SVG or list/donut/heat container parity.
         const nativeInner = nativeRoot.querySelector(
           "svg, .ae-barlist, .ae-donut, .ae-heat, .ae-chart-empty, .ae-chart-skeleton",
         );

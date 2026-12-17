@@ -75,7 +75,6 @@ function resolveStateText(item: AeUploadItem): string {
             v-if="item.state === 'uploading' || item.state === 'pending'"
             class="ae-btn ae-btn--ghost ae-btn--sm"
             type="button"
-            data-ae-upload-cancel
             @click="emit('cancel', item)"
           >
             Cancel
@@ -84,7 +83,6 @@ function resolveStateText(item: AeUploadItem): string {
             v-if="item.state === 'error'"
             class="ae-btn ae-btn--ghost ae-btn--sm"
             type="button"
-            data-ae-upload-retry
             @click="emit('retry', item)"
           >
             Retry
@@ -93,7 +91,6 @@ function resolveStateText(item: AeUploadItem): string {
             v-if="item.state === 'done' || item.state === 'error'"
             class="ae-btn ae-btn--ghost ae-btn--sm"
             type="button"
-            data-ae-upload-remove
             @click="emit('remove', item)"
           >
             Remove

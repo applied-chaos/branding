@@ -13,56 +13,27 @@ const emit = defineEmits<{
 
 const activeExample = computed(() => (props.slug ? findExamplePage(props.slug) : undefined));
 
-const plannedCategories: readonly {
+const exampleCategories: readonly {
   category: ExampleCategory;
   description: string;
-  screens: readonly string[];
 }[] = [
   {
     category: "Apps",
     description:
       "Full application screens spanning sidebar, navbar and app-frame shells with live state.",
-    screens: [
-      "Dashboard",
-      "Settings",
-      "Profile",
-      "Search results",
-      "Live logs",
-      "Tasks board",
-      "Calendar",
-      "Support inbox",
-      "Files",
-      "Gallery",
-      "Music queue",
-      "Status page",
-      "Invoice",
-      "Empty project",
-      "Onboarding wizard",
-    ],
   },
   {
     category: "Sign in and account",
     description: "Standalone authentication, recovery and verification screens.",
-    screens: [
-      "Sign in",
-      "Sign in, cover",
-      "Sign up",
-      "Forgotten password",
-      "Reset password",
-      "Two-step code",
-      "Lock screen",
-    ],
   },
   {
     category: "Marketing and error pages",
     description: "Brand landing layouts, pricing tiers and HTTP/maintenance status screens.",
-    screens: ["Pricing", "Not found (404)", "Server error (500)", "Maintenance"],
   },
   {
     category: "TV and Broadcast",
     description:
       "Specialist 1920 × 1080 10-foot television screens (@applied-entropy/tv) and NodeCG stream graphics (@applied-entropy/broadcast).",
-    screens: ["TV menu", "TV sign in", "TV music", "TV video", "TV browse", "Broadcast overlays"],
   },
 ];
 
@@ -76,7 +47,7 @@ function examplesForCategory(category: ExampleCategory) {
     <template v-if="activeExample">
       <div style="margin-bottom: var(--ae-space-4)">
         <a
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           href="#/examples"
           @click.prevent="emit('navigate', '/examples')"
         >
@@ -87,13 +58,13 @@ function examplesForCategory(category: ExampleCategory) {
       <component :is="activeExample.component" />
     </template>
 
-    <div v-else-if="slug" class="sc-card">
+    <div v-else-if="slug" class="ae-card">
       <h1>Example not found</h1>
       <p class="ae-muted">
         No example page is registered for <code>{{ slug }}</code>.
       </p>
       <a
-        class="sc-btn sc-btn--primary"
+        class="ae-btn ae-btn--primary"
         href="#/examples"
         @click.prevent="emit('navigate', '/examples')"
       >
@@ -112,7 +83,7 @@ function examplesForCategory(category: ExampleCategory) {
       </header>
 
       <section
-        v-for="group in plannedCategories"
+        v-for="group in exampleCategories"
         :key="group.category"
         class="sc-section"
         :aria-labelledby="`ex-${group.category.toLowerCase().replaceAll(/\s+/g, '-')}`"
@@ -122,7 +93,7 @@ function examplesForCategory(category: ExampleCategory) {
         </h2>
         <p class="ae-muted">{{ group.description }}</p>
 
-        <ul v-if="examplesForCategory(group.category).length > 0" class="sc-catalogue">
+        <ul class="sc-catalogue">
           <li v-for="example in examplesForCategory(group.category)" :key="example.slug">
             <a
               class="sc-catalogue__card"
@@ -131,20 +102,28 @@ function examplesForCategory(category: ExampleCategory) {
             >
               <div class="sc-catalogue__head">
                 <span class="sc-catalogue__title">{{ example.title }}</span>
-                <span class="sc-badge sc-badge--success">Live</span>
+                <span class="ae-badge ae-badge--success">Live</span>
               </div>
               <p class="sc-catalogue__summary">{{ example.summary }}</p>
             </a>
           </li>
+          <li v-if="group.category === 'TV and Broadcast'">
+            <a
+              class="sc-catalogue__card"
+              href="#/platform-kits"
+              @click.prevent="emit('navigate', '/platform-kits')"
+            >
+              <div class="sc-catalogue__head">
+                <span class="sc-catalogue__title">Broadcast overlays (NodeCG)</span>
+                <span class="ae-badge ae-badge--info">Specialist kit</span>
+              </div>
+              <p class="sc-catalogue__summary">
+                Stream graphics, lower-thirds, and NodeCG bundle integration documented in Platform
+                Kits.
+              </p>
+            </a>
+          </li>
         </ul>
-
-        <div v-else class="sc-card" style="margin-top: var(--ae-space-4)">
-          <div class="ae-cluster">
-            <span v-for="screen in group.screens" :key="screen" class="sc-badge">
-              {{ screen }}
-            </span>
-          </div>
-        </div>
       </section>
     </template>
   </div>

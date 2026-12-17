@@ -68,7 +68,7 @@ function handleNavClick(href: string): void {
   </div>
 
   <div v-else class="sc-shell">
-    <a class="sc-skip-link" href="#main">Skip to content</a>
+    <a class="ae-skip-link" href="#main">Skip to content</a>
 
     <header class="sc-topbar">
       <div class="sc-topbar__inner">
@@ -112,7 +112,7 @@ function handleNavClick(href: string): void {
         <div class="sc-topbar__actions">
           <button
             type="button"
-            class="sc-btn sc-btn--sm"
+            class="ae-btn ae-btn--ghost ae-btn--sm"
             data-shell-theme-toggle
             :aria-pressed="isDark ? 'true' : 'false'"
             :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
@@ -154,9 +154,9 @@ function handleNavClick(href: string): void {
       <PlatformKitsPage v-else-if="route.section === 'platform-kits'" />
     </main>
 
-    <footer class="sc-footer">
-      <div class="ae-container sc-footer__row">
-        <a class="sc-footer__credit" href="https://appliedentropy.dev">
+    <footer class="ae-footer">
+      <div class="ae-container ae-footer__row">
+        <a class="ae-footer__credit" href="https://appliedentropy.dev">
           <img class="ae-logo--light" :src="brandAssets.markSmall" alt="" width="20" height="24" />
           <img
             class="ae-logo--dark"
@@ -168,28 +168,18 @@ function handleNavClick(href: string): void {
           <span>An Applied Entropy project</span>
         </a>
 
-        <ul class="sc-footer__links">
+        <ul class="ae-footer__links">
           <li>
-            <a class="sc-footer__link" href="#/guidelines" @click.prevent="navigate('/guidelines')">
-              Guidelines
-            </a>
+            <a href="#/guidelines" @click.prevent="navigate('/guidelines')">Guidelines</a>
           </li>
           <li>
-            <a
-              class="sc-footer__link"
-              href="#/foundations"
-              @click.prevent="navigate('/foundations')"
-            >
-              Foundations
-            </a>
+            <a href="#/foundations" @click.prevent="navigate('/foundations')">Foundations</a>
           </li>
           <li>
-            <a class="sc-footer__link" href="#/components" @click.prevent="navigate('/components')">
-              Components
-            </a>
+            <a href="#/components" @click.prevent="navigate('/components')">Components</a>
           </li>
           <li>
-            <a class="sc-footer__link" href="https://github.com/applied-chaos/branding">GitHub</a>
+            <a href="https://github.com/applied-chaos/branding">GitHub</a>
           </li>
         </ul>
 

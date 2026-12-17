@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Flat 7px dot + label with zero halo ring (DESIGN.md distilled rule). */
   .ae-status {
     display: inline-flex;
     align-items: center;

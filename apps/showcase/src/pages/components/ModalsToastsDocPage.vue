@@ -359,7 +359,7 @@ const classesApi: ApiClassRow[] = [
         <select
           id="modal-size-select"
           v-model="modalSize"
-          class="sc-input"
+          class="ae-select"
           style="max-width: 140px"
         >
           <option value="sm">sm (440px)</option>
@@ -436,7 +436,7 @@ const classesApi: ApiClassRow[] = [
         <select
           id="drawer-side-select"
           v-model="drawerSide"
-          class="sc-input"
+          class="ae-select"
           style="max-width: 120px"
         >
           <option value="right">right</option>
@@ -447,7 +447,7 @@ const classesApi: ApiClassRow[] = [
         <select
           id="drawer-size-select"
           v-model="drawerSize"
-          class="sc-input"
+          class="ae-select"
           style="max-width: 140px"
         >
           <option value="sm">sm (320px)</option>

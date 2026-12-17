@@ -101,7 +101,6 @@ describe("@applied-entropy/core anchor positioning", () => {
       placement: "end",
     });
 
-    // Near top edge: flips to bottom.
     const nearTop = computeTooltipPosition(
       { top: 10, left: 20, right: 80, bottom: 46, width: 60, height: 36 },
       tip,
@@ -110,7 +109,6 @@ describe("@applied-entropy/core anchor positioning", () => {
     );
     expect(nearTop).toEqual({ top: 54, left: 8, placement: "bottom" });
 
-    // Near left edge: start flips to end.
     const nearLeft = computeTooltipPosition(
       { top: 200, left: 20, right: 80, bottom: 236, width: 60, height: 36 },
       tip,

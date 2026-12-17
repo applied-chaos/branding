@@ -149,12 +149,10 @@ describe("Native Helpers: rich form controls", () => {
 
     const field = fixture.root.querySelector<HTMLInputElement>("#tg-1")!;
 
-    // Duplicate ignored
     field.value = "LANCACHE";
     field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(handle.getTags()).toEqual(["lancache"]);
 
-    // Max length error
     field.value = "waytoolongtagvalue";
     field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(box.hasAttribute("data-invalid")).toBe(true);
@@ -162,13 +160,11 @@ describe("Native Helpers: rich form controls", () => {
       "limit is 12",
     );
 
-    // Comma adds valid tag and clears error
     field.value = "aperture";
     field.dispatchEvent(new KeyboardEvent("keydown", { key: ",", bubbles: true }));
     expect(handle.getTags()).toEqual(["lancache", "aperture"]);
     expect(box.hasAttribute("data-invalid")).toBe(false);
 
-    // Paste multiple triggers max-tags on overflow
     const paste = new ClipboardEvent("paste", {
       bubbles: true,
       cancelable: true,
@@ -182,7 +178,6 @@ describe("Native Helpers: rich form controls", () => {
       "Up to 3 tags",
     );
 
-    // Backspace on empty removes last tag and clears error
     field.value = "";
     field.dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace", bubbles: true }));
     expect(handle.getTags()).toEqual(["lancache", "aperture"]);
@@ -246,7 +241,6 @@ describe("Native Helpers: rich form controls", () => {
     expect(single.getValue()).toBe("aperture-gw-01");
     expect(input1.getAttribute("aria-expanded")).toBe("false");
 
-    // Multi selection
     const input2 = fixture.root.querySelector<HTMLInputElement>("#cb-2")!;
     input2.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     input2.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
@@ -293,19 +287,16 @@ describe("Native Helpers: rich form controls", () => {
     const groupAll = host.querySelector<HTMLInputElement>(".ae-filter-select__all")!;
     expect(groupAll.indeterminate).toBe(true);
 
-    // Toggle group on -> selects both Alpha items
     groupAll.checked = true;
     groupAll.dispatchEvent(new Event("change", { bubbles: true }));
     expect(handle.getValue()).toEqual(["a.1", "a.2"]);
     expect(trigger.querySelector(".ae-badge--count")?.textContent).toBe("2");
     expect(trigger.textContent?.replace(/\s+/g, " ").trim()).toBe("Action2 selected");
 
-    // Search filters visible options
     search!.value = "beta";
     search!.dispatchEvent(new Event("input", { bubbles: true }));
     expect(host.querySelectorAll(".ae-filter-select__option input")).toHaveLength(1);
 
-    // Clear resets selection
     const clearBtn = host.querySelector<HTMLButtonElement>(".ae-filter-select__clear")!;
     clearBtn.click();
     expect(handle.getValue()).toEqual([]);
@@ -356,7 +347,6 @@ describe("Native Helpers: rich form controls", () => {
     expect(box.hasAttribute("data-complete")).toBe(true);
     expect(completed).toBe("481902");
 
-    // ArrowLeft and Backspace step back cleanly
     digits[5]!.focus();
     digits[5]!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
     expect(document.activeElement).toBe(digits[4]);
@@ -438,18 +428,15 @@ describe("Native Helpers: rich form controls", () => {
     const handle = createDropzone(zone);
     cleanups.push(() => handle.destroy());
 
-    // Wrong file type
     assignFiles(input, [new File(["hello"], "bad.txt", { type: "text/plain" })]);
     input.dispatchEvent(new Event("change", { bubbles: true }));
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(zone.querySelector(".ae-error")?.textContent).toContain("not an accepted file type");
 
-    // Oversized file
     assignFiles(input, [new File([new Uint8Array(2048)], "huge.png", { type: "image/png" })]);
     input.dispatchEvent(new Event("change", { bubbles: true }));
     expect(zone.querySelector(".ae-error")?.textContent).toContain("over the 1 KB limit");
 
-    // Valid file clears error and displays status
     assignFiles(input, [new File([new Uint8Array(512)], "ok.png", { type: "image/png" })]);
     input.dispatchEvent(new Event("change", { bubbles: true }));
     expect(input.getAttribute("aria-invalid")).toBeNull();
@@ -499,7 +486,6 @@ describe("Native Helpers: rich form controls", () => {
     expect(single.getValue()).toBe("2026-12-18");
     expect(range.getValue()).toEqual({ start: "2026-12-18", end: "2026-12-20" });
 
-    // Open single popover and navigate with ArrowRight + click
     single.open();
     const focused = singleEl.querySelector<HTMLButtonElement>(
       '.ae-date-picker__day[tabindex="0"]',
@@ -516,7 +502,6 @@ describe("Native Helpers: rich form controls", () => {
     expect(single.getValue()).toBe("2026-12-19");
     expect(fixture.root.querySelector<HTMLInputElement>("#dp-1")!.value).toBe("19 Dec 2026");
 
-    // Pick new range on inline picker
     rangeEl
       .querySelector<HTMLButtonElement>('.ae-date-picker__day[data-date="2026-12-15"]')!
       .click();

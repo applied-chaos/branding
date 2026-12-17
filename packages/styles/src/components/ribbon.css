@@ -1,0 +1,51 @@
+@layer ae.components {
+  .ae-ribbon-host {
+    position: relative;
+  }
+
+  .ae-ribbon {
+    position: absolute;
+    top: var(--ae-space-3);
+    right: -1px;
+    padding: 3px 10px 3px 12px;
+    background: var(--ae-ink);
+    color: var(--ae-canvas);
+    border-radius: var(--ae-radius-xs) 0 0 var(--ae-radius-xs);
+    font: 700 var(--ae-text-micro) / 1.4 var(--ae-font-text);
+  }
+
+  :is(button, a).ae-ribbon {
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  :is(button, a).ae-ribbon:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .ae-ribbon.ae-ribbon--accent {
+    background: var(--ae-accent);
+    color: var(--ae-accent-fg);
+  }
+
+  :is(button, a).ae-ribbon--accent:hover {
+    background: var(--ae-accent-hover);
+  }
+
+  :root[data-theme="dark"] .ae-ribbon {
+    background: var(--ae-accent);
+    color: var(--ae-accent-fg);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ae-ribbon {
+      background: var(--ae-accent);
+      color: var(--ae-accent-fg);
+    }
+  }
+
+  .ae-ribbon-host:has(.ae-ribbon) > :is(.ae-card__title, .ae-plan__name) {
+    padding-inline-end: 64px;
+  }
+}

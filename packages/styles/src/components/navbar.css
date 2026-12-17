@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Product brand lockup: an inline SVG or image mark beside a typed product name. */
   .ae-brand {
     display: inline-flex;
     align-items: center;
@@ -20,7 +19,6 @@
     width: auto;
   }
 
-  /* Application navbar */
   .ae-navbar {
     container: ae-navbar / inline-size;
     background: var(--ae-panel);

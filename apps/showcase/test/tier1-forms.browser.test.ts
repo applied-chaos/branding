@@ -71,7 +71,6 @@ describe("Showcase Tier 1 form pages", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // PasswordReveal in both panes
     const nativePwBtn = wrapper.find('[data-stage-pane="native"] [data-ae-password-toggle]');
     expect(nativePwBtn.attributes("aria-pressed")).toBe("false");
     await nativePwBtn.trigger("click");
@@ -83,7 +82,6 @@ describe("Showcase Tier 1 form pages", () => {
     await nextTick();
     expect(vuePwBtn.attributes("aria-pressed")).toBe("true");
 
-    // Navigate to form-choices and exercise check-all
     window.location.hash = "#/components/form-choices";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();
@@ -96,7 +94,6 @@ describe("Showcase Tier 1 form pages", () => {
     expect(nativeMaster.element.checked).toBe(true);
     expect(nativeMaster.element.indeterminate).toBe(false);
 
-    // Navigate to form-layouts and exercise SaveBar dirty/discard
     window.location.hash = "#/components/form-layouts";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();

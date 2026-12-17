@@ -71,7 +71,6 @@ describe("Showcase Tier 2 /media page", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Open Vue lightbox from the Lightbox demo stage.
     const vueLightboxTrigger = wrapper.find(
       '[data-stage-pane="vue"] [data-sc-vue-lb-trigger] .ae-picture__media',
     );
@@ -87,12 +86,16 @@ describe("Showcase Tier 2 /media page", () => {
     vueDialog.close();
     await nextTick();
 
-    // Toggle play in Vue AudioPlayer.
-    const vuePlayBtn = wrapper.find('[data-stage-pane="vue"] [data-ae-audio-play]');
+    const vuePlayBtn = wrapper.find(
+      '[data-stage-pane="vue"] .ae-audio__controls button[aria-label="Play"]',
+    );
     await vuePlayBtn.trigger("click");
-    expect(vuePlayBtn.attributes("aria-pressed")).toBe("true");
+    expect(
+      wrapper
+        .find('[data-stage-pane="vue"] .ae-audio__controls button[aria-label="Pause"]')
+        .attributes("aria-pressed"),
+    ).toBe("true");
 
-    // Open Native lightbox via declarative [data-ae-lightbox].
     const nativeLightboxLink = wrapper.find<HTMLAnchorElement>(
       '[data-stage-pane="native"] [data-ae-lightbox="showcase-lb"]',
     );

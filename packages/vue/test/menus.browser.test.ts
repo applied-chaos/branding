@@ -164,21 +164,17 @@ describe("AeMenu", () => {
     const buttons = menuEl.querySelectorAll<HTMLButtonElement>('[role^="menuitem"]');
     expect(document.activeElement).toBe(buttons[0]);
 
-    // ArrowDown skips disabled index 1 -> index 2 ("Duplicate").
     menuEl.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(buttons[2]);
 
-    // Type-ahead "r" skips disabled "Restart node" -> "Rate" (index 5).
     menuEl.dispatchEvent(new KeyboardEvent("keydown", { key: "r", bubbles: true }));
     expect(document.activeElement).toBe(buttons[5]);
 
-    // Clicking checkbox keeps menu open and emits toggleItem.
     buttons[3]!.click();
     await nextTick();
     expect(open.value).toBe(true);
     expect(onToggleItem).toHaveBeenCalledWith("offline", true);
 
-    // Clicking regular item closes menu and emits select.
     buttons[2]!.click();
     await nextTick();
     expect(open.value).toBe(false);
@@ -456,17 +452,14 @@ describe("AeContextMenu", () => {
     expect(rect.right).toBeLessThanOrEqual(window.innerWidth - 7);
     expect(rect.bottom).toBeLessThanOrEqual(window.innerHeight - 7);
 
-    // ArrowDown skips disabled item.
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(menu.querySelectorAll('[role="menuitem"]')[2]);
 
-    // Escape closes and restores focus to area.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await nextTick();
     expect(menu.matches(":popover-open")).toBe(false);
     expect(document.activeElement).toBe(area);
 
-    // Shift+F10 opens at area corner.
     area.dispatchEvent(
       new KeyboardEvent("keydown", { key: "F10", shiftKey: true, bubbles: true, cancelable: true }),
     );
@@ -577,7 +570,6 @@ describe("AeCommand (100% self-contained without @applied-entropy/web)", () => {
     const dlg = wrapper.find<HTMLDialogElement>("dialog.ae-command").element;
     expect(dlg.open).toBe(false);
 
-    // Open via Ctrl+K without @applied-entropy/web ever being imported!
     fixture.root.querySelector<HTMLButtonElement>("#opener")!.focus();
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }),
@@ -585,7 +577,6 @@ describe("AeCommand (100% self-contained without @applied-entropy/web)", () => {
     await nextTick();
     expect(dlg.open).toBe(true);
 
-    // ArrowDown from input -> first enabled item; second ArrowDown skips disabled item -> Parties.
     const input = wrapper.find<HTMLInputElement>(".ae-command__input").element;
     input.focus();
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
@@ -594,17 +585,14 @@ describe("AeCommand (100% self-contained without @applied-entropy/web)", () => {
     dlg.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(document.activeElement).toBe(dlg.querySelectorAll(".ae-command__item")[2]);
 
-    // Live filtering by keyword "jukebox" narrows to Parties only.
     await wrapper.find(".ae-command__input").setValue("jukebox");
     await nextTick();
     expect(dlg.querySelectorAll(".ae-command__item")).toHaveLength(1);
 
-    // No-match query displays empty state.
     await wrapper.find(".ae-command__input").setValue("zzznomatch");
     await nextTick();
     expect(wrapper.find(".ae-command__empty").exists()).toBe(true);
 
-    // Filter back to "musicparty" and press Enter in search input to select.
     await wrapper.find(".ae-command__input").setValue("musicparty");
     await nextTick();
     input.focus();
@@ -618,7 +606,6 @@ describe("AeCommand (100% self-contained without @applied-entropy/web)", () => {
     expect(dlg.open).toBe(false);
     expect(input.value).toBe("");
 
-    // useCommand() opens palette programmatically and registers dynamic groups.
     const cmd = useCommand();
     const unregister = cmd.register({
       label: "Dynamic",
@@ -638,7 +625,6 @@ describe("AeCommand (100% self-contained without @applied-entropy/web)", () => {
     expect(dlg.open).toBe(false);
     unregister();
 
-    // Unmount cleans up global Ctrl/Cmd+K listener cleanly.
     wrapper.unmount();
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }),

@@ -63,6 +63,10 @@ describe("@applied-entropy/web/logs", () => {
     const handle = initLogs(fixture.root);
     cleanups.push(() => handle.destroy());
 
+    expect(typeof handle.update).toBe("function");
+    expect(typeof handle.destroy).toBe("function");
+    handle.update();
+
     const viewer = fixture.root.querySelector<HTMLElement>(".ae-log-viewer")!;
     const count = viewer.querySelector<HTMLElement>("[data-ae-log-count]")!;
     const visibleLines = () =>
@@ -73,7 +77,6 @@ describe("@applied-entropy/web/logs", () => {
     expect(visibleLines()).toHaveLength(8);
     expect(count.textContent).toBe("8 / 8");
 
-    // Toggle off info and debug chips.
     const infoChip = viewer.querySelector<HTMLButtonElement>('[data-ae-log-level="info"]')!;
     const debugChip = viewer.querySelector<HTMLButtonElement>('[data-ae-log-level="debug"]')!;
     infoChip.click();
@@ -84,7 +87,6 @@ describe("@applied-entropy/web/logs", () => {
     expect(visibleLines().map((el) => el.dataset.level)).toEqual(["warn", "error"]);
     expect(count.textContent).toBe("2 / 8");
 
-    // Search filters within active levels and highlights matches with <mark>.
     const search = viewer.querySelector<HTMLInputElement>("[data-ae-log-search]")!;
     search.value = "UPSTREAM";
     search.dispatchEvent(new Event("input", { bubbles: true }));
@@ -93,27 +95,23 @@ describe("@applied-entropy/web/logs", () => {
     expect(viewer.querySelectorAll(".ae-log-viewer__msg mark")).toHaveLength(2);
     expect(viewer.querySelector(".ae-log-viewer__msg mark")?.textContent).toBe("upstream");
 
-    // Unmatched search shows empty state.
     search.value = "does-not-exist";
     search.dispatchEvent(new Event("input", { bubbles: true }));
     expect(visibleLines()).toHaveLength(0);
     expect(count.textContent).toBe("0 / 8");
     expect(viewer.querySelector(".ae-log-viewer__empty")?.textContent).toContain("No lines match");
 
-    // Clearing search restores lines and removes empty state and <mark> tags.
     search.value = "";
     search.dispatchEvent(new Event("input", { bubbles: true }));
     expect(visibleLines()).toHaveLength(2);
     expect(viewer.querySelector(".ae-log-viewer__empty")).toBeNull();
     expect(viewer.querySelectorAll(".ae-log-viewer__msg mark")).toHaveLength(0);
 
-    // Wrap toggle updates data-wrap and aria-pressed.
     const wrapBtn = viewer.querySelector<HTMLButtonElement>("[data-ae-log-wrap]")!;
     wrapBtn.click();
     expect(viewer.dataset.wrap).toBe("true");
     expect(wrapBtn.getAttribute("aria-pressed")).toBe("true");
 
-    // DESIGN.md checks: Red Hat Mono on log body, Red Hat Text on chips, always-dark log background.
     expect(getComputedStyle(viewer).backgroundColor).toBe("rgb(10, 12, 20)");
     expect(getComputedStyle(viewer.querySelector(".ae-log-viewer__body")!).fontFamily).toContain(
       "Red Hat Mono",
@@ -138,13 +136,11 @@ describe("@applied-entropy/web/logs", () => {
     expect(log.getState().follow).toBe(true);
     expect(body.scrollTop + body.clientHeight).toBeGreaterThanOrEqual(body.scrollHeight - 2);
 
-    // Scrolling up pauses follow.
     body.scrollTop = 0;
     body.dispatchEvent(new Event("scroll"));
     expect(log.getState().follow).toBe(false);
     expect(followBtn.getAttribute("aria-pressed")).toBe("false");
 
-    // Appending a matching entry while paused reveals the Ink-on-Cyan new-lines pill.
     log.append({
       timestamp: "14:02:15.050",
       level: "error",
@@ -154,13 +150,11 @@ describe("@applied-entropy/web/logs", () => {
     expect(newPill.hidden).toBe(false);
     expect(log.getState().totalCount).toBe(9);
 
-    // Clicking the pill resumes follow, hides pill, and scrolls to bottom.
     newPill.click();
     expect(log.getState().follow).toBe(true);
     expect(newPill.hidden).toBe(true);
     expect(body.scrollTop + body.clientHeight).toBeGreaterThanOrEqual(body.scrollHeight - 2);
 
-    // Destroy detaches listeners cleanly.
     log.destroy();
     const wrapBtn = viewer.querySelector<HTMLButtonElement>("[data-ae-log-wrap]")!;
     wrapBtn.click();
@@ -236,7 +230,6 @@ describe("@applied-entropy/web/logs", () => {
     cleanups.push(() => handle.destroy());
 
     const steps = Array.from(buildEl.querySelectorAll<HTMLDetailsElement>(".ae-build-log__step"));
-    // Failed step auto-expanded, others remain closed.
     expect(steps[0]?.open).toBe(false);
     expect(steps[1]?.open).toBe(false);
     expect(steps[2]?.open).toBe(true);

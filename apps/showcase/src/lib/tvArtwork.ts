@@ -1,5 +1,3 @@
-// Placeholder SVG generators for TV reference and screen examples inside Showcase.
-
 export function renderTvSceneSvg(id: string, shift = 0): string {
   return (
     `<svg class="ae-tv-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +

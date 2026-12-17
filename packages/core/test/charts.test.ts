@@ -113,12 +113,10 @@ describe("@applied-entropy/core/charts foundations", () => {
     expect(encoded).toBe("Sat;Steam|520 GB|1;Total|970 GB|");
     expect(parseTipString(encoded)).toEqual(tip);
 
-    // Clamps near right edge and flips below cursor when too close to top.
     expect(computeChartTipPosition(790, 10, 180, 60, 800, 600)).toEqual({
       x: 612,
       y: 28,
     });
-    // Places above cursor when enough space exists.
     expect(computeChartTipPosition(200, 200, 160, 50, 800, 600)).toEqual({
       x: 214,
       y: 138,
@@ -261,7 +259,6 @@ describe("@applied-entropy/core/charts cartesian geometry", () => {
     });
     expect(stacked!.bars).toHaveLength(4);
     expect(stacked!.bars.every((b) => b.isSegment)).toBe(true);
-    // Top segment uses rounded corners (Q), bottom segment uses flat rect (H/V/Z).
     expect(stacked!.bars[0]!.d).not.toContain("Q");
     expect(stacked!.bars[1]!.d).toContain("Q");
     expect(stacked!.bars[0]!.tip.rows.at(-1)).toEqual({ name: "Total", value: "400 GB" });
@@ -311,7 +308,7 @@ describe("@applied-entropy/core/charts barlist, donut, and heatmap", () => {
   });
 
   it("computes Heatmap calendar intensity levels 0..4 and month columns", () => {
-    const start = Date.UTC(2026, 7, 10); // Mon 10 Aug 2026
+    const start = Date.UTC(2026, 7, 10);
     const cells = Array.from({ length: 35 }, (_, i) => ({
       date: start + i * 86_400_000,
       value: i === 0 ? 0 : i * 10,

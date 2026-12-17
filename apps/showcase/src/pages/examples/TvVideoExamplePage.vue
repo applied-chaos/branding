@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
       <div class="ae-cluster">
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           data-tv-drawer-btn
           @click="drawerOpen ? closeDrawer() : openDrawer('subs')"
         >
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="sc-btn sc-btn--sm"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
           data-tv-credits-btn
           @click="jumpToCredits()"
         >

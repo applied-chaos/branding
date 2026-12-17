@@ -1,0 +1,41 @@
+@layer ae.components {
+  /* QR code: always dark on white in both themes so optical scanners remain reliable. */
+  .ae-qr {
+    display: inline-grid;
+    justify-items: center;
+    justify-self: start;
+    gap: var(--ae-space-2);
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .ae-qr > :is(svg, img, canvas) {
+    display: block;
+    box-sizing: border-box;
+    width: var(--ae-qr-size, 176px);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: var(--ae-space-2);
+    background: var(--ae-white);
+    color: var(--ae-ink);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-control);
+  }
+
+  .ae-qr__caption {
+    max-width: var(--ae-qr-size, 176px);
+    color: var(--ae-muted);
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .ae-qr__secret {
+    font: 500 13.5px / 1.4 var(--ae-font-mono);
+    color: var(--ae-fg);
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}

@@ -29,8 +29,8 @@ import {
 describe("calendar & date maths", () => {
   it("validates and parses ISO dates strictly, rejecting impossible dates", () => {
     expect(isIsoDate("2026-12-18")).toBe(true);
-    expect(isIsoDate("2024-02-29")).toBe(true); // leap year
-    expect(isIsoDate("2026-02-29")).toBe(false); // non-leap year
+    expect(isIsoDate("2024-02-29")).toBe(true);
+    expect(isIsoDate("2026-02-29")).toBe(false);
     expect(isIsoDate("2026-13-01")).toBe(false);
     expect(isIsoDate("2026-04-31")).toBe(false);
     expect(isIsoDate("not-a-date")).toBe(false);
@@ -62,18 +62,14 @@ describe("calendar & date maths", () => {
   });
 
   it("computes week boundaries for Monday (en-GB) and configurable weekStartsOn", () => {
-    // 2026-12-18 is a Friday
     expect(startOfWeek("2026-12-18")).toBe("2026-12-14");
     expect(endOfWeek("2026-12-18")).toBe("2026-12-20");
-    // Sunday start
     expect(startOfWeek("2026-12-18", 0)).toBe("2026-12-13");
     expect(endOfWeek("2026-12-18", 0)).toBe("2026-12-19");
-    // Sunday itself when Monday starts week
     expect(startOfWeek("2026-12-20", 1)).toBe("2026-12-14");
   });
 
   it("generates a 42-day month grid starting on Monday by default", () => {
-    // December 2026 starts on Tuesday 1 Dec -> Monday 30 Nov is first cell
     const grid = getMonthGrid("2026-12-18");
     expect(grid).toHaveLength(42);
     expect(grid[0]).toBe("2026-11-30");
@@ -81,7 +77,6 @@ describe("calendar & date maths", () => {
     expect(grid[31]).toBe("2026-12-31");
     expect(grid[41]).toBe("2027-01-10");
 
-    // Sunday start shifts first cell to Sunday 29 Nov
     const sundayGrid = getMonthGrid("2026-12-18", 0);
     expect(sundayGrid[0]).toBe("2026-11-29");
   });

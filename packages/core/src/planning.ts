@@ -21,8 +21,6 @@ import type { AeTone } from "./types.js";
 
 export type { AeIsoDate, AeWeekStart };
 
-/* ---------- Categories (The Series Rule: --ae-cat-1 .. --ae-cat-8) ---------- */
-
 export const AE_PLANNING_CATEGORIES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 export type AePlanningCategoryIndex = (typeof AE_PLANNING_CATEGORIES)[number];
@@ -39,8 +37,6 @@ export function normalizeCategoryIndex(value?: number | string | null): AePlanni
   }
   return clamp(Math.round(numeric), 1, 8) as AePlanningCategoryIndex;
 }
-
-/* ---------- Calendar (Month & Week) ---------- */
 
 export type AeCalendarView = "month" | "week";
 export type AeCalendarNavDirection = "prev" | "next" | "today";
@@ -383,8 +379,6 @@ export function buildPlanningWeekGrid(options: AeCalendarWeekGridOptions): AeCal
   };
 }
 
-/* ---------- Kanban ---------- */
-
 export interface AeKanbanCard {
   id: string;
   title: string;
@@ -574,8 +568,6 @@ export function resolveKanbanKeyboardMove(
   return null;
 }
 
-/* ---------- TaskList ---------- */
-
 export const AE_TASK_PRIORITIES = ["low", "medium", "high"] as const;
 
 export type AeTaskPriority = (typeof AE_TASK_PRIORITIES)[number];
@@ -696,8 +688,6 @@ export function toggleTaskInGroups(
     items: toggleTaskItem(group.items, taskId, completed),
   }));
 }
-
-/* ---------- Gantt ---------- */
 
 export interface AeGanttItem {
   id: string;

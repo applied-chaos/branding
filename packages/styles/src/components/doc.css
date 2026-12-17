@@ -1,0 +1,19 @@
+@layer ae.components {
+  .ae-doc {
+    display: grid;
+    gap: var(--ae-space-6);
+    align-items: start;
+  }
+
+  @media (width >= 900px) {
+    .ae-doc {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+  }
+
+  @media (width <= 899px) {
+    .ae-doc > .ae-anchor-nav--sticky {
+      position: static;
+    }
+  }
+}

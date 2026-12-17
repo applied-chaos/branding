@@ -308,6 +308,19 @@ export function createWizard(form: HTMLFormElement, options: AeWizardOptions = {
     render(focusTitle);
   };
 
+  const revalidateEarlierSteps = (): boolean => {
+    for (let j = 0; j < panels.length - 1; j += 1) {
+      if (!validatePanel(panels[j]!, false)) {
+        state.failed.add(j);
+        state.done.delete(j);
+        go(j);
+        validatePanel(panels[j]!, true);
+        return false;
+      }
+    }
+    return true;
+  };
+
   const advance = (): boolean => {
     const i = state.idx;
     const panel = panels[i];
@@ -328,15 +341,8 @@ export function createWizard(form: HTMLFormElement, options: AeWizardOptions = {
       return true;
     }
 
-    // Re-check all earlier panels in case an Edit invalidated a previous step.
-    for (let j = 0; j < panels.length - 1; j += 1) {
-      if (!validatePanel(panels[j]!, false)) {
-        state.failed.add(j);
-        state.done.delete(j);
-        go(j);
-        validatePanel(panels[j]!, true);
-        return false;
-      }
+    if (!revalidateEarlierSteps()) {
+      return false;
     }
 
     for (const p of panels) {

@@ -1,5 +1,4 @@
 @layer ae.components {
-  /* Compact site navigation bar (used on brand and marketing pages). */
   .ae-nav {
     display: flex;
     align-items: center;

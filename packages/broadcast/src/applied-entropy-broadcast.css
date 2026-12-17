@@ -1,5 +1,3 @@
-/* Applied Entropy broadcast graphics: OBS browser sources on a 1920 x 1080 stage. Prefix: ae-bc-. */
-
 @layer ae.components {
   html:has(.ae-bc-viewport),
   html:has(.ae-bc-viewport) body {
@@ -560,7 +558,6 @@
       transform 0.5s var(--ae-tv-ease);
   }
 
-  /* Lower-third entrance states */
   .ae-bc-in .ae-bc-lt--a .ae-bc-lt__item {
     clip-path: inset(0 0 0 0 round 10px);
   }

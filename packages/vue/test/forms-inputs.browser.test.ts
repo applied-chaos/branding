@@ -355,7 +355,6 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
     expect(describedBy.split(" ")).toContain(autoError.attributes("id"));
     expect(describedBy.split(" ")).toContain(autoHelp.attributes("id"));
 
-    // Explicit overrides on nested control beat AeField defaults
     const overrideLabel = fields[1]!.find("label");
     const overrideInput = fields[1]!.find("input");
     expect(overrideInput.attributes("id")).toBe("explicit-id");
@@ -449,14 +448,12 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Search clear button clears value and focuses search input
     const clearBtn = wrapper.find(".ae-search__clear");
     expect(clearBtn.exists()).toBe(true);
     await clearBtn.trigger("click");
     expect(query.value).toBe("");
     expect(wrapper.find(".ae-search__clear").exists()).toBe(false);
 
-    // PasswordReveal toggles type, aria-pressed, and aria-label
     const pwInput = wrapper.find<HTMLInputElement>(".ae-password input");
     const pwBtn = wrapper.find(".ae-password .ae-reveal");
     expect(pwInput.element.type).toBe("password");
@@ -467,7 +464,6 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
     expect(pwBtn.attributes("aria-pressed")).toBe("true");
     expect(pwBtn.attributes("aria-label")).toBe("Hide password");
 
-    // Textarea auto-grow + AeField character counter integration
     const ta = wrapper.find<HTMLTextAreaElement>("textarea");
     const initialHeight = ta.element.getBoundingClientRect().height;
     const counter = wrapper.find(".ae-field__counter");
@@ -480,7 +476,6 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
     expect(counter.attributes("data-over")).toBe("");
     expect(ta.attributes("aria-invalid")).toBe("true");
 
-    // Real form submission produces expected FormData
     query.value = "steam";
     await nextTick();
     await wrapper.find("form").trigger("submit");

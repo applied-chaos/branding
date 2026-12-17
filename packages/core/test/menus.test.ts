@@ -45,9 +45,7 @@ describe("Menu navigation and type-ahead", () => {
 
   it("finds type-ahead matches circularly while skipping disabled items", () => {
     expect(findTypeAheadIndex(entries, "r", -1)).toBe(0);
-    // Skips disabled "Restart" at index 1 and jumps to "Remove node" at index 3.
     expect(findTypeAheadIndex(entries, "r", 0)).toBe(3);
-    // Wraps back around to "Rename" at index 0.
     expect(findTypeAheadIndex(entries, "r", 3)).toBe(0);
     expect(findTypeAheadIndex(entries, "du", 0)).toBe(2);
     expect(findTypeAheadIndex(entries, "z", 0)).toBe(-1);
@@ -64,14 +62,12 @@ describe("Menu navigation and type-ahead", () => {
       { label: "Reset cache" },
     ];
 
-    // Typing "r" then "e" then "m" quickly narrows to "Remove node".
     expect(matcher.match(items, "r", -1)).toBe(1);
     now += 100;
     expect(matcher.match(items, "e", 1)).toBe(1);
     now += 100;
     expect(matcher.match(items, "m", 1)).toBe(2);
 
-    // After timeout, pressing "r" twice cycles through "Rename" -> "Remove node".
     now += 600;
     expect(matcher.match(items, "r", 0)).toBe(1);
     now += 100;
@@ -150,13 +146,11 @@ describe("Command palette logic", () => {
   it("navigates command palette items skipping disabled items without hijacking input Home/End", () => {
     const items = [{ disabled: false }, { disabled: true }, { disabled: false }];
 
-    // From search input (-1)
     expect(getCommandPaletteNextIndex(items, -1, "ArrowDown")).toBe(0);
     expect(getCommandPaletteNextIndex(items, -1, "ArrowUp")).toBe("input");
     expect(getCommandPaletteNextIndex(items, -1, "Home")).toBeNull();
     expect(getCommandPaletteNextIndex(items, -1, "End")).toBeNull();
 
-    // From result items
     expect(getCommandPaletteNextIndex(items, 0, "ArrowDown")).toBe(2);
     expect(getCommandPaletteNextIndex(items, 2, "ArrowDown")).toBe(2);
     expect(getCommandPaletteNextIndex(items, 2, "ArrowUp")).toBe(0);
@@ -164,7 +158,6 @@ describe("Command palette logic", () => {
     expect(getCommandPaletteNextIndex(items, 2, "Home")).toBe(0);
     expect(getCommandPaletteNextIndex(items, 0, "End")).toBe(2);
 
-    // All disabled
     expect(getCommandPaletteNextIndex([{ disabled: true }], -1, "ArrowDown")).toBeNull();
   });
 

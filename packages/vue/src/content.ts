@@ -1,5 +1,3 @@
-export const AE_VUE_CONTENT_READY = true;
-
 export { default as AeBand, type AeBandProps, type AeBandTone } from "./content/AeBand.vue";
 export {
   default as AeChangelog,

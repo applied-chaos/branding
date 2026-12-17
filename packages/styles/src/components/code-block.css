@@ -101,7 +101,6 @@
     color: var(--ae-muted);
   }
 
-  /* Terminal: always dark regardless of page theme. */
   .ae-code--terminal {
     --ae-fg: var(--ae-canvas);
     --ae-muted: #9ca3af;

@@ -29,6 +29,19 @@ export function resolveCopySource(
   return source;
 }
 
+function tryClipboardWrite(
+  clipboard: AeClipboardLike | null,
+  text: string,
+): Promise<boolean> | null {
+  if (!clipboard || typeof clipboard.writeText !== "function") {
+    return null;
+  }
+  return clipboard.writeText(text).then(
+    () => true,
+    () => false,
+  );
+}
+
 export async function copyToClipboard(text: string, options: AeCopyOptions = {}): Promise<boolean> {
   const clipboard =
     options.clipboard !== undefined
@@ -37,13 +50,9 @@ export async function copyToClipboard(text: string, options: AeCopyOptions = {})
         ? (navigator.clipboard ?? null)
         : null;
 
-  if (clipboard && typeof clipboard.writeText === "function") {
-    try {
-      await clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to execCommand fallback when clipboard permissions are unavailable.
-    }
+  const writeAttempt = tryClipboardWrite(clipboard, text);
+  if (writeAttempt && (await writeAttempt)) {
+    return true;
   }
 
   const doc =

@@ -70,7 +70,6 @@ describe("indicator domain helpers", () => {
     expect(computeMeterPercent(200, 0, 100)).toBe(100);
     expect(computeMeterPercent(50, 10, 10)).toBe(0);
 
-    // Lower is better (disk usage: optimum=0, low=70, high=90)
     expect(evaluateMeterTone({ value: 42, min: 0, max: 100, low: 70, high: 90, optimum: 0 })).toBe(
       "success",
     );
@@ -81,7 +80,6 @@ describe("indicator domain helpers", () => {
       "danger",
     );
 
-    // Higher is better (cache hit rate: optimum=100, low=50, high=80)
     expect(
       evaluateMeterTone({ value: 88, min: 0, max: 100, low: 50, high: 80, optimum: 100 }),
     ).toBe("success");
@@ -92,7 +90,6 @@ describe("indicator domain helpers", () => {
       evaluateMeterTone({ value: 30, min: 0, max: 100, low: 50, high: 80, optimum: 100 }),
     ).toBe("danger");
 
-    // Middle is optimum (temperature: optimum=50, low=30, high=70)
     expect(evaluateMeterTone({ value: 50, min: 0, max: 100, low: 30, high: 70, optimum: 50 })).toBe(
       "success",
     );
@@ -105,7 +102,6 @@ describe("indicator domain helpers", () => {
   });
 
   it("computes SVG gauge arc geometry cleanly across bounds and sweep angles", () => {
-    // 270-degree open arc at 50%
     const half = computeGaugeGeometry({ value: 50, min: 0, max: 100, strokeWidth: 8 });
     expect(half.clampedValue).toBe(50);
     expect(half.ratio).toBe(0.5);
@@ -118,7 +114,6 @@ describe("indicator domain helpers", () => {
     expect(half.dashOffset).toBeCloseTo(half.arcLength * 0.5, 5);
     expect(half.hasFill).toBe(true);
 
-    // 0% produces empty fill (no stray rounded dot)
     const zero = computeGaugeGeometry({ value: -10, min: 0, max: 100 });
     expect(zero.clampedValue).toBe(0);
     expect(zero.ratio).toBe(0);
@@ -126,14 +121,12 @@ describe("indicator domain helpers", () => {
     expect(zero.hasFill).toBe(false);
     expect(zero.dashOffset).toBeCloseTo(zero.arcLength, 5);
 
-    // 100% produces zero dashOffset
     const full = computeGaugeGeometry({ value: 150, min: 0, max: 100 });
     expect(full.clampedValue).toBe(100);
     expect(full.ratio).toBe(1);
     expect(full.percent).toBe(100);
     expect(full.dashOffset).toBeCloseTo(0, 5);
 
-    // 360-degree full ring starts at top (-90deg)
     const ring = computeGaugeGeometry({ value: 25, min: 0, max: 100, sweepAngle: 360 });
     expect(ring.startAngle).toBe(-90);
     expect(ring.arcLength).toBeCloseTo(ring.circumference, 5);

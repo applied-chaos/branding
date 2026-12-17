@@ -47,7 +47,6 @@ describe("@applied-entropy/core toast queue", () => {
     vi.advanceTimersByTime(400);
     queue.pause(entry.id);
     vi.advanceTimersByTime(2000);
-    // Still alive while paused.
     expect(queue.getItems().map((item) => item.id)).toEqual([entry.id, persistent.id]);
 
     queue.resume(entry.id);

@@ -74,20 +74,17 @@ describe("Showcase Tier 2 /logs page", () => {
     await logsLink.trigger("click");
     await nextTick();
 
-    // Native LogViewer filters by clicking a level chip.
     const nativeViewer = wrapper.find('[data-stage-pane="native"] .ae-log-viewer');
     const nativeCountBefore = nativeViewer.find("[data-ae-log-count]").text();
     await nativeViewer.find('[data-ae-log-level="info"]').trigger("click");
     expect(nativeViewer.find("[data-ae-log-count]").text()).not.toBe(nativeCountBefore);
 
-    // Vue LogViewer filters identically by clicking a level chip.
     const vueViewer = wrapper.find('[data-stage-pane="vue"] .ae-log-viewer');
     const vueCountBefore = vueViewer.find(".ae-log-viewer__count").text();
     await vueViewer.find('[data-level="info"]').trigger("click");
     await nextTick();
     expect(vueViewer.find(".ae-log-viewer__count").text()).not.toBe(vueCountBefore);
 
-    // Failed step in Vue BuildLog is expanded by default.
     const failedStep = wrapper.find<HTMLDetailsElement>(
       '[data-stage-pane="vue"] .ae-build-log__step[data-status="failed"]',
     );

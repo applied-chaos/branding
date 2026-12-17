@@ -217,19 +217,16 @@ describe("Vue Components: AeTable<T>", () => {
     const rowNames = () => wrapper.findAll("tbody th").map((th) => th.text().trim());
     expect(rowNames()).toEqual(["Severn LAN 12", "Brum Bash 7", "Thornbury Tuesday"]);
 
-    // Verify data-label on stacked cells
     const firstTd = wrapper.find("tbody td[data-label]");
     expect(firstTd.exists()).toBe(true);
     expect(firstTd.attributes("data-label")).toBe("Clients");
 
-    // Click Served sort button -> flips to ascending
     const sortButtons = wrapper.findAll(".ae-table__sort");
     await sortButtons[2]!.trigger("click");
     await nextTick();
     expect(sortButtons[2]!.element.closest("th")?.getAttribute("aria-sort")).toBe("ascending");
     expect(rowNames()).toEqual(["Thornbury Tuesday", "Brum Bash 7", "Severn LAN 12"]);
 
-    // Selection: initially 1 of 3 selected -> indeterminate header checkbox, bulk bar visible
     const master = wrapper.find<HTMLInputElement>('thead input[type="checkbox"]').element;
     const bulkBar = wrapper.find<HTMLElement>(".ae-table-bulk").element;
     expect(master.checked).toBe(false);
@@ -237,21 +234,18 @@ describe("Vue Components: AeTable<T>", () => {
     expect(bulkBar.hidden).toBe(false);
     expect(wrapper.find(".ae-table-bulk__count").text()).toBe("1 selected");
 
-    // Select all
     await wrapper.find('thead input[type="checkbox"]').setValue(true);
     await nextTick();
     expect(master.checked).toBe(true);
     expect(master.indeterminate).toBe(false);
     expect(wrapper.find(".ae-table-bulk__count").text()).toBe("3 selected");
 
-    // Clear via bulk slot action -> hides bulk bar
     await wrapper.find('[data-clear-bulk="true"]').trigger("click");
     await nextTick();
     expect(bulkBar.hidden).toBe(true);
     expect(master.checked).toBe(false);
     expect(master.indeterminate).toBe(false);
 
-    // Empty state renders inside single full-width cell
     const emptyW = mount(AeTable, {
       props: {
         columns: SAMPLE_COLUMNS as AeTableColumn[],
@@ -408,7 +402,6 @@ describe("Vue Components: AeTree", () => {
       await nextTick();
     };
 
-    // Keyboard traversal
     row("lancache").focus();
     await press(row("lancache"), "ArrowDown");
     expect(document.activeElement).toBe(row("config"));
@@ -432,12 +425,10 @@ describe("Vue Components: AeTree", () => {
     await press(row("readme"), "Home");
     expect(document.activeElement).toBe(row("lancache"));
 
-    // Click selects
     await wrapper.find('[data-tree-id="readme"]').trigger("click");
     await nextTick();
     expect(row("readme").getAttribute("aria-current")).toBe("true");
 
-    // F2 rename + Escape cancel
     row("readme").focus();
     await press(row("readme"), "F2");
     const input1 = wrapper.find<HTMLInputElement>("input.ae-tree__input");
@@ -452,7 +443,6 @@ describe("Vue Components: AeTree", () => {
     expect(wrapper.find("input.ae-tree__input").exists()).toBe(false);
     expect(row("readme").querySelector(".ae-tree__name")?.textContent).toBe("README.md");
 
-    // Double-click rename + Enter commit
     await wrapper.find('[data-tree-id="readme"]').trigger("dblclick");
     await nextTick();
     const input2 = wrapper.find<HTMLInputElement>("input.ae-tree__input");

@@ -42,22 +42,18 @@ describe("Foundations page and Icon Browser", () => {
 
     expect(wrapper.find("h1").text()).toBe("Foundations");
 
-    // Semantic swatch reflects live light token value and updates on dark theme toggle.
     const bgSwatch = wrapper.find('[data-token-swatch="bg"]');
     expect(bgSwatch.exists()).toBe(true);
     const lightBgText = bgSwatch.text();
     expect(lightBgText).toContain("--ae-bg");
     expect(lightBgText.toLowerCase()).toContain("#f6f7f9");
 
-    // Spacing ladder covers --ae-space-1 through --ae-space-9.
     expect(wrapper.findAll("[data-space-token]").length).toBe(9);
 
-    // Icon browser renders every icon from AE_ICON_NAMES.
     const allTiles = wrapper.findAll("[data-icon-tile]");
     expect(allTiles.length).toBe(AE_ICON_NAMES.length);
     expect(wrapper.find("[data-icon-count]").text()).toContain(String(AE_ICON_NAMES.length));
 
-    // Search filters icon list accurately.
     const searchInput = wrapper.find("[data-icon-search]");
     await searchInput.setValue("flask");
     await nextTick();
@@ -66,25 +62,21 @@ describe("Foundations page and Icon Browser", () => {
     expect(filteredTiles.length).toBe(1);
     expect(filteredTiles[0]?.attributes("data-icon-tile")).toBe("flask");
 
-    // Clicking an icon tile triggers copy feedback.
     await filteredTiles[0]!.trigger("click");
     await nextTick();
     expect(wrapper.find("[data-icon-status]").text()).toContain("flask");
 
-    // Non-matching search displays an accessible empty state.
     await searchInput.setValue("zzzz-no-such-icon");
     await nextTick();
     expect(wrapper.findAll("[data-icon-tile]").length).toBe(0);
     expect(wrapper.find("[data-icon-empty]").exists()).toBe(true);
 
-    // Clear restores the full icon list.
     await wrapper.find("[data-icon-clear]").trigger("click");
     await nextTick();
     expect(wrapper.findAll("[data-icon-tile]").length).toBe(AE_ICON_NAMES.length);
 
     await assertAccessible(fixture.root);
 
-    // Toggle dark theme and confirm live computed swatch value updates + passes axe-core.
     await wrapper.find("[data-shell-theme-toggle]").trigger("click");
     await nextTick();
     await nextTick();

@@ -80,14 +80,12 @@ describe("Showcase Tier 1 surfaces, feedback, and indicators pages", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    // Native dismissible alert hides on click.
     const nativeAlertClose = wrapper.find('[data-stage-pane="native"] .ae-alert__close');
     const nativeAlert = nativeAlertClose.element.closest<HTMLElement>(".ae-alert")!;
     expect(nativeAlert.hidden).toBe(false);
     await nativeAlertClose.trigger("click");
     expect(nativeAlert.hidden).toBe(true);
 
-    // Vue dismissible alert removes itself on click.
     const vueAlertsBefore = wrapper.findAll('[data-stage-pane="vue"] .ae-alert__close').length;
     await wrapper.find('[data-stage-pane="vue"] .ae-alert__close').trigger("click");
     await nextTick();
@@ -95,7 +93,6 @@ describe("Showcase Tier 1 surfaces, feedback, and indicators pages", () => {
       vueAlertsBefore - 1,
     );
 
-    // Navigate to indicators-code and exercise CodeBlock copy button.
     window.location.hash = "#/components/indicators-code";
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     await nextTick();

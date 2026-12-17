@@ -156,7 +156,6 @@
     display: none;
   }
 
-  /* Group label inside a page wizard's rail; hidden on narrow viewports. */
   .ae-wizard__rail-label {
     display: none;
     margin: 0 0 var(--ae-space-2);
@@ -482,7 +481,6 @@
     }
   }
 
-  /* Wizard shell: slim head bar (brand, title, actions) over a full-height page wizard. */
   .ae-wizard-shell {
     display: flex;
     flex-direction: column;

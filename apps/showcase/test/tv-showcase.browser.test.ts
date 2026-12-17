@@ -64,7 +64,6 @@ describe("Showcase TV (10-foot) reference and 5 screen examples", () => {
       expect(s.style.transform).toMatch(/^scale\(/);
     }
 
-    // Never reference legacy root css/ or js/ files.
     expect(fixture.root.innerHTML).not.toContain("css/applied-entropy-tv.css");
     expect(fixture.root.innerHTML).not.toContain("js/ae-tv.js");
     expect(errorSpy).not.toHaveBeenCalled();
