@@ -191,7 +191,7 @@ function stepFrame(now: number): void {
   }
 }
 
-function kick(): void {
+function scheduleAnimationFrame(): void {
   if (rafId || document.hidden || instances.length === 0) {
     return;
   }
@@ -206,7 +206,7 @@ function ensureVisibilityListener(): void {
   visibilityBound = true;
   document.addEventListener("visibilitychange", () => {
     lastTimestamp = performance.now();
-    kick();
+    scheduleAnimationFrame();
   });
 }
 
@@ -260,16 +260,15 @@ export function waves(el: HTMLElement): () => void {
     instance.observer = new IntersectionObserver(([entry]) => {
       if (entry) {
         instance.visible = entry.isIntersecting;
-        kick();
+        scheduleAnimationFrame();
       }
     });
     instance.observer.observe(el);
   }
 
   instances.push(instance);
-  // Draw one frame immediately so static waves are populated synchronously.
   drawWave(instance);
-  kick();
+  scheduleAnimationFrame();
 
   const cleanup = (): void => {
     instance.observer?.disconnect();
@@ -295,6 +294,6 @@ export function lift(el: HTMLElement, offsetPx: number): void {
   if (instance) {
     instance.target = offsetPx;
     instance.dirty = true;
-    kick();
+    scheduleAnimationFrame();
   }
 }
