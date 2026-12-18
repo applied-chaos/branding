@@ -317,7 +317,7 @@ The **Core Styles**, **Native Helpers**, and **Vue Components** cover applicatio
 - **Behaviour** comes from native elements first (`popover`, `<dialog>`, `<details>`). **Native Helpers** (`@applied-entropy/web`) add keyboard support, anchoring fallback via **Headless Core** (`@applied-entropy/core`), and opt-in `data-ae-*` hooks; **Vue Components** (`@applied-entropy/vue`) implement all interactive behaviour natively with zero runtime dependency on `@applied-entropy/web`.
 
 ### Forms
-- **Inputs:** 1px Border Strong, 6px radius, 36px tall, control shadow. Focus: cyan border and a soft 3px ring. Invalid fields switch the border to Danger with a danger ring and a bold Danger message beneath.
+- **Inputs:** 1px Border Strong, 6px radius, 36px tall, control shadow. Focus: cyan border and a soft 3px ring. Invalid fields switch the border to Danger with a danger ring and a bold Danger message beneath. Short values (a port, a priority) use `.ae-input--auto` / `.ae-select--auto` so the box fits the value, not the field.
 - **Form sections (`.ae-form-section`):** a label column (title and one-line description) beside the fields, sections separated by rules, open on the page. Unsaved changes raise the ink save bar (`.ae-savebar`).
 
 ### Badges and alerts

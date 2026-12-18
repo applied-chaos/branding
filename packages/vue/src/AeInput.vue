@@ -8,6 +8,7 @@ export interface AeInputProps {
   type?: string;
   size?: AeSize;
   mono?: boolean;
+  autoWidth?: boolean;
   valid?: boolean;
   invalid?: boolean;
   disabled?: boolean;
@@ -23,6 +24,7 @@ const props = withDefaults(defineProps<AeInputProps>(), {
   type: "text",
   size: "md",
   mono: false,
+  autoWidth: false,
   valid: false,
   invalid: undefined,
   disabled: undefined,
@@ -56,6 +58,7 @@ const classes = computed(() => [
   "ae-input",
   props.size !== "md" ? `ae-input--${props.size}` : undefined,
   props.mono ? "ae-input--mono" : undefined,
+  props.autoWidth ? "ae-input--auto" : undefined,
   props.valid && !control.invalid.value ? "ae-input--valid" : undefined,
 ]);
 
