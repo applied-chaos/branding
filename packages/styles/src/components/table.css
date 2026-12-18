@@ -166,6 +166,25 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ae-table tbody tr[data-dragging] > * {
+    background-color: var(--ae-selected);
+  }
+
+  /* Drop line drawn as a background so the row height never shifts. */
+  .ae-table tbody tr[data-drop] > * {
+    background-image: linear-gradient(var(--ae-accent), var(--ae-accent));
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+  }
+
+  .ae-table tbody tr[data-drop="before"] > * {
+    background-position: top;
+  }
+
+  .ae-table tbody tr[data-drop="after"] > * {
+    background-position: bottom;
+  }
+
   .ae-table tbody tr[data-selected] > *,
   .ae-table tbody tr:has(.ae-table__check input:checked) > * {
     background: var(--ae-selected);
@@ -179,6 +198,39 @@
   .ae-table__check .ae-check {
     min-height: 36px;
     margin-block: -8px;
+  }
+
+  .ae-table .ae-table__handle {
+    width: 1px;
+    padding-inline-end: 0;
+  }
+
+  .ae-table__grip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 32px;
+    margin-block: -6px;
+    padding: 0;
+    color: var(--ae-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--ae-radius-control);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: background-color var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-table__grip:hover {
+    color: var(--ae-fg);
+    background: var(--ae-border);
+  }
+
+  .ae-table tbody tr[data-dragging] .ae-table__grip {
+    color: var(--ae-fg);
+    cursor: grabbing;
   }
 
   .ae-table .ae-table__actions {
@@ -356,6 +408,17 @@
     .ae-table--stack tr > .ae-table__actions {
       width: auto;
       text-align: start;
+    }
+
+    /* Grip (16px inset + 28px button) shares the first line with the row name. */
+    .ae-table--stack tr > .ae-table__handle {
+      flex: 0 0 44px;
+      box-sizing: border-box;
+    }
+
+    .ae-table--stack tr > .ae-table__handle + * {
+      flex: 1 0 calc(100% - 44px);
+      box-sizing: border-box;
     }
 
     .ae-table--stack td[data-label]::before {

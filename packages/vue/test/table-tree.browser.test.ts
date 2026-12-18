@@ -1,15 +1,22 @@
 import "@applied-entropy/styles/all.css";
 import type { AeTreeNode } from "@applied-entropy/core";
-import { renameTreeNode } from "@applied-entropy/core";
+import { moveTableRow, renameTreeNode } from "@applied-entropy/core";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
 import { defineComponent, h, nextTick, ref } from "vue";
 import {
   assertAccessible,
   assertVisualParity,
   mountFixture,
 } from "../../../tooling/test-helpers/index.js";
-import { AeTable, AeTree, createAppliedEntropy, type AeTableColumn } from "../src/index.js";
+import {
+  AeTable,
+  AeTree,
+  createAppliedEntropy,
+  type AeTableColumn,
+  type AeTableReorderDetail,
+} from "../src/index.js";
 
 interface EventRow extends Record<string, unknown> {
   id: string;
@@ -258,6 +265,81 @@ describe("Vue Components: AeTable<T>", () => {
     });
     cleanups.push(() => emptyW.unmount());
     expect(emptyW.find(".ae-table__empty .ae-empty__title").text()).toBe("No events yet");
+  });
+
+  it("reorders rows by grip with Alt+Arrow keys and pointer drag, matching the native grip", async () => {
+    const fixture = mountFixture(`
+      <div id="native-grip">
+        <table class="ae-table"><tbody><tr>
+          <td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move Web"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>
+          <th scope="row">Web</th>
+        </tr></tbody></table>
+      </div>
+      <div id="host"></div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const details: AeTableReorderDetail[] = [];
+    const Host = defineComponent({
+      setup() {
+        const rows = ref([
+          { id: "web", name: "Web" },
+          { id: "ssh", name: "SSH" },
+          { id: "dns", name: "DNS" },
+          { id: "deny", name: "Deny all" },
+        ]);
+        return () =>
+          h(AeTable as unknown as ReturnType<typeof defineComponent>, {
+            columns: [{ key: "name", label: "Rule", rowHeader: true }],
+            rows: rows.value,
+            caption: "Firewall rules",
+            links: true,
+            rowHref: (row: { id: string }) => `#${row.id}`,
+            reorderable: true,
+            onReorder: (detail: AeTableReorderDetail) => {
+              details.push(detail);
+              rows.value = moveTableRow(rows.value, detail.from, detail.to);
+            },
+          });
+      },
+    });
+    const wrapper = mount(Host, { attachTo: fixture.root.querySelector("#host")! });
+    cleanups.push(() => wrapper.unmount());
+
+    const host = fixture.root.querySelector<HTMLElement>("#host")!;
+    const names = () =>
+      Array.from(host.querySelectorAll("tbody th")).map((th) => th.textContent?.trim());
+    const grips = () => host.querySelectorAll<HTMLButtonElement>(".ae-table__grip");
+
+    assertVisualParity(fixture.root.querySelector("#native-grip .ae-table__grip")!, grips()[0]!);
+    expect(host.querySelector("thead .ae-table__handle")?.textContent?.trim()).toBe("Reorder");
+    expect(grips()[0]!.getAttribute("aria-label")).toBe("Move Web");
+
+    grips()[0]!.focus();
+    grips()[0]!.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true }),
+    );
+    await nextTick();
+    await nextTick();
+    expect(names()).toEqual(["SSH", "Web", "DNS", "Deny all"]);
+    expect(details[0]).toEqual({ from: 0, to: 1, order: ["ssh", "web", "dns", "deny"] });
+    expect(document.activeElement).toBe(grips()[1]);
+    expect(host.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved Web to position 2 of 4.",
+    );
+
+    const target = host.querySelectorAll<HTMLElement>(".ae-table__link")[3]!;
+    const row = target.closest("tr")!.getBoundingClientRect();
+    const link = target.getBoundingClientRect();
+    await userEvent.dragAndDrop(grips()[0]!, target, {
+      targetPosition: { x: 4, y: row.top + row.height / 2 - link.top + 2 },
+    });
+    await nextTick();
+    expect(details[1]).toMatchObject({ from: 0, to: 3 });
+    expect(names()).toEqual(["Web", "DNS", "Deny all", "SSH"]);
+    expect(host.querySelector("[data-dragging], [data-drop]")).toBeNull();
+
+    await assertAccessible(fixture.root);
   });
 
   it("resolves rowTo via createAppliedEntropy({ linkComponent })", () => {

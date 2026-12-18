@@ -1,12 +1,18 @@
 import {
   computeTableSelectionState,
   formatBulkSelectionCount,
+  formatTableReorderAnnouncement,
   getNextSortDirection,
   getSortIconName,
+  getTableDropEdge,
+  getTableDropIndex,
+  moveTableRow,
+  resolveTableReorderKey,
   sortTableRows,
   type AeHandle,
   type AeSortDirection,
   type AeSortState,
+  type AeTableReorderDetail,
   type AeTableSelectionState,
 } from "@applied-entropy/core";
 import { markInitialized, queryAllMatching, type AeInitContext } from "./lifecycle.js";
@@ -17,6 +23,7 @@ export interface AeTableOptions {
   locale?: string;
   onSort?: (state: AeSortState & { columnIndex: number }) => void;
   onSelectionChange?: (state: AeTableSelectionState, selectedRows: HTMLTableRowElement[]) => void;
+  onReorder?: (detail: AeTableReorderDetail) => void;
 }
 
 export interface AeTableHandle extends AeHandle<AeTableOptions> {
@@ -170,6 +177,114 @@ function applySortOnHeader(
   return detail;
 }
 
+function getBodyRows(row: HTMLTableRowElement): HTMLTableRowElement[] {
+  return Array.from((row.parentElement as HTMLTableSectionElement).rows);
+}
+
+function getRowLabel(row: HTMLTableRowElement): string {
+  const cell = row.querySelector("th") ?? row.cells[1] ?? row;
+  return cell.textContent?.trim() ?? "";
+}
+
+function moveRow(
+  table: HTMLTableElement,
+  row: HTMLTableRowElement,
+  to: number,
+  options: AeTableOptions = {},
+): void {
+  const rows = getBodyRows(row);
+  const from = rows.indexOf(row);
+  if (to === from) {
+    return;
+  }
+  const keys = rows.map((r, index) => r.dataset.key ?? String(index));
+  const others = rows.filter((r) => r !== row);
+  row.parentElement?.insertBefore(row, others[to] ?? null);
+  const detail: AeTableReorderDetail = { from, to, order: moveTableRow(keys, from, to) };
+  table.dispatchEvent(new CustomEvent("ae:reorder", { bubbles: true, detail }));
+  announce(formatTableReorderAnnouncement(getRowLabel(row), to, rows.length), "polite");
+  options.onReorder?.(detail);
+}
+
+function getGrip(event: Event): { grip: HTMLElement; row: HTMLTableRowElement } | null {
+  const raw = event.target;
+  const grip = raw instanceof Element ? raw.closest<HTMLElement>("tbody .ae-table__grip") : null;
+  const row = grip?.closest("tr");
+  return grip && row ? { grip, row } : null;
+}
+
+function handleReorderKeydown(
+  table: HTMLTableElement,
+  event: KeyboardEvent,
+  options: AeTableOptions = {},
+): void {
+  const hit = getGrip(event);
+  if (!hit) {
+    return;
+  }
+  const rows = getBodyRows(hit.row);
+  const to = resolveTableReorderKey(event.key, event.altKey, rows.indexOf(hit.row), rows.length);
+  if (to === null) {
+    return;
+  }
+  event.preventDefault();
+  moveRow(table, hit.row, to, options);
+  // Moving the row drops focus; keep it on the grip that moved.
+  hit.grip.focus();
+}
+
+function startReorderDrag(
+  table: HTMLTableElement,
+  event: PointerEvent,
+  options: AeTableOptions = {},
+): void {
+  const hit = getGrip(event);
+  if (!hit || event.button !== 0) {
+    return;
+  }
+  const { grip, row } = hit;
+  const rows = getBodyRows(row);
+  const from = rows.indexOf(row);
+  // ponytail: midpoints measured once, so scrolling mid-drag skews the target; re-measure on scroll if needed.
+  const midpoints = rows.map((r) => {
+    const box = r.getBoundingClientRect();
+    return box.top + box.height / 2;
+  });
+  event.preventDefault();
+  grip.focus();
+  grip.setPointerCapture(event.pointerId);
+  row.setAttribute("data-dragging", "");
+
+  let to = from;
+  let marked: HTMLTableRowElement | undefined;
+  const drag = new AbortController();
+  grip.addEventListener(
+    "pointermove",
+    (move) => {
+      to = getTableDropIndex(midpoints, from, move.clientY);
+      marked?.removeAttribute("data-drop");
+      marked = undefined;
+      const edge = getTableDropEdge(from, to);
+      if (edge) {
+        marked = rows[to];
+        marked?.setAttribute("data-drop", edge);
+      }
+    },
+    { signal: drag.signal },
+  );
+  const end = (commit: boolean) => {
+    drag.abort();
+    row.removeAttribute("data-dragging");
+    marked?.removeAttribute("data-drop");
+    if (commit) {
+      moveRow(table, row, to, options);
+      grip.focus();
+    }
+  };
+  grip.addEventListener("pointerup", () => end(true), { signal: drag.signal });
+  grip.addEventListener("pointercancel", () => end(false), { signal: drag.signal });
+}
+
 function readSortState(table: HTMLTableElement): AeSortState | null {
   const active = table.querySelector<HTMLTableCellElement>(
     'th[aria-sort="ascending"], th[aria-sort="descending"]',
@@ -263,6 +378,28 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
     { signal: controller.signal },
   );
 
+  table.addEventListener(
+    "keydown",
+    (event) => {
+      if (!handledTableEvents.has(event)) {
+        handledTableEvents.add(event);
+        handleReorderKeydown(table, event, current);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  table.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!handledTableEvents.has(event)) {
+        handledTableEvents.add(event);
+        startReorderDrag(table, event, current);
+      }
+    },
+    { signal: controller.signal },
+  );
+
   syncBulk();
 
   return {
@@ -290,6 +427,9 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
   for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-bulk]")) {
     markInitialized(table, "table-bulk");
     syncTableBulkDom(table);
+  }
+  for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-reorder]")) {
+    markInitialized(table, "table-reorder");
   }
 
   const target: EventTarget = root;
@@ -362,6 +502,30 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
     { signal: controller.signal },
   );
 
+  target.addEventListener(
+    "keydown",
+    (event) => {
+      const table = getReorderTable(event);
+      if (table) {
+        handledTableEvents.add(event);
+        handleReorderKeydown(table, event as KeyboardEvent);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  target.addEventListener(
+    "pointerdown",
+    (event) => {
+      const table = getReorderTable(event);
+      if (table) {
+        handledTableEvents.add(event);
+        startReorderDrag(table, event as PointerEvent);
+      }
+    },
+    { signal: controller.signal },
+  );
+
   return () => {
     entry.count -= 1;
     if (entry.count <= 0) {
@@ -369,4 +533,11 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
       boundTableRoots.delete(target);
     }
   };
+}
+
+function getReorderTable(event: Event): HTMLTableElement | null {
+  if (handledTableEvents.has(event) || !(event.target instanceof Element)) {
+    return null;
+  }
+  return event.target.closest<HTMLTableElement>("table[data-ae-reorder]");
 }

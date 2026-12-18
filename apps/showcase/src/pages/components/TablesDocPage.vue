@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AeSortDirection } from "@applied-entropy/core";
+import { moveTableRow, type AeSortDirection } from "@applied-entropy/core";
 import { AeButton, AeStatus, AeTable, type AeTableColumn } from "@applied-entropy/vue";
 import { ref } from "vue";
 import ComponentDocFrame from "../../components/ComponentDocFrame.vue";
@@ -27,6 +27,14 @@ interface NodeRow extends Record<string, unknown> {
   status: "online" | "degraded" | "maintenance";
   hitRate: string;
   served: string;
+}
+
+interface RuleRow extends Record<string, unknown> {
+  id: string;
+  name: string;
+  source: string;
+  port: string;
+  action: string;
 }
 
 interface RepoRow extends Record<string, unknown> {
@@ -233,6 +241,53 @@ const variantsVue = `<AeTable
   empty-text="Clients appear once a download resolves through lancache-dns."
 />`;
 
+const ruleRows = ref<RuleRow[]>([
+  { id: "web", name: "Web", source: "Any", port: "443", action: "Allow" },
+  { id: "ssh", name: "SSH", source: "10.0.0.0/8", port: "22", action: "Allow" },
+  { id: "dns", name: "DNS", source: "10.0.0.0/8", port: "53", action: "Allow" },
+  { id: "deny", name: "Deny all", source: "Any", port: "Any", action: "Deny" },
+]);
+
+const ruleColumns: AeTableColumn<RuleRow>[] = [
+  { key: "name", label: "Rule", rowHeader: true },
+  { key: "source", label: "Source" },
+  { key: "port", label: "Port", numeric: true },
+  { key: "action", label: "Action" },
+];
+
+const ruleNativeRows = ruleRows.value
+  .map(
+    (rule) =>
+      `        <tr data-key="${rule.id}"><td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move ${rule.name}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td><th scope="row">${rule.name}</th><td>${rule.source}</td><td class="ae-table__num">${rule.port}</td><td>${rule.action}</td></tr>`,
+  )
+  .join("\n");
+
+const reorderNative = `<div class="ae-table-wrap" role="region" aria-label="Firewall rules (Native)" tabindex="0">
+  <table class="ae-table" data-ae-reorder>
+    <caption class="ae-visually-hidden">Firewall rules, checked top to bottom</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="ae-table__handle"><span class="ae-visually-hidden">Reorder</span></th>
+        <th scope="col">Rule</th>
+        <th scope="col">Source</th>
+        <th scope="col" class="ae-table__num">Port</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+${ruleNativeRows}
+    </tbody>
+  </table>
+</div>`;
+
+const reorderVue = `<AeTable
+  :columns="ruleColumns"
+  :rows="ruleRows"
+  caption="Firewall rules, checked top to bottom"
+  reorderable
+  @reorder="({ from, to }) => (ruleRows = moveTableRow(ruleRows, from, to))"
+/>`;
+
 const emptyColumns: AeTableColumn[] = [
   { key: "host", label: "Host", rowHeader: true },
   { key: "address", label: "Address" },
@@ -277,6 +332,13 @@ const propsApi: ApiPropRow[] = [
     description: "Two-way bound sort column and aria-sort direction.",
   },
   {
+    name: "reorderable / reorderLabel / rowReorderLabel",
+    type: "boolean / string / (row: T, index: number) => string",
+    default: "false / 'Reorder' / 'Move <first column>'",
+    description:
+      "Adds a leading grip column; drag a row or press Alt+Arrow Up/Down (Home/End) on its grip. Emits reorder; the parent reorders rows. Not combined with column sorting.",
+  },
+  {
     name: "rowHref / rowTo",
     type: "(row: T) => string | AeLinkLocation",
     description: "Generates stretched .ae-table__link targets using useLinkComponent().",
@@ -293,6 +355,12 @@ const eventsApi: ApiEventRow[] = [
     name: "sort",
     payload: "AeSortState",
     description: "Emitted when a sortable header button toggles sort direction.",
+  },
+  {
+    name: "reorder",
+    payload: "AeTableReorderDetail { from, to, order }",
+    description:
+      "Emitted when a row is dropped or moved by keyboard; order lists row keys in the new order. Apply it with moveTableRow(rows, from, to).",
   },
   {
     name: "row-click",
@@ -333,6 +401,17 @@ const attributesApi: ApiAttributeRow[] = [
       "Links a checkbox table to its .ae-table-bulk region and syncs [data-count] and indeterminate state.",
   },
   {
+    attribute: "data-ae-reorder",
+    values: "table",
+    description:
+      "Enables row reordering by the .ae-table__grip in each row: pointer drag or Alt+Arrow Up/Down (Home/End), announced politely. Fires ae:reorder { from, to, order }.",
+  },
+  {
+    attribute: "data-key",
+    values: "string",
+    description: "Row identity used in the ae:reorder order (falls back to the row's index).",
+  },
+  {
     attribute: "data-label",
     values: "string",
     description: "Prefix label displayed before stacked values under 720px.",
@@ -356,6 +435,11 @@ const classesApi: ApiClassRow[] = [
     className: ".ae-table__num / __sort / __check / __actions / __empty",
     description:
       "Right-aligned tabular figures, sort trigger, checkbox cell, actions cell, and empty cell.",
+  },
+  {
+    className: ".ae-table__handle / __grip",
+    description:
+      "Reorder cell and its grip button (ae-i-grip-vertical); the dragged row takes the selected tint and the drop point a 2px accent line.",
   },
   {
     className: ".ae-table-bulk / __count",
@@ -422,6 +506,25 @@ const classesApi: ApiClassRow[] = [
             <AeButton variant="danger-ghost" size="sm" @click="clearSelection">Clear</AeButton>
           </template>
         </AeTable>
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Reorderable rows"
+      description="For ordered lists such as firewall rules, checked top to bottom. Drag a row by its grip, or focus the grip and press Alt+Arrow Up or Down."
+      :native-html="reorderNative"
+      :vue-code="reorderVue"
+      stacked
+    >
+      <template #vue>
+        <AeTable
+          :columns="ruleColumns"
+          :rows="ruleRows"
+          caption="Firewall rules, checked top to bottom"
+          label="Firewall rules (Vue)"
+          reorderable
+          @reorder="({ from, to }) => (ruleRows = moveTableRow(ruleRows, from, to))"
+        />
       </template>
     </DemoStage>
 

@@ -1,5 +1,10 @@
 <script lang="ts">
-import type { AeIconName, AeSortDirection, AeSortState } from "@applied-entropy/core";
+import type {
+  AeIconName,
+  AeSortDirection,
+  AeSortState,
+  AeTableReorderDetail,
+} from "@applied-entropy/core";
 import type { AeLinkLocation } from "./composables/useLinkComponent.js";
 
 export interface AeTableColumn<T = Record<string, unknown>> {
@@ -45,20 +50,28 @@ export interface AeTableProps<T = Record<string, unknown>> {
   actionsLabel?: string;
   locale?: string;
   manualSort?: boolean;
+  reorderable?: boolean;
+  reorderLabel?: string;
+  rowReorderLabel?: (row: T, index: number) => string;
 }
 
-export type { AeSortDirection, AeSortState };
+export type { AeSortDirection, AeSortState, AeTableReorderDetail };
 </script>
 
 <script setup lang="ts" generic="T extends Record<string, unknown> = Record<string, unknown>">
 import {
   computeTableSelectionState,
   formatBulkSelectionCount,
+  formatTableReorderAnnouncement,
   getNextSortDirection,
   getSortIconName,
+  getTableDropEdge,
+  getTableDropIndex,
+  moveTableRow,
+  resolveTableReorderKey,
   sortTableRows,
 } from "@applied-entropy/core";
-import { computed, useSlots } from "vue";
+import { computed, nextTick, ref, useSlots } from "vue";
 import AeEmpty from "./AeEmpty.vue";
 import AeIcon from "./AeIcon.vue";
 import AeSkeleton from "./AeSkeleton.vue";
@@ -81,6 +94,8 @@ const props = withDefaults(defineProps<AeTableProps<T>>(), {
   emptyIcon: undefined,
   actionsLabel: "Actions",
   locale: undefined,
+  reorderLabel: "Reorder",
+  rowReorderLabel: undefined,
 });
 
 const sortColumn = defineModel<string>("sortColumn", { default: "" });
@@ -90,6 +105,7 @@ const selectedKeys = defineModel<string[]>("selectedKeys", { default: () => [] }
 const emit = defineEmits<{
   sort: [state: AeSortState];
   "row-click": [row: T, index: number];
+  reorder: [detail: AeTableReorderDetail];
 }>();
 
 const slots = useSlots();
@@ -98,7 +114,11 @@ const linkComponent = useLinkComponent();
 const hasActions = computed(() => Boolean(slots.actions));
 
 const totalColumns = computed(
-  () => props.columns.length + (props.selectable ? 1 : 0) + (hasActions.value ? 1 : 0),
+  () =>
+    props.columns.length +
+    (props.reorderable ? 1 : 0) +
+    (props.selectable ? 1 : 0) +
+    (hasActions.value ? 1 : 0),
 );
 
 const regionLabel = computed(() => props.label ?? props.caption);
@@ -211,15 +231,99 @@ function clearSelection() {
   selectedKeys.value = [];
 }
 
-function getRowCheckLabel(row: T, index: number): string {
-  if (props.rowSelectLabel) {
-    return props.rowSelectLabel(row, index);
-  }
+function getRowName(row: T, index: number): string {
   const firstCol = props.columns[0];
   const labelVal = firstCol ? row[firstCol.key] : undefined;
-  return labelVal !== undefined && labelVal !== null
-    ? `Select ${String(labelVal)}`
-    : `Select row ${index + 1}`;
+  return labelVal !== undefined && labelVal !== null ? String(labelVal) : `row ${index + 1}`;
+}
+
+function getRowCheckLabel(row: T, index: number): string {
+  return props.rowSelectLabel
+    ? props.rowSelectLabel(row, index)
+    : `Select ${getRowName(row, index)}`;
+}
+
+function getRowGripLabel(row: T, index: number): string {
+  return props.rowReorderLabel
+    ? props.rowReorderLabel(row, index)
+    : `Move ${getRowName(row, index)}`;
+}
+
+const rootEl = ref<HTMLElement | null>(null);
+const reorderAnnouncement = ref("");
+const dragFrom = ref<number | null>(null);
+const dragTo = ref<number | null>(null);
+
+function getDropEdge(index: number): "before" | "after" | undefined {
+  if (dragFrom.value === null || dragTo.value !== index) {
+    return undefined;
+  }
+  return getTableDropEdge(dragFrom.value, index) ?? undefined;
+}
+
+async function moveRow(from: number, to: number) {
+  if (to === from) {
+    return;
+  }
+  const keys = displayRows.value.map((row, index) => getRowId(row, index));
+  const row = displayRows.value[from]!;
+  emit("reorder", { from, to, order: moveTableRow(keys, from, to) });
+  reorderAnnouncement.value = formatTableReorderAnnouncement(
+    getRowName(row, from),
+    to,
+    keys.length,
+  );
+  // Re-rendering moves the row and drops focus; keep it on the grip that moved.
+  await nextTick();
+  rootEl.value
+    ?.querySelector<HTMLElement>(`tr[data-key="${CSS.escape(keys[from]!)}"] .ae-table__grip`)
+    ?.focus();
+}
+
+function onGripKeydown(event: KeyboardEvent, index: number) {
+  const to = resolveTableReorderKey(event.key, event.altKey, index, displayRows.value.length);
+  if (to === null) {
+    return;
+  }
+  event.preventDefault();
+  void moveRow(index, to);
+}
+
+function onGripPointerdown(event: PointerEvent, from: number) {
+  if (event.button !== 0) {
+    return;
+  }
+  const grip = event.currentTarget as HTMLElement;
+  const body = grip.closest("tbody")!;
+  const midpoints = Array.from(body.rows).map((r) => {
+    const box = r.getBoundingClientRect();
+    return box.top + box.height / 2;
+  });
+  event.preventDefault();
+  grip.focus();
+  grip.setPointerCapture(event.pointerId);
+  dragFrom.value = from;
+  dragTo.value = from;
+
+  const drag = new AbortController();
+  grip.addEventListener(
+    "pointermove",
+    (move) => {
+      dragTo.value = getTableDropIndex(midpoints, from, move.clientY);
+    },
+    { signal: drag.signal },
+  );
+  const end = (commit: boolean) => {
+    drag.abort();
+    const to = dragTo.value ?? from;
+    dragFrom.value = null;
+    dragTo.value = null;
+    if (commit) {
+      void moveRow(from, to);
+    }
+  };
+  grip.addEventListener("pointerup", () => end(true), { signal: drag.signal });
+  grip.addEventListener("pointercancel", () => end(false), { signal: drag.signal });
 }
 
 function getHeaderCellClass(column: AeTableColumn<T>) {
@@ -270,7 +374,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
 </script>
 
 <template>
-  <div class="ae-table-root">
+  <div ref="rootEl" class="ae-table-root">
     <div
       v-if="selectable"
       class="ae-table-bulk"
@@ -304,6 +408,9 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
         </caption>
         <thead>
           <tr>
+            <th v-if="reorderable" scope="col" class="ae-table__handle">
+              <span class="ae-visually-hidden">{{ reorderLabel }}</span>
+            </th>
             <th v-if="selectable" scope="col" class="ae-table__check">
               <label class="ae-check">
                 <input
@@ -341,6 +448,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
 
         <tbody v-if="loading">
           <tr v-for="n in loadingRows" :key="`skeleton-${n}`">
+            <td v-if="reorderable" class="ae-table__handle" />
             <td v-if="selectable" class="ae-table__check">
               <AeSkeleton style="width: 18px" />
             </td>
@@ -384,8 +492,23 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
             v-for="(row, rowIndex) in displayRows"
             :key="getRowId(row, rowIndex)"
             :data-selected="selectedSet.has(getRowId(row, rowIndex)) ? '' : undefined"
+            :data-key="reorderable ? getRowId(row, rowIndex) : undefined"
+            :data-dragging="dragFrom === rowIndex ? '' : undefined"
+            :data-drop="getDropEdge(rowIndex)"
             @click="emit('row-click', row, rowIndex)"
           >
+            <td v-if="reorderable" class="ae-table__handle" @click.stop>
+              <button
+                type="button"
+                class="ae-table__grip"
+                :aria-label="getRowGripLabel(row, rowIndex)"
+                aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+                @keydown="onGripKeydown($event, rowIndex)"
+                @pointerdown="onGripPointerdown($event, rowIndex)"
+              >
+                <AeIcon name="grip-vertical" />
+              </button>
+            </td>
             <td v-if="selectable" class="ae-table__check" @click.stop>
               <label class="ae-check">
                 <input
@@ -443,6 +566,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
       </table>
 
       <p v-if="loading" class="ae-visually-hidden" role="status">{{ loadingLabel }}</p>
+      <p v-if="reorderable" class="ae-visually-hidden" role="status">{{ reorderAnnouncement }}</p>
     </div>
   </div>
 </template>
