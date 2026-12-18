@@ -1,5 +1,6 @@
 import "@applied-entropy/styles/all.css";
 import { afterEach, describe, expect, it } from "vitest";
+import { page } from "vitest/browser";
 import { mountFixture } from "../../../tooling/test-helpers/index.js";
 
 const cleanups: Array<() => void> = [];
@@ -108,5 +109,24 @@ describe("@applied-entropy/styles Core Styles", () => {
     expect(cell.nextElementSibling!.getBoundingClientRect().top).toBe(
       cell.getBoundingClientRect().top,
     );
+  });
+
+  it("keeps horizontal ae-steps titles on one line when a step holds an action", async () => {
+    const [prevW, prevH] = [window.innerWidth, window.innerHeight];
+    await page.viewport(1200, 800);
+    cleanups.push(() => void page.viewport(prevW, prevH));
+    const fixture = mountFixture(`
+      <ol class="ae-steps" style="width: 900px">
+        <li class="ae-steps__item ae-steps__item--complete"><span class="ae-steps__marker"></span><span class="ae-steps__text"><span class="ae-steps__title">Fetch</span><span class="ae-steps__desc">main</span></span></li>
+        <li class="ae-steps__item ae-steps__item--error"><span class="ae-steps__marker"></span><span class="ae-steps__text"><span class="ae-steps__title">Apply</span><span class="ae-steps__desc">cron exited 1</span><span class="ae-steps__action"><button class="ae-btn ae-btn--sm" type="button">Retry</button></span></span></li>
+        <li class="ae-steps__item"><span class="ae-steps__marker"></span><span class="ae-steps__text"><span class="ae-steps__title">Healthy</span></span></li>
+      </ol>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const tops = [...fixture.root.querySelectorAll<HTMLElement>(".ae-steps__title")].map(
+      (el) => el.getBoundingClientRect().top,
+    );
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
   });
 });
