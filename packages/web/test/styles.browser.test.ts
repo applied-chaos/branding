@@ -109,4 +109,17 @@ describe("@applied-entropy/styles Core Styles", () => {
       cell.getBoundingClientRect().top,
     );
   });
+  it("keeps .ae-select--auto at its content width inside a field", () => {
+    const fixture = mountFixture(`
+      <div style="width: 440px">
+        <div class="ae-field">
+          <label class="ae-label" for="auto-ttl">TTL</label>
+          <select class="ae-select ae-select--auto" id="auto-ttl"><option>Auto</option><option>1 day</option></select>
+        </div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+    const select = fixture.root.querySelector<HTMLSelectElement>("#auto-ttl")!;
+    expect(select.getBoundingClientRect().width).toBeLessThan(200);
+  });
 });

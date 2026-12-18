@@ -61,7 +61,9 @@
   }
 
   .ae-select--auto {
+    justify-self: start;
     width: auto;
+    max-width: 100%;
   }
 
   .ae-select.ae-input--valid,
