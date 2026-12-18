@@ -5,6 +5,7 @@
     "test/**/*.ts",
     "vite.config.ts",
     "vite.bundle.config.ts",
+    "vite.diagram.config.ts",
     "vitest.config.ts"
   ]
 }

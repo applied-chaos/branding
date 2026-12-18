@@ -13,6 +13,7 @@ export default defineConfig({
         media: resolve(import.meta.dirname, "src/media.ts"),
         planning: resolve(import.meta.dirname, "src/planning.ts"),
         content: resolve(import.meta.dirname, "src/content.ts"),
+        diagram: resolve(import.meta.dirname, "src/diagram.ts"),
       },
       formats: ["es"],
     },
