@@ -52,10 +52,13 @@ export type { AeSortDirection, AeSortState };
 
 <script setup lang="ts" generic="T extends Record<string, unknown> = Record<string, unknown>">
 import {
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
   formatBulkSelectionCount,
   getNextSortDirection,
   getSortIconName,
+  getTableSelectionGesture,
+  selectTableRowRange,
   sortTableRows,
 } from "@applied-entropy/core";
 import { computed, useSlots } from "vue";
@@ -186,14 +189,54 @@ const formattedBulkCount = computed(() =>
   formatBulkSelectionCount(selectionState.value.selectedCount, props.locale),
 );
 
-function toggleRow(key: string, checked: boolean) {
-  const next = new Set(selectedKeys.value);
-  if (checked) {
-    next.add(key);
-  } else {
-    next.delete(key);
+let rangeAnchor: string | null = null;
+let pendingRangeKey: string | null = null;
+
+function selectRows(key: string, selected: boolean, extend: boolean) {
+  const keys = allRowKeys.value;
+  const anchor = extend && rangeAnchor !== null && keys.includes(rangeAnchor) ? rangeAnchor : null;
+  selectedKeys.value = Array.from(
+    selectTableRowRange(selectedSet.value, keys, anchor, key, selected),
+  );
+  if (anchor === null) {
+    rangeAnchor = key;
   }
-  selectedKeys.value = Array.from(next);
+}
+
+function onRowCheckClick(event: MouseEvent, key: string) {
+  const extend = event.shiftKey || pendingRangeKey === key;
+  pendingRangeKey = null;
+  selectRows(key, (event.target as HTMLInputElement).checked, extend);
+}
+
+function onRowCheckKeydown(event: KeyboardEvent, key: string) {
+  if (event.key === " " && event.shiftKey) {
+    pendingRangeKey = key;
+  }
+}
+
+function onRowMousedown(event: MouseEvent) {
+  if (!props.selectable || !event.shiftKey) {
+    return;
+  }
+  // Shift-click would otherwise extend the text selection across rows.
+  event.preventDefault();
+  const cell = (event.target as Element).closest(".ae-table__check");
+  cell?.querySelector<HTMLInputElement>('input[type="checkbox"]')?.focus({ preventScroll: true });
+}
+
+function onRowClickCapture(event: MouseEvent, key: string) {
+  const gesture = getTableSelectionGesture(event);
+  if (
+    !props.selectable ||
+    !gesture ||
+    (event.target as Element).closest(AE_TABLE_ROW_CONTROL_SELECTOR)
+  ) {
+    return;
+  }
+  event.preventDefault();
+  event.stopPropagation();
+  selectRows(key, !selectedSet.value.has(key), gesture === "range");
 }
 
 function toggleAll(checked: boolean) {
@@ -384,6 +427,8 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
             v-for="(row, rowIndex) in displayRows"
             :key="getRowId(row, rowIndex)"
             :data-selected="selectedSet.has(getRowId(row, rowIndex)) ? '' : undefined"
+            @mousedown="onRowMousedown"
+            @click.capture="onRowClickCapture($event, getRowId(row, rowIndex))"
             @click="emit('row-click', row, rowIndex)"
           >
             <td v-if="selectable" class="ae-table__check" @click.stop>
@@ -392,9 +437,8 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                   type="checkbox"
                   :aria-label="getRowCheckLabel(row, rowIndex)"
                   :checked="selectedSet.has(getRowId(row, rowIndex))"
-                  @change="
-                    toggleRow(getRowId(row, rowIndex), ($event.target as HTMLInputElement).checked)
-                  "
+                  @click="onRowCheckClick($event, getRowId(row, rowIndex))"
+                  @keydown="onRowCheckKeydown($event, getRowId(row, rowIndex))"
                 />
               </label>
             </td>

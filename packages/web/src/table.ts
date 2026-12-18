@@ -1,8 +1,11 @@
 import {
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
   formatBulkSelectionCount,
   getNextSortDirection,
   getSortIconName,
+  getTableSelectionGesture,
+  selectTableRowRange,
   sortTableRows,
   type AeHandle,
   type AeSortDirection,
@@ -29,6 +32,9 @@ export interface AeTableHandle extends AeHandle<AeTableOptions> {
 
 const handledTableEvents = new WeakSet<Event>();
 const boundTableRoots = new WeakMap<EventTarget, { count: number; controller: AbortController }>();
+const handledGestureEvents = new WeakSet<Event>();
+const rangeAnchors = new WeakMap<HTMLTableElement, HTMLInputElement>();
+const pendingRangeChecks = new WeakMap<HTMLTableElement, HTMLInputElement>();
 
 function resolveLocale(table: HTMLTableElement, explicit?: string): string {
   return explicit ?? table.closest("[lang]")?.getAttribute("lang") ?? document.documentElement.lang;
@@ -55,6 +61,119 @@ function getHeaderCheckbox(table: HTMLTableElement): HTMLInputElement | null {
 function getRowCheckboxes(table: HTMLTableElement): HTMLInputElement[] {
   return Array.from(
     table.querySelectorAll<HTMLInputElement>('tbody input[type="checkbox"]:not(:disabled)'),
+  );
+}
+
+function applyRowSelection(
+  table: HTMLTableElement,
+  checkbox: HTMLInputElement,
+  selected: boolean,
+  extend: boolean,
+): void {
+  const boxes = getRowCheckboxes(table);
+  const keys = boxes.map((_, index) => String(index));
+  const anchor = rangeAnchors.get(table);
+  const anchorIndex = extend && anchor ? boxes.indexOf(anchor) : -1;
+  const next = selectTableRowRange(
+    new Set(keys.filter((_, index) => boxes[index]!.checked)),
+    keys,
+    anchorIndex < 0 ? null : String(anchorIndex),
+    String(boxes.indexOf(checkbox)),
+    selected,
+  );
+  boxes.forEach((box, index) => {
+    box.checked = next.has(String(index));
+  });
+  if (anchorIndex < 0) {
+    rangeAnchors.set(table, checkbox);
+  }
+}
+
+function bindSelectionGestures(
+  target: EventTarget,
+  signal: AbortSignal,
+  resolveTable: (el: Element) => HTMLTableElement | null,
+): void {
+  const resolveRow = (event: Event) => {
+    const el = event.target;
+    if (!(el instanceof Element)) {
+      return null;
+    }
+    const table = resolveTable(el);
+    const row = el.closest<HTMLTableRowElement>("tbody tr");
+    if (!table || !row || row.closest("table") !== table) {
+      return null;
+    }
+    return { el, table, row };
+  };
+  const rowCheckbox = (row: HTMLTableRowElement) =>
+    row.querySelector<HTMLInputElement>('.ae-table__check input[type="checkbox"]:not(:disabled)');
+
+  target.addEventListener(
+    "mousedown",
+    (event) => {
+      const hit = resolveRow(event);
+      if (!hit || !(event as MouseEvent).shiftKey) {
+        return;
+      }
+      // Shift-click would otherwise extend the text selection across rows.
+      event.preventDefault();
+      if (hit.el.closest(".ae-table__check")) {
+        rowCheckbox(hit.row)?.focus({ preventScroll: true });
+      }
+    },
+    { capture: true, signal },
+  );
+
+  target.addEventListener(
+    "keydown",
+    (event) => {
+      const hit = resolveRow(event);
+      const key = event as KeyboardEvent;
+      if (hit && key.key === " " && key.shiftKey && hit.el instanceof HTMLInputElement) {
+        pendingRangeChecks.set(hit.table, hit.el);
+      }
+    },
+    { capture: true, signal },
+  );
+
+  target.addEventListener(
+    "click",
+    (event) => {
+      if (handledGestureEvents.has(event)) {
+        return;
+      }
+      const hit = resolveRow(event);
+      if (!hit) {
+        return;
+      }
+      handledGestureEvents.add(event);
+      const { el, table, row } = hit;
+      const mouse = event as MouseEvent;
+      if (el instanceof HTMLInputElement && el.type === "checkbox") {
+        const extend = mouse.shiftKey || pendingRangeChecks.get(table) === el;
+        pendingRangeChecks.delete(table);
+        applyRowSelection(table, el, el.checked, extend);
+        return;
+      }
+      const control = el.closest(AE_TABLE_ROW_CONTROL_SELECTOR);
+      if (control) {
+        if (mouse.shiftKey && control instanceof HTMLLabelElement && control.control) {
+          pendingRangeChecks.set(table, control.control as HTMLInputElement);
+        }
+        return;
+      }
+      const gesture = getTableSelectionGesture(mouse);
+      const checkbox = rowCheckbox(row);
+      if (!gesture || !checkbox) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      applyRowSelection(table, checkbox, !checkbox.checked, gesture === "range");
+      checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    { capture: true, signal },
   );
 }
 
@@ -236,6 +355,10 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
     { signal: controller.signal },
   );
 
+  bindSelectionGestures(table, controller.signal, (el) =>
+    el.closest("table") === table ? table : null,
+  );
+
   table.addEventListener(
     "change",
     (event) => {
@@ -334,6 +457,10 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
       applySortOnHeader(table, th);
     },
     { signal: controller.signal },
+  );
+
+  bindSelectionGestures(target, controller.signal, (el) =>
+    el.closest<HTMLTableElement>("table[data-ae-bulk]"),
   );
 
   target.addEventListener(

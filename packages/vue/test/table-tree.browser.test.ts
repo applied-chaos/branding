@@ -1,8 +1,10 @@
 import "@applied-entropy/styles/all.css";
 import type { AeTreeNode } from "@applied-entropy/core";
 import { renameTreeNode } from "@applied-entropy/core";
+import { createTable } from "@applied-entropy/web";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
 import { defineComponent, h, nextTick, ref } from "vue";
 import {
   assertAccessible,
@@ -452,5 +454,107 @@ describe("Vue Components: AeTree", () => {
     expect(wrapper.find("input.ae-tree__input").exists()).toBe(false);
     expect(row("readme").querySelector(".ae-tree__name")?.textContent).toBe("GUIDE.md");
     expect(document.activeElement).toBe(row("readme"));
+  });
+});
+
+describe("Vue Components: AeTable range selection parity", () => {
+  const HOSTS = ["alpha", "bravo", "charlie", "delta", "echo"].map((name) => ({ id: name, name }));
+
+  it("matches native shift-click ranges and cmd/ctrl-click row toggles without following links", async () => {
+    const rows = HOSTS.map(
+      ({ name }) =>
+        `<tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select ${name}"></label></td><th scope="row"><a class="ae-table__link" href="#${name}">${name}</a></th></tr>`,
+    ).join("");
+    const fixture = mountFixture(`
+      <main>
+        <div id="native-range" class="ae-table-root">
+          <div class="ae-table-bulk" id="native-range-bulk" role="region" aria-label="Bulk actions (Native)" hidden>
+            <span class="ae-table-bulk__count" data-count aria-live="polite">0 selected</span>
+          </div>
+          <div class="ae-table-wrap" role="region" aria-label="Hosts (Native)" tabindex="0">
+            <table class="ae-table ae-table--links" data-ae-bulk="native-range-bulk">
+              <caption class="ae-visually-hidden">Hosts</caption>
+              <thead><tr>
+                <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all rows"></label></th>
+                <th scope="col">Host</th>
+              </tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div id="vue-range"></div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const nativeTable = fixture.root.querySelector<HTMLTableElement>("#native-range table")!;
+    const handle = createTable(nativeTable);
+    cleanups.push(() => handle.destroy());
+
+    const updates: string[][] = [];
+    const Host = defineComponent({
+      setup() {
+        const selectedKeys = ref<string[]>([]);
+        return () =>
+          h(AeTable as unknown as ReturnType<typeof defineComponent>, {
+            columns: [{ key: "name", label: "Host", rowHeader: true }],
+            rows: HOSTS,
+            caption: "Hosts",
+            label: "Hosts (Vue)",
+            bulkLabel: "Bulk actions (Vue)",
+            links: true,
+            selectable: true,
+            rowHref: (row: { id: string }) => `#${row.id}`,
+            selectedKeys: selectedKeys.value,
+            "onUpdate:selectedKeys": (v: string[]) => {
+              updates.push(v);
+              selectedKeys.value = v;
+            },
+          });
+      },
+    });
+    const wrapper = mount(Host, { attachTo: fixture.root.querySelector("#vue-range")! });
+    cleanups.push(() => wrapper.unmount());
+
+    const sides = ["#native-range", "#vue-range"].map((id) => {
+      const root = fixture.root.querySelector<HTMLElement>(id)!;
+      return {
+        checks: () => Array.from(root.querySelectorAll<HTMLInputElement>("tbody input")),
+        link: (name: string) => root.querySelector<HTMLElement>(`a[href="#${name}"]`)!,
+        count: () => root.querySelector(".ae-table-bulk__count")!.textContent,
+        selected: () =>
+          Array.from(root.querySelectorAll<HTMLInputElement>("tbody input")).map((c) => c.checked),
+      };
+    });
+    const startHash = location.hash;
+
+    for (const side of sides) {
+      await userEvent.click(side.checks()[1]!);
+      await userEvent.click(side.checks()[3]!, { modifiers: ["Shift"] });
+      await userEvent.click(side.link("echo"), { modifiers: ["ControlOrMeta"] });
+      await userEvent.click(side.checks()[2]!);
+      await userEvent.click(side.checks()[1]!, { modifiers: ["Shift"] });
+      await nextTick();
+    }
+    expect(location.hash).toBe(startHash);
+    expect(updates).toHaveLength(5);
+    for (const side of sides) {
+      expect(side.selected()).toEqual([false, false, false, true, true]);
+      expect(side.count()).toBe("2 selected");
+    }
+
+    for (const side of sides) {
+      side.checks()[4]!.focus();
+      await userEvent.keyboard(" ");
+      side.checks()[2]!.focus();
+      await userEvent.keyboard("{Shift>} {/Shift}");
+      await nextTick();
+      expect(side.selected()).toEqual([false, false, true, true, true]);
+    }
+
+    assertVisualParity(
+      fixture.root.querySelector("#native-range tbody tr:nth-child(3) th")!,
+      fixture.root.querySelector("#vue-range tbody tr:nth-child(3) th")!,
+    );
+    await assertAccessible(fixture.root);
   });
 });

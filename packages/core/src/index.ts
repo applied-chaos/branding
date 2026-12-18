@@ -264,18 +264,22 @@ export {
 } from "./steps.js";
 export {
   AE_SORT_DIRECTIONS,
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   compareSortValues,
   computeTableSelectionState,
   formatBulkSelectionCount,
   getNextSortDirection,
   getNextSortState,
   getSortIconName,
+  getTableSelectionGesture,
   parseSortableNumber,
+  selectTableRowRange,
   sortTableRows,
   toggleAllTableSelection,
   toggleTableRowSelection,
   type AeSortDirection,
   type AeSortState,
+  type AeTableSelectionGesture,
   type AeTableSelectionState,
 } from "./table.js";
 export {
