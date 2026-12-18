@@ -201,31 +201,37 @@
   }
 
   .ae-table .ae-table__handle {
-    width: 1px;
-    padding-inline: var(--ae-space-2) 0;
+    position: relative;
+    width: 28px;
+    padding: 0;
   }
 
-  .ae-table__grip {
-    display: inline-flex;
+  /* The whole cell is the grip, so its hit area matches the row height. Specific enough to beat the --links stacking rule. */
+  .ae-table .ae-table__handle > .ae-table__grip {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 32px;
-    margin-block: -6px;
+    width: 100%;
+    margin: 0;
     padding: 0;
     color: var(--ae-muted);
     background: none;
     border: 0;
-    border-radius: var(--ae-radius-control);
+    border-radius: 0;
     cursor: grab;
     touch-action: none;
     user-select: none;
-    transition: background-color var(--ae-duration-fast) var(--ae-ease);
   }
 
-  .ae-table__grip:hover {
+  .ae-table .ae-table__grip:hover {
     color: var(--ae-fg);
-    background: var(--ae-border);
+  }
+
+  .ae-table .ae-table__grip:focus-visible {
+    outline-offset: -2px;
   }
 
   .ae-table tbody tr[data-dragging] .ae-table__grip {
@@ -410,10 +416,13 @@
       text-align: start;
     }
 
-    /* Grip (16px inset + 28px button) shares the first line with the row name. */
+    /* A 44px grip cell shares the first line with the row name. */
     .ae-table--stack tr > .ae-table__handle {
       flex: 0 0 44px;
       box-sizing: border-box;
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0;
     }
 
     .ae-table--stack tr > .ae-table__handle + * {

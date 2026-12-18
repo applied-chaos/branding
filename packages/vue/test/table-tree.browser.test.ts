@@ -273,6 +273,9 @@ describe("Vue Components: AeTable<T>", () => {
         <table class="ae-table"><tbody><tr>
           <td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move Web"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>
           <th scope="row">Web</th>
+        </tr><tr>
+          <td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move SSH"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>
+          <th scope="row">SSH</th>
         </tr></tbody></table>
       </div>
       <div id="host"></div>
