@@ -109,4 +109,18 @@ describe("@applied-entropy/styles Core Styles", () => {
       cell.getBoundingClientRect().top,
     );
   });
+
+  it("gives a page header at the top of .ae-app__main no extra top padding", () => {
+    const fixture = mountFixture(`
+      <div class="ae-app"><main class="ae-app__main"><div class="ae-page">
+        <header class="ae-page-header"><h1 class="ae-page-header__title">VMs</h1></header>
+      </div></main></div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const main = fixture.root.querySelector<HTMLElement>(".ae-app__main")!;
+    const title = fixture.root.querySelector<HTMLElement>(".ae-page-header__title")!;
+    const gap = title.getBoundingClientRect().top - main.getBoundingClientRect().top;
+    expect(gap).toBeLessThanOrEqual(parseFloat(getComputedStyle(main).paddingTop) + 1);
+  });
 });
