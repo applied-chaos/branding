@@ -260,6 +260,30 @@ describe("Vue Components: AeTable<T>", () => {
     expect(emptyW.find(".ae-table__empty .ae-empty__title").text()).toBe("No events yet");
   });
 
+  it("alignTop renders ae-table--top and top-aligns body cells only", () => {
+    const fixture = mountFixture(`<div id="host"></div>`);
+    cleanups.push(fixture.cleanup);
+
+    const wrapper = mount(AeTable, {
+      props: {
+        columns: [
+          { key: "name", label: "Interface", rowHeader: true },
+          { key: "addresses", label: "Addresses" },
+        ],
+        rows: [{ id: "net0", name: "net0", addresses: "10.20.0.12 2a0f:85c1:d91:4::12" }],
+        alignTop: true,
+      },
+      attachTo: fixture.root.querySelector("#host")!,
+    });
+    cleanups.push(() => wrapper.unmount());
+
+    const table = wrapper.find("table").element;
+    expect(table.classList.contains("ae-table--top")).toBe(true);
+    expect(getComputedStyle(table.querySelector("tbody td")!).verticalAlign).toBe("top");
+    expect(getComputedStyle(table.querySelector("tbody th")!).verticalAlign).toBe("top");
+    expect(getComputedStyle(table.querySelector("thead th")!).verticalAlign).toBe("middle");
+  });
+
   it("resolves rowTo via createAppliedEntropy({ linkComponent })", () => {
     const CustomLink = defineComponent({
       name: "CustomLink",

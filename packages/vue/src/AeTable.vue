@@ -25,6 +25,7 @@ export interface AeTableProps<T = Record<string, unknown>> {
   compact?: boolean;
   hover?: boolean;
   bordered?: boolean;
+  alignTop?: boolean;
   links?: boolean;
   rowHref?: (row: T) => string | undefined;
   rowTo?: (row: T) => AeLinkLocation | undefined;
@@ -107,6 +108,7 @@ const tableClasses = computed(() => ({
   "ae-table--compact": props.compact,
   "ae-table--hover": props.hover,
   "ae-table--bordered": props.bordered,
+  "ae-table--top": props.alignTop,
   "ae-table--links": props.links,
   "ae-table--stack": props.stack,
 }));

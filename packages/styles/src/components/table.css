@@ -86,6 +86,10 @@
     border-bottom: 1px solid var(--ae-border);
   }
 
+  .ae-table--top :is(tbody, tfoot) :is(th, td) {
+    vertical-align: top;
+  }
+
   .ae-table thead th {
     height: auto;
     padding-block: 9px;
