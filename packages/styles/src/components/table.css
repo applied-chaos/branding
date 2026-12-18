@@ -202,14 +202,14 @@
 
   .ae-table .ae-table__handle {
     width: 1px;
-    padding-inline-end: 0;
+    padding-inline: var(--ae-space-2) 0;
   }
 
   .ae-table__grip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
+    width: 24px;
     height: 32px;
     margin-block: -6px;
     padding: 0;
