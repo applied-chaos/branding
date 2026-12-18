@@ -52,6 +52,7 @@ All subpaths are marked `sideEffects: false` for tree-shaking:
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@applied-entropy/vue`          | `createAppliedEntropy()` plugin, Tier 1 `Ae*` components, and `useTheme`, `useToast`, `useConfirm`, `useCommand`, `useDirtyForm`, `useLinkComponent` composables |
 | `@applied-entropy/vue/charts`   | Tier 2 chart, bar list, donut, heat map, legend, and tooltip components                                                                                          |
+| `@applied-entropy/vue/diagram`  | Tier 2 `AeDiagram` read-only node-and-edge diagram                                                                                                               |
 | `@applied-entropy/vue/logs`     | Tier 2 `AeLogViewer`, `AeAuditLog`, and `AeBuildLog` components                                                                                                  |
 | `@applied-entropy/vue/media`    | Tier 2 gallery, masonry, lightbox, carousel, audio player, track list, and upload list components                                                                |
 | `@applied-entropy/vue/planning` | Tier 2 `AeCalendar`, `AeKanban`, `AeTaskList`, and `AeGantt` components                                                                                          |
