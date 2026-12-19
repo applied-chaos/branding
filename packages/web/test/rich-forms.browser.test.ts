@@ -255,6 +255,74 @@ describe("Native Helpers: rich form controls", () => {
     await assertAccessible(fixture.root);
   });
 
+  it("Combobox groups options under labelled headings, hides empty groups on filter, and skips headings and disabled options", async () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-field">
+          <label class="ae-label" for="cbg">Network</label>
+          <div class="ae-combobox" id="combo-groups" data-ae-combobox>
+            <div class="ae-input-group ae-search">
+              <input class="ae-input" id="cbg" role="combobox" aria-expanded="false" aria-controls="cbg-list" aria-autocomplete="list" autocomplete="off">
+            </div>
+            <ul class="ae-combobox__list" id="cbg-list" role="listbox" aria-label="Networks" popover="manual" hidden>
+              <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="cbg-h1">
+                <span class="ae-combobox__heading" id="cbg-h1" role="presentation">Acme</span>
+                <ul class="ae-combobox__group-list" role="presentation">
+                  <li class="ae-combobox__option" role="option" id="cbg-o1" data-value="a1"><span class="ae-combobox__label">Alpha one</span></li>
+                  <li class="ae-combobox__option" role="option" id="cbg-o2" data-value="a2" aria-disabled="true"><span class="ae-combobox__label">Alpha joined</span></li>
+                </ul>
+              </div></li>
+              <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="cbg-h2">
+                <span class="ae-combobox__heading" id="cbg-h2" role="presentation">Bolt</span>
+                <ul class="ae-combobox__group-list" role="presentation">
+                  <li class="ae-combobox__option" role="option" id="cbg-o3" data-value="b1"><span class="ae-combobox__label">Beta one</span></li>
+                </ul>
+              </div></li>
+              <li class="ae-combobox__empty" role="presentation" hidden>No matches.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const el = fixture.root.querySelector<HTMLElement>("#combo-groups")!;
+    const handle = createCombobox(el, { forceFallback: true });
+    cleanups.push(() => handle.destroy());
+    const input = fixture.root.querySelector<HTMLInputElement>("#cbg")!;
+    const groups = [...el.querySelectorAll<HTMLElement>(".ae-combobox__group")];
+
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbg-o1");
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbg-o3");
+
+    input.value = "bolt";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(groups.map((g) => g.hidden)).toEqual([true, false]);
+
+    expect(getComputedStyle(groups[1]!).borderTopWidth).toBe("0px");
+
+    input.value = "alpha";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(groups.map((g) => g.hidden)).toEqual([false, true]);
+
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(getComputedStyle(groups[1]!).borderTopWidth).toBe("1px");
+
+    input.value = "zzz";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(groups.every((g) => g.hidden)).toBe(true);
+    expect(el.querySelector<HTMLElement>(".ae-combobox__empty")!.hidden).toBe(false);
+
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(groups.some((g) => g.hidden)).toBe(false);
+
+    await assertAccessible(fixture.root);
+  });
+
   it("FilterSelect works via mountFilterSelect with groups, indeterminate state, search threshold, and clear", async () => {
     const fixture = mountFixture(`<main><div id="fs-host"></div></main>`);
     cleanups.push(fixture.cleanup);

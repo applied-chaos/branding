@@ -132,6 +132,12 @@ describe("rich form helpers", () => {
       const groups = groupSelectableOptions(options);
       expect(groups.map((g) => g.name)).toEqual(["Alpha", "Beta"]);
       expect(groups[0]?.options).toHaveLength(2);
+
+      const filteredGroups = groupSelectableOptions(filterSelectableOptions(options, "beta"));
+      expect(filteredGroups.map((g) => g.name)).toEqual(["Beta"]);
+      expect(
+        groupSelectableOptions(filterSelectableOptions(options, "alpha")).map((g) => g.name),
+      ).toEqual(["Alpha"]);
     });
 
     it("computes tri-state group selection and preserves option order plus unknown values", () => {
