@@ -1,6 +1,6 @@
 {
   "name": "@applied-entropy/vue",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Self-contained Vue 3.5+ component library for Applied Entropy.",
   "license": "MIT",
   "type": "module",

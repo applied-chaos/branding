@@ -1,5 +1,12 @@
 # @applied-entropy/web
 
+## 1.2.2
+
+### Patch Changes
+
+- d4f2518: Combobox opens on pointer down on its input, like a native select, showing all options with the selected one active. Pressing again while open closes it.
+- @applied-entropy/core@1.2.2
+
 ## 1.2.1
 
 ### Patch Changes
