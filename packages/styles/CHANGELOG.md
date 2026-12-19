@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.1.2
+
+### Patch Changes
+
+- b5db8a4: `.ae-auth` headings now sit 16px above their text, so the gap reads clearly.
+
 ## 1.1.1
 
 ### Patch Changes
