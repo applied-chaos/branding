@@ -356,6 +356,37 @@ describe("Native Helpers: rich form controls", () => {
     expect(el.querySelectorAll("[role=option]:not([hidden])")).toHaveLength(1);
   });
 
+  it("Combobox opens on pointer down with the selected option active, and closes on the next one", () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-combobox" id="combo-click" data-ae-combobox>
+          <div class="ae-input-group ae-search">
+            <input class="ae-input" id="cbc" role="combobox" aria-expanded="false" aria-controls="cbc-list" aria-autocomplete="list" autocomplete="off" aria-label="Pick">
+          </div>
+          <ul class="ae-combobox__list" id="cbc-list" role="listbox" aria-label="Items" popover="manual" hidden>
+            <li class="ae-combobox__option" role="option" id="cbc-o1" data-value="a"><span class="ae-combobox__label">Alpha</span></li>
+            <li class="ae-combobox__option" role="option" id="cbc-o2" data-value="b"><span class="ae-combobox__label">Beta</span></li>
+            <li class="ae-combobox__empty" role="presentation" hidden>No matches.</li>
+          </ul>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const el = fixture.root.querySelector<HTMLElement>("#combo-click")!;
+    const handle = createCombobox(el, { forceFallback: true });
+    cleanups.push(() => handle.destroy());
+    const input = fixture.root.querySelector<HTMLInputElement>("#cbc")!;
+    handle.setValue("b");
+
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(el.querySelectorAll("[role=option]:not([hidden])")).toHaveLength(2);
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbc-o2");
+
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("FilterSelect works via mountFilterSelect with groups, indeterminate state, search threshold, and clear", async () => {
     const fixture = mountFixture(`<main><div id="fs-host"></div></main>`);
     cleanups.push(fixture.cleanup);
