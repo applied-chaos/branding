@@ -58,9 +58,13 @@ import {
   toast,
   toggleTheme,
 } from "./index.js";
+import { attachChartTooltips, initCharts, mountChart } from "./charts.js";
 
 export {
   announce,
+  attachChartTooltips,
+  initCharts,
+  mountChart,
   clearToasts,
   confirm,
   createAccordion,
@@ -123,6 +127,7 @@ export {
 if (typeof document !== "undefined") {
   const run = () => {
     init(document);
+    initCharts(document);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run, { once: true });
