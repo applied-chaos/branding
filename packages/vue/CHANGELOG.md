@@ -1,5 +1,12 @@
 # @applied-entropy/vue
 
+## 1.2.1
+
+### Patch Changes
+
+- 9f5e093: Combobox no longer filters by the selected option's label on open. All options show with the selected one active and scrolled into view; filtering starts once the text is edited.
+- @applied-entropy/core@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
