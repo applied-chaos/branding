@@ -72,6 +72,8 @@ const inputRef = useTemplateRef<HTMLInputElement>("inputEl");
 const listRef = useTemplateRef<HTMLElement>("listEl");
 
 const query = ref("");
+const edited = ref(false);
+const searchText = computed(() => (edited.value ? query.value : ""));
 const open = ref(false);
 const activeIndex = ref(-1);
 let anchorHandle: AeAnchorHandle | null = null;
@@ -107,6 +109,7 @@ const selectedOptions = computed(() =>
 watch(
   () => [model.value, props.multiple, props.options] as const,
   () => {
+    edited.value = false;
     if (!props.multiple) {
       const val = !Array.isArray(model.value) ? (model.value as T | null) : null;
       if (val === null || val === undefined) {
@@ -123,7 +126,7 @@ watch(
 );
 
 const optionGroups = computed(() =>
-  groupSelectableOptions(filterSelectableOptions(props.options, query.value)),
+  groupSelectableOptions(filterSelectableOptions(props.options, searchText.value)),
 );
 
 const filteredOptions = computed(() => optionGroups.value.flatMap((group) => group.options));
@@ -205,6 +208,7 @@ function openList(): void {
 
 function closeList(): void {
   open.value = false;
+  edited.value = false;
   activeIndex.value = -1;
   const list = listRef.value;
   if (list && typeof list.hidePopover === "function" && list.matches(":popover-open")) {
@@ -246,6 +250,7 @@ function removeSelected(value: T): void {
 
 function onInput(event: Event): void {
   query.value = (event.target as HTMLInputElement).value;
+  edited.value = true;
   activeIndex.value = -1;
   openList();
 }
@@ -259,7 +264,12 @@ function onKeydown(event: KeyboardEvent): void {
     event.preventDefault();
     if (!open.value) {
       openList();
-      if (indices.length > 0) {
+      const selectedIdx = filteredOptions.value.findIndex(
+        (o) => !o.disabled && selectedSet.value.has(o.value),
+      );
+      if (!props.multiple && selectedIdx >= 0) {
+        activeIndex.value = selectedIdx;
+      } else if (indices.length > 0) {
         activeIndex.value = event.key === "ArrowDown" ? indices[0]! : indices[indices.length - 1]!;
       }
       return;
@@ -315,6 +325,12 @@ function focusInput(event: MouseEvent): void {
     inputRef.value?.focus();
   }
 }
+
+watch(activeDescendant, (id) => {
+  if (id) {
+    nextTick(() => document.getElementById(id)?.scrollIntoView({ block: "nearest" }));
+  }
+});
 
 watch(
   () => [props.placement, props.offset, props.forceFallback] as const,
@@ -461,7 +477,7 @@ onBeforeUnmount(() => {
               <AeIcon v-if="option.icon" :name="option.icon" />
               <span class="ae-combobox__label">
                 <template
-                  v-for="(seg, sIdx) in getHighlightSegments(option.label, query)"
+                  v-for="(seg, sIdx) in getHighlightSegments(option.label, searchText)"
                   :key="sIdx"
                 >
                   <mark v-if="seg.match">{{ seg.text }}</mark>

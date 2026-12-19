@@ -570,4 +570,38 @@ describe("Vue rich form controls", () => {
 
     await assertAccessible(fixture.root);
   });
+
+  it("AeCombobox shows all options on open with the selected one active, and filters only after editing", async () => {
+    const fixture = mountFixture(`<main><div id="app"></div></main>`);
+    cleanups.push(fixture.cleanup);
+    const w = mount(
+      defineComponent({
+        render() {
+          return h(AeCombobox<string>, {
+            modelValue: "b",
+            options: [
+              { value: "a", label: "Alpha" },
+              { value: "b", label: "Beta" },
+              { value: "c", label: "Gamma" },
+            ],
+            forceFallback: true,
+          });
+        },
+      }),
+      { attachTo: fixture.root.querySelector<HTMLElement>("#app")! },
+    );
+    cleanups.push(() => w.unmount());
+    await nextTick();
+
+    const input = w.find<HTMLInputElement>('[role="combobox"]');
+    expect(input.element.value).toBe("Beta");
+    await input.trigger("keydown", { key: "ArrowDown" });
+    await nextTick();
+    const opts = w.findAll('[role="option"]');
+    expect(opts).toHaveLength(3);
+    expect(input.attributes("aria-activedescendant")).toBe(opts[1]!.attributes("id"));
+
+    await input.setValue("Gam");
+    expect(w.findAll('[role="option"]')).toHaveLength(1);
+  });
 });
