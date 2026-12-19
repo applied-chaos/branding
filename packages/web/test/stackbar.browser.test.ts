@@ -173,4 +173,17 @@ describe("Native Helpers: Stackbar", () => {
     expect(box.height).toBe(12);
     await assertAccessible(fixture.root);
   });
+  it("puts the bar under its label and value in .ae-stackbars--stacked", () => {
+    const fixture = mountFixture(`
+      <ul class="ae-stackbars ae-stackbars--stacked" style="width: 320px">
+        <li><span>vCPU</span><span class="ae-stackbar" role="img" aria-label="vCPU"><span data-s="1" style="--ae-stackbar-w: 2"></span></span><span class="ae-stackbars__value">2 / 24</span></li>
+      </ul>
+    `);
+    cleanups.push(fixture.cleanup);
+    const li = fixture.root.querySelector("li")!;
+    const bar = li.querySelector<HTMLElement>(".ae-stackbar")!.getBoundingClientRect();
+    const label = li.firstElementChild!.getBoundingClientRect();
+    expect(bar.top).toBeGreaterThanOrEqual(label.bottom - 1);
+    expect(bar.width).toBeCloseTo(li.getBoundingClientRect().width, 0);
+  });
 });

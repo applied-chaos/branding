@@ -139,4 +139,14 @@
       border: 1px solid canvasText;
     }
   }
+
+  .ae-stackbars--stacked > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--ae-space-1);
+  }
+
+  .ae-stackbars--stacked > li > .ae-stackbar {
+    grid-column: 1 / -1;
+    order: 1;
+  }
 }
