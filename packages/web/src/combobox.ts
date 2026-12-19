@@ -243,6 +243,19 @@ export function createCombobox(
       : "No results";
   };
 
+  const openAll = (fallback: "first" | "last" | null): void => {
+    filter();
+    const refreshed = visibleOptions();
+    const selected = isMultiple
+      ? undefined
+      : refreshed.find((opt) => getOptionValue(opt) === singleValue);
+    if (selected) {
+      setActive(selected);
+    } else if (fallback && refreshed.length > 0) {
+      setActive(fallback === "first" ? refreshed[0]! : refreshed[refreshed.length - 1]!);
+    }
+  };
+
   const pickOption = (opt: HTMLElement): void => {
     if (!input || opt.getAttribute("aria-disabled") === "true") {
       return;
@@ -334,6 +347,21 @@ export function createCombobox(
     );
 
     input.addEventListener(
+      "pointerdown",
+      () => {
+        if (input.disabled) {
+          return;
+        }
+        if (openState) {
+          close();
+        } else {
+          openAll(null);
+        }
+      },
+      { signal: controller.signal },
+    );
+
+    input.addEventListener(
       "input",
       () => {
         edited = true;
@@ -351,18 +379,7 @@ export function createCombobox(
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           event.preventDefault();
           if (!openState) {
-            filter();
-            const refreshed = visibleOptions();
-            const selected = isMultiple
-              ? undefined
-              : refreshed.find((opt) => getOptionValue(opt) === singleValue);
-            if (selected) {
-              setActive(selected);
-            } else if (refreshed.length > 0) {
-              setActive(
-                event.key === "ArrowDown" ? refreshed[0]! : refreshed[refreshed.length - 1]!,
-              );
-            }
+            openAll(event.key === "ArrowDown" ? "first" : "last");
             return;
           }
           if (opts.length === 0) {

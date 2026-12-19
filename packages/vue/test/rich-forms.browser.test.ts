@@ -603,5 +603,16 @@ describe("Vue rich form controls", () => {
 
     await input.setValue("Gam");
     expect(w.findAll('[role="option"]')).toHaveLength(1);
+
+    await input.trigger("keydown", { key: "Escape" });
+    await input.trigger("pointerdown");
+    await nextTick();
+    expect(input.attributes("aria-expanded")).toBe("true");
+    const reopened = w.findAll('[role="option"]');
+    expect(reopened).toHaveLength(3);
+    expect(input.attributes("aria-activedescendant")).toBe(reopened[1]!.attributes("id"));
+
+    await input.trigger("pointerdown");
+    expect(input.attributes("aria-expanded")).toBe("false");
   });
 });
