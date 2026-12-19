@@ -16,7 +16,7 @@ describe("auth card heading spacing", () => {
     cleanups.push(fixture.cleanup);
     const h1 = fixture.root.querySelector("h1")!;
     const lead = fixture.root.querySelector(".ae-help")!;
-    expect(px(h1, "marginBottom")).toBeGreaterThanOrEqual(8);
+    expect(px(h1, "marginBottom")).toBeGreaterThanOrEqual(16);
     expect(px(lead, "marginBottom")).toBeGreaterThanOrEqual(16);
   });
 
