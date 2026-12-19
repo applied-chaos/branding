@@ -255,6 +255,23 @@ function onInput(event: Event): void {
   openList();
 }
 
+function onPointerdown(): void {
+  if (control.disabled.value) {
+    return;
+  }
+  if (open.value) {
+    closeList();
+    return;
+  }
+  openList();
+  const selectedIdx = props.multiple
+    ? -1
+    : filteredOptions.value.findIndex((o) => !o.disabled && selectedSet.value.has(o.value));
+  if (selectedIdx >= 0) {
+    activeIndex.value = selectedIdx;
+  }
+}
+
 function onKeydown(event: KeyboardEvent): void {
   if (control.disabled.value) {
     return;
@@ -397,6 +414,7 @@ onBeforeUnmount(() => {
         :aria-invalid="control.ariaInvalid.value"
         :aria-describedby="control.describedBy.value"
         autocomplete="off"
+        @pointerdown="onPointerdown"
         @input="onInput"
         @keydown="onKeydown"
       />
@@ -420,6 +438,7 @@ onBeforeUnmount(() => {
         :aria-invalid="control.ariaInvalid.value"
         :aria-describedby="control.describedBy.value"
         autocomplete="off"
+        @pointerdown="onPointerdown"
         @input="onInput"
         @keydown="onKeydown"
       />
