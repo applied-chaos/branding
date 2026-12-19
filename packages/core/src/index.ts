@@ -245,6 +245,16 @@ export {
   type AeRovingOrientation,
 } from "./rovingFocus.js";
 export {
+  applyStackbarCapacity,
+  bindStackbarGroup,
+  highlightStackbarKeys,
+  stackbarCapacity,
+  syncStackbarTabStops,
+  type AeStackbarCapacity,
+  type AeStackbarGroupOptions,
+  type AeStackbarHighlightDetail,
+} from "./stackbar.js";
+export {
   computeActiveSectionId,
   type AeScrollSpyOptions,
   type AeScrollSpySection,

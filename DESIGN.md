@@ -214,7 +214,7 @@ Cool, near-neutral greys carry the surfaces. The eight-stop spectrum is reserved
 ### Named Rules
 **The Spectrum Is Never Behind Text Rule.** The gradient appears in the flask, accent bars, swatches, the generated artwork (hero waves, business-card liquid and contours) and the 3px `.ae-spectrum-rule` across the top of an app or site only. Never use it as a text background, never as gradient text, never inside a component and never as a gradient in data.
 
-**The Series Rule.** Where data has genuinely different categories (services in a traffic mix, calendar categories), the spectrum hues are used one at a time as separate colours, `--ae-cat-1` to `--ae-cat-8`, in an order that keeps neighbours distinct under colour blindness. Always with a legend or direct label.
+**The Series Rule.** Where data has genuinely different categories (services in a traffic mix, calendar categories), the spectrum hues are used one at a time as separate colours, `--ae-cat-1` to `--ae-cat-8`, in an order that keeps neighbours distinct under colour blindness. Always with a legend or direct label. When items outnumber the eight hues (a stackbar of 5–20 VMs), tones repeat: the 2px gaps, the tooltip and the linked highlight tell repeats apart, or group the small ones into one "Other" segment. A capacity overrun is never shown by colour alone: a tick marks capacity and everything past it is hatched.
 
 **The Ink-On-Cyan Rule.** Cyan buttons always carry Ink text. White on cyan fails contrast in both themes.
 

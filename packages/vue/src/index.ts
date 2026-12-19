@@ -120,6 +120,11 @@ export { default as AeSkipLink, type AeSkipLinkProps } from "./AeSkipLink.vue";
 export { default as AeSpinner, type AeSpinnerProps } from "./AeSpinner.vue";
 export { default as AeSplitButton, type AeSplitButtonProps } from "./AeSplitButton.vue";
 export {
+  default as AeStackbar,
+  type AeStackbarProps,
+  type AeStackbarSegment,
+} from "./AeStackbar.vue";
+export {
   default as AeStat,
   type AeStatProps,
   type AeStatTrendDirection,
