@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.1.1
+
+### Patch Changes
+
+- d7a9fd8: `.ae-auth` headings now sit 8px above their text, and a lead `.ae-help` directly under the heading gets 16px before the next block, so auth cards no longer crowd plain text.
+
 ## 1.1.0
 
 ### Minor Changes
