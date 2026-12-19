@@ -301,9 +301,15 @@ describe("Native Helpers: rich form controls", () => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     expect(groups.map((g) => g.hidden)).toEqual([true, false]);
 
+    expect(getComputedStyle(groups[1]!).borderTopWidth).toBe("0px");
+
     input.value = "alpha";
     input.dispatchEvent(new Event("input", { bubbles: true }));
     expect(groups.map((g) => g.hidden)).toEqual([false, true]);
+
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(getComputedStyle(groups[1]!).borderTopWidth).toBe("1px");
 
     input.value = "zzz";
     input.dispatchEvent(new Event("input", { bubbles: true }));
