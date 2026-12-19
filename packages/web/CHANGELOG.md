@@ -1,5 +1,11 @@
 # @applied-entropy/web
 
+## 1.1.1
+
+### Patch Changes
+
+- @applied-entropy/core@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes

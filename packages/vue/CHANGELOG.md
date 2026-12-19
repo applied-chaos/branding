@@ -1,5 +1,11 @@
 # @applied-entropy/vue
 
+## 1.1.1
+
+### Patch Changes
+
+- @applied-entropy/core@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes
