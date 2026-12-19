@@ -68,6 +68,7 @@ export function createCombobox(
   let activeOption: HTMLElement | null = null;
   let singleValue = input?.value ?? "";
   let selectedValues: string[] = [];
+  let edited = false;
 
   if (list && !list.hasAttribute("popover")) {
     list.setAttribute("popover", "manual");
@@ -201,6 +202,7 @@ export function createCombobox(
       list.hidePopover();
     }
     list.hidden = true;
+    edited = false;
     input.setAttribute("aria-expanded", "false");
     setActive(null);
   };
@@ -209,7 +211,7 @@ export function createCombobox(
     if (!input || !list) {
       return;
     }
-    const query = input.value.trim().toLowerCase();
+    const query = edited ? input.value.trim().toLowerCase() : "";
     let count = 0;
     for (const opt of allOptions()) {
       const labelEl = opt.querySelector<HTMLElement>(".ae-combobox__label") ?? opt;
@@ -334,6 +336,7 @@ export function createCombobox(
     input.addEventListener(
       "input",
       () => {
+        edited = true;
         filter();
       },
       { signal: controller.signal },
@@ -350,7 +353,12 @@ export function createCombobox(
           if (!openState) {
             filter();
             const refreshed = visibleOptions();
-            if (refreshed.length > 0) {
+            const selected = isMultiple
+              ? undefined
+              : refreshed.find((opt) => getOptionValue(opt) === singleValue);
+            if (selected) {
+              setActive(selected);
+            } else if (refreshed.length > 0) {
               setActive(
                 event.key === "ArrowDown" ? refreshed[0]! : refreshed[refreshed.length - 1]!,
               );

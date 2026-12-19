@@ -323,6 +323,39 @@ describe("Native Helpers: rich form controls", () => {
     await assertAccessible(fixture.root);
   });
 
+  it("Combobox opens with all options and the selected one active, and filters only after editing", () => {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-combobox" id="combo-sel" data-ae-combobox>
+          <div class="ae-input-group ae-search">
+            <input class="ae-input" id="cbs" role="combobox" aria-expanded="false" aria-controls="cbs-list" aria-autocomplete="list" autocomplete="off" aria-label="Pick">
+          </div>
+          <ul class="ae-combobox__list" id="cbs-list" role="listbox" aria-label="Items" popover="manual" hidden>
+            <li class="ae-combobox__option" role="option" id="cbs-o1" data-value="a"><span class="ae-combobox__label">Alpha</span></li>
+            <li class="ae-combobox__option" role="option" id="cbs-o2" data-value="b"><span class="ae-combobox__label">Beta</span></li>
+            <li class="ae-combobox__option" role="option" id="cbs-o3" data-value="c"><span class="ae-combobox__label">Gamma</span></li>
+            <li class="ae-combobox__empty" role="presentation" hidden>No matches.</li>
+          </ul>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const el = fixture.root.querySelector<HTMLElement>("#combo-sel")!;
+    const handle = createCombobox(el, { forceFallback: true });
+    cleanups.push(() => handle.destroy());
+    const input = fixture.root.querySelector<HTMLInputElement>("#cbs")!;
+    handle.setValue("b");
+    expect(input.value).toBe("Beta");
+
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    expect(el.querySelectorAll("[role=option]:not([hidden])")).toHaveLength(3);
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbs-o2");
+
+    input.value = "Gam";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(el.querySelectorAll("[role=option]:not([hidden])")).toHaveLength(1);
+  });
+
   it("FilterSelect works via mountFilterSelect with groups, indeterminate state, search threshold, and clear", async () => {
     const fixture = mountFixture(`<main><div id="fs-host"></div></main>`);
     cleanups.push(fixture.cleanup);
