@@ -214,8 +214,9 @@ export function createCombobox(
     for (const opt of allOptions()) {
       const labelEl = opt.querySelector<HTMLElement>(".ae-combobox__label") ?? opt;
       const fullLabel = getOptionLabel(opt);
+      const groupLabel = opt.closest('[role="group"]')?.querySelector(".ae-combobox__heading");
       const haystack =
-        `${fullLabel} ${opt.dataset.keywords ?? ""} ${opt.querySelector(".ae-combobox__meta")?.textContent ?? ""}`.toLowerCase();
+        `${fullLabel} ${groupLabel?.textContent ?? ""} ${opt.dataset.keywords ?? ""} ${opt.querySelector(".ae-combobox__meta")?.textContent ?? ""}`.toLowerCase();
       const matched = !query || haystack.includes(query);
       opt.hidden = !matched;
       if (matched) {
@@ -224,6 +225,9 @@ export function createCombobox(
       if (labelEl !== opt) {
         renderHighlightedText(labelEl, fullLabel, query);
       }
+    }
+    for (const group of list.querySelectorAll<HTMLElement>(".ae-combobox__group")) {
+      group.hidden = !group.querySelector('[role="option"]:not([hidden])');
     }
     const empty = list.querySelector<HTMLElement>(".ae-combobox__empty");
     if (empty) {

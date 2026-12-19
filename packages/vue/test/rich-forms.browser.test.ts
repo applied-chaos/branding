@@ -508,4 +508,66 @@ describe("Vue rich form controls", () => {
 
     await assertAccessible(fixture.root);
   });
+
+  it("AeCombobox renders grouped options with labelled groups, filters within groups, and skips headings and disabled options", async () => {
+    const fixture = mountFixture(`<main><div id="app"></div></main>`);
+    cleanups.push(fixture.cleanup);
+
+    const picked = ref<string | null>(null);
+    const w = mount(
+      defineComponent({
+        render() {
+          return h(AeField, { label: "Network" }, () =>
+            h(AeCombobox<string>, {
+              modelValue: picked.value,
+              "onUpdate:modelValue": (v: string | string[] | null) =>
+                (picked.value = typeof v === "string" ? v : null),
+              options: [
+                { value: "a1", label: "Alpha one", group: "Acme" },
+                { value: "a2", label: "Alpha joined", group: "Acme", disabled: true },
+                { value: "b1", label: "Beta one", group: "Bolt" },
+              ],
+              forceFallback: true,
+            }),
+          );
+        },
+      }),
+      { attachTo: fixture.root.querySelector<HTMLElement>("#app")! },
+    );
+    cleanups.push(() => w.unmount());
+    await nextTick();
+
+    const input = w.find<HTMLInputElement>('[role="combobox"]');
+    await input.trigger("keydown", { key: "ArrowDown" });
+    await nextTick();
+
+    const groups = w.findAll('[role="group"]');
+    expect(groups.map((g) => g.find(".ae-combobox__heading").text())).toEqual(["Acme", "Bolt"]);
+    for (const group of groups) {
+      const heading = group.find(".ae-combobox__heading").element;
+      expect(group.attributes("aria-labelledby")).toBe(heading.id);
+    }
+    expect(w.findAll('[role="option"]')).toHaveLength(3);
+
+    expect(input.attributes("aria-activedescendant")).toBe(
+      w.findAll('[role="option"]')[0]!.attributes("id"),
+    );
+    await input.trigger("keydown", { key: "ArrowDown" });
+    expect(input.attributes("aria-activedescendant")).toBe(
+      w.findAll('[role="option"]')[2]!.attributes("id"),
+    );
+
+    await input.setValue("bolt");
+    expect(w.findAll('[role="group"]').map((g) => g.find(".ae-combobox__heading").text())).toEqual([
+      "Bolt",
+    ]);
+
+    await input.setValue("alpha");
+    expect(w.findAll('[role="group"]')).toHaveLength(1);
+    await input.trigger("keydown", { key: "ArrowDown" });
+    await input.trigger("keydown", { key: "Enter" });
+    expect(picked.value).toBe("a1");
+
+    await assertAccessible(fixture.root);
+  });
 });

@@ -4,6 +4,7 @@ import {
   filterSelectableOptions,
   getDefaultLocale,
   getHighlightSegments,
+  groupSelectableOptions,
   type AeAnchorHandle,
   type AePlacement,
   type AeSelectableOption,
@@ -121,7 +122,19 @@ watch(
   { immediate: true },
 );
 
-const filteredOptions = computed(() => filterSelectableOptions(props.options, query.value));
+const optionGroups = computed(() =>
+  groupSelectableOptions(filterSelectableOptions(props.options, query.value)),
+);
+
+const filteredOptions = computed(() => optionGroups.value.flatMap((group) => group.options));
+
+const indexedGroups = computed(() => {
+  let index = 0;
+  return optionGroups.value.map((group) => ({
+    name: group.name,
+    items: group.options.map((option) => ({ option, index: index++ })),
+  }));
+});
 
 const enabledFilteredIndices = computed(() =>
   filteredOptions.value
@@ -408,37 +421,62 @@ onBeforeUnmount(() => {
       @mousedown.prevent
     >
       <li
-        v-for="(option, index) in filteredOptions"
-        :id="optionId(index)"
-        :key="String(option.value)"
-        class="ae-combobox__option"
-        role="option"
-        :data-active="activeIndex === index ? '' : undefined"
-        :aria-selected="
-          (
-            multiple
-              ? selectedSet.has(option.value)
-              : activeIndex === index || selectedSet.has(option.value)
-          )
-            ? 'true'
-            : 'false'
-        "
-        :aria-disabled="option.disabled ? 'true' : undefined"
-        @click="selectOption(option)"
+        v-for="(group, groupIndex) in indexedGroups"
+        :key="group.name"
+        class="ae-combobox__group"
+        role="presentation"
       >
-        <AeIcon v-if="option.icon" :name="option.icon" />
-        <span class="ae-combobox__label">
-          <template v-for="(seg, sIdx) in getHighlightSegments(option.label, query)" :key="sIdx">
-            <mark v-if="seg.match">{{ seg.text }}</mark>
-            <template v-else>{{ seg.text }}</template>
-          </template>
-        </span>
-        <span v-if="option.meta" class="ae-combobox__meta">{{ option.meta }}</span>
-        <AeIcon
-          v-if="multiple && selectedSet.has(option.value)"
-          name="check"
-          class="ae-combobox__check"
-        />
+        <div
+          :role="group.name ? 'group' : undefined"
+          :aria-labelledby="group.name ? `${listId}-grp-${groupIndex}` : undefined"
+        >
+          <span
+            v-if="group.name"
+            :id="`${listId}-grp-${groupIndex}`"
+            class="ae-combobox__heading"
+            role="presentation"
+          >
+            {{ group.name }}
+          </span>
+          <ul class="ae-combobox__group-list" role="presentation">
+            <li
+              v-for="{ option, index } in group.items"
+              :id="optionId(index)"
+              :key="String(option.value)"
+              class="ae-combobox__option"
+              role="option"
+              :data-active="activeIndex === index ? '' : undefined"
+              :aria-selected="
+                (
+                  multiple
+                    ? selectedSet.has(option.value)
+                    : activeIndex === index || selectedSet.has(option.value)
+                )
+                  ? 'true'
+                  : 'false'
+              "
+              :aria-disabled="option.disabled ? 'true' : undefined"
+              @click="selectOption(option)"
+            >
+              <AeIcon v-if="option.icon" :name="option.icon" />
+              <span class="ae-combobox__label">
+                <template
+                  v-for="(seg, sIdx) in getHighlightSegments(option.label, query)"
+                  :key="sIdx"
+                >
+                  <mark v-if="seg.match">{{ seg.text }}</mark>
+                  <template v-else>{{ seg.text }}</template>
+                </template>
+              </span>
+              <span v-if="option.meta" class="ae-combobox__meta">{{ option.meta }}</span>
+              <AeIcon
+                v-if="multiple && selectedSet.has(option.value)"
+                name="check"
+                class="ae-combobox__check"
+              />
+            </li>
+          </ul>
+        </div>
       </li>
       <li v-if="filteredOptions.length === 0" class="ae-combobox__empty" role="presentation">
         {{ emptyText }}

@@ -50,6 +50,26 @@ const nodeOptions: AeComboboxOption<string>[] = [
   },
 ];
 
+const networkOptions: AeComboboxOption<string>[] = [
+  {
+    value: "lanfest",
+    label: "LANFest Main Hall",
+    group: "LANFest Events",
+    meta: "172.16.208.0/24",
+  },
+  { value: "lanfest-bar", label: "LANFest Bar", group: "LANFest Events", meta: "172.16.209.0/24" },
+  {
+    value: "midgar-a",
+    label: "Midgar Party 2026",
+    group: "Midgar LAN",
+    meta: "Already joined",
+    disabled: true,
+  },
+  { value: "midgar-b", label: "Midgar Spring", group: "Midgar LAN", meta: "172.16.210.0/24" },
+  { value: "home", label: "Home network", group: "Personal", meta: "172.16.211.0/24" },
+];
+const groupedNetwork = ref<string | null>(null);
+
 const actionOptions: AeFilterOption<string>[] = [
   { value: "cache.purge", label: "Purge cache", group: "Cache", meta: "14" },
   { value: "cache.prefill", label: "Prefill Steam", group: "Cache", meta: "32" },
@@ -132,6 +152,42 @@ const comboboxVueCode = `<AeFormGrid :columns="2">
   </AeField>
 </AeFormGrid>`;
 
+const comboboxGroupsNativeHtml = `<div class="ae-field">
+  <label class="ae-label" for="sc-cb-groups">Network</label>
+  <div class="ae-combobox" data-ae-combobox>
+    <div class="ae-input-group ae-search">
+      <i class="ae-i ae-i-search ae-input-group__icon" aria-hidden="true"></i>
+      <input class="ae-input" id="sc-cb-groups" role="combobox" aria-expanded="false" aria-controls="sc-cb-groups-list" aria-autocomplete="list" autocomplete="off" placeholder="Find a network">
+    </div>
+    <ul class="ae-combobox__list" id="sc-cb-groups-list" role="listbox" aria-label="Networks" popover="manual" hidden>
+      <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="sc-cb-g1">
+        <span class="ae-combobox__heading" id="sc-cb-g1" role="presentation">LANFest Events</span>
+        <ul class="ae-combobox__group-list" role="presentation">
+          <li class="ae-combobox__option" role="option" id="sc-cb-g1-o1" data-value="lanfest"><span class="ae-combobox__label">LANFest Main Hall</span></li>
+        </ul>
+      </div></li>
+      <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="sc-cb-g2">
+        <span class="ae-combobox__heading" id="sc-cb-g2" role="presentation">Midgar LAN</span>
+        <ul class="ae-combobox__group-list" role="presentation">
+          <li class="ae-combobox__option" role="option" id="sc-cb-g2-o1" data-value="midgar-a" aria-disabled="true"><span class="ae-combobox__label">Midgar Party 2026</span><span class="ae-combobox__meta">Already joined</span></li>
+          <li class="ae-combobox__option" role="option" id="sc-cb-g2-o2" data-value="midgar-b"><span class="ae-combobox__label">Midgar Spring</span></li>
+        </ul>
+      </div></li>
+      <li class="ae-combobox__empty" role="presentation" hidden>No matches.</li>
+    </ul>
+  </div>
+</div>`;
+
+const comboboxGroupsVueCode = `<AeCombobox
+  v-model="network"
+  :options="[
+    { value: 'lanfest', label: 'LANFest Main Hall', group: 'LANFest Events' },
+    { value: 'midgar-a', label: 'Midgar Party 2026', group: 'Midgar LAN', disabled: true, meta: 'Already joined' },
+    { value: 'midgar-b', label: 'Midgar Spring', group: 'Midgar LAN' },
+  ]"
+  placeholder="Find a network"
+/>`;
+
 const filterSelectNativeHtml = `<div class="ae-cluster">
   <div data-sc-filter-mount></div>
 </div>`;
@@ -189,7 +245,8 @@ const propsRows: ApiPropRow[] = [
     name: "AeCombobox<T>.options",
     type: "readonly AeComboboxOption<T>[]",
     default: "required",
-    description: "Typed options with value, label, optional meta, icon, keywords, and disabled.",
+    description:
+      "Typed options with value, label, optional meta, icon, keywords, group, and disabled. Options sharing a group render under a heading.",
   },
   {
     name: "AeCombobox<T>.multiple",
@@ -258,7 +315,8 @@ const attributesRows: ApiAttributeRow[] = [
 const classesRows: ApiClassRow[] = [
   {
     className: ".ae-combobox",
-    description: "Combobox wrapper with __tags, __list, __option, __label, __meta, and __empty.",
+    description:
+      "Combobox wrapper with __tags, __list, __group, __heading, __group-list, __option, __label, __meta, and __empty.",
   },
   {
     className: ".ae-filter-select",
@@ -302,6 +360,23 @@ const classesRows: ApiClassRow[] = [
             />
           </AeField>
         </AeFormGrid>
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Combobox (grouped options)"
+      description="Options with a group render under a non-selectable heading (role group labelled by it). Search matches the heading too, empty groups hide, disabled options stay visible but skip keyboard navigation."
+      :native-html="comboboxGroupsNativeHtml"
+      :vue-code="comboboxGroupsVueCode"
+    >
+      <template #vue>
+        <AeField label="Network" hint="Try typing 'midgar'.">
+          <AeCombobox
+            v-model="groupedNetwork"
+            :options="networkOptions"
+            placeholder="Find a network"
+          />
+        </AeField>
       </template>
     </DemoStage>
 
