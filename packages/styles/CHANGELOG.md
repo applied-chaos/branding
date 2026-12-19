@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.2.0
+
+### Minor Changes
+
+- bcab53c: Combobox supports option groups. Set `group` on `AeCombobox` options (Vue) or wrap options in `li.ae-combobox__group[role=presentation] > div[role=group][aria-labelledby]` with a `.ae-combobox__heading` and a `ul.ae-combobox__group-list[role=presentation]` for `data-ae-combobox`. Headings are not selectable or reachable by keyboard, search also matches the heading, and groups with no matches hide.
+
 ## 1.1.2
 
 ### Patch Changes
