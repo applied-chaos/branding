@@ -32,6 +32,15 @@ export {
   type AeWeekStart,
 } from "./calendar.js";
 export {
+  bindCellmapTooltip,
+  cellmapLevel,
+  countCellmapTones,
+  summariseCellmapBlocks,
+  type AeCellmapBlock,
+  type AeCellmapLevel,
+  type AeCellmapTone,
+} from "./cellmap.js";
+export {
   DEFAULT_COPY_FEEDBACK_MS,
   copyToClipboard,
   resolveCopySource,
