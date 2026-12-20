@@ -67,7 +67,7 @@
 
   .ae-changelog__body h4 {
     margin: var(--ae-space-4) 0 var(--ae-space-1);
-    font: 600 13.5px / 1.4 var(--ae-font-text);
+    font: 600 var(--ae-text-ui-label) / 1.4 var(--ae-font-text);
     color: var(--ae-muted);
   }
 

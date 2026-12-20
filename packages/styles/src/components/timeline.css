@@ -68,7 +68,7 @@
   .ae-timeline__body {
     min-width: 0;
     padding-top: 3px;
-    font-size: 14.5px;
+    font-size: var(--ae-text-control);
     line-height: 1.5;
   }
 
@@ -95,6 +95,6 @@
   .ae-timeline__text {
     margin: 1px 0 0;
     color: var(--ae-muted);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 }

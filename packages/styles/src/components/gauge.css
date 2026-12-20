@@ -105,7 +105,7 @@
     display: flex;
     justify-content: space-between;
     gap: var(--ae-space-3);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 
   .ae-gauge__head > .ae-gauge__label {
@@ -116,7 +116,7 @@
   }
 
   .ae-gauge__head > .ae-gauge__value {
-    font: 400 14px / 1.4 var(--ae-font-text);
+    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
     letter-spacing: 0;
     color: var(--ae-muted);
     font-variant-numeric: tabular-nums;

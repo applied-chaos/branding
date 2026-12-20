@@ -41,7 +41,7 @@
     border-radius: var(--ae-radius-sm);
     background: transparent;
     color: var(--ae-fg);
-    font: 400 14.5px / 1 var(--ae-font-text);
+    font: 400 var(--ae-text-control) / 1 var(--ae-font-text);
     text-align: start;
     cursor: pointer;
     user-select: none;
@@ -103,7 +103,7 @@
 
   .ae-tree__name--mono {
     font-family: var(--ae-font-mono);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     font-weight: 500;
   }
 
@@ -117,7 +117,7 @@
     border: 1px solid var(--ae-accent);
     border-radius: var(--ae-radius-xs);
     box-shadow: var(--ae-ring);
-    font: 500 14px / 1 var(--ae-font-mono);
+    font: 500 var(--ae-text-small) / 1 var(--ae-font-mono);
   }
 
   .ae-tree__input:focus-visible {

@@ -27,7 +27,7 @@
     margin: var(--ae-space-1) 0 0;
     color: var(--ae-muted);
     font-family: var(--ae-font-text);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
     font-variant-numeric: tabular-nums;
   }
 

@@ -21,7 +21,7 @@
     border: 1px solid rgb(255 255 255 / 8%);
     border-radius: var(--ae-radius-card);
     box-shadow: var(--ae-shadow-overlay);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
     color-scheme: dark;
     animation: ae-savebar-in var(--ae-duration) var(--ae-ease);
   }

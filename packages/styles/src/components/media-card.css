@@ -19,7 +19,7 @@
 
   .ae-media-card__title {
     margin: 0;
-    font: var(--ae-weight-display) 17px / 1.3 var(--ae-font-display);
+    font: var(--ae-weight-display) var(--ae-text-card) / 1.3 var(--ae-font-display);
     color: var(--ae-fg);
   }
 

@@ -79,7 +79,7 @@
 
   .ae-stepper--sm > input {
     width: 52px;
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
   }
 
   .ae-stepper--lg {

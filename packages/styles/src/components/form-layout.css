@@ -42,14 +42,14 @@
 
   .ae-form-section__head > :is(h2, h3, h4) {
     margin: 0 0 6px;
-    font: var(--ae-weight-display) 17px / 1.25 var(--ae-font-display);
+    font: var(--ae-weight-display) var(--ae-text-card) / 1.25 var(--ae-font-display);
     letter-spacing: -0.01em;
   }
 
   .ae-form-section__head > p {
     margin: 0;
     color: var(--ae-muted);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     line-height: 1.5;
   }
 

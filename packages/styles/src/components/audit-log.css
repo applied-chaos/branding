@@ -52,13 +52,13 @@
 
   .ae-audit-log__target {
     font-family: var(--ae-font-mono);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     font-weight: 500;
   }
 
   .ae-audit-log__ip {
     font-family: var(--ae-font-mono);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     font-weight: 500;
     color: var(--ae-muted);
     white-space: nowrap;

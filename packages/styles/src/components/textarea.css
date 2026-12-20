@@ -32,7 +32,7 @@
 
   .ae-textarea--mono {
     font-family: var(--ae-font-mono);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     font-weight: 500;
   }
 

@@ -9,7 +9,7 @@
     padding: 0 14px;
     border: var(--ae-control-border) solid transparent;
     border-radius: var(--ae-radius-control);
-    font: 600 14.5px / 1.2 var(--ae-font-text);
+    font: 600 var(--ae-text-control) / 1.2 var(--ae-font-text);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -145,7 +145,7 @@
   .ae-btn--sm {
     min-height: var(--ae-control-sm);
     padding: 0 10px;
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
   }
 
   .ae-btn--sm > .ae-i {

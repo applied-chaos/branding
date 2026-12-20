@@ -5,7 +5,7 @@
     background: var(--ae-panel);
     border: var(--ae-control-border) solid var(--ae-border-strong);
     border-radius: var(--ae-radius-control);
-    padding: 6px 11px;
+    padding: var(--ae-control-pad-y) 11px;
     min-height: var(--ae-control-md);
     width: 100%;
     box-shadow: var(--ae-shadow-control);
@@ -32,7 +32,7 @@
   .ae-input--sm {
     min-height: var(--ae-control-sm);
     padding: 4px 10px;
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
   }
 
   .ae-input--lg {
@@ -56,7 +56,7 @@
 
   .ae-input--mono {
     font-family: var(--ae-font-mono);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     font-weight: 500;
   }
 

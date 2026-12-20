@@ -218,7 +218,7 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: 34px;
+    min-height: var(--ae-item-height);
     padding: 0 10px;
     background: transparent;
     border: 0;
@@ -341,7 +341,7 @@
     min-height: 30px;
     padding-inline-start: 37px;
     color: var(--ae-muted);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 
   .ae-sidebar__sub .ae-sidebar__link:hover {

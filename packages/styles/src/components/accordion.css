@@ -16,7 +16,7 @@
     gap: var(--ae-space-3);
     min-height: 48px;
     padding: var(--ae-space-2) var(--ae-card-pad);
-    font: 600 14.5px / 1.4 var(--ae-font-text);
+    font: 600 var(--ae-text-control) / 1.4 var(--ae-font-text);
     color: var(--ae-fg);
     cursor: pointer;
     list-style: none;
@@ -56,7 +56,7 @@
   .ae-accordion__body {
     padding: 0 var(--ae-card-pad) var(--ae-space-4);
     color: var(--ae-muted);
-    font-size: 14.5px;
+    font-size: var(--ae-text-control);
   }
 
   .ae-accordion__body > :first-child {

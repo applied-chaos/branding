@@ -34,7 +34,7 @@
     border: var(--ae-control-border) solid var(--ae-border-strong);
     border-radius: var(--ae-radius-control);
     max-width: 50%;
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 
   .ae-input-group__addon > .ae-i {
@@ -155,6 +155,6 @@
     z-index: 2;
     min-height: 0;
     padding-inline: 10px;
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
   }
 }

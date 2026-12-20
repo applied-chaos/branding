@@ -14,7 +14,7 @@
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-modal);
     box-shadow: var(--ae-shadow-overlay);
-    font: 400 14.5px / 1.5 var(--ae-font-text);
+    font: 400 var(--ae-text-control) / 1.5 var(--ae-font-text);
     opacity: 0;
     transform: translateY(8px) scale(0.98);
     transition:
@@ -113,7 +113,7 @@
   .ae-modal__desc {
     margin: 4px 0 0;
     color: var(--ae-muted);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     line-height: 1.45;
   }
 

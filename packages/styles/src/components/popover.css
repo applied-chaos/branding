@@ -23,7 +23,7 @@
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-card);
     box-shadow: var(--ae-shadow-overlay);
-    font: 400 14px / 1.4 var(--ae-font-text);
+    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
     transform-origin: top;
     opacity: 0;
     scale: 0.98;
@@ -74,7 +74,7 @@
   .ae-popover__body {
     margin: 0;
     color: var(--ae-muted);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 
   .ae-popover__row {

@@ -5,7 +5,7 @@
     padding: 12px 16px;
     border-radius: var(--ae-radius-card);
     border: var(--ae-border-width) solid color-mix(in srgb, currentcolor 55%, transparent);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
     line-height: 1.5;
   }
 
@@ -154,7 +154,7 @@
 
   .ae-alert--compact {
     border-radius: var(--ae-radius-control);
-    font-size: 13.5px;
+    font-size: var(--ae-text-ui-label);
     padding: 6px 12px;
   }
 

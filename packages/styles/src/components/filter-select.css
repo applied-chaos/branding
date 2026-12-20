@@ -74,7 +74,7 @@
     margin: 0;
     padding: 10px;
     color: var(--ae-muted);
-    font-size: 14px;
+    font-size: var(--ae-text-small);
   }
 
   .ae-filter-select__footer {
