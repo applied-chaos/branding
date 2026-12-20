@@ -248,6 +248,19 @@
     text-align: end;
   }
 
+  /* Widths come from header cells, so separate tables line up. */
+  .ae-table--fixed {
+    table-layout: fixed;
+  }
+
+  .ae-table--fixed .ae-table__check {
+    width: 52px;
+  }
+
+  .ae-table--fixed .ae-table__actions {
+    width: var(--ae-table-actions-width, 64px);
+  }
+
   .ae-table__sort {
     display: inline-flex;
     align-items: center;

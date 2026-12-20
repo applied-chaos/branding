@@ -299,7 +299,7 @@ const propsApi: ApiPropRow[] = [
     name: "columns",
     type: "readonly AeTableColumn<T>[]",
     description:
-      "Column definitions including numeric, sortable, sortValue, wrap, and rowHeader flags.",
+      "Column definitions including numeric, sortable, sortValue, wrap, rowHeader flags and width.",
   },
   {
     name: "rows",
@@ -319,6 +319,13 @@ const propsApi: ApiPropRow[] = [
     default: "false",
     description:
       "Adds ae-table--top so body cells align to the top, for rows where a cell holds two lines (a name with a sub-line, several addresses).",
+  },
+  {
+    name: "fixed",
+    type: "boolean",
+    default: "false",
+    description:
+      "Adds ae-table--fixed: fixed table layout, so tables in separate cards line up when their columns set the same widths.",
   },
   {
     name: "sticky / stickyHeight",
@@ -432,7 +439,7 @@ const classesApi: ApiClassRow[] = [
     description: "Card-radius scroll container keeping wide tables inside their box.",
   },
   {
-    className: ".ae-table / --compact / --hover / --bordered / --links / --stack / --top",
+    className: ".ae-table / --compact / --hover / --bordered / --fixed / --links / --stack / --top",
     description: "Flat table variants with Panel Sunken 13px semibold headers.",
   },
   {
