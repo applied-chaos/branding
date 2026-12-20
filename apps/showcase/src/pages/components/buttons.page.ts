@@ -10,5 +10,12 @@ export default defineComponentPage({
   category: "Actions",
   icon: "bolt",
   order: 10,
+  components: [
+    { name: "Button", anchor: "variants-and-sizes" },
+    { name: "Button states and icon buttons", anchor: "states-counts-and-icon-only-buttons" },
+    { name: "Button group and split button", anchor: "button-groups-and-split-buttons" },
+    { name: "Copy button", anchor: "copy-buttons" },
+    { name: "Toolbar", anchor: "toolbars" },
+  ],
   component: ButtonsDocPage,
 });

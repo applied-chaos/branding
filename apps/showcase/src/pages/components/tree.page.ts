@@ -10,5 +10,6 @@ export default defineComponentPage({
   category: "Data display",
   icon: "folders",
   order: 52,
+  components: [{ name: "File tree", anchor: "interactive-project-tree" }],
   component: TreeDocPage,
 });

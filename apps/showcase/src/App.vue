@@ -144,7 +144,8 @@ function handleNavClick(href: string): void {
       <ComponentsPage
         v-else-if="route.section === 'components'"
         :slug="route.slug"
-        @navigate="(path) => navigate(path)"
+        :section-anchor="route.sectionAnchor"
+        @navigate="(path, anchor) => navigate(path, anchor)"
       />
       <ExamplesPage
         v-else-if="route.section === 'examples'"

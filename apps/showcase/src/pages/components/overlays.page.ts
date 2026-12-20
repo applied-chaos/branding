@@ -10,5 +10,9 @@ export default defineComponentPage({
   category: "Overlays",
   icon: "message-circle",
   order: 30,
+  components: [
+    { name: "Popover", anchor: "popover" },
+    { name: "Tooltip", anchor: "tooltip" },
+  ],
   component: OverlaysDocPage,
 });
