@@ -14,6 +14,7 @@ export interface AeTableColumn<T = Record<string, unknown>> {
   hideNarrow?: boolean;
   align?: "start" | "end";
   cellClass?: string;
+  width?: string;
 }
 
 export interface AeTableProps<T = Record<string, unknown>> {
@@ -25,6 +26,7 @@ export interface AeTableProps<T = Record<string, unknown>> {
   compact?: boolean;
   hover?: boolean;
   bordered?: boolean;
+  fixed?: boolean;
   links?: boolean;
   rowHref?: (row: T) => string | undefined;
   rowTo?: (row: T) => AeLinkLocation | undefined;
@@ -107,6 +109,7 @@ const tableClasses = computed(() => ({
   "ae-table--compact": props.compact,
   "ae-table--hover": props.hover,
   "ae-table--bordered": props.bordered,
+  "ae-table--fixed": props.fixed,
   "ae-table--links": props.links,
   "ae-table--stack": props.stack,
 }));
@@ -321,6 +324,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               scope="col"
               :class="getHeaderCellClass(column)"
               :aria-sort="getColumnAriaSort(column)"
+              :style="column.width ? { width: column.width } : undefined"
             >
               <button
                 v-if="column.sortable"

@@ -260,6 +260,29 @@ describe("Vue Components: AeTable<T>", () => {
     expect(emptyW.find(".ae-table__empty .ae-empty__title").text()).toBe("No events yet");
   });
 
+  it("fixed renders ae-table--fixed and applies column widths", () => {
+    const fixture = mountFixture(`<div id="host"></div>`);
+    cleanups.push(fixture.cleanup);
+
+    const wrapper = mount(AeTable, {
+      props: {
+        columns: [
+          { key: "name", label: "Provisioner", rowHeader: true, width: "30%" },
+          { key: "load", label: "Load" },
+        ],
+        rows: [{ id: "wallmarket", name: "wallmarket", load: "10 of 24" }],
+        fixed: true,
+      },
+      attachTo: fixture.root.querySelector("#host")!,
+    });
+    cleanups.push(() => wrapper.unmount());
+
+    const table = wrapper.find("table").element;
+    expect(table.classList.contains("ae-table--fixed")).toBe(true);
+    expect(getComputedStyle(table).tableLayout).toBe("fixed");
+    expect((table.querySelector("thead th") as HTMLElement).style.width).toBe("30%");
+  });
+
   it("resolves rowTo via createAppliedEntropy({ linkComponent })", () => {
     const CustomLink = defineComponent({
       name: "CustomLink",
