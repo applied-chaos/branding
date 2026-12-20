@@ -1,15 +1,23 @@
 import "@applied-entropy/styles/all.css";
 import type { AeTreeNode } from "@applied-entropy/core";
-import { renameTreeNode } from "@applied-entropy/core";
+import { moveTableRow, renameTreeNode } from "@applied-entropy/core";
+import { createTable } from "@applied-entropy/web";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
 import { defineComponent, h, nextTick, ref } from "vue";
 import {
   assertAccessible,
   assertVisualParity,
   mountFixture,
 } from "../../../tooling/test-helpers/index.js";
-import { AeTable, AeTree, createAppliedEntropy, type AeTableColumn } from "../src/index.js";
+import {
+  AeTable,
+  AeTree,
+  createAppliedEntropy,
+  type AeTableColumn,
+  type AeTableReorderDetail,
+} from "../src/index.js";
 
 interface EventRow extends Record<string, unknown> {
   id: string;
@@ -284,6 +292,107 @@ describe("Vue Components: AeTable<T>", () => {
     expect(getComputedStyle(table.querySelector("thead th")!).verticalAlign).toBe("middle");
   });
 
+  it("fixed renders ae-table--fixed and applies column widths", () => {
+    const fixture = mountFixture(`<div id="host"></div>`);
+    cleanups.push(fixture.cleanup);
+
+    const wrapper = mount(AeTable, {
+      props: {
+        columns: [
+          { key: "name", label: "Provisioner", rowHeader: true, width: "30%" },
+          { key: "load", label: "Load" },
+        ],
+        rows: [{ id: "wallmarket", name: "wallmarket", load: "10 of 24" }],
+        fixed: true,
+      },
+      attachTo: fixture.root.querySelector("#host")!,
+    });
+    cleanups.push(() => wrapper.unmount());
+
+    const table = wrapper.find("table").element;
+    expect(table.classList.contains("ae-table--fixed")).toBe(true);
+    expect(getComputedStyle(table).tableLayout).toBe("fixed");
+    expect((table.querySelector("thead th") as HTMLElement).style.width).toBe("30%");
+  });
+
+  it("reorders rows by grip with Alt+Arrow keys and pointer drag, matching the native grip", async () => {
+    const fixture = mountFixture(`
+      <div id="native-grip">
+        <table class="ae-table"><tbody><tr>
+          <td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move Web"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>
+          <th scope="row">Web</th>
+        </tr><tr>
+          <td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move SSH"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>
+          <th scope="row">SSH</th>
+        </tr></tbody></table>
+      </div>
+      <div id="host"></div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const details: AeTableReorderDetail[] = [];
+    const Host = defineComponent({
+      setup() {
+        const rows = ref([
+          { id: "web", name: "Web" },
+          { id: "ssh", name: "SSH" },
+          { id: "dns", name: "DNS" },
+          { id: "deny", name: "Deny all" },
+        ]);
+        return () =>
+          h(AeTable as unknown as ReturnType<typeof defineComponent>, {
+            columns: [{ key: "name", label: "Rule", rowHeader: true }],
+            rows: rows.value,
+            caption: "Firewall rules",
+            links: true,
+            rowHref: (row: { id: string }) => `#${row.id}`,
+            reorderable: true,
+            onReorder: (detail: AeTableReorderDetail) => {
+              details.push(detail);
+              rows.value = moveTableRow(rows.value, detail.from, detail.to);
+            },
+          });
+      },
+    });
+    const wrapper = mount(Host, { attachTo: fixture.root.querySelector("#host")! });
+    cleanups.push(() => wrapper.unmount());
+
+    const host = fixture.root.querySelector<HTMLElement>("#host")!;
+    const names = () =>
+      Array.from(host.querySelectorAll("tbody th")).map((th) => th.textContent?.trim());
+    const grips = () => host.querySelectorAll<HTMLButtonElement>(".ae-table__grip");
+
+    assertVisualParity(fixture.root.querySelector("#native-grip .ae-table__grip")!, grips()[0]!);
+    expect(host.querySelector("thead .ae-table__handle")?.textContent?.trim()).toBe("Reorder");
+    expect(grips()[0]!.getAttribute("aria-label")).toBe("Move Web");
+
+    grips()[0]!.focus();
+    grips()[0]!.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true }),
+    );
+    await nextTick();
+    await nextTick();
+    expect(names()).toEqual(["SSH", "Web", "DNS", "Deny all"]);
+    expect(details[0]).toEqual({ from: 0, to: 1, order: ["ssh", "web", "dns", "deny"] });
+    expect(document.activeElement).toBe(grips()[1]);
+    expect(host.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved Web to position 2 of 4.",
+    );
+
+    const target = host.querySelectorAll<HTMLElement>(".ae-table__link")[3]!;
+    const row = target.closest("tr")!.getBoundingClientRect();
+    const link = target.getBoundingClientRect();
+    await userEvent.dragAndDrop(grips()[0]!, target, {
+      targetPosition: { x: 4, y: row.top + row.height / 2 - link.top + 2 },
+    });
+    await nextTick();
+    expect(details[1]).toMatchObject({ from: 0, to: 3 });
+    expect(names()).toEqual(["Web", "DNS", "Deny all", "SSH"]);
+    expect(host.querySelector("[data-dragging], [data-drop]")).toBeNull();
+
+    await assertAccessible(fixture.root);
+  });
+
   it("resolves rowTo via createAppliedEntropy({ linkComponent })", () => {
     const CustomLink = defineComponent({
       name: "CustomLink",
@@ -476,5 +585,107 @@ describe("Vue Components: AeTree", () => {
     expect(wrapper.find("input.ae-tree__input").exists()).toBe(false);
     expect(row("readme").querySelector(".ae-tree__name")?.textContent).toBe("GUIDE.md");
     expect(document.activeElement).toBe(row("readme"));
+  });
+});
+
+describe("Vue Components: AeTable range selection parity", () => {
+  const HOSTS = ["alpha", "bravo", "charlie", "delta", "echo"].map((name) => ({ id: name, name }));
+
+  it("matches native shift-click ranges and cmd/ctrl-click row toggles without following links", async () => {
+    const rows = HOSTS.map(
+      ({ name }) =>
+        `<tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select ${name}"></label></td><th scope="row"><a class="ae-table__link" href="#${name}">${name}</a></th></tr>`,
+    ).join("");
+    const fixture = mountFixture(`
+      <main>
+        <div id="native-range" class="ae-table-root">
+          <div class="ae-table-bulk" id="native-range-bulk" role="region" aria-label="Bulk actions (Native)" hidden>
+            <span class="ae-table-bulk__count" data-count aria-live="polite">0 selected</span>
+          </div>
+          <div class="ae-table-wrap" role="region" aria-label="Hosts (Native)" tabindex="0">
+            <table class="ae-table ae-table--links" data-ae-bulk="native-range-bulk">
+              <caption class="ae-visually-hidden">Hosts</caption>
+              <thead><tr>
+                <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all rows"></label></th>
+                <th scope="col">Host</th>
+              </tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div id="vue-range"></div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const nativeTable = fixture.root.querySelector<HTMLTableElement>("#native-range table")!;
+    const handle = createTable(nativeTable);
+    cleanups.push(() => handle.destroy());
+
+    const updates: string[][] = [];
+    const Host = defineComponent({
+      setup() {
+        const selectedKeys = ref<string[]>([]);
+        return () =>
+          h(AeTable as unknown as ReturnType<typeof defineComponent>, {
+            columns: [{ key: "name", label: "Host", rowHeader: true }],
+            rows: HOSTS,
+            caption: "Hosts",
+            label: "Hosts (Vue)",
+            bulkLabel: "Bulk actions (Vue)",
+            links: true,
+            selectable: true,
+            rowHref: (row: { id: string }) => `#${row.id}`,
+            selectedKeys: selectedKeys.value,
+            "onUpdate:selectedKeys": (v: string[]) => {
+              updates.push(v);
+              selectedKeys.value = v;
+            },
+          });
+      },
+    });
+    const wrapper = mount(Host, { attachTo: fixture.root.querySelector("#vue-range")! });
+    cleanups.push(() => wrapper.unmount());
+
+    const sides = ["#native-range", "#vue-range"].map((id) => {
+      const root = fixture.root.querySelector<HTMLElement>(id)!;
+      return {
+        checks: () => Array.from(root.querySelectorAll<HTMLInputElement>("tbody input")),
+        link: (name: string) => root.querySelector<HTMLElement>(`a[href="#${name}"]`)!,
+        count: () => root.querySelector(".ae-table-bulk__count")!.textContent,
+        selected: () =>
+          Array.from(root.querySelectorAll<HTMLInputElement>("tbody input")).map((c) => c.checked),
+      };
+    });
+    const startHash = location.hash;
+
+    for (const side of sides) {
+      await userEvent.click(side.checks()[1]!);
+      await userEvent.click(side.checks()[3]!, { modifiers: ["Shift"] });
+      await userEvent.click(side.link("echo"), { modifiers: ["ControlOrMeta"] });
+      await userEvent.click(side.checks()[2]!);
+      await userEvent.click(side.checks()[1]!, { modifiers: ["Shift"] });
+      await nextTick();
+    }
+    expect(location.hash).toBe(startHash);
+    expect(updates).toHaveLength(5);
+    for (const side of sides) {
+      expect(side.selected()).toEqual([false, false, false, true, true]);
+      expect(side.count()).toBe("2 selected");
+    }
+
+    for (const side of sides) {
+      side.checks()[4]!.focus();
+      await userEvent.keyboard(" ");
+      side.checks()[2]!.focus();
+      await userEvent.keyboard("{Shift>} {/Shift}");
+      await nextTick();
+      expect(side.selected()).toEqual([false, false, true, true, true]);
+    }
+
+    assertVisualParity(
+      fixture.root.querySelector("#native-range tbody tr:nth-child(3) th")!,
+      fixture.root.querySelector("#vue-range tbody tr:nth-child(3) th")!,
+    );
+    await assertAccessible(fixture.root);
   });
 });

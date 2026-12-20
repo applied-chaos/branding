@@ -160,3 +160,54 @@ export function toggleAllTableSelection(
 export function formatBulkSelectionCount(count: number, locale?: string): string {
   return `${count.toLocaleString(normalizeLocale(locale))} selected`;
 }
+
+export interface AeTableReorderDetail {
+  from: number;
+  to: number;
+  order: string[];
+}
+
+export function moveTableRow<T>(rows: readonly T[], from: number, to: number): T[] {
+  const next = [...rows];
+  const [row] = next.splice(from, 1);
+  next.splice(to, 0, row as T);
+  return next;
+}
+
+const REORDER_KEY_TARGETS: Record<string, (index: number, count: number) => number> = {
+  ArrowUp: (index) => index - 1,
+  ArrowDown: (index) => index + 1,
+  Home: () => 0,
+  End: (_, count) => count - 1,
+};
+
+/** Target index for Alt+ArrowUp/ArrowDown/Home/End on a row grip, or null when the key does nothing. */
+export function resolveTableReorderKey(
+  key: string,
+  altKey: boolean,
+  index: number,
+  count: number,
+): number | null {
+  const target = altKey ? REORDER_KEY_TARGETS[key]?.(index, count) : undefined;
+  if (target === undefined || target < 0 || target >= count || target === index) {
+    return null;
+  }
+  return target;
+}
+
+/** Final index of a dragged row, from the row midpoints measured when the drag started. */
+export function getTableDropIndex(midpoints: readonly number[], from: number, y: number): number {
+  return midpoints.filter((mid, index) => index !== from && mid < y).length;
+}
+
+/** Edge of the row at `to` where the drop line shows. */
+export function getTableDropEdge(from: number, to: number): "before" | "after" | null {
+  if (to === from) {
+    return null;
+  }
+  return to < from ? "before" : "after";
+}
+
+export function formatTableReorderAnnouncement(label: string, to: number, count: number): string {
+  return `Moved ${label} to position ${to + 1} of ${count}.`;
+}
