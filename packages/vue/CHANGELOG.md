@@ -1,5 +1,27 @@
 # @applied-entropy/vue
 
+## 1.3.0
+
+### Minor Changes
+
+- d825a7a: Add `ae-cellmap`: a compact grid of square cells coloured by category (`data-tone` 1–6, `free`, `reserved`) or fill level (`data-level` 0–4), with a caption, legend counts, legend-hover dimming in pure CSS, one shared tooltip (`data-ae-cellmap`, in `ae.iife.js`), `createCellmap(el).highlight(keys)`, and `AeCellmap` in Vue. Core adds `cellmapLevel`, `countCellmapTones`, `summariseCellmapBlocks` and `bindCellmapTooltip`.
+- ea83b4c: Add the Tier 2 `/diagram` subpath: read-only node-and-edge diagrams laid out by elkjs (layered, orthogonal edges, nested groups), with neighbourhood highlight on hover or focus, a hidden text list of connections, and loading, empty and error states. `@applied-entropy/web/diagram` ships as a self-contained ES module; `ae.iife.js` is unchanged.
+- b0a04f7: Extend `ae-stackbar` for capacity bars. `--ae-stackbar-total` on the bar sizes segments against a capacity (CSS only) and shows the free remainder as track; over capacity (`data-over` + `--ae-stackbar-cap`) the bar fills, a tick marks capacity and the overflow is hatched. Keyed segments (`data-key`, `role="img"`, `aria-label`) in a `role="group"` bar link across bars inside `data-ae-stackbar-group` (in `ae.iife.js`): hover or focus highlights the key in every bar, one shared tooltip, arrow keys rove within a bar, Escape clears, `ae:stackbar-highlight` fires; `createStackbarGroup(el)` returns `{ highlight(keys), update, destroy }`. Vue adds `AeStackbar` (`segments`, `label`, `total`, `v-model:highlighted`, `segment-hover`, `segment-click`). Core adds `stackbarCapacity`, `applyStackbarCapacity`, `highlightStackbarKeys`, `syncStackbarTabStops` and `bindStackbarGroup`. The original weight-only markup is unchanged.
+- f906f98: Add `.ae-input--auto` (Vue: `AeInput` `autoWidth`) so short values such as a port or a priority size to their content (`field-sizing: content`, minimum 8ch, maximum 100%) instead of filling the whole field. A `size` attribute, or a browser without `field-sizing`, falls back to the native `size` width.
+- 32e1cba: Add `.ae-table--top` (Vue: `AeTable` `alignTop`) to align body cells to the top, for rows whose cells hold two lines.
+- ea1962d: Add `.ae-table--fixed` (Vue: `AeTable` `fixed`, column `width`) so tables in separate cards keep the same column widths.
+- 4aae57b: Add desktop multi-select gestures to bulk-selectable tables (`table[data-ae-bulk]`, Vue: `AeTable` `selectable`): Shift+click or Shift+Space on a row checkbox selects or clears every row from the last clicked row, and Cmd/Ctrl+click (or Shift+click) anywhere on a row outside its controls toggles (or extends to) that row without following `.ae-table__link`. Shift-clicks no longer select text, and each gesture fires one `ae:selection-change` (Vue: one `update:selectedKeys`). Core adds `selectTableRowRange`, `getTableSelectionGesture` and `AE_TABLE_ROW_CONTROL_SELECTOR`.
+- d0a0168: Add drag-to-reorder table rows for ordered lists: `table[data-ae-reorder]` with a leading `.ae-table__handle` grip cell (Vue: `AeTable` `reorderable`). Rows move by pointer drag or Alt+Arrow Up/Down on the grip, with a polite announcement, and fire `ae:reorder` (Vue: `reorder`) with `{ from, to, order }`. Core adds `moveTableRow` and the shared reorder helpers.
+
+### Patch Changes
+
+- Updated dependencies [d825a7a]
+- Updated dependencies [ea83b4c]
+- Updated dependencies [b0a04f7]
+- Updated dependencies [4aae57b]
+- Updated dependencies [d0a0168]
+  - @applied-entropy/core@1.3.0
+
 ## 1.2.2
 
 ### Patch Changes
