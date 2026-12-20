@@ -10,5 +10,6 @@ export default defineComponentPage({
   category: "Layout and app shell",
   icon: "layout-dashboard",
   order: 61,
+  components: [{ name: "Density", anchor: "standard-and-compact" }],
   component: DensityDocPage,
 });
