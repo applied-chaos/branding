@@ -259,6 +259,13 @@ const propsApi: ApiPropRow[] = [
       "Visual density, hover highlight, column rules, stretched row links, and mobile stacking.",
   },
   {
+    name: "alignTop",
+    type: "boolean",
+    default: "false",
+    description:
+      "Adds ae-table--top so body cells align to the top, for rows where a cell holds two lines (a name with a sub-line, several addresses).",
+  },
+  {
     name: "sticky / stickyHeight",
     type: "boolean / string",
     default: "false / 320px",
@@ -345,7 +352,7 @@ const classesApi: ApiClassRow[] = [
     description: "Card-radius scroll container keeping wide tables inside their box.",
   },
   {
-    className: ".ae-table / --compact / --hover / --bordered / --links / --stack",
+    className: ".ae-table / --compact / --hover / --bordered / --links / --stack / --top",
     description: "Flat table variants with Panel Sunken 13px semibold headers.",
   },
   {
