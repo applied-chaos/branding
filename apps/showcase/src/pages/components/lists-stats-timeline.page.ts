@@ -10,5 +10,11 @@ export default defineComponentPage({
   category: "Data display",
   icon: "list",
   order: 51,
+  components: [
+    { name: "List", anchor: "list-groups" },
+    { name: "Description list", anchor: "description-lists" },
+    { name: "Stats", anchor: "stats" },
+    { name: "Timeline", anchor: "timeline" },
+  ],
   component: ListsStatsTimelineDocPage,
 });

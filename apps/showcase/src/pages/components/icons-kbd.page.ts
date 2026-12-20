@@ -10,5 +10,9 @@ export default defineComponentPage({
   category: "Actions",
   icon: "keyboard",
   order: 11,
+  components: [
+    { name: "Icon", anchor: "icons" },
+    { name: "Keyboard shortcut", anchor: "keyboard-shortcuts" },
+  ],
   component: IconsKbdDocPage,
 });

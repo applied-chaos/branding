@@ -1,88 +1,172 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { componentPages, findComponentPage } from "../registry/components.js";
+import {
+  AeBreadcrumb,
+  AeSearch,
+  AeSidebar,
+  type AeBreadcrumbItem,
+  type AeSidebarSection,
+} from "@applied-entropy/vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+  COMPONENT_CATEGORIES,
+  componentNavGroups,
+  componentPages,
+  findComponentAlias,
+  findComponentPage,
+  pageEntries,
+  toAnchor,
+} from "../registry/components.js";
+import type { ShowcaseComponentEntry, ShowcaseComponentPage } from "../registry/types.js";
 
 const props = defineProps<{
   slug: string | null;
+  sectionAnchor?: string | null;
 }>();
 
 const emit = defineEmits<{
-  navigate: [path: string];
+  navigate: [path: string, sectionAnchor?: string | null];
 }>();
 
+const query = ref("");
+const navOpen = ref(true);
+let wideQuery: MediaQueryList | undefined;
+
 const activePage = computed(() => (props.slug ? findComponentPage(props.slug) : undefined));
-const tier1Pages = computed(() => componentPages.filter((page) => page.tier === 1));
-const tier2Pages = computed(() => componentPages.filter((page) => page.tier === 2));
-const specialistPages = computed(() => componentPages.filter((page) => page.tier === "specialist"));
+const alias = computed(() =>
+  props.slug && !activePage.value ? findComponentAlias(props.slug) : undefined,
+);
+
+function tierLabel(page: ShowcaseComponentPage): string {
+  if (page.tier === "specialist") return "Specialist";
+  return page.subpath ? `Tier 2 · ${page.subpath}` : `Tier ${page.tier}`;
+}
+
+function entryHref(page: ShowcaseComponentPage, entry: ShowcaseComponentEntry): string {
+  return entry.anchor
+    ? `#/components/${page.slug}?section=${encodeURIComponent(entry.anchor)}`
+    : `#/components/${page.slug}`;
+}
+
+const currentAnchor = computed(() => {
+  const page = activePage.value;
+  if (!page) return null;
+  return props.sectionAnchor ?? pageEntries(page)[0]?.anchor ?? null;
+});
+
+const sidebarSections = computed<AeSidebarSection[]>(() => {
+  const needle = query.value.trim().toLowerCase();
+  return componentNavGroups()
+    .map((group) => {
+      const items = group.items
+        .filter(({ entry }) => `${entry.name} ${group.name}`.toLowerCase().includes(needle))
+        .map(({ page, entry }) => ({
+          id: `${page.slug}:${entry.anchor}`,
+          label: entry.name,
+          href: entryHref(page, entry),
+          current: page.slug === props.slug && entry.anchor === currentAnchor.value,
+        }));
+      return {
+        id: group.name,
+        heading: group.name,
+        open: Boolean(needle) || !props.slug || items.some((item) => item.current),
+        items,
+      };
+    })
+    .filter((section) => section.items.length > 0);
+});
+
+const pageGroups = computed(() => {
+  const known: readonly string[] = COMPONENT_CATEGORIES;
+  return [...COMPONENT_CATEGORIES, "Other"]
+    .map((name) => ({
+      name,
+      pages: componentPages.filter(
+        (page) => (known.includes(page.category) ? page.category : "Other") === name,
+      ),
+    }))
+    .filter((group) => group.pages.length > 0);
+});
+
+const breadcrumbs = computed<AeBreadcrumbItem[]>(() => {
+  const page = activePage.value;
+  if (!page) return [];
+  const entry = pageEntries(page).find((item) => item.anchor === props.sectionAnchor);
+  return [
+    { label: "Components", href: "#/components" },
+    { label: page.title, href: `#/components/${page.slug}`, current: !entry },
+    ...(entry ? [{ label: entry.name, current: true }] : []),
+  ];
+});
+
+function scrollToAnchor(): void {
+  void nextTick(() => {
+    const target = props.sectionAnchor ? document.getElementById(props.sectionAnchor) : null;
+    if (target) target.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: 0 });
+  });
+}
+
+function followAlias(): boolean {
+  if (!alias.value) return false;
+  emit("navigate", `/components/${alias.value.page.slug}`, alias.value.entry.anchor);
+  return true;
+}
+
+watch(
+  () => [props.slug, props.sectionAnchor] as const,
+  () => {
+    if (followAlias()) return;
+    if (wideQuery && !wideQuery.matches) navOpen.value = false;
+    scrollToAnchor();
+  },
+);
+
+function syncWide(): void {
+  navOpen.value = wideQuery?.matches ?? true;
+}
+
+onMounted(() => {
+  wideQuery = window.matchMedia("(width >= 1000px)");
+  syncWide();
+  wideQuery.addEventListener("change", syncWide);
+  if (!followAlias() && props.sectionAnchor) scrollToAnchor();
+});
+
+onBeforeUnmount(() => wideQuery?.removeEventListener("change", syncWide));
 </script>
 
 <template>
   <div class="ae-container sc-page-wrap">
-    <div class="sc-two-col">
-      <nav class="sc-toc" aria-label="Components">
-        <p class="sc-toc__heading">Catalogue</p>
-        <ul>
-          <li>
-            <a
-              href="#/components"
-              :aria-current="slug === null ? 'page' : undefined"
-              @click.prevent="emit('navigate', '/components')"
-            >
-              All components
-            </a>
-          </li>
-        </ul>
-
-        <template v-if="tier1Pages.length > 0">
-          <p class="sc-toc__heading" style="margin-top: var(--ae-space-4)">Tier 1 · Core App UI</p>
-          <ul>
-            <li v-for="page in tier1Pages" :key="page.slug">
-              <a
-                :href="`#/components/${page.slug}`"
-                :aria-current="slug === page.slug ? 'page' : undefined"
-                @click.prevent="emit('navigate', `/components/${page.slug}`)"
-              >
-                {{ page.title }}
-              </a>
-            </li>
-          </ul>
-        </template>
-
-        <template v-if="tier2Pages.length > 0">
-          <p class="sc-toc__heading" style="margin-top: var(--ae-space-4)">Tier 2 · Subpaths</p>
-          <ul>
-            <li v-for="page in tier2Pages" :key="page.slug">
-              <a
-                :href="`#/components/${page.slug}`"
-                :aria-current="slug === page.slug ? 'page' : undefined"
-                @click.prevent="emit('navigate', `/components/${page.slug}`)"
-              >
-                {{ page.title }}
-              </a>
-            </li>
-          </ul>
-        </template>
-
-        <template v-if="specialistPages.length > 0">
-          <p class="sc-toc__heading" style="margin-top: var(--ae-space-4)">Specialist</p>
-          <ul>
-            <li v-for="page in specialistPages" :key="page.slug">
-              <a
-                :href="`#/components/${page.slug}`"
-                :aria-current="slug === page.slug ? 'page' : undefined"
-                @click.prevent="emit('navigate', `/components/${page.slug}`)"
-              >
-                {{ page.title }}
-              </a>
-            </li>
-          </ul>
-        </template>
-      </nav>
+    <div class="sc-two-col sc-two-col--sidebar">
+      <details
+        class="sc-catalogue-nav"
+        :open="navOpen"
+        @toggle="navOpen = ($event.target as HTMLDetailsElement).open"
+      >
+        <summary class="ae-btn ae-btn--secondary sc-catalogue-nav__toggle">
+          <i class="ae-i ae-i-list ae-i--sm" aria-hidden="true" />
+          Browse components
+        </summary>
+        <AeSidebar label="Components" :sections="sidebarSections">
+          <template #top>
+            <AeSearch
+              v-model="query"
+              size="sm"
+              placeholder="Filter components"
+              aria-label="Filter components"
+              data-component-filter
+            />
+          </template>
+        </AeSidebar>
+      </details>
 
       <div>
-        <component :is="activePage.component" v-if="activePage" />
+        <template v-if="activePage">
+          <AeBreadcrumb class="sc-doc-breadcrumb" :items="breadcrumbs" />
+          <component :is="activePage.component" />
+        </template>
 
-        <div v-else-if="slug" class="ae-card">
+        <div v-else-if="slug && !alias" class="ae-card">
           <div class="ae-card__body">
             <h1>Component not found</h1>
             <p class="ae-muted">
@@ -98,7 +182,7 @@ const specialistPages = computed(() => componentPages.filter((page) => page.tier
           </div>
         </div>
 
-        <template v-else>
+        <template v-else-if="!slug">
           <header class="sc-page-intro">
             <h1>Components</h1>
             <p class="ae-lead">
@@ -106,18 +190,20 @@ const specialistPages = computed(() => componentPages.filter((page) => page.tier
               <strong>Native Helpers</strong> (<code>@applied-entropy/web</code>) and self-contained
               <strong>Vue Components</strong>
               (<code>@applied-entropy/vue</code>), rendered against shared layered
-              <strong>Core Styles</strong>.
+              <strong>Core Styles</strong>. Each demo shows the native HTML and the Vue usage side
+              by side.
             </p>
           </header>
 
-          <section class="sc-section" aria-labelledby="c-live">
-            <h2 id="c-live">Live documentation</h2>
-            <p class="ae-muted">
-              Component pages are auto-discovered from
-              <code>apps/showcase/src/pages/components/*.page.ts</code>.
-            </p>
+          <section
+            v-for="group in pageGroups"
+            :key="group.name"
+            class="sc-category"
+            :aria-labelledby="`cat-${toAnchor(group.name)}`"
+          >
+            <h2 :id="`cat-${toAnchor(group.name)}`">{{ group.name }}</h2>
             <ul class="sc-catalogue">
-              <li v-for="page in componentPages" :key="page.slug">
+              <li v-for="page in group.pages" :key="page.slug">
                 <a
                   class="sc-catalogue__card"
                   :href="`#/components/${page.slug}`"
@@ -128,17 +214,13 @@ const specialistPages = computed(() => componentPages.filter((page) => page.tier
                       <i class="ae-i" :class="`ae-i-${page.icon}`" aria-hidden="true" />
                       {{ page.title }}
                     </span>
-                    <span class="ae-badge ae-badge--info">
-                      {{
-                        page.tier === "specialist"
-                          ? "Specialist"
-                          : page.subpath
-                            ? `Tier 2 · ${page.subpath}`
-                            : `Tier ${page.tier}`
-                      }}
-                    </span>
+                    <span class="ae-badge ae-badge--info">{{ tierLabel(page) }}</span>
                   </div>
                   <p class="sc-catalogue__summary">{{ page.summary }}</p>
+                  <p v-if="page.components?.length" class="sc-catalogue__summary">
+                    <strong>Contains:</strong>
+                    {{ page.components.map((entry) => entry.name).join(" · ") }}
+                  </p>
                 </a>
               </li>
             </ul>

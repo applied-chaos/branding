@@ -10,5 +10,11 @@ export default defineComponentPage({
   category: "Overlays",
   icon: "files",
   order: 31,
+  components: [
+    { name: "Modal", anchor: "modal" },
+    { name: "Drawer", anchor: "drawer" },
+    { name: "Toast", anchor: "toasts", category: "Feedback and status" },
+    { name: "Confirm dialog", anchor: "unified-confirm" },
+  ],
   component: ModalsToastsDocPage,
 });

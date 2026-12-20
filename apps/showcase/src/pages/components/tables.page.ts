@@ -10,5 +10,11 @@ export default defineComponentPage({
   category: "Data display",
   icon: "layout-grid",
   order: 50,
+  components: [
+    { name: "Table", anchor: "sortable-columns" },
+    { name: "Row selection and bulk actions", anchor: "row-selection-and-bulk-actions" },
+    { name: "Reorderable rows", anchor: "reorderable-rows" },
+    { name: "Linked rows", anchor: "linked-rows-compact-bordered-stack-and-empty-state" },
+  ],
   component: TablesDocPage,
 });
