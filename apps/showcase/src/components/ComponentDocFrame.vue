@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useTheme } from "@applied-entropy/vue";
 import type { AeInitOptions } from "@applied-entropy/web";
 import { computed, inject, useSlots } from "vue";
 import { DOC_FOCUS_KEY, familyDocs } from "../registry/components.js";
@@ -55,7 +54,6 @@ const focused = computed(() => (focus?.value?.anchor ? focus.value : undefined))
 const related = computed(() =>
   focused.value ? familyDocs(focused.value.page).filter((doc) => doc !== focused.value) : [],
 );
-const { isDark, toggleTheme } = useTheme();
 
 const hasApiContent = computed(
   () =>
@@ -75,16 +73,6 @@ const hasApiContent = computed(
     <header class="sc-doc__header">
       <div class="sc-doc__head-row">
         <h1>{{ focused?.name ?? title }}</h1>
-        <button
-          type="button"
-          class="ae-btn ae-btn--ghost ae-btn--sm"
-          data-doc-theme-toggle
-          :aria-pressed="isDark ? 'true' : 'false'"
-          @click="toggleTheme()"
-        >
-          <i class="ae-i ae-i--sm" :class="isDark ? 'ae-i-sun' : 'ae-i-moon'" aria-hidden="true" />
-          <span>{{ isDark ? "Light theme" : "Dark theme" }}</span>
-        </button>
       </div>
       <p v-if="!focused" class="ae-lead sc-doc__lead">{{ description }}</p>
       <p v-if="packagePath" class="sc-doc__meta">
