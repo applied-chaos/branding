@@ -129,4 +129,68 @@ describe("@applied-entropy/styles Core Styles", () => {
     );
     expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
   });
+
+  it("gives a page header at the top of .ae-app__main no extra top padding", () => {
+    const fixture = mountFixture(`
+      <div class="ae-app"><main class="ae-app__main"><div class="ae-page">
+        <header class="ae-page-header"><h1 class="ae-page-header__title">VMs</h1></header>
+      </div></main></div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const main = fixture.root.querySelector<HTMLElement>(".ae-app__main")!;
+    const title = fixture.root.querySelector<HTMLElement>(".ae-page-header__title")!;
+    const gap = title.getBoundingClientRect().top - main.getBoundingClientRect().top;
+    expect(gap).toBeLessThanOrEqual(parseFloat(getComputedStyle(main).paddingTop) + 1);
+  });
+
+  it("sizes .ae-input--auto to its value inside a wide field, keeping number spinners whole", () => {
+    const fixture = mountFixture(`
+      <div style="width: 440px">
+        <div class="ae-field">
+          <label class="ae-label" for="auto-port">Port</label>
+          <input class="ae-input ae-input--auto" id="auto-port" type="number" value="8080" />
+        </div>
+        <div class="ae-field">
+          <label class="ae-label" for="auto-empty">Priority</label>
+          <input class="ae-input ae-input--auto" id="auto-empty" />
+        </div>
+        <div class="ae-field">
+          <label class="ae-label" for="auto-long">Hostname</label>
+          <input class="ae-input ae-input--auto" id="auto-long" value="${"lancache-".repeat(12)}" />
+        </div>
+        <div class="ae-field">
+          <label class="ae-label" for="auto-size">Code</label>
+          <input class="ae-input ae-input--auto" id="auto-size" size="4" value="ABC" />
+        </div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+
+    const get = (id: string) => fixture.root.querySelector<HTMLInputElement>(`#${id}`)!;
+    const port = get("auto-port");
+    const field = port.closest<HTMLElement>(".ae-field")!.getBoundingClientRect().width;
+    const ch = parseFloat(getComputedStyle(port).fontSize) * 0.5;
+
+    expect(port.getBoundingClientRect().width).toBeLessThan(160);
+    expect(port.scrollWidth).toBeLessThanOrEqual(port.clientWidth);
+    expect(get("auto-empty").getBoundingClientRect().width).toBeGreaterThanOrEqual(8 * ch);
+    expect(get("auto-empty").getBoundingClientRect().width).toBeLessThan(160);
+    expect(get("auto-long").getBoundingClientRect().width).toBeCloseTo(field, 0);
+    expect(get("auto-size").getBoundingClientRect().width).toBeLessThan(120);
+  });
+
+  it("keeps .ae-select--auto at its content width inside a field", () => {
+    const fixture = mountFixture(`
+      <div style="width: 440px">
+        <div class="ae-field">
+          <label class="ae-label" for="auto-ttl">TTL</label>
+          <select class="ae-select ae-select--auto" id="auto-ttl"><option>Auto</option><option>1 day</option></select>
+        </div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+    const select = fixture.root.querySelector<HTMLSelectElement>("#auto-ttl")!;
+    expect(select.getBoundingClientRect().width).toBeLessThan(200);
+  });
 });

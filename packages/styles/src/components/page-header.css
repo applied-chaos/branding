@@ -123,4 +123,9 @@
       grid-auto-columns: minmax(0, 1fr);
     }
   }
+
+  /* .ae-app__main already pads the top; a leading header adds no second gap. */
+  .ae-page-header:first-child:is(.ae-app__main > *, .ae-app__main > .ae-page > *) {
+    padding-top: 0;
+  }
 }
