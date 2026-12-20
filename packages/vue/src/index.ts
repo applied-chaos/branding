@@ -8,6 +8,7 @@ export {
 } from "./AeAnchorNav.vue";
 export {
   default as AeAppShell,
+  type AeAppShellDensity,
   type AeAppShellProps,
   type AeAppShellVariant,
 } from "./AeAppShell.vue";
