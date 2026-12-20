@@ -11,6 +11,7 @@ import AeIcon from "./AeIcon.vue";
 import { AE_APP_SHELL_KEY } from "./composables/appShellContext.js";
 
 export type AeAppShellVariant = "sidebar" | "navbar" | "frame";
+export type AeAppShellDensity = "standard" | "compact";
 
 export interface AeAppShellProps {
   variant?: AeAppShellVariant;
@@ -23,6 +24,7 @@ export interface AeAppShellProps {
   mainId?: string;
   mainAs?: "main" | "div";
   headerInk?: boolean;
+  density?: AeAppShellDensity;
 }
 
 const props = withDefaults(defineProps<AeAppShellProps>(), {
@@ -36,6 +38,7 @@ const props = withDefaults(defineProps<AeAppShellProps>(), {
   mainId: "main",
   mainAs: "main",
   headerInk: false,
+  density: "standard",
 });
 
 const railCollapsedModel = defineModel<boolean | undefined>("railCollapsed", {
@@ -272,6 +275,7 @@ provide(AE_APP_SHELL_KEY, {
       railMode === 'auto' ? 'ae-app--rail-auto' : undefined,
       noPeek ? 'ae-app--rail-nopeek' : undefined,
     ]"
+    :data-density="density === 'compact' ? 'compact' : undefined"
     :data-rail="dataRailAttr"
     :data-rail-auto="dataRailAutoAttr"
     :data-peek="peekBy ?? undefined"

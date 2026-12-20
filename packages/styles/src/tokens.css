@@ -217,4 +217,14 @@
 
     color-scheme: dark;
   }
+
+  /* Compact density: prose and body text render at the UI size. */
+  [data-density="compact"] {
+    --ae-text-body: var(--ae-text-ui);
+  }
+
+  /* body resolved its size from :root; a compact subtree re-applies it. */
+  [data-density="compact"]:not(:root) {
+    font-size: var(--ae-text-body);
+  }
 }
