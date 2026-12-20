@@ -615,4 +615,46 @@ describe("Vue rich form controls", () => {
     await input.trigger("pointerdown");
     expect(input.attributes("aria-expanded")).toBe("false");
   });
+
+  it("AeCombobox keeps duplicate labels in different groups distinct and submits the value via name", async () => {
+    const fixture = mountFixture(`<main><form id="f"><div id="app"></div></form></main>`);
+    cleanups.push(fixture.cleanup);
+    const picked = ref<string | null>("two");
+    const w = mount(
+      defineComponent({
+        render() {
+          return h(AeCombobox<string>, {
+            name: "network",
+            modelValue: picked.value,
+            "onUpdate:modelValue": (v: string | string[] | null) =>
+              (picked.value = typeof v === "string" ? v : null),
+            options: [
+              { value: "one", label: "Home LAN", group: "Account one" },
+              { value: "two", label: "Home LAN", group: "Account two" },
+            ],
+            forceFallback: true,
+          });
+        },
+      }),
+      { attachTo: fixture.root.querySelector<HTMLElement>("#app")! },
+    );
+    cleanups.push(() => w.unmount());
+    await nextTick();
+
+    const form = fixture.root.querySelector<HTMLFormElement>("#f")!;
+    const input = w.find<HTMLInputElement>('[role="combobox"]');
+    expect(input.element.value).toBe("Home LAN");
+    expect(new FormData(form).get("network")).toBe("two");
+
+    await input.trigger("pointerdown");
+    await nextTick();
+    const opts = w.findAll('[role="option"]');
+    expect(opts).toHaveLength(2);
+    expect(opts.map((o) => o.attributes("aria-selected"))).toEqual(["false", "true"]);
+
+    await opts[0]!.trigger("click");
+    expect(picked.value).toBe("one");
+    await nextTick();
+    expect(new FormData(form).get("network")).toBe("one");
+  });
 });

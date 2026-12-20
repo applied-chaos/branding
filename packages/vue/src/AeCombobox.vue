@@ -28,6 +28,7 @@ export type AeComboboxOption<T extends string | number = string> = AeSelectableO
 
 export interface AeComboboxProps<T extends string | number = string> {
   id?: string;
+  name?: string;
   options: readonly AeComboboxOption<T>[];
   multiple?: boolean;
   size?: AeSize;
@@ -45,6 +46,7 @@ export interface AeComboboxProps<T extends string | number = string> {
 
 const props = withDefaults(defineProps<AeComboboxProps<T>>(), {
   id: undefined,
+  name: undefined,
   multiple: false,
   size: "md",
   placeholder: undefined,
@@ -251,6 +253,9 @@ function removeSelected(value: T): void {
 function onInput(event: Event): void {
   query.value = (event.target as HTMLInputElement).value;
   edited.value = true;
+  if (!props.multiple && query.value === "" && model.value !== null) {
+    model.value = null;
+  }
   activeIndex.value = -1;
   openList();
 }
@@ -517,6 +522,17 @@ onBeforeUnmount(() => {
         {{ emptyText }}
       </li>
     </ul>
+
+    <template v-if="name">
+      <input
+        v-for="val in selectedList"
+        :key="String(val)"
+        type="hidden"
+        :name="name"
+        :value="val"
+      />
+      <input v-if="selectedList.length === 0 && !multiple" type="hidden" :name="name" value="" />
+    </template>
 
     <span class="ae-visually-hidden ae-combobox__status" aria-live="polite">{{ statusText }}</span>
   </div>

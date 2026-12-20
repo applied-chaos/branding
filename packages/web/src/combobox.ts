@@ -10,6 +10,7 @@ import { markInitialized, queryAllMatching, type AeInitContext } from "./lifecyc
 
 export interface AeComboboxOptions {
   multiple?: boolean;
+  name?: string;
   placement?: AePlacement;
   offset?: number;
   forceFallback?: boolean;
@@ -66,7 +67,7 @@ export function createCombobox(
   );
   let openState = false;
   let activeOption: HTMLElement | null = null;
-  let singleValue = input?.value ?? "";
+  let singleValue = "";
   let selectedValues: string[] = [];
   let edited = false;
 
@@ -105,6 +106,30 @@ export function createCombobox(
       root.append(live);
     }
     return live;
+  };
+
+  const formName = (): string | undefined => current.name ?? root.dataset.name;
+
+  const syncFormValue = (): void => {
+    const name = formName();
+    if (!name) {
+      return;
+    }
+    for (const el of root.querySelectorAll("input[data-ae-combobox-value]")) {
+      el.remove();
+    }
+    const values = isMultiple ? selectedValues : singleValue ? [singleValue] : [];
+    for (const value of values.length > 0 ? values : [""]) {
+      if (isMultiple && !value) {
+        continue;
+      }
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = name;
+      hidden.value = value;
+      hidden.dataset.aeComboboxValue = "";
+      root.append(hidden);
+    }
   };
 
   const syncSelectedState = (): void => {
@@ -269,6 +294,7 @@ export function createCombobox(
         set.add(val);
       }
       selectedValues = [...set];
+      syncFormValue();
       input.value = "";
       renderTags();
       syncSelectedState();
@@ -284,6 +310,7 @@ export function createCombobox(
       root.dispatchEvent(new Event("change", { bubbles: true }));
     } else {
       singleValue = val;
+      syncFormValue();
       input.value = getOptionLabel(opt);
       close();
       input.focus();
@@ -331,6 +358,7 @@ export function createCombobox(
           const val = chip?.dataset.value;
           if (val !== undefined) {
             selectedValues = selectedValues.filter((item) => item !== val);
+            syncFormValue();
             renderTags();
             syncSelectedState();
             current.onSelect?.([...selectedValues]);
@@ -365,6 +393,10 @@ export function createCombobox(
       "input",
       () => {
         edited = true;
+        if (!isMultiple && input.value === "" && singleValue !== "") {
+          singleValue = "";
+          syncFormValue();
+        }
         filter();
       },
       { signal: controller.signal },
@@ -411,6 +443,7 @@ export function createCombobox(
           selectedValues.length > 0
         ) {
           selectedValues = selectedValues.slice(0, -1);
+          syncFormValue();
           renderTags();
           syncSelectedState();
           current.onSelect?.([...selectedValues]);
@@ -447,6 +480,7 @@ export function createCombobox(
         selectedValues = Array.isArray(value) ? [...value] : value ? [String(value)] : [];
         renderTags();
         syncSelectedState();
+        syncFormValue();
       } else {
         singleValue = Array.isArray(value) ? (value[0] ?? "") : String(value);
         const matched = allOptions().find((opt) => getOptionValue(opt) === singleValue);
@@ -454,6 +488,7 @@ export function createCombobox(
           input.value = matched ? getOptionLabel(matched) : singleValue;
         }
         syncSelectedState();
+        syncFormValue();
       }
     },
     update(nextOptions?: Partial<AeComboboxOptions>) {
@@ -465,6 +500,9 @@ export function createCombobox(
         nextOptions.forceFallback !== undefined &&
         nextOptions.forceFallback !== current.forceFallback;
       current = { ...current, ...nextOptions };
+      if (nextOptions.name !== undefined) {
+        syncFormValue();
+      }
       if (nextOptions.multiple !== undefined) {
         isMultiple = nextOptions.multiple;
       }
@@ -486,6 +524,24 @@ export function createCombobox(
       activeComboboxes.delete(root);
     },
   };
+
+  // Initial selection: [data-selected] options, root data-value, else legacy input text equal to an option value.
+  if (input) {
+    const preselected = allOptions().filter((opt) => opt.hasAttribute("data-selected"));
+    const rootValue = root.dataset.value;
+    if (preselected.length > 0 || rootValue !== undefined) {
+      const values = preselected.length > 0 ? preselected.map(getOptionValue) : [rootValue ?? ""];
+      handle.setValue(isMultiple ? values : (values[0] ?? ""));
+    } else if (
+      input.value &&
+      !isMultiple &&
+      allOptions().some((opt) => getOptionValue(opt) === input.value)
+    ) {
+      handle.setValue(input.value);
+    } else {
+      syncFormValue();
+    }
+  }
 
   activeComboboxes.set(root, handle);
   return handle;
