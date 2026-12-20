@@ -248,8 +248,9 @@
     text-align: end;
   }
 
-  /* Widths come from header cells, so separate tables line up. */
+  /* Widths come from header cells, so separate tables line up; min-width 0 because max-content makes Firefox give the first column the full width. */
   .ae-table--fixed {
+    min-width: 0;
     table-layout: fixed;
   }
 
