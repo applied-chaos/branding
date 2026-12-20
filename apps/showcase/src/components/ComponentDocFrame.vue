@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useTheme } from "@applied-entropy/vue";
 import type { AeInitOptions } from "@applied-entropy/web";
-import { computed, useSlots } from "vue";
+import { computed, inject, useSlots } from "vue";
+import { DOC_FOCUS_KEY, familyDocs } from "../registry/components.js";
 import ApiTable from "./ApiTable.vue";
 import DemoStage from "./DemoStage.vue";
 import type {
@@ -49,6 +50,11 @@ const props = withDefaults(defineProps<ComponentDocFrameProps>(), {
 });
 
 const slots = useSlots();
+const focus = inject(DOC_FOCUS_KEY, undefined);
+const focused = computed(() => (focus?.value?.anchor ? focus.value : undefined));
+const related = computed(() =>
+  focused.value ? familyDocs(focused.value.page).filter((doc) => doc !== focused.value) : [],
+);
 const { isDark, toggleTheme } = useTheme();
 
 const hasApiContent = computed(
@@ -68,7 +74,7 @@ const hasApiContent = computed(
   <article class="sc-doc">
     <header class="sc-doc__header">
       <div class="sc-doc__head-row">
-        <h1>{{ title }}</h1>
+        <h1>{{ focused?.name ?? title }}</h1>
         <button
           type="button"
           class="ae-btn ae-btn--ghost ae-btn--sm"
@@ -80,7 +86,7 @@ const hasApiContent = computed(
           <span>{{ isDark ? "Light theme" : "Dark theme" }}</span>
         </button>
       </div>
-      <p class="ae-lead sc-doc__lead">{{ description }}</p>
+      <p v-if="!focused" class="ae-lead sc-doc__lead">{{ description }}</p>
       <p v-if="packagePath" class="sc-doc__meta">
         Package entrypoint: <code>{{ packagePath }}</code>
       </p>
@@ -107,6 +113,20 @@ const hasApiContent = computed(
       </DemoStage>
       <slot />
     </div>
+
+    <section v-if="related.length > 0" class="sc-doc__related" aria-labelledby="sc-related">
+      <h2 id="sc-related">Related components</h2>
+      <div class="ae-cluster">
+        <a
+          v-for="doc in related"
+          :key="doc.slug"
+          class="ae-btn ae-btn--secondary ae-btn--sm"
+          :href="`#/components/${doc.slug}`"
+        >
+          {{ doc.name }}
+        </a>
+      </div>
+    </section>
 
     <section v-if="hasApiContent" class="sc-doc__api" aria-label="API reference">
       <h2>API reference</h2>

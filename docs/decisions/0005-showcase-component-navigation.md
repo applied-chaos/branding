@@ -12,7 +12,10 @@ Date: 2026-12-20
 3. **Pages and URLs stay as they are.** Existing slugs keep working. `#/components/<alias>` (a component name or anchor such as `wizard` or `description-list`) redirects to the page and section that holds it.
 4. **Showcase chrome uses AE components**: `AeSidebar`, `AeSearch` (filter by component name or category) and `AeBreadcrumb` above each doc page.
 
+5. **One page per component** (amended 2026-12-20). Each entry is its own route, `#/components/<slugified name>`. The Components page renders the family page with that entry in focus: `DemoStage` shows only the focused demo, and `ComponentDocFrame` titles the page with the component's name and links to its related components. Old family URLs, with or without `?section=`, redirect (history replace) to the component they name, or to the family's first component. A page with no `components` stays one page under its own slug.
+6. **Top bar is `AeNavbar`** (sticky, spectrum rule), with its own menu toggle on narrow screens.
+
 ## Consequences
 - Adding a demo means adding its entry to the page's `components`; `test/component-nav.browser.test.ts` fails if an anchor has no matching `DemoStage` or `id`.
 - `llms.txt` lists each page's components so agents can find them by name.
-- Splitting combined pages into one page per component stays possible later without changing links, because links point at the component anchor.
+- The source files stay grouped by family. The API reference on a component page still covers the whole family. Tests that exercise every demo of a family mount the family page directly (`test/familyHost.ts`).

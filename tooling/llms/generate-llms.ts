@@ -1178,8 +1178,16 @@ export function generateLlmCorpus(
   const specialist = componentDocs.filter((c) => c.meta.tier === "specialist");
 
   const link = (relPath: string): string => `${siteUrl}${relPath}`;
+  // Mirrors toAnchor() in apps/showcase/src/registry/components.ts: one Showcase page per component.
+  const componentSlug = (name: string): string =>
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   const contains = (meta: ComponentPageMeta): string =>
-    meta.components.length > 0 ? ` Contains: ${meta.components.join(", ")}.` : "";
+    meta.components.length > 0
+      ? ` Components: ${meta.components.map((name) => `${name} (\`#/components/${componentSlug(name)}\`)`).join(", ")}.`
+      : "";
 
   const llmsTxtLines: string[] = [
     "# Applied Entropy Design System",

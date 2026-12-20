@@ -10,17 +10,5 @@ export default defineComponentPage({
   category: "TV (10-foot)",
   icon: "device-tv",
   order: 100,
-  components: [
-    { name: "Start here", anchor: "tv-start" },
-    { name: "Stage and safe area", anchor: "tv-stage" },
-    { name: "Waves", anchor: "tv-waves" },
-    { name: "Focus and controls", anchor: "tv-focus" },
-    { name: "Cross bar", anchor: "tv-crossbar" },
-    { name: "Shelves and drawer", anchor: "tv-single" },
-    { name: "Poster grid and A–Z rail", anchor: "tv-grid" },
-    { name: "TV music", anchor: "tv-music" },
-    { name: "TV video", anchor: "tv-video" },
-    { name: "TV sign-in", anchor: "tv-signin" },
-  ],
   component: TvReferencePage,
 });

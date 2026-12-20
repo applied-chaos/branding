@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { AeToasts, useTheme } from "@applied-entropy/vue";
-import { computed } from "vue";
+import { AeNavbar, AeToasts, useTheme } from "@applied-entropy/vue";
+import { computed, ref } from "vue";
 import { brandAssets } from "./lib/brandAssets.js";
 import BrandBoardPage from "./pages/BrandBoardPage.vue";
 import BrandGuidelinesPage from "./pages/BrandGuidelinesPage.vue";
@@ -22,9 +22,11 @@ const activeFullPageExample = computed(() => {
   return page?.fullPage ? page : undefined;
 });
 
+const menuOpen = ref(false);
+
 function handleNavClick(href: string): void {
-  const path = href.replace(/^#/, "");
-  navigate(path);
+  menuOpen.value = false;
+  navigate(href.replace(/^#/, ""));
 }
 </script>
 
@@ -70,65 +72,50 @@ function handleNavClick(href: string): void {
   <div v-else class="sc-shell">
     <a class="ae-skip-link" href="#main">Skip to content</a>
 
-    <header class="sc-topbar">
-      <div class="sc-topbar__inner">
-        <a
-          class="sc-brand-link"
-          href="#/brand-board"
-          aria-label="Applied Entropy Design System home"
-          @click.prevent="navigate('/brand-board')"
+    <AeNavbar v-model:open="menuOpen" sticky spectrum brand-href="#/brand-board">
+      <template #brand>
+        <img
+          class="ae-logo--light"
+          :src="brandAssets.lockupHorizontalLight"
+          alt="Applied Entropy"
+          width="184"
+          height="30"
+        />
+        <img
+          class="ae-logo--dark"
+          :src="brandAssets.lockupHorizontalDark"
+          alt="Applied Entropy"
+          width="184"
+          height="30"
+        />
+      </template>
+      <template #links>
+        <ul class="ae-navbar__links">
+          <li v-for="item in SHOWCASE_NAV" :key="item.section">
+            <a
+              :href="item.href"
+              :aria-current="route.section === item.section ? 'page' : undefined"
+              @click.prevent="handleNavClick(item.href)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        </ul>
+      </template>
+      <template #actions>
+        <button
+          type="button"
+          class="ae-btn ae-btn--ghost ae-btn--sm"
+          data-shell-theme-toggle
+          :aria-pressed="isDark ? 'true' : 'false'"
+          :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+          @click="toggleTheme()"
         >
-          <img
-            class="ae-logo--light"
-            :src="brandAssets.lockupHorizontalLight"
-            alt="Applied Entropy"
-            width="184"
-            height="30"
-          />
-          <img
-            class="ae-logo--dark"
-            :src="brandAssets.lockupHorizontalDark"
-            alt="Applied Entropy"
-            width="184"
-            height="30"
-          />
-        </a>
-
-        <nav aria-label="Primary">
-          <ul class="sc-nav">
-            <li v-for="item in SHOWCASE_NAV" :key="item.section">
-              <a
-                class="sc-nav__link"
-                :href="item.href"
-                :aria-current="route.section === item.section ? 'page' : undefined"
-                @click.prevent="handleNavClick(item.href)"
-              >
-                {{ item.label }}
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <div class="sc-topbar__actions">
-          <button
-            type="button"
-            class="ae-btn ae-btn--ghost ae-btn--sm"
-            data-shell-theme-toggle
-            :aria-pressed="isDark ? 'true' : 'false'"
-            :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
-            @click="toggleTheme()"
-          >
-            <i
-              class="ae-i ae-i--sm"
-              :class="isDark ? 'ae-i-sun' : 'ae-i-moon'"
-              aria-hidden="true"
-            />
-            <span>{{ isDark ? "Light" : "Dark" }}</span>
-          </button>
-        </div>
-      </div>
-      <hr class="ae-spectrum-rule" />
-    </header>
+          <i class="ae-i ae-i--sm" :class="isDark ? 'ae-i-sun' : 'ae-i-moon'" aria-hidden="true" />
+          <span>{{ isDark ? "Light" : "Dark" }}</span>
+        </button>
+      </template>
+    </AeNavbar>
 
     <main id="main" class="sc-main" tabindex="-1">
       <BrandBoardPage
@@ -145,7 +132,7 @@ function handleNavClick(href: string): void {
         v-else-if="route.section === 'components'"
         :slug="route.slug"
         :section-anchor="route.sectionAnchor"
-        @navigate="(path, anchor) => navigate(path, anchor)"
+        @navigate="(path, anchor, replace) => navigate(path, anchor, replace)"
       />
       <ExamplesPage
         v-else-if="route.section === 'examples'"

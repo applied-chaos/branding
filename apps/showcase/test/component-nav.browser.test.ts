@@ -7,6 +7,7 @@ import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/in
 import App from "../src/App.vue";
 import {
   COMPONENT_CATEGORIES,
+  componentDocs,
   componentNavGroups,
   componentPages,
   toAnchor,
@@ -65,16 +66,34 @@ describe("Components navigation", () => {
     expect(componentNavGroups().map((group) => group.name)).not.toContain("Other");
   });
 
-  it("deep-links each component from the sidebar, filters it, and resolves aliases", async () => {
+  it("gives every demo exactly one component page with a unique slug", () => {
+    const slugs = componentDocs.map((doc) => doc.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const source of Object.values(sources)) {
+      const titles = [...source.matchAll(/<DemoStage[^>]*?\s+title="([^"]+)"/gs)].map((m) =>
+        toAnchor(m[1]!),
+      );
+      const page = componentPages.find((p) =>
+        p.components?.some((entry) => titles.includes(entry.anchor)),
+      );
+      if (!page) continue;
+      const anchors = page.components!.map((entry) => entry.anchor);
+      for (const title of titles) expect(anchors, `${page.slug}: ${title}`).toContain(title);
+    }
+  });
+
+  it("renders one component per page and redirects old family URLs and aliases", async () => {
     window.location.hash = "#/components/steps-wizard?section=interactive-wizard";
     const { fixture, wrapper } = mountApp();
     await nextTick();
     await nextTick();
 
-    const current = wrapper.find('.ae-sidebar a[aria-current="page"]');
-    expect(current.text()).toBe("Wizard");
-    expect(document.getElementById("interactive-wizard")).not.toBeNull();
-    expect(wrapper.find(".ae-breadcrumb").text()).toContain("Wizard");
+    expect(window.location.hash).toBe("#/components/wizard");
+    expect(wrapper.find("h1").text()).toBe("Wizard");
+    expect(wrapper.findAll(".sc-stage")).toHaveLength(1);
+    expect(wrapper.find('.ae-sidebar a[aria-current="page"]').text()).toBe("Wizard");
+    expect(wrapper.find(".ae-breadcrumb").text()).toContain("Navigation");
+    expect(wrapper.find(".sc-doc__related").text()).toContain("Steps");
     await assertAccessible(fixture.root);
 
     const filter = wrapper.find("[data-component-filter] input, input[data-component-filter]");
@@ -82,12 +101,19 @@ describe("Components navigation", () => {
     const labels = wrapper.findAll(".ae-sidebar__link").map((link) => link.text());
     expect(labels).toEqual(["Code block and terminal"]);
 
-    window.location.hash = "#/components/description-list";
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    await nextTick();
-    await nextTick();
-    expect(window.location.hash).toBe(
-      "#/components/lists-stats-timeline?section=description-lists",
-    );
+    for (const [from, to] of [
+      ["#/components/lists-stats-timeline", "#/components/list"],
+      [
+        "#/components/lists-stats-timeline?section=description-lists",
+        "#/components/description-list",
+      ],
+      ["#/components/interactive-wizard", "#/components/wizard"],
+    ]) {
+      window.location.hash = from!;
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      await nextTick();
+      await nextTick();
+      expect(window.location.hash).toBe(to);
+    }
   });
 });
