@@ -3,7 +3,7 @@ import { createAppliedEntropy } from "@applied-entropy/vue";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
-import App from "../src/App.vue";
+import App from "./familyHost.js";
 import "../src/styles/showcase.css";
 
 const cleanups: Array<() => void> = [];

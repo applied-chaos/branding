@@ -1,4 +1,5 @@
-import type { ComponentTier, ShowcaseComponentEntry, ShowcaseComponentPage } from "./types.js";
+import type { InjectionKey, Ref } from "vue";
+import type { ComponentTier, ShowcaseComponentPage } from "./types.js";
 
 const modules = import.meta.glob<{ default: ShowcaseComponentPage }>(
   "../pages/components/*.page.ts",
@@ -42,51 +43,78 @@ export function findComponentPage(slug: string): ShowcaseComponentPage | undefin
   return componentPages.find((page) => page.slug === slug);
 }
 
-export interface ComponentNavItem {
+/** One component: its own page, rendered from the family page that holds its demo. */
+export interface ComponentDoc {
+  slug: string;
+  name: string;
+  anchor: string;
+  category: string;
   page: ShowcaseComponentPage;
-  entry: ShowcaseComponentEntry;
 }
 
 export interface ComponentNavGroup {
   name: string;
-  items: ComponentNavItem[];
+  docs: ComponentDoc[];
 }
 
-/** Entries for a page, falling back to the page itself when it lists none. */
-export function pageEntries(page: ShowcaseComponentPage): readonly ShowcaseComponentEntry[] {
-  return page.components?.length ? page.components : [{ name: page.title, anchor: "" }];
-}
+/** Set by the Components page; DemoStage shows only the focused anchor, ComponentDocFrame titles the page with it. */
+export const DOC_FOCUS_KEY: InjectionKey<Ref<ComponentDoc | undefined>> = Symbol("sc-doc-focus");
 
 function categoryOf(name: string): string {
   return (COMPONENT_CATEGORIES as readonly string[]).includes(name) ? name : "Other";
 }
 
-/** Sidebar groups: every component entry under its category, in page order. */
-export function componentNavGroups(
-  pages: readonly ShowcaseComponentPage[] = componentPages,
-): ComponentNavGroup[] {
-  const groups = new Map<string, ComponentNavItem[]>(
-    [...COMPONENT_CATEGORIES, "Other"].map((name) => [name, []]),
-  );
-  for (const page of pages) {
-    for (const entry of pageEntries(page)) {
-      groups.get(categoryOf(entry.category ?? page.category))!.push({ page, entry });
-    }
-  }
-  return [...groups]
-    .filter(([, items]) => items.length > 0)
-    .map(([name, items]) => ({ name, items }));
+/** A page with no `components` is one doc covering the whole page. */
+export const componentDocs: readonly ComponentDoc[] = componentPages.flatMap((page) =>
+  page.components?.length
+    ? page.components.map((entry) => ({
+        slug: toAnchor(entry.name),
+        name: entry.name,
+        anchor: entry.anchor,
+        category: categoryOf(entry.category ?? page.category),
+        page,
+      }))
+    : [
+        {
+          slug: page.slug,
+          name: page.title,
+          anchor: "",
+          category: categoryOf(page.category),
+          page,
+        },
+      ],
+);
+
+export function findComponentDoc(slug: string): ComponentDoc | undefined {
+  return componentDocs.find((doc) => doc.slug === slug);
 }
 
-/** Resolves `#/components/<alias>` (e.g. "wizard", "code-block") to the page and anchor holding it. */
-export function findComponentAlias(alias: string): ComponentNavItem | undefined {
-  const key = toAnchor(alias);
-  for (const page of componentPages) {
-    for (const entry of page.components ?? []) {
-      if (toAnchor(entry.name) === key || entry.anchor === key) {
-        return { page, entry };
-      }
-    }
-  }
-  return undefined;
+export function familyDocs(page: ShowcaseComponentPage): ComponentDoc[] {
+  return componentDocs.filter((doc) => doc.page === page);
+}
+
+export function componentNavGroups(): ComponentNavGroup[] {
+  return [...COMPONENT_CATEGORIES, "Other"]
+    .map((name) => ({ name, docs: componentDocs.filter((doc) => doc.category === name) }))
+    .filter((group) => group.docs.length > 0);
+}
+
+/**
+ * Maps any components URL to a doc. `redirect` is true when the URL is an old family page
+ * (`#/components/steps-wizard?section=interactive-wizard`) or an alias (`interactive-wizard`).
+ */
+export function resolveComponentRoute(
+  slug: string,
+  section: string | null,
+): { doc: ComponentDoc; redirect: boolean } | undefined {
+  const family = findComponentPage(slug);
+  const inFamily = family ? familyDocs(family) : [];
+  const bySection = section ? inFamily.find((doc) => doc.anchor === section) : undefined;
+  if (bySection) return { doc: bySection, redirect: true };
+  const direct = findComponentDoc(slug);
+  if (direct) return { doc: direct, redirect: section !== null && direct.anchor !== "" };
+  if (inFamily[0]) return { doc: inFamily[0], redirect: true };
+  const key = toAnchor(slug);
+  const alias = componentDocs.find((doc) => doc.anchor === key || doc.slug === key);
+  return alias ? { doc: alias, redirect: true } : undefined;
 }

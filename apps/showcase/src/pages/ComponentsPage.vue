@@ -6,17 +6,14 @@ import {
   type AeBreadcrumbItem,
   type AeSidebarSection,
 } from "@applied-entropy/vue";
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from "vue";
 import {
-  COMPONENT_CATEGORIES,
+  DOC_FOCUS_KEY,
   componentNavGroups,
-  componentPages,
-  findComponentAlias,
-  findComponentPage,
-  pageEntries,
+  resolveComponentRoute,
   toAnchor,
+  type ComponentDoc,
 } from "../registry/components.js";
-import type { ShowcaseComponentEntry, ShowcaseComponentPage } from "../registry/types.js";
 
 const props = defineProps<{
   slug: string | null;
@@ -24,46 +21,35 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  navigate: [path: string, sectionAnchor?: string | null];
+  navigate: [path: string, sectionAnchor?: string | null, replace?: boolean];
 }>();
 
 const query = ref("");
 const navOpen = ref(true);
 let wideQuery: MediaQueryList | undefined;
 
-const activePage = computed(() => (props.slug ? findComponentPage(props.slug) : undefined));
-const alias = computed(() =>
-  props.slug && !activePage.value ? findComponentAlias(props.slug) : undefined,
+const resolved = computed(() =>
+  props.slug ? resolveComponentRoute(props.slug, props.sectionAnchor ?? null) : undefined,
 );
+const activeDoc = computed(() => (resolved.value?.redirect ? undefined : resolved.value?.doc));
+provide(DOC_FOCUS_KEY, activeDoc);
 
-function tierLabel(page: ShowcaseComponentPage): string {
-  if (page.tier === "specialist") return "Specialist";
-  return page.subpath ? `Tier 2 · ${page.subpath}` : `Tier ${page.tier}`;
+function tierLabel(doc: ComponentDoc): string {
+  if (doc.page.tier === "specialist") return "Specialist";
+  return doc.page.subpath ? `Tier 2 · ${doc.page.subpath}` : `Tier ${doc.page.tier}`;
 }
-
-function entryHref(page: ShowcaseComponentPage, entry: ShowcaseComponentEntry): string {
-  return entry.anchor
-    ? `#/components/${page.slug}?section=${encodeURIComponent(entry.anchor)}`
-    : `#/components/${page.slug}`;
-}
-
-const currentAnchor = computed(() => {
-  const page = activePage.value;
-  if (!page) return null;
-  return props.sectionAnchor ?? pageEntries(page)[0]?.anchor ?? null;
-});
 
 const sidebarSections = computed<AeSidebarSection[]>(() => {
   const needle = query.value.trim().toLowerCase();
   return componentNavGroups()
     .map((group) => {
-      const items = group.items
-        .filter(({ entry }) => `${entry.name} ${group.name}`.toLowerCase().includes(needle))
-        .map(({ page, entry }) => ({
-          id: `${page.slug}:${entry.anchor}`,
-          label: entry.name,
-          href: entryHref(page, entry),
-          current: page.slug === props.slug && entry.anchor === currentAnchor.value,
+      const items = group.docs
+        .filter((doc) => `${doc.name} ${group.name}`.toLowerCase().includes(needle))
+        .map((doc) => ({
+          id: doc.slug,
+          label: doc.name,
+          href: `#/components/${doc.slug}`,
+          current: doc === activeDoc.value,
         }));
       return {
         id: group.name,
@@ -75,30 +61,21 @@ const sidebarSections = computed<AeSidebarSection[]>(() => {
     .filter((section) => section.items.length > 0);
 });
 
-const pageGroups = computed(() => {
-  const known: readonly string[] = COMPONENT_CATEGORIES;
-  return [...COMPONENT_CATEGORIES, "Other"]
-    .map((name) => ({
-      name,
-      pages: componentPages.filter(
-        (page) => (known.includes(page.category) ? page.category : "Other") === name,
-      ),
-    }))
-    .filter((group) => group.pages.length > 0);
-});
+const breadcrumbs = computed<AeBreadcrumbItem[]>(() =>
+  activeDoc.value
+    ? [
+        { label: "Components", href: "#/components" },
+        { label: activeDoc.value.category },
+        { label: activeDoc.value.name, current: true },
+      ]
+    : [],
+);
 
-const breadcrumbs = computed<AeBreadcrumbItem[]>(() => {
-  const page = activePage.value;
-  if (!page) return [];
-  const entry = pageEntries(page).find((item) => item.anchor === props.sectionAnchor);
-  return [
-    { label: "Components", href: "#/components" },
-    { label: page.title, href: `#/components/${page.slug}`, current: !entry },
-    ...(entry ? [{ label: entry.name, current: true }] : []),
-  ];
-});
-
-function scrollToAnchor(): void {
+function settle(): void {
+  if (resolved.value?.redirect) {
+    emit("navigate", `/components/${resolved.value.doc.slug}`, null, true);
+    return;
+  }
   void nextTick(() => {
     const target = props.sectionAnchor ? document.getElementById(props.sectionAnchor) : null;
     if (target) target.scrollIntoView({ block: "start" });
@@ -106,18 +83,11 @@ function scrollToAnchor(): void {
   });
 }
 
-function followAlias(): boolean {
-  if (!alias.value) return false;
-  emit("navigate", `/components/${alias.value.page.slug}`, alias.value.entry.anchor);
-  return true;
-}
-
 watch(
   () => [props.slug, props.sectionAnchor] as const,
   () => {
-    if (followAlias()) return;
     if (wideQuery && !wideQuery.matches) navOpen.value = false;
-    scrollToAnchor();
+    settle();
   },
 );
 
@@ -129,7 +99,7 @@ onMounted(() => {
   wideQuery = window.matchMedia("(width >= 1000px)");
   syncWide();
   wideQuery.addEventListener("change", syncWide);
-  if (!followAlias() && props.sectionAnchor) scrollToAnchor();
+  if (resolved.value?.redirect || props.sectionAnchor) settle();
 });
 
 onBeforeUnmount(() => wideQuery?.removeEventListener("change", syncWide));
@@ -161,12 +131,12 @@ onBeforeUnmount(() => wideQuery?.removeEventListener("change", syncWide));
       </details>
 
       <div>
-        <template v-if="activePage">
+        <template v-if="activeDoc">
           <AeBreadcrumb class="sc-doc-breadcrumb" :items="breadcrumbs" />
-          <component :is="activePage.component" />
+          <component :is="activeDoc.page.component" :key="activeDoc.slug" />
         </template>
 
-        <div v-else-if="slug && !alias" class="ae-card">
+        <div v-else-if="slug && !resolved" class="ae-card">
           <div class="ae-card__body">
             <h1>Component not found</h1>
             <p class="ae-muted">
@@ -190,37 +160,32 @@ onBeforeUnmount(() => wideQuery?.removeEventListener("change", syncWide));
               <strong>Native Helpers</strong> (<code>@applied-entropy/web</code>) and self-contained
               <strong>Vue Components</strong>
               (<code>@applied-entropy/vue</code>), rendered against shared layered
-              <strong>Core Styles</strong>. Each demo shows the native HTML and the Vue usage side
+              <strong>Core Styles</strong>. Each page shows the native HTML and the Vue usage side
               by side.
             </p>
           </header>
 
           <section
-            v-for="group in pageGroups"
+            v-for="group in componentNavGroups()"
             :key="group.name"
             class="sc-category"
             :aria-labelledby="`cat-${toAnchor(group.name)}`"
           >
             <h2 :id="`cat-${toAnchor(group.name)}`">{{ group.name }}</h2>
             <ul class="sc-catalogue">
-              <li v-for="page in group.pages" :key="page.slug">
+              <li v-for="doc in group.docs" :key="doc.slug">
                 <a
                   class="sc-catalogue__card"
-                  :href="`#/components/${page.slug}`"
-                  @click.prevent="emit('navigate', `/components/${page.slug}`)"
+                  :href="`#/components/${doc.slug}`"
+                  @click.prevent="emit('navigate', `/components/${doc.slug}`)"
                 >
                   <div class="sc-catalogue__head">
                     <span class="sc-catalogue__title">
-                      <i class="ae-i" :class="`ae-i-${page.icon}`" aria-hidden="true" />
-                      {{ page.title }}
+                      <i class="ae-i" :class="`ae-i-${doc.page.icon}`" aria-hidden="true" />
+                      {{ doc.name }}
                     </span>
-                    <span class="ae-badge ae-badge--info">{{ tierLabel(page) }}</span>
+                    <span class="ae-badge ae-badge--info">{{ tierLabel(doc) }}</span>
                   </div>
-                  <p class="sc-catalogue__summary">{{ page.summary }}</p>
-                  <p v-if="page.components?.length" class="sc-catalogue__summary">
-                    <strong>Contains:</strong>
-                    {{ page.components.map((entry) => entry.name).join(" · ") }}
-                  </p>
                 </a>
               </li>
             </ul>

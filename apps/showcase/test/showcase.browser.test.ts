@@ -40,7 +40,7 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
     await nextTick();
 
     expect(wrapper.find(".ae-spectrum-rule").exists()).toBe(true);
-    const navLinks = wrapper.findAll("header nav a.sc-nav__link");
+    const navLinks = wrapper.findAll(".ae-navbar__links a");
     expect(navLinks.map((link) => link.text().trim())).toEqual([
       "Brand Board",
       "Brand Guidelines",
@@ -80,7 +80,7 @@ describe("Showcase shell, Brand Board, and Brand Guidelines", () => {
     await nextTick();
 
     const guidelinesLink = wrapper
-      .findAll("header nav a.sc-nav__link")
+      .findAll(".ae-navbar__links a")
       .find((link) => link.text().trim() === "Brand Guidelines");
     expect(guidelinesLink).toBeDefined();
 

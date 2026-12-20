@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import { nextTick } from "vue";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
-import App from "../src/App.vue";
+import App from "./familyHost.js";
 import "../src/styles/showcase.css";
 
 const cleanups: Array<() => void> = [];
