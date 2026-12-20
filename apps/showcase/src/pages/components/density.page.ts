@@ -7,7 +7,7 @@ export default defineComponentPage({
   summary:
     "Opt-in compact density for app chrome: one data-density attribute (or AeAppShell density) sets prose and body text to the UI size.",
   tier: 1,
-  category: "Navigation",
+  category: "Layout and app shell",
   icon: "layout-dashboard",
   order: 61,
   component: DensityDocPage,
