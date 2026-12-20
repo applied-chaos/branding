@@ -86,6 +86,10 @@
     border-bottom: 1px solid var(--ae-border);
   }
 
+  .ae-table--top :is(tbody, tfoot) :is(th, td) {
+    vertical-align: top;
+  }
+
   .ae-table thead th {
     height: auto;
     padding-block: 9px;
@@ -166,6 +170,25 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ae-table tbody tr[data-dragging] > * {
+    background-color: var(--ae-selected);
+  }
+
+  /* Drop line drawn as a background so the row height never shifts. */
+  .ae-table tbody tr[data-drop] > * {
+    background-image: linear-gradient(var(--ae-accent), var(--ae-accent));
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+  }
+
+  .ae-table tbody tr[data-drop="before"] > * {
+    background-position: top;
+  }
+
+  .ae-table tbody tr[data-drop="after"] > * {
+    background-position: bottom;
+  }
+
   .ae-table tbody tr[data-selected] > *,
   .ae-table tbody tr:has(.ae-table__check input:checked) > * {
     background: var(--ae-selected);
@@ -181,9 +204,61 @@
     margin-block: -8px;
   }
 
+  .ae-table .ae-table__handle {
+    position: relative;
+    width: 28px;
+    padding: 0;
+  }
+
+  /* The whole cell is the grip, so its hit area matches the row height. Specific enough to beat the --links stacking rule. */
+  .ae-table .ae-table__handle > .ae-table__grip {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--ae-muted);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ae-table .ae-table__grip:hover {
+    color: var(--ae-fg);
+  }
+
+  .ae-table .ae-table__grip:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .ae-table tbody tr[data-dragging] .ae-table__grip {
+    color: var(--ae-fg);
+    cursor: grabbing;
+  }
+
   .ae-table .ae-table__actions {
     width: 1px;
     text-align: end;
+  }
+
+  /* Widths come from header cells, so separate tables line up. */
+  .ae-table--fixed {
+    table-layout: fixed;
+  }
+
+  .ae-table--fixed .ae-table__check {
+    width: 52px;
+  }
+
+  .ae-table--fixed .ae-table__actions {
+    width: var(--ae-table-actions-width, 64px);
   }
 
   .ae-table__sort {
@@ -356,6 +431,20 @@
     .ae-table--stack tr > .ae-table__actions {
       width: auto;
       text-align: start;
+    }
+
+    /* A 44px grip cell shares the first line with the row name. */
+    .ae-table--stack tr > .ae-table__handle {
+      flex: 0 0 44px;
+      box-sizing: border-box;
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0;
+    }
+
+    .ae-table--stack tr > .ae-table__handle + * {
+      flex: 1 0 calc(100% - 44px);
+      box-sizing: border-box;
     }
 
     .ae-table--stack td[data-label]::before {

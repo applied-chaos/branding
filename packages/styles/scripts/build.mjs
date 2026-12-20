@@ -14,6 +14,7 @@ const entries = [
   "fonts.css",
   "icons.css",
   "charts.css",
+  "diagram.css",
   "logs.css",
   "media.css",
   "planning.css",

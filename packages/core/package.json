@@ -30,6 +30,10 @@
       "types": "./dist/content.d.ts",
       "import": "./dist/content.js"
     },
+    "./diagram": {
+      "types": "./dist/diagram.d.ts",
+      "import": "./dist/diagram.js"
+    },
     "./logs": {
       "types": "./dist/logs.d.ts",
       "import": "./dist/logs.js"
@@ -47,5 +51,8 @@
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "elkjs": "^0.11.1"
   }
 }

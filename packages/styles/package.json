@@ -26,6 +26,7 @@
     "./fonts.css": "./dist/fonts.css",
     "./icons.css": "./dist/icons.css",
     "./charts": "./dist/charts.css",
+    "./diagram": "./dist/diagram.css",
     "./logs": "./dist/logs.css",
     "./media": "./dist/media.css",
     "./planning": "./dist/planning.css",

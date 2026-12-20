@@ -41,6 +41,19 @@
     font-size: 16px;
   }
 
+  .ae-input--auto {
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+  }
+
+  @supports (field-sizing: content) {
+    .ae-input--auto:not([size]) {
+      field-sizing: content;
+      min-inline-size: 8ch;
+    }
+  }
+
   .ae-input--mono {
     font-family: var(--ae-font-mono);
     font-size: 13.5px;

@@ -642,7 +642,9 @@ function extractComponentDoc(
   const stages: DemoStageDoc[] = stageNodes.map((stage) => ({
     title: asString(readPropValue(stage, "title", decls, assetPaths)) ?? "Example",
     description: asString(readPropValue(stage, "description", decls, assetPaths)),
-    nativeHtml: asString(readPropValue(stage, "native-html", decls, assetPaths)),
+    nativeHtml:
+      asString(readPropValue(stage, "html-code", decls, assetPaths)) ??
+      asString(readPropValue(stage, "native-html", decls, assetPaths)),
     vueCode: asString(readPropValue(stage, "vue-code", decls, assetPaths)),
   }));
 

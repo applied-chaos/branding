@@ -210,6 +210,13 @@ const propsApi: ApiPropRow[] = [
     description: "Switches to Red Hat Mono for hostnames, paths, config snippets, and hex values.",
   },
   {
+    name: "AeInput / AeSelect: autoWidth",
+    type: "boolean",
+    default: "false",
+    description:
+      "Adds ae-input--auto / ae-select--auto so short values (a port, a priority) size to their content instead of the full field width.",
+  },
+  {
     name: "AeTextarea: autoGrow / maxHeight",
     type: "boolean / number",
     default: "false / 320",
@@ -291,7 +298,8 @@ const classesApi: ApiClassRow[] = [
   },
   {
     className: ".ae-input / .ae-textarea / .ae-select",
-    description: "Styled native controls with --sm, --lg, --mono, --auto, and --valid modifiers.",
+    description:
+      "Styled native controls with --sm, --lg, --mono, --auto, and --valid modifiers. .ae-input--auto sizes to its value (min 8ch, max 100%) via field-sizing: content; a size attribute fixes its width instead.",
   },
   {
     className: ".ae-input-group / .ae-search / .ae-password",

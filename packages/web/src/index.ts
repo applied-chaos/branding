@@ -95,6 +95,7 @@ import {
   type AeFilterSelectOption,
   type AeFilterSelectOptions,
 } from "./filterSelect.js";
+import { createCellmap, initCellmaps, type AeCellmapHandle } from "./cellmap.js";
 import { createGauge, initGauges, type AeGaugeHandle, type AeGaugeOptions } from "./gauge.js";
 import {
   createCharacterCounter,
@@ -162,6 +163,7 @@ import {
   type AeSaveBarOptions,
 } from "./savebar.js";
 import { createSearch, initSearches, type AeSearchHandle, type AeSearchOptions } from "./search.js";
+import { createStackbarGroup, initStackbarGroups, type AeStackbarGroupHandle } from "./stackbar.js";
 import {
   createStepper,
   initSteppers,
@@ -238,9 +240,11 @@ const DEFAULT_WIDGETS: ReadonlyArray<readonly [string, AeWidgetInitializer]> = [
   ["dismiss", initDismiss],
   ["accordion", initAccordions],
   ["gauge", initGauges],
+  ["cellmap", initCellmaps],
   ["toolbar", initToolbars],
   ["popover", initPopovers],
   ["tooltip", initTooltips],
+  ["stackbar-group", initStackbarGroups],
   ["modal", initModals],
   ["drawer", initDrawers],
   ["toast", initToasts],
@@ -310,6 +314,7 @@ export {
   createAppShell,
   createAutoGrow,
   createBanner,
+  createCellmap,
   createCharacterCounter,
   createCheckAllGroup,
   createCodeBlock,
@@ -337,6 +342,7 @@ export {
   createRating,
   createSaveBar,
   createSearch,
+  createStackbarGroup,
   createStepper,
   createTable,
   createTabs,
@@ -392,6 +398,7 @@ export {
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
   type AeDatePickerHandle,
+  type AeCellmapHandle,
   type AeDatePickerOptions,
   type AeDatePickerValue,
   type AeDisclosureToggleHandle,
@@ -436,6 +443,7 @@ export {
   type AeSaveBarOptions,
   type AeSearchHandle,
   type AeSearchOptions,
+  type AeStackbarGroupHandle,
   type AeStepperHandle,
   type AeStepperOptions,
   type AeTableHandle,

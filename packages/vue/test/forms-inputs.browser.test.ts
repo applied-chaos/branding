@@ -494,4 +494,27 @@ describe("Vue form structure, AeField auto-wiring, and text inputs", () => {
     expect(wrapper.classes()).toContain("ae-input-group--auto");
     expect(mount(AeInputGroup).classes()).not.toContain("ae-input-group--auto");
   });
+
+  it("AeInput autoWidth renders ae-input--auto with native parity", () => {
+    const fixture = mountFixture(`
+      <div style="width: 440px">
+        <input class="ae-input ae-input--auto" id="native-auto" type="number" value="10" aria-label="Priority (Native)" />
+        <div id="vue-auto"></div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+    const wrapper = mount(AeInput, {
+      props: { autoWidth: true, type: "number", modelValue: "10" },
+      attrs: { "aria-label": "Priority (Vue)" },
+      attachTo: fixture.root.querySelector("#vue-auto")!,
+    });
+    cleanups.push(() => wrapper.unmount());
+
+    expect(wrapper.classes()).toContain("ae-input--auto");
+    expect(mount(AeInput).classes()).not.toContain("ae-input--auto");
+    assertVisualParity(
+      fixture.root.querySelector<HTMLElement>("#native-auto")!,
+      wrapper.element as HTMLElement,
+    );
+  });
 });

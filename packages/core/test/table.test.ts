@@ -4,10 +4,17 @@ import {
   compareSortValues,
   computeTableSelectionState,
   formatBulkSelectionCount,
+  formatTableReorderAnnouncement,
   getNextSortDirection,
   getNextSortState,
   getSortIconName,
+  getTableDropEdge,
+  getTableDropIndex,
+  getTableSelectionGesture,
+  moveTableRow,
   parseSortableNumber,
+  resolveTableReorderKey,
+  selectTableRowRange,
   sortTableRows,
   toggleAllTableSelection,
   toggleTableRowSelection,
@@ -112,5 +119,53 @@ describe("Headless Core: table helpers", () => {
 
     expect(formatBulkSelectionCount(1, "en-GB")).toBe("1 selected");
     expect(formatBulkSelectionCount(1200, "en-GB")).toBe("1,200 selected");
+  });
+
+  it("moves rows, resolves Alt+arrow keys and drop positions, and formats the announcement", () => {
+    expect(moveTableRow(["a", "b", "c", "d"], 0, 2)).toEqual(["b", "c", "a", "d"]);
+    expect(moveTableRow(["a", "b", "c", "d"], 3, 0)).toEqual(["d", "a", "b", "c"]);
+
+    expect(resolveTableReorderKey("ArrowUp", true, 2, 4)).toBe(1);
+    expect(resolveTableReorderKey("ArrowDown", true, 2, 4)).toBe(3);
+    expect(resolveTableReorderKey("Home", true, 2, 4)).toBe(0);
+    expect(resolveTableReorderKey("End", true, 2, 4)).toBe(3);
+    expect(resolveTableReorderKey("ArrowDown", true, 3, 4)).toBeNull();
+    expect(resolveTableReorderKey("ArrowUp", true, 0, 4)).toBeNull();
+    expect(resolveTableReorderKey("ArrowUp", false, 2, 4)).toBeNull();
+    expect(resolveTableReorderKey("x", true, 2, 4)).toBeNull();
+
+    const mids = [10, 30, 50, 70];
+    expect(getTableDropIndex(mids, 0, 5)).toBe(0);
+    expect(getTableDropIndex(mids, 0, 55)).toBe(2);
+    expect(getTableDropIndex(mids, 0, 99)).toBe(3);
+    expect(getTableDropIndex(mids, 3, 25)).toBe(1);
+    expect(getTableDropEdge(2, 2)).toBeNull();
+    expect(getTableDropEdge(2, 0)).toBe("before");
+    expect(getTableDropEdge(0, 2)).toBe("after");
+
+    expect(formatTableReorderAnnouncement("Web", 1, 5)).toBe("Moved Web to position 2 of 5.");
+  });
+
+  it("selects and deselects anchor-to-target ranges and maps modifier gestures", () => {
+    const keys = ["a", "b", "c", "d", "e"];
+    const sorted = (set: Set<string>) => Array.from(set).sort();
+
+    expect(sorted(selectTableRowRange(new Set(["a"]), keys, "b", "d", true))).toEqual([
+      "a",
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "d", "b", true))).toEqual(["b", "c", "d"]);
+    expect(sorted(selectTableRowRange(new Set(keys), keys, "e", "c", false))).toEqual(["a", "b"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "gone", "c", true))).toEqual(["c"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, null, "c", true))).toEqual(["c"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "c", "c", true))).toEqual(["c"]);
+
+    const none = { shiftKey: false, metaKey: false, ctrlKey: false };
+    expect(getTableSelectionGesture(none)).toBeNull();
+    expect(getTableSelectionGesture({ ...none, shiftKey: true, metaKey: true })).toBe("range");
+    expect(getTableSelectionGesture({ ...none, metaKey: true })).toBe("toggle");
+    expect(getTableSelectionGesture({ ...none, ctrlKey: true })).toBe("toggle");
   });
 });

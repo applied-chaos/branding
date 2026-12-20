@@ -1,6 +1,6 @@
 import "@applied-entropy/styles/all.css";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import { createTable, createTree, init } from "../src/index.js";
 
@@ -162,6 +162,113 @@ describe("Native Helpers: Table", () => {
       expect(getComputedStyle(thead).display).toBe("none");
       expect(getComputedStyle(row).display).toBe("flex");
       expect(getComputedStyle(cell, "::before").content).toBe('"Suspended first"');
+    } finally {
+      await page.viewport(prevW, prevH);
+    }
+  });
+});
+
+function reorderFixture(): string {
+  const grip = (name: string) =>
+    `<td class="ae-table__handle"><button type="button" class="ae-table__grip" aria-label="Move ${name}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"><i class="ae-i ae-i-grip-vertical" aria-hidden="true"></i></button></td>`;
+  const rows = ["Web", "SSH", "DNS", "Deny all"]
+    .map(
+      (name, index) =>
+        `<tr data-key="r${index + 1}">${grip(name)}<th scope="row"><a class="ae-table__link" href="#r${index + 1}">${name}</a></th><td data-label="Action">Allow</td></tr>`,
+    )
+    .join("");
+  return `
+    <main>
+      <div class="ae-table-wrap" role="region" aria-label="Firewall rules" tabindex="0">
+        <table class="ae-table ae-table--links ae-table--stack" data-ae-reorder>
+          <caption class="ae-visually-hidden">Firewall rules</caption>
+          <thead><tr><th scope="col" class="ae-table__handle"><span class="ae-visually-hidden">Reorder</span></th><th scope="col">Rule</th><th scope="col">Action</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </main>
+  `;
+}
+
+describe("Native Helpers: Table reorder", () => {
+  it("moves rows with Alt+Arrow keys, keeps focus, announces, and emits ae:reorder", async () => {
+    const fixture = mountFixture(reorderFixture());
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const events: unknown[] = [];
+    table.addEventListener("ae:reorder", (ev) => events.push((ev as CustomEvent).detail));
+    const names = () =>
+      Array.from(table.querySelectorAll("tbody th")).map((th) => th.textContent?.trim());
+
+    const grip = table.querySelectorAll<HTMLButtonElement>(".ae-table__grip")[0]!;
+    grip.focus();
+    grip.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true }),
+    );
+    expect(names()).toEqual(["SSH", "Web", "DNS", "Deny all"]);
+    expect(document.activeElement).toBe(grip);
+    expect(events[0]).toEqual({ from: 0, to: 1, order: ["r2", "r1", "r3", "r4"] });
+    expect(document.querySelector('[data-ae-live-region="polite"]')?.textContent).toBe(
+      "Moved Web to position 2 of 4.",
+    );
+
+    grip.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    grip.dispatchEvent(new KeyboardEvent("keydown", { key: "End", altKey: true, bubbles: true }));
+    expect(names()).toEqual(["SSH", "DNS", "Deny all", "Web"]);
+    expect(events).toHaveLength(2);
+
+    await assertAccessible(fixture.root);
+  });
+
+  it("drags a row by its grip with the pointer, above the stretched row link", async () => {
+    const fixture = mountFixture(reorderFixture());
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const events: Array<{ from: number; to: number }> = [];
+    table.addEventListener("ae:reorder", (ev) => events.push((ev as CustomEvent).detail));
+    const grips = table.querySelectorAll<HTMLButtonElement>(".ae-table__grip");
+    const box = grips[0]!.getBoundingClientRect();
+    expect(
+      document
+        .elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        ?.closest(".ae-table__grip"),
+    ).toBe(grips[0]);
+
+    // Drop just below the midpoint of the third row.
+    const target = table.querySelectorAll<HTMLElement>(".ae-table__link")[2]!;
+    const row = target.closest("tr")!.getBoundingClientRect();
+    const link = target.getBoundingClientRect();
+    await userEvent.dragAndDrop(grips[0]!, target, {
+      targetPosition: { x: 4, y: row.top + row.height / 2 - link.top + 2 },
+    });
+    expect(
+      Array.from(table.querySelectorAll<HTMLTableRowElement>("tbody tr")).map(
+        (tr) => tr.dataset.key,
+      ),
+    ).toEqual(["r2", "r3", "r1", "r4"]);
+    expect(events[0]).toMatchObject({ from: 0, to: 2 });
+    expect(table.querySelector("[data-dragging], [data-drop]")).toBeNull();
+    expect(window.location.hash).not.toBe("#r1");
+  });
+
+  it("keeps the grip beside the row name in the stacked layout", async () => {
+    const fixture = mountFixture(reorderFixture());
+    cleanups.push(fixture.cleanup);
+    const prevW = window.innerWidth;
+    const prevH = window.innerHeight;
+    try {
+      await page.viewport(420, 800);
+      const row = fixture.root.querySelector("tbody tr")!;
+      const grip = row.querySelector(".ae-table__handle")!.getBoundingClientRect();
+      const name = row.querySelector("th")!.getBoundingClientRect();
+      expect(Math.abs(grip.top - name.top)).toBeLessThan(12);
+      expect(name.left).toBeGreaterThanOrEqual(grip.right - 1);
     } finally {
       await page.viewport(prevW, prevH);
     }
@@ -395,4 +502,107 @@ describe("Native Helpers: Data display accessibility", () => {
       await assertAccessible(fixture.root);
     });
   }
+});
+
+describe("Native Helpers: Table range selection", () => {
+  const rowsHtml = ["alpha", "bravo", "charlie", "delta", "echo"]
+    .map(
+      (name) =>
+        `<tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select ${name}"></label></td><th scope="row"><a class="ae-table__link" href="#${name}">${name}</a></th><td><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Edit ${name}</button></td></tr>`,
+    )
+    .join("");
+
+  function mountRangeTable() {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-root">
+          <div class="ae-table-bulk" id="bulk-range" role="region" aria-label="Bulk actions" hidden>
+            <span class="ae-table-bulk__count" data-count aria-live="polite">0 selected</span>
+          </div>
+          <div class="ae-table-wrap" role="region" aria-label="Hosts" tabindex="0">
+            <table class="ae-table ae-table--hover ae-table--links" data-ae-bulk="bulk-range">
+              <caption class="ae-visually-hidden">Hosts</caption>
+              <thead><tr>
+                <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all hosts"></label></th>
+                <th scope="col">Host</th><th scope="col"><span class="ae-visually-hidden">Actions</span></th>
+              </tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const checks = Array.from(table.querySelectorAll<HTMLInputElement>("tbody input"));
+    const count = fixture.root.querySelector<HTMLElement>("[data-count]")!;
+    const events: number[] = [];
+    table.addEventListener("ae:selection-change", (ev) => {
+      events.push((ev as CustomEvent<{ selectedCount: number }>).detail.selectedCount);
+    });
+    const selected = () => checks.map((c) => c.checked);
+    return { fixture, table, checks, count, events, selected };
+  }
+
+  it("shift-clicks select and deselect ranges from the anchor with one event per gesture", async () => {
+    const { fixture, checks, count, events, selected } = mountRangeTable();
+
+    await userEvent.click(checks[1]!);
+    await userEvent.click(checks[3]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([false, true, true, true, false]);
+    expect(count.textContent).toBe("3 selected");
+    expect(events).toEqual([1, 3]);
+    expect(window.getSelection()?.toString()).toBe("");
+
+    await userEvent.click(checks[0]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([true, true, true, true, false]);
+
+    await userEvent.click(checks[2]!);
+    await userEvent.click(checks[3]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([true, true, false, false, false]);
+    expect(count.textContent).toBe("2 selected");
+
+    checks[4]!.focus();
+    await userEvent.keyboard(" ");
+    expect(checks[4]!.checked).toBe(true);
+    checks[2]!.focus();
+    await userEvent.keyboard("{Shift>} {/Shift}");
+    expect(selected()).toEqual([true, true, true, true, true]);
+    expect(count.textContent).toBe("5 selected");
+
+    await assertAccessible(fixture.root);
+  });
+
+  it("cmd/ctrl-click toggles a row without following its link; anchor resets when its row goes", async () => {
+    const { table, checks, count, events, selected } = mountRangeTable();
+    const startHash = location.hash;
+    const link = table.querySelector<HTMLAnchorElement>('a[href="#bravo"]')!;
+    let edits = 0;
+    table.querySelector("tbody button")!.addEventListener("click", () => (edits += 1));
+
+    await userEvent.click(link, { modifiers: ["ControlOrMeta"] });
+    expect(location.hash).toBe(startHash);
+    expect(selected()).toEqual([false, true, false, false, false]);
+    expect(count.textContent).toBe("1 selected");
+    expect(events).toEqual([1]);
+
+    await userEvent.click(table.querySelector('a[href="#delta"]')!, { modifiers: ["Shift"] });
+    expect(location.hash).toBe(startHash);
+    expect(selected()).toEqual([false, true, true, true, false]);
+
+    await userEvent.click(link, { modifiers: ["ControlOrMeta"] });
+    expect(selected()).toEqual([false, false, true, true, false]);
+
+    await userEvent.click(table.querySelector("tbody button")!, { modifiers: ["ControlOrMeta"] });
+    expect(edits).toBe(1);
+    expect(checks[0]!.checked).toBe(false);
+
+    checks[1]!.closest("tr")!.remove();
+    await userEvent.click(checks[4]!, { modifiers: ["Shift"] });
+    expect(checks[4]!.checked).toBe(true);
+    expect(checks[0]!.checked).toBe(false);
+    expect(count.textContent).toBe("3 selected");
+  });
 });

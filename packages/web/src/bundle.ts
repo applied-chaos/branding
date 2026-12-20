@@ -8,6 +8,7 @@ import {
   createAppShell,
   createAutoGrow,
   createBanner,
+  createCellmap,
   createCharacterCounter,
   createCheckAllGroup,
   createCodeBlock,
@@ -35,6 +36,7 @@ import {
   createRating,
   createSaveBar,
   createSearch,
+  createStackbarGroup,
   createStepper,
   createTable,
   createTabs,
@@ -58,9 +60,13 @@ import {
   toast,
   toggleTheme,
 } from "./index.js";
+import { attachChartTooltips, initCharts, mountChart } from "./charts.js";
 
 export {
   announce,
+  attachChartTooltips,
+  initCharts,
+  mountChart,
   clearToasts,
   confirm,
   createAccordion,
@@ -69,6 +75,7 @@ export {
   createAppShell,
   createAutoGrow,
   createBanner,
+  createCellmap,
   createCharacterCounter,
   createCheckAllGroup,
   createCodeBlock,
@@ -96,6 +103,7 @@ export {
   createRating,
   createSaveBar,
   createSearch,
+  createStackbarGroup,
   createStepper,
   createTable,
   createTabs,
@@ -123,6 +131,7 @@ export {
 if (typeof document !== "undefined") {
   const run = () => {
     init(document);
+    initCharts(document);
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run, { once: true });

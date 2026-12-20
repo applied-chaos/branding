@@ -38,6 +38,12 @@ export {
   type AeChoiceCardProps,
 } from "./AeChoiceCard.vue";
 export { default as AeChoiceGrid, type AeChoiceGridProps } from "./AeChoiceGrid.vue";
+export {
+  default as AeCellmap,
+  type AeCellmapCell,
+  type AeCellmapLegendItem,
+  type AeCellmapProps,
+} from "./AeCellmap.vue";
 export { default as AeCodeBlock, type AeCodeBlockProps } from "./AeCodeBlock.vue";
 export { default as AeColorInput, type AeColorInputProps } from "./AeColorInput.vue";
 export {
@@ -120,6 +126,11 @@ export { default as AeSkipLink, type AeSkipLinkProps } from "./AeSkipLink.vue";
 export { default as AeSpinner, type AeSpinnerProps } from "./AeSpinner.vue";
 export { default as AeSplitButton, type AeSplitButtonProps } from "./AeSplitButton.vue";
 export {
+  default as AeStackbar,
+  type AeStackbarProps,
+  type AeStackbarSegment,
+} from "./AeStackbar.vue";
+export {
   default as AeStat,
   type AeStatProps,
   type AeStatTrendDirection,
@@ -131,7 +142,12 @@ export { default as AeStepper, type AeStepperProps } from "./AeStepper.vue";
 export { default as AeSteps, type AeStep, type AeStepsProps } from "./AeSteps.vue";
 export { default as AeSubnav, type AeSubnavProps } from "./AeSubnav.vue";
 export { default as AeSwitch, type AeSwitchProps } from "./AeSwitch.vue";
-export { default as AeTable, type AeTableColumn, type AeTableProps } from "./AeTable.vue";
+export {
+  default as AeTable,
+  type AeTableColumn,
+  type AeTableProps,
+  type AeTableReorderDetail,
+} from "./AeTable.vue";
 export { default as AeTabs, type AeTabItem, type AeTabsProps } from "./AeTabs.vue";
 export { default as AeTag, type AeTagProps } from "./AeTag.vue";
 export { default as AeTagsInput, type AeTagsInputProps } from "./AeTagsInput.vue";

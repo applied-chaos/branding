@@ -123,6 +123,7 @@
     .ae-steps:not(.ae-steps--vertical) .ae-steps__item {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto auto;
+      align-content: start;
       gap: var(--ae-space-2) 0;
     }
 

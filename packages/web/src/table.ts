@@ -1,12 +1,21 @@
 import {
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
   formatBulkSelectionCount,
+  formatTableReorderAnnouncement,
   getNextSortDirection,
   getSortIconName,
+  getTableDropEdge,
+  getTableDropIndex,
+  getTableSelectionGesture,
+  moveTableRow,
+  resolveTableReorderKey,
+  selectTableRowRange,
   sortTableRows,
   type AeHandle,
   type AeSortDirection,
   type AeSortState,
+  type AeTableReorderDetail,
   type AeTableSelectionState,
 } from "@applied-entropy/core";
 import { markInitialized, queryAllMatching, type AeInitContext } from "./lifecycle.js";
@@ -17,6 +26,7 @@ export interface AeTableOptions {
   locale?: string;
   onSort?: (state: AeSortState & { columnIndex: number }) => void;
   onSelectionChange?: (state: AeTableSelectionState, selectedRows: HTMLTableRowElement[]) => void;
+  onReorder?: (detail: AeTableReorderDetail) => void;
 }
 
 export interface AeTableHandle extends AeHandle<AeTableOptions> {
@@ -29,6 +39,9 @@ export interface AeTableHandle extends AeHandle<AeTableOptions> {
 
 const handledTableEvents = new WeakSet<Event>();
 const boundTableRoots = new WeakMap<EventTarget, { count: number; controller: AbortController }>();
+const handledGestureEvents = new WeakSet<Event>();
+const rangeAnchors = new WeakMap<HTMLTableElement, HTMLInputElement>();
+const pendingRangeChecks = new WeakMap<HTMLTableElement, HTMLInputElement>();
 
 function resolveLocale(table: HTMLTableElement, explicit?: string): string {
   return explicit ?? table.closest("[lang]")?.getAttribute("lang") ?? document.documentElement.lang;
@@ -55,6 +68,119 @@ function getHeaderCheckbox(table: HTMLTableElement): HTMLInputElement | null {
 function getRowCheckboxes(table: HTMLTableElement): HTMLInputElement[] {
   return Array.from(
     table.querySelectorAll<HTMLInputElement>('tbody input[type="checkbox"]:not(:disabled)'),
+  );
+}
+
+function applyRowSelection(
+  table: HTMLTableElement,
+  checkbox: HTMLInputElement,
+  selected: boolean,
+  extend: boolean,
+): void {
+  const boxes = getRowCheckboxes(table);
+  const keys = boxes.map((_, index) => String(index));
+  const anchor = rangeAnchors.get(table);
+  const anchorIndex = extend && anchor ? boxes.indexOf(anchor) : -1;
+  const next = selectTableRowRange(
+    new Set(keys.filter((_, index) => boxes[index]!.checked)),
+    keys,
+    anchorIndex < 0 ? null : String(anchorIndex),
+    String(boxes.indexOf(checkbox)),
+    selected,
+  );
+  boxes.forEach((box, index) => {
+    box.checked = next.has(String(index));
+  });
+  if (anchorIndex < 0) {
+    rangeAnchors.set(table, checkbox);
+  }
+}
+
+function bindSelectionGestures(
+  target: EventTarget,
+  signal: AbortSignal,
+  resolveTable: (el: Element) => HTMLTableElement | null,
+): void {
+  const resolveRow = (event: Event) => {
+    const el = event.target;
+    if (!(el instanceof Element)) {
+      return null;
+    }
+    const table = resolveTable(el);
+    const row = el.closest<HTMLTableRowElement>("tbody tr");
+    if (!table || !row || row.closest("table") !== table) {
+      return null;
+    }
+    return { el, table, row };
+  };
+  const rowCheckbox = (row: HTMLTableRowElement) =>
+    row.querySelector<HTMLInputElement>('.ae-table__check input[type="checkbox"]:not(:disabled)');
+
+  target.addEventListener(
+    "mousedown",
+    (event) => {
+      const hit = resolveRow(event);
+      if (!hit || !(event as MouseEvent).shiftKey) {
+        return;
+      }
+      // Shift-click would otherwise extend the text selection across rows.
+      event.preventDefault();
+      if (hit.el.closest(".ae-table__check")) {
+        rowCheckbox(hit.row)?.focus({ preventScroll: true });
+      }
+    },
+    { capture: true, signal },
+  );
+
+  target.addEventListener(
+    "keydown",
+    (event) => {
+      const hit = resolveRow(event);
+      const key = event as KeyboardEvent;
+      if (hit && key.key === " " && key.shiftKey && hit.el instanceof HTMLInputElement) {
+        pendingRangeChecks.set(hit.table, hit.el);
+      }
+    },
+    { capture: true, signal },
+  );
+
+  target.addEventListener(
+    "click",
+    (event) => {
+      if (handledGestureEvents.has(event)) {
+        return;
+      }
+      const hit = resolveRow(event);
+      if (!hit) {
+        return;
+      }
+      handledGestureEvents.add(event);
+      const { el, table, row } = hit;
+      const mouse = event as MouseEvent;
+      if (el instanceof HTMLInputElement && el.type === "checkbox") {
+        const extend = mouse.shiftKey || pendingRangeChecks.get(table) === el;
+        pendingRangeChecks.delete(table);
+        applyRowSelection(table, el, el.checked, extend);
+        return;
+      }
+      const control = el.closest(AE_TABLE_ROW_CONTROL_SELECTOR);
+      if (control) {
+        if (mouse.shiftKey && control instanceof HTMLLabelElement && control.control) {
+          pendingRangeChecks.set(table, control.control as HTMLInputElement);
+        }
+        return;
+      }
+      const gesture = getTableSelectionGesture(mouse);
+      const checkbox = rowCheckbox(row);
+      if (!gesture || !checkbox) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      applyRowSelection(table, checkbox, !checkbox.checked, gesture === "range");
+      checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    { capture: true, signal },
   );
 }
 
@@ -170,6 +296,114 @@ function applySortOnHeader(
   return detail;
 }
 
+function getBodyRows(row: HTMLTableRowElement): HTMLTableRowElement[] {
+  return Array.from((row.parentElement as HTMLTableSectionElement).rows);
+}
+
+function getRowLabel(row: HTMLTableRowElement): string {
+  const cell = row.querySelector("th") ?? row.cells[1] ?? row;
+  return cell.textContent?.trim() ?? "";
+}
+
+function moveRow(
+  table: HTMLTableElement,
+  row: HTMLTableRowElement,
+  to: number,
+  options: AeTableOptions = {},
+): void {
+  const rows = getBodyRows(row);
+  const from = rows.indexOf(row);
+  if (to === from) {
+    return;
+  }
+  const keys = rows.map((r, index) => r.dataset.key ?? String(index));
+  const others = rows.filter((r) => r !== row);
+  row.parentElement?.insertBefore(row, others[to] ?? null);
+  const detail: AeTableReorderDetail = { from, to, order: moveTableRow(keys, from, to) };
+  table.dispatchEvent(new CustomEvent("ae:reorder", { bubbles: true, detail }));
+  announce(formatTableReorderAnnouncement(getRowLabel(row), to, rows.length), "polite");
+  options.onReorder?.(detail);
+}
+
+function getGrip(event: Event): { grip: HTMLElement; row: HTMLTableRowElement } | null {
+  const raw = event.target;
+  const grip = raw instanceof Element ? raw.closest<HTMLElement>("tbody .ae-table__grip") : null;
+  const row = grip?.closest("tr");
+  return grip && row ? { grip, row } : null;
+}
+
+function handleReorderKeydown(
+  table: HTMLTableElement,
+  event: KeyboardEvent,
+  options: AeTableOptions = {},
+): void {
+  const hit = getGrip(event);
+  if (!hit) {
+    return;
+  }
+  const rows = getBodyRows(hit.row);
+  const to = resolveTableReorderKey(event.key, event.altKey, rows.indexOf(hit.row), rows.length);
+  if (to === null) {
+    return;
+  }
+  event.preventDefault();
+  moveRow(table, hit.row, to, options);
+  // Moving the row drops focus; keep it on the grip that moved.
+  hit.grip.focus();
+}
+
+function startReorderDrag(
+  table: HTMLTableElement,
+  event: PointerEvent,
+  options: AeTableOptions = {},
+): void {
+  const hit = getGrip(event);
+  if (!hit || event.button !== 0) {
+    return;
+  }
+  const { grip, row } = hit;
+  const rows = getBodyRows(row);
+  const from = rows.indexOf(row);
+  // ponytail: midpoints measured once, so scrolling mid-drag skews the target; re-measure on scroll if needed.
+  const midpoints = rows.map((r) => {
+    const box = r.getBoundingClientRect();
+    return box.top + box.height / 2;
+  });
+  event.preventDefault();
+  grip.focus();
+  grip.setPointerCapture(event.pointerId);
+  row.setAttribute("data-dragging", "");
+
+  let to = from;
+  let marked: HTMLTableRowElement | undefined;
+  const drag = new AbortController();
+  grip.addEventListener(
+    "pointermove",
+    (move) => {
+      to = getTableDropIndex(midpoints, from, move.clientY);
+      marked?.removeAttribute("data-drop");
+      marked = undefined;
+      const edge = getTableDropEdge(from, to);
+      if (edge) {
+        marked = rows[to];
+        marked?.setAttribute("data-drop", edge);
+      }
+    },
+    { signal: drag.signal },
+  );
+  const end = (commit: boolean) => {
+    drag.abort();
+    row.removeAttribute("data-dragging");
+    marked?.removeAttribute("data-drop");
+    if (commit) {
+      moveRow(table, row, to, options);
+      grip.focus();
+    }
+  };
+  grip.addEventListener("pointerup", () => end(true), { signal: drag.signal });
+  grip.addEventListener("pointercancel", () => end(false), { signal: drag.signal });
+}
+
 function readSortState(table: HTMLTableElement): AeSortState | null {
   const active = table.querySelector<HTMLTableCellElement>(
     'th[aria-sort="ascending"], th[aria-sort="descending"]',
@@ -236,6 +470,10 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
     { signal: controller.signal },
   );
 
+  bindSelectionGestures(table, controller.signal, (el) =>
+    el.closest("table") === table ? table : null,
+  );
+
   table.addEventListener(
     "change",
     (event) => {
@@ -258,6 +496,28 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
           new CustomEvent("ae:selection-change", { bubbles: true, detail: state }),
         );
         current.onSelectionChange?.(state, selectedRows);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  table.addEventListener(
+    "keydown",
+    (event) => {
+      if (!handledTableEvents.has(event)) {
+        handledTableEvents.add(event);
+        handleReorderKeydown(table, event, current);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  table.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!handledTableEvents.has(event)) {
+        handledTableEvents.add(event);
+        startReorderDrag(table, event, current);
       }
     },
     { signal: controller.signal },
@@ -290,6 +550,9 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
   for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-bulk]")) {
     markInitialized(table, "table-bulk");
     syncTableBulkDom(table);
+  }
+  for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-reorder]")) {
+    markInitialized(table, "table-reorder");
   }
 
   const target: EventTarget = root;
@@ -336,6 +599,10 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
     { signal: controller.signal },
   );
 
+  bindSelectionGestures(target, controller.signal, (el) =>
+    el.closest<HTMLTableElement>("table[data-ae-bulk]"),
+  );
+
   target.addEventListener(
     "change",
     (event) => {
@@ -362,6 +629,30 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
     { signal: controller.signal },
   );
 
+  target.addEventListener(
+    "keydown",
+    (event) => {
+      const table = getReorderTable(event);
+      if (table) {
+        handledTableEvents.add(event);
+        handleReorderKeydown(table, event as KeyboardEvent);
+      }
+    },
+    { signal: controller.signal },
+  );
+
+  target.addEventListener(
+    "pointerdown",
+    (event) => {
+      const table = getReorderTable(event);
+      if (table) {
+        handledTableEvents.add(event);
+        startReorderDrag(table, event as PointerEvent);
+      }
+    },
+    { signal: controller.signal },
+  );
+
   return () => {
     entry.count -= 1;
     if (entry.count <= 0) {
@@ -369,4 +660,11 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
       boundTableRoots.delete(target);
     }
   };
+}
+
+function getReorderTable(event: Event): HTMLTableElement | null {
+  if (handledTableEvents.has(event) || !(event.target instanceof Element)) {
+    return null;
+  }
+  return event.target.closest<HTMLTableElement>("table[data-ae-reorder]");
 }
