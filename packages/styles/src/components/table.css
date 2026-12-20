@@ -262,6 +262,10 @@
     width: var(--ae-table-actions-width, 64px);
   }
 
+  .ae-table--fixed .ae-table__name {
+    width: var(--ae-table-name-width, 30%);
+  }
+
   .ae-table__sort {
     display: inline-flex;
     align-items: center;

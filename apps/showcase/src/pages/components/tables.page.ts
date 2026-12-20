@@ -14,6 +14,7 @@ export default defineComponentPage({
     { name: "Table", anchor: "sortable-columns" },
     { name: "Row selection and bulk actions", anchor: "row-selection-and-bulk-actions" },
     { name: "Reorderable rows", anchor: "reorderable-rows" },
+    { name: "Tables across cards", anchor: "tables-that-line-up-across-cards" },
     { name: "Linked rows", anchor: "linked-rows-compact-bordered-stack-and-empty-state" },
   ],
   component: TablesDocPage,
