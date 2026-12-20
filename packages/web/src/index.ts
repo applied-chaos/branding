@@ -95,6 +95,7 @@ import {
   type AeFilterSelectOption,
   type AeFilterSelectOptions,
 } from "./filterSelect.js";
+import { createCellmap, initCellmaps, type AeCellmapHandle } from "./cellmap.js";
 import { createGauge, initGauges, type AeGaugeHandle, type AeGaugeOptions } from "./gauge.js";
 import {
   createCharacterCounter,
@@ -238,6 +239,7 @@ const DEFAULT_WIDGETS: ReadonlyArray<readonly [string, AeWidgetInitializer]> = [
   ["dismiss", initDismiss],
   ["accordion", initAccordions],
   ["gauge", initGauges],
+  ["cellmap", initCellmaps],
   ["toolbar", initToolbars],
   ["popover", initPopovers],
   ["tooltip", initTooltips],
@@ -310,6 +312,7 @@ export {
   createAppShell,
   createAutoGrow,
   createBanner,
+  createCellmap,
   createCharacterCounter,
   createCheckAllGroup,
   createCodeBlock,
@@ -392,6 +395,7 @@ export {
   type AeCopyButtonHandle,
   type AeCopyButtonOptions,
   type AeDatePickerHandle,
+  type AeCellmapHandle,
   type AeDatePickerOptions,
   type AeDatePickerValue,
   type AeDisclosureToggleHandle,

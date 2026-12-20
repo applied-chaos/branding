@@ -38,6 +38,12 @@ export {
   type AeChoiceCardProps,
 } from "./AeChoiceCard.vue";
 export { default as AeChoiceGrid, type AeChoiceGridProps } from "./AeChoiceGrid.vue";
+export {
+  default as AeCellmap,
+  type AeCellmapCell,
+  type AeCellmapLegendItem,
+  type AeCellmapProps,
+} from "./AeCellmap.vue";
 export { default as AeCodeBlock, type AeCodeBlockProps } from "./AeCodeBlock.vue";
 export { default as AeColorInput, type AeColorInputProps } from "./AeColorInput.vue";
 export {

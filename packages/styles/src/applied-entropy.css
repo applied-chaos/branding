@@ -25,6 +25,7 @@
 @import "./components/progress.css";
 @import "./components/meter.css";
 @import "./components/gauge.css";
+@import "./components/cellmap.css";
 @import "./components/popover.css";
 @import "./components/tooltip.css";
 @import "./components/modal.css";
