@@ -20,6 +20,7 @@ export interface AeTableColumn<T = Record<string, unknown>> {
   align?: "start" | "end";
   cellClass?: string;
   width?: string;
+  name?: boolean;
 }
 
 export interface AeTableProps<T = Record<string, unknown>> {
@@ -379,6 +380,7 @@ function getHeaderCellClass(column: AeTableColumn<T>) {
     column.numeric || column.align === "end" ? "ae-table__num" : undefined,
     column.hideNarrow ? "ae-hide-narrow" : undefined,
     column.truncate ? "ae-truncate" : undefined,
+    column.name ? "ae-table__name" : undefined,
     column.cellClass,
   ];
 }
@@ -489,7 +491,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               </button>
               <template v-else>{{ column.label }}</template>
             </th>
-            <th v-if="hasActions" scope="col">
+            <th v-if="hasActions" scope="col" class="ae-table__actions">
               <span class="ae-visually-hidden">{{ actionsLabel }}</span>
             </th>
           </tr>
