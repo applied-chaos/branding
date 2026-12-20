@@ -1,7 +1,7 @@
 import type { AeIconName } from "@applied-entropy/core";
 import type { Component } from "vue";
 
-export type Tier2Subpath = "/charts" | "/logs" | "/media" | "/planning" | "/content";
+export type Tier2Subpath = "/charts" | "/diagram" | "/logs" | "/media" | "/planning" | "/content";
 
 export type ComponentTier = 1 | 2 | "specialist";
 

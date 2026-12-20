@@ -37,6 +37,7 @@ import "@applied-entropy/styles/charts";
 | `@applied-entropy/styles/fonts.css`       | `@font-face` rules for self-hosted Red Hat Display, Text, and Mono `.woff2` variable fonts |
 | `@applied-entropy/styles/icons.css`       | CSS-mask Tabler `.ae-i-*` icon stylesheet                                                  |
 | `@applied-entropy/styles/charts`          | Tier 2 charts stylesheet                                                                   |
+| `@applied-entropy/styles/diagram`         | Tier 2 node-and-edge diagram stylesheet                                                    |
 | `@applied-entropy/styles/logs`            | Tier 2 log viewer, audit log, and build log stylesheet                                     |
 | `@applied-entropy/styles/media`           | Tier 2 gallery, lightbox, carousel, media players, and upload list stylesheet              |
 | `@applied-entropy/styles/planning`        | Tier 2 calendar, Kanban, task list, and Gantt stylesheet                                   |

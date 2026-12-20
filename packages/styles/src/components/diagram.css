@@ -1,0 +1,216 @@
+@layer ae.components {
+  .ae-diagram {
+    --ae-diagram-surface: var(--ae-bg);
+
+    display: grid;
+    gap: var(--ae-space-3);
+    min-width: 0;
+    margin: 0;
+  }
+
+  .ae-card .ae-diagram {
+    --ae-diagram-surface: var(--ae-panel);
+  }
+
+  .ae-diagram__caption {
+    color: var(--ae-fg);
+    font: 600 var(--ae-text-ui) / 1.4 var(--ae-font-text);
+  }
+
+  .ae-diagram__viewport {
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--ae-radius-control);
+  }
+
+  .ae-diagram__canvas {
+    position: relative;
+  }
+
+  .ae-diagram__group {
+    position: absolute;
+    box-sizing: border-box;
+    background: var(--ae-panel-sunken);
+    border: var(--ae-border-width) solid var(--ae-border);
+    border-radius: var(--ae-radius-card);
+  }
+
+  .ae-diagram__group-label {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    left: 14px;
+    overflow: hidden;
+    color: var(--ae-fg);
+    font: 600 var(--ae-text-micro) / 18px var(--ae-font-text);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ae-diagram__group-sub {
+    margin-left: 6px;
+    color: var(--ae-muted);
+    font-weight: 400;
+  }
+
+  .ae-diagram__edges {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ae-diagram__edge {
+    --ae-diagram-edge: var(--ae-muted);
+  }
+
+  .ae-diagram__edge--muted {
+    --ae-diagram-edge: color-mix(in srgb, var(--ae-muted) 45%, transparent);
+  }
+
+  .ae-diagram__edge--warning {
+    --ae-diagram-edge: var(--ae-warning);
+  }
+
+  .ae-diagram__edge--danger {
+    --ae-diagram-edge: var(--ae-danger);
+  }
+
+  .ae-diagram__line {
+    fill: none;
+    stroke: var(--ae-diagram-edge);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .ae-diagram__edge--dashed .ae-diagram__line {
+    stroke-dasharray: 5 4;
+  }
+
+  .ae-diagram__arrow {
+    fill: var(--ae-diagram-edge);
+  }
+
+  .ae-diagram__edge-label {
+    position: absolute;
+    padding: 0 4px;
+    color: var(--ae-muted);
+    background: var(--ae-diagram-surface);
+    border-radius: var(--ae-radius-xs);
+    font: 400 var(--ae-text-micro) / 18px var(--ae-font-text);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  :is(.ae-diagram__group, .ae-diagram__edge-label):is([data-depth="0"], [data-depth="2"]) {
+    background: var(--ae-panel-sunken);
+  }
+
+  :is(.ae-diagram__group, .ae-diagram__edge-label):is([data-depth="1"], [data-depth="3"]) {
+    background: var(--ae-panel);
+  }
+
+  .ae-diagram__node {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 12px;
+    color: var(--ae-fg);
+    background: var(--ae-panel);
+    border: var(--ae-border-width) solid var(--ae-border-strong);
+    border-radius: var(--ae-radius-control);
+    font: 400 var(--ae-text-caption) / 1.35 var(--ae-font-text);
+    text-decoration: none;
+  }
+
+  a.ae-diagram__node:hover {
+    border-color: var(--ae-accent);
+  }
+
+  .ae-diagram__node--current {
+    border: 2px solid var(--ae-fg);
+    box-shadow: var(--ae-shadow-control);
+  }
+
+  .ae-diagram__node > .ae-i {
+    flex: none;
+    color: var(--ae-muted);
+    font-size: 18px;
+  }
+
+  .ae-diagram__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ae-diagram__label,
+  .ae-diagram__sub {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ae-diagram__label {
+    font-weight: 600;
+  }
+
+  .ae-diagram__subline {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ae-diagram__sub {
+    color: var(--ae-muted);
+    font-size: var(--ae-text-micro);
+  }
+
+  .ae-diagram__subline > .ae-badge {
+    flex: none;
+  }
+
+  .ae-diagram__node > .ae-status {
+    flex: none;
+    gap: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.ae-diagram__node, .ae-diagram__edge, .ae-diagram__edge-label) {
+      transition: opacity var(--ae-duration-fast) var(--ae-ease);
+    }
+  }
+
+  .ae-diagram__canvas[data-focus]
+    :is(.ae-diagram__node, .ae-diagram__edge, .ae-diagram__edge-label):not([data-related]) {
+    opacity: 0.25;
+  }
+
+  .ae-diagram__skeleton {
+    display: flex;
+    gap: 64px;
+    align-items: center;
+    padding: var(--ae-space-2);
+  }
+
+  .ae-diagram__skeleton > .ae-skeleton {
+    flex: none;
+    width: 216px;
+    height: 56px;
+    border-radius: var(--ae-radius-control);
+  }
+
+  @media (forced-colors: active) {
+    .ae-diagram__line {
+      stroke: canvastext;
+    }
+
+    .ae-diagram__arrow {
+      fill: canvastext;
+    }
+  }
+}
