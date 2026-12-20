@@ -23,7 +23,7 @@
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-card);
     box-shadow: var(--ae-shadow-overlay);
-    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
+    font: 400 14px / 1.4 var(--ae-font-text);
     transform-origin: top;
     opacity: 0;
     scale: 0.98;
@@ -64,14 +64,14 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: var(--ae-item-height);
+    min-height: 34px;
     margin: 0;
     padding: 6px 10px;
     border: 0;
     border-radius: var(--ae-radius-control);
     background: transparent;
     color: var(--ae-fg);
-    font: 400 var(--ae-text-small) / 1.3 var(--ae-font-text);
+    font: 400 14px / 1.3 var(--ae-font-text);
     text-align: start;
     text-decoration: none;
     cursor: pointer;

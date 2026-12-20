@@ -2,7 +2,7 @@
   .ae-banner {
     padding: 8px var(--ae-gutter);
     border-bottom: var(--ae-border-width) solid color-mix(in srgb, currentcolor 55%, transparent);
-    font-size: var(--ae-text-small);
+    font-size: 14px;
     line-height: 1.5;
   }
 

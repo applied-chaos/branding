@@ -27,7 +27,7 @@
 
   .ae-card__title {
     margin: 0;
-    font: var(--ae-weight-display) var(--ae-text-card) / 1.25 var(--ae-font-display);
+    font: var(--ae-weight-display) 17px / 1.25 var(--ae-font-display);
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
   }
@@ -93,7 +93,7 @@
     padding: 5px 6px;
     border-radius: var(--ae-radius-control);
     color: var(--ae-muted);
-    font: 500 var(--ae-text-ui-label) / 1.2 var(--ae-font-text);
+    font: 500 13.5px / 1.2 var(--ae-font-text);
     text-decoration: none;
     transition:
       color var(--ae-duration-fast) var(--ae-ease),

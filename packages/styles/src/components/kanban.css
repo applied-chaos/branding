@@ -87,7 +87,7 @@
     flex: 1;
     min-width: 0;
     margin: 0;
-    font: 600 var(--ae-text-control) / 1.4 var(--ae-font-text);
+    font: 600 14.5px / 1.4 var(--ae-font-text);
   }
 
   .ae-kanban__move {

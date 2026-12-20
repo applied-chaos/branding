@@ -93,10 +93,10 @@
     display: flex;
     align-items: center;
     gap: var(--ae-space-3);
-    min-height: var(--ae-item-height);
+    min-height: 34px;
     padding: 0 10px;
     border-radius: var(--ae-radius-sm);
-    font-size: var(--ae-text-control);
+    font-size: 14.5px;
     cursor: pointer;
   }
 
@@ -185,7 +185,7 @@
   .ae-combobox__empty {
     padding: 10px;
     color: var(--ae-muted);
-    font-size: var(--ae-text-small);
+    font-size: 14px;
   }
 
   @media (forced-colors: active) {

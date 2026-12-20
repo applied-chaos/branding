@@ -29,7 +29,7 @@ The live interactive documentation, component reference, and full-page examples 
 _Avoid_: Styleguide, demo app, playground
 
 **Density**:
-The app type, control and spacing scale an app renders at: standard (default) or compact, set with `data-density="compact"`.
+Whether body and prose text render at the body size (standard, default) or the UI size (compact), set with `data-density="compact"`.
 _Avoid_: Dense mode, size, scale (when meaning density)
 
 **Platform Kit**:

@@ -310,26 +310,8 @@ The **Core Styles**, **Native Helpers**, and **Vue Components** cover applicatio
 - **Mixed containers:** page structure (page header, stats strip, form sections) sits open on the page, divided by rules and space; data objects (tables, charts, lists, alerts, choice cards) sit in cards (`.ae-card`, 10px, 1px border, flat). Never cards on cards. Tiles stay the brand stage for logos and assets.
 - **Current nav item:** a 2px cyan line (left edge in vertical nav, underline in horizontal nav and tabs), text 600 and a cyan icon. Never a tint. **Menu highlight:** a tint (`--ae-overlay-hover`). Selected rows and choices use `--ae-selected`. Never colour alone: pair with `aria-current`, `aria-selected` or `aria-pressed`.
 - **Breadcrumbs:** slashes, no icons, muted medium links, bold current page.
-- **Type:** UI is Red Hat Text 15px (`--ae-text-ui`), labels 13.5px/600, help 13px; counts and key caps may drop to 12px, never below. Compact density shifts this scale down (see Density). Page titles are calm: Display 800 at 28px (`--ae-text-page`). Card titles Display 800 at about 17px. Numbers in stats use Display 800 (`--ae-text-stat`, 30px).
-- **Density:** standard by default. Dense operator screens (dashboards, tables of VMs, wizards) opt in per app with `data-density="compact"` on `<html>` or the `.ae-app` (`AeAppShell` `density="compact"`); sign-in, settings-only and marketing pages stay standard. Compact overrides tokens only, never below 12px text or 24px targets:
-
-  | | Standard | Compact |
-  |---|---|---|
-  | UI text (`--ae-text-ui`) | 15px | 14px |
-  | Buttons, table cells (`--ae-text-control`) | 14.5px | 13.5px |
-  | Small text (`--ae-text-small`) | 14px | 13px |
-  | Field labels (`--ae-text-ui-label`) | 13.5px | 12.5px |
-  | Help, table heads (`--ae-text-caption`) | 13px | 12px |
-  | Badges, counts (`--ae-text-micro`) | 12px | 12px |
-  | Body in the app (`--ae-text-body`) | 17px | 15px |
-  | Card titles (`--ae-text-card`) | 17px | 15px |
-  | Page title (`--ae-text-page`) | 28px | 22px |
-  | Stat values (`--ae-text-stat`) | 30px | 24px |
-  | Controls sm / md / lg | 30 / 36 / 44px | 26 / 30 / 36px |
-  | Menu and nav items (`--ae-item-height`) | 34px | 28px |
-  | Table rows (`--ae-row-height`), cell padding | 44px, 16px | 34px, 12px |
-  | Card padding, navbar | 20px, 56px | 14px, 48px |
-  | Space 4 / 5 / 6 | 16 / 24 / 32px | 12 / 16 / 24px |
+- **Type:** UI is Red Hat Text 15px (`--ae-text-ui`), labels 13.5px/600, help 13px; counts and key caps may drop to 12px, never below. Page titles are calm: Display 800 at 28px (`--ae-text-page`). Card titles Display 800 at about 17px. Numbers in stats use Display 800 (`--ae-text-stat`, 30px).
+- **Density:** standard by default. Compact density (`data-density="compact"` on `<html>` or the `.ae-app`; `AeAppShell` `density="compact"`) sets body and prose text (`--ae-text-body`, 17px) to the UI size (`--ae-text-ui`, 15px), so paragraphs in app chrome match the controls around them. Nothing else changes: labels, help, tables, badges, controls and spacing keep their sizes. Use it in apps (such as homelab control panels); keep content, docs and marketing pages standard.
 - **Distilled:** one line of text per object; no decoration that repeats information (no counts the page already shows, no halo rings on status dots, no subtitle unless it adds something); one primary action per view.
 - **Table heads** are a band (Panel Sunken, foreground, 600, 13px). Cells sit in the middle of the row; a table whose rows hold two-line cells (a name with a sub-line, several addresses) uses `.ae-table--top` so every cell starts on the same line. Tables repeated one per card use `.ae-table--fixed` with the same header widths so their columns line up. **Alerts** are bordered (tone at about 55%) with a tint, compact, with an inline link action.
 - **Overlays and feedback:** toasts stack at most four (oldest dropped) and pause their timer while hovered or focused. The lightbox shows a loading status after a short delay and "This image could not be loaded." on error (`data-state` on `.ae-lightbox`, message in `.ae-lightbox__status`). The dropzone checks `accept`, `data-max-size` and `data-max-files`, and the tag input `data-max-tags` and `data-max-length`, with a clear inline error.

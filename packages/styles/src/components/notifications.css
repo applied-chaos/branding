@@ -44,7 +44,7 @@
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-card);
     box-shadow: var(--ae-shadow-overlay);
-    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
+    font: 400 14px / 1.4 var(--ae-font-text);
     transform-origin: top;
     opacity: 0;
     scale: 0.98;
@@ -80,7 +80,7 @@
 
   .ae-notifications__title {
     margin: 0;
-    font: var(--ae-weight-display) var(--ae-text-card) / 1.3 var(--ae-font-display);
+    font: var(--ae-weight-display) 17px / 1.3 var(--ae-font-display);
   }
 
   .ae-notifications__list {
@@ -107,7 +107,7 @@
     border-radius: var(--ae-radius-control);
     background: transparent;
     color: var(--ae-fg);
-    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
+    font: 400 14px / 1.4 var(--ae-font-text);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
@@ -159,7 +159,7 @@
 
   .ae-notifications__empty p {
     margin: 0;
-    font-size: var(--ae-text-ui-label);
+    font-size: 13.5px;
   }
 
   .ae-notifications__text strong {
@@ -191,7 +191,7 @@
     border-radius: var(--ae-radius-control);
     background: transparent;
     color: var(--ae-link);
-    font: 600 var(--ae-text-small) / 1.3 var(--ae-font-text);
+    font: 600 14px / 1.3 var(--ae-font-text);
     text-decoration: none;
     cursor: pointer;
   }

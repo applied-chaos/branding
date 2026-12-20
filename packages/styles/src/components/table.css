@@ -72,15 +72,15 @@
     margin: 0;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: var(--ae-text-control);
+    font-size: 14.5px;
     line-height: 1.4;
     white-space: nowrap;
   }
 
   .ae-table th,
   .ae-table td {
-    height: var(--ae-row-height);
-    padding: 6px var(--ae-cell-pad-x);
+    height: 44px;
+    padding: 6px 16px;
     text-align: start;
     vertical-align: middle;
     border-bottom: 1px solid var(--ae-border);
@@ -319,7 +319,7 @@
     color: var(--ae-fg);
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-control);
-    font-size: var(--ae-text-small);
+    font-size: 14px;
     font-weight: 600;
   }
 

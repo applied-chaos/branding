@@ -14,7 +14,7 @@
 
   .ae-page-header > .ae-breadcrumb {
     margin: 0 0 0 -8px;
-    font-size: var(--ae-text-ui-label);
+    font-size: 13.5px;
   }
 
   .ae-page-header > .ae-breadcrumb :is(a, .ae-breadcrumb__current) {
@@ -57,7 +57,7 @@
     align-items: center;
     gap: var(--ae-space-1) var(--ae-space-3);
     margin-top: 6px;
-    font-size: var(--ae-text-ui-label);
+    font-size: 13.5px;
     color: var(--ae-muted);
   }
 

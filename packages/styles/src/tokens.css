@@ -91,9 +91,6 @@
     --ae-text-caption: 13px;
     --ae-text-micro: 12px;
     --ae-text-stat: 30px;
-    --ae-text-control: 14.5px;
-    --ae-text-ui-label: 13.5px;
-    --ae-text-card: 17px;
     --ae-leading-tight: 0.95;
     --ae-leading-body: 1.6;
     --ae-space-1: 4px;
@@ -117,10 +114,6 @@
     --ae-control-sm: 30px;
     --ae-control-md: 36px;
     --ae-control-lg: 44px;
-    --ae-control-pad-y: 6px;
-    --ae-item-height: 34px;
-    --ae-row-height: 44px;
-    --ae-cell-pad-x: 16px;
     --ae-card-pad: 20px;
     --ae-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ae-duration-fast: 120ms;
@@ -225,35 +218,12 @@
     color-scheme: dark;
   }
 
-  /* Compact density: opt-in, for dense operator screens. Never below 12px or 24px targets. */
+  /* Compact density: prose and body text render at the UI size. */
   [data-density="compact"] {
-    --ae-text-body: 15px;
-    --ae-text-label: 14px;
-    --ae-text-ui: 14px;
-    --ae-text-control: 13.5px;
-    --ae-text-small: 13px;
-    --ae-text-ui-label: 12.5px;
-    --ae-text-caption: 12px;
-    --ae-text-card: 15px;
-    --ae-text-title: 17px;
-    --ae-text-heading: 20px;
-    --ae-text-page: 22px;
-    --ae-text-stat: 24px;
-    --ae-space-4: 12px;
-    --ae-space-5: 16px;
-    --ae-space-6: 24px;
-    --ae-control-sm: 26px;
-    --ae-control-md: 30px;
-    --ae-control-lg: 36px;
-    --ae-control-pad-y: 4px;
-    --ae-item-height: 28px;
-    --ae-row-height: 34px;
-    --ae-cell-pad-x: 12px;
-    --ae-card-pad: 14px;
-    --ae-navbar-height: 48px;
+    --ae-text-body: var(--ae-text-ui);
   }
 
-  /* body sets the inherited size from :root tokens; a compact subtree re-applies it. */
+  /* body resolved its size from :root; a compact subtree re-applies it. */
   [data-density="compact"]:not(:root) {
     font-size: var(--ae-text-body);
   }

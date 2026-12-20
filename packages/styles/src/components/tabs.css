@@ -117,7 +117,7 @@
 
   .ae-tabs--vertical .ae-tabs__tab {
     justify-content: flex-start;
-    min-height: var(--ae-item-height);
+    min-height: 34px;
     padding: 0 12px;
   }
 

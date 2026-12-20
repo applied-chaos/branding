@@ -14,7 +14,7 @@
     border-inline-end: var(--ae-control-border) solid var(--ae-border-strong);
     background: var(--ae-panel-sunken);
     color: var(--ae-fg);
-    font: 600 var(--ae-text-small) / 34px var(--ae-font-text);
+    font: 600 14px / 34px var(--ae-font-text);
     cursor: pointer;
     transition: background-color var(--ae-duration-fast) var(--ae-ease);
   }

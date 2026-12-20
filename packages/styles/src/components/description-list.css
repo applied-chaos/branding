@@ -20,7 +20,7 @@
 
   .ae-dl dd {
     margin: 0;
-    font-size: var(--ae-text-control);
+    font-size: 14.5px;
     overflow-wrap: anywhere;
   }
 

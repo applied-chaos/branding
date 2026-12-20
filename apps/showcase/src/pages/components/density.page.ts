@@ -5,7 +5,7 @@ export default defineComponentPage({
   slug: "density",
   title: "Density",
   summary:
-    "Opt-in compact density for dense operator screens: one data-density attribute (or AeAppShell density) tightens app type, controls, table rows and spacing.",
+    "Opt-in compact density for app chrome: one data-density attribute (or AeAppShell density) sets prose and body text to the UI size.",
   tier: 1,
   category: "Navigation",
   icon: "layout-dashboard",

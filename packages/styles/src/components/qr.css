@@ -32,7 +32,7 @@
   }
 
   .ae-qr__secret {
-    font: 500 var(--ae-text-ui-label) / 1.4 var(--ae-font-mono);
+    font: 500 13.5px / 1.4 var(--ae-font-mono);
     color: var(--ae-fg);
     letter-spacing: 0.04em;
     overflow-wrap: anywhere;

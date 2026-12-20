@@ -47,7 +47,7 @@
     border: 1px solid var(--ae-border-strong);
     border-radius: var(--ae-radius-control);
     box-shadow: var(--ae-shadow-overlay);
-    font: 400 var(--ae-text-small) / 1.4 var(--ae-font-text);
+    font: 400 14px / 1.4 var(--ae-font-text);
     pointer-events: auto;
     animation: ae-toast-in var(--ae-duration) var(--ae-ease);
     transition:

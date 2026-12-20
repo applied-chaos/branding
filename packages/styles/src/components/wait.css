@@ -6,7 +6,7 @@
     padding: var(--ae-space-3) var(--ae-space-4);
     background: var(--ae-panel-sunken);
     border-radius: var(--ae-radius-card);
-    font-size: var(--ae-text-control);
+    font-size: 14.5px;
     line-height: 1.45;
   }
 
