@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { moveTableRow, type AeSortDirection } from "@applied-entropy/core";
-import { AeButton, AeStatus, AeTable, type AeTableColumn } from "@applied-entropy/vue";
+import { AeButton, AeCard, AeStatus, AeTable, type AeTableColumn } from "@applied-entropy/vue";
 import { ref } from "vue";
 import ComponentDocFrame from "../../components/ComponentDocFrame.vue";
 import DemoStage from "../../components/DemoStage.vue";
@@ -288,6 +288,63 @@ const reorderVue = `<AeTable
   @reorder="({ from, to }) => (ruleRows = moveTableRow(ruleRows, from, to))"
 />`;
 
+interface ProvisionerRow extends Record<string, unknown> {
+  id: string;
+  name: string;
+  kind: string;
+  clusters: number;
+}
+
+const siteTables: { site: string; rows: ProvisionerRow[] }[] = [
+  {
+    site: "Home",
+    rows: [
+      { id: "wallmarket", name: "wallmarket", kind: "Proxmox", clusters: 3 },
+      { id: "sector7", name: "sector7", kind: "Proxmox", clusters: 1 },
+    ],
+  },
+  {
+    site: "Colo",
+    rows: [
+      { id: "junon-provisioner-a", name: "junon-provisioner-a", kind: "Proxmox", clusters: 12 },
+    ],
+  },
+];
+
+const provisionerColumns: AeTableColumn<ProvisionerRow>[] = [
+  { key: "name", label: "Provisioner", rowHeader: true, name: true },
+  { key: "kind", label: "Kind" },
+  { key: "clusters", label: "Clusters", numeric: true },
+];
+
+const fixedNativeTable = (
+  site: string,
+  rows: ProvisionerRow[],
+) => `  <section class="ae-card ae-card--flush" aria-label="${site}">
+    <header class="ae-card__header"><h3 class="ae-card__title">${site}</h3></header>
+    <div class="ae-card__body">
+      <div class="ae-table-wrap">
+        <table class="ae-table ae-table--fixed">
+          <thead><tr><th scope="col" class="ae-table__name">Provisioner</th><th scope="col">Kind</th><th scope="col" class="ae-table__num">Clusters</th></tr></thead>
+          <tbody>
+${rows.map((row) => `            <tr><th scope="row">${row.name}</th><td>${row.kind}</td><td class="ae-table__num">${row.clusters}</td></tr>`).join("\n")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>`;
+
+const fixedNative = `<div class="ae-stack">
+${siteTables.map(({ site, rows }) => fixedNativeTable(site, rows)).join("\n")}
+</div>`;
+
+const fixedVue = `<AeCard v-for="{ site, rows } in siteTables" :key="site" :title="site" flush>
+  <AeTable :columns="provisionerColumns" :rows="rows" :caption="site" fixed />
+</AeCard>
+
+// provisionerColumns: name: true takes --ae-table-name-width (30%)
+{ key: "name", label: "Provisioner", rowHeader: true, name: true }`;
+
 const emptyColumns: AeTableColumn[] = [
   { key: "host", label: "Host", rowHeader: true },
   { key: "address", label: "Address" },
@@ -299,7 +356,7 @@ const propsApi: ApiPropRow[] = [
     name: "columns",
     type: "readonly AeTableColumn<T>[]",
     description:
-      "Column definitions including numeric, sortable, sortValue, wrap, rowHeader flags and width.",
+      "Column definitions including numeric, sortable, sortValue, wrap, rowHeader flags and width. name marks the name column (ae-table__name), which a fixed table sizes to --ae-table-name-width.",
   },
   {
     name: "rows",
@@ -452,6 +509,11 @@ const classesApi: ApiClassRow[] = [
       "Right-aligned tabular figures, sort trigger, checkbox cell, actions cell, and empty cell.",
   },
   {
+    className: ".ae-table__name",
+    description:
+      "Name column header in a fixed table: width --ae-table-name-width (default 30%), so tables in separate cards line up.",
+  },
+  {
     className: ".ae-table__handle / __grip",
     description:
       "Reorder cell and its grip button (ae-i-grip-vertical); the dragged row takes the selected tint and the drop point a 2px accent line.",
@@ -540,6 +602,28 @@ const classesApi: ApiClassRow[] = [
           reorderable
           @reorder="({ from, to }) => (ruleRows = moveTableRow(ruleRows, from, to))"
         />
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Tables that line up across cards"
+      description="One table per card with ae-table--fixed. The name column header takes ae-table__name (--ae-table-name-width, 30%) and the rest share what is left, so every card's columns line up whatever the names."
+      :native-html="fixedNative"
+      :vue-code="fixedVue"
+      stacked
+    >
+      <template #vue>
+        <div class="ae-stack">
+          <AeCard v-for="{ site, rows } in siteTables" :key="site" :title="site" flush>
+            <AeTable
+              :columns="provisionerColumns"
+              :rows="rows"
+              :caption="site"
+              :label="`${site} provisioners (Vue)`"
+              fixed
+            />
+          </AeCard>
+        </div>
       </template>
     </DemoStage>
 

@@ -315,6 +315,41 @@ describe("Vue Components: AeTable<T>", () => {
     expect((table.querySelector("thead th") as HTMLElement).style.width).toBe("30%");
   });
 
+  it("fixed name columns and actions line up across separate tables", () => {
+    const fixture = mountFixture(
+      `<div style="width: 900px"><div id="a"></div><div id="b"></div></div>`,
+    );
+    cleanups.push(fixture.cleanup);
+
+    const columns = [
+      { key: "name", label: "Provisioner", rowHeader: true, name: true },
+      { key: "load", label: "Load" },
+      { key: "site", label: "Site" },
+    ];
+    const tables = (
+      [
+        ["#a", "wallmarket-proxmox-provisioner-long-name"],
+        ["#b", "pve"],
+      ] as const
+    ).map(([host, name]) => {
+      const wrapper = mount(AeTable, {
+        props: { columns, rows: [{ id: name, name, load: "10 of 24", site: "Home" }], fixed: true },
+        slots: { actions: "<button type='button'>…</button>" },
+        attachTo: fixture.root.querySelector(host)!,
+      });
+      cleanups.push(() => wrapper.unmount());
+      return wrapper.find("table").element;
+    });
+
+    const [first, second] = tables.map((table) =>
+      [...table.querySelectorAll("thead th")].map((th) => th.getBoundingClientRect().width),
+    );
+    expect(tables[0]!.querySelector("thead th")!.classList.contains("ae-table__name")).toBe(true);
+    expect(first).toEqual(second);
+    expect(first![0]).toBeCloseTo(tables[0]!.getBoundingClientRect().width * 0.3, 0);
+    expect(first![3]).toBe(64);
+  });
+
   it("reorders rows by grip with Alt+Arrow keys and pointer drag, matching the native grip", async () => {
     const fixture = mountFixture(`
       <div id="native-grip">
