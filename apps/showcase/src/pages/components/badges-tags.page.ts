@@ -7,8 +7,12 @@ export default defineComponentPage({
   summary:
     "Status badges (tones, outline, dots, caps, counts) and interactive static, link, removable, and selectable tags.",
   tier: 1,
-  category: "Status",
+  category: "Data display",
   icon: "tag",
   order: 20,
+  components: [
+    { name: "Badge", anchor: "badges" },
+    { name: "Tag", anchor: "tags" },
+  ],
   component: BadgesTagsDocPage,
 });

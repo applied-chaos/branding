@@ -2,6 +2,7 @@
 import { init, type AeInitHandle, type AeInitOptions } from "@applied-entropy/web";
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { copyText } from "../lib/clipboard.js";
+import { toAnchor } from "../registry/components.js";
 
 export interface DemoStageProps {
   title: string;
@@ -91,7 +92,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="sc-stage" :aria-labelledby="`${baseId}-title`">
+  <section :id="toAnchor(title)" class="sc-stage" :aria-labelledby="`${baseId}-title`">
     <div class="sc-stage__head">
       <div>
         <h2 :id="`${baseId}-title`" class="sc-stage__title">{{ title }}</h2>
