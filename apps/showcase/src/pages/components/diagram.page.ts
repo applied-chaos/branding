@@ -8,8 +8,12 @@ export default defineComponentPage({
     "Read-only node-and-edge diagrams on the /diagram Tier 2 subpath: ELK layered layout, nested groups, status chips, orthogonal edges, neighbourhood highlight on hover or focus, and a text alternative.",
   tier: 2,
   subpath: "/diagram",
-  category: "Data visualisation",
+  category: "Charts and diagrams",
   icon: "network",
   order: 61,
+  components: [
+    { name: "Network diagram", anchor: "network-topology" },
+    { name: "Dependency graph", anchor: "dependency-graph" },
+  ],
   component: DiagramDocPage,
 });

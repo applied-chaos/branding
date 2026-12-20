@@ -5,6 +5,13 @@ export type Tier2Subpath = "/charts" | "/diagram" | "/logs" | "/media" | "/plann
 
 export type ComponentTier = 1 | 2 | "specialist";
 
+/** A component on a page: `anchor` is its DemoStage title slugified; `category` overrides the page's in the sidebar. */
+export interface ShowcaseComponentEntry {
+  name: string;
+  anchor: string;
+  category?: string;
+}
+
 export interface ShowcaseComponentPage {
   slug: string;
   title: string;
@@ -14,6 +21,7 @@ export interface ShowcaseComponentPage {
   category: string;
   icon: AeIconName;
   order: number;
+  components?: readonly ShowcaseComponentEntry[];
   component: Component;
 }
 

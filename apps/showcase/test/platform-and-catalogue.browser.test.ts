@@ -1,7 +1,7 @@
 import "@applied-entropy/styles/all.css";
 import { createAppliedEntropy } from "@applied-entropy/vue";
 import { mount } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import App from "../src/App.vue";
@@ -41,14 +41,17 @@ describe("Components catalogue, Examples index, and Platform Kits", () => {
     await nextTick();
 
     expect(wrapper.find("h1").text()).toBe("Components");
-    const buttonsLink = wrapper.find('a[href="#/components/buttons"]');
+    const buttonsLink = wrapper.find('a[href="#/components/button"]');
     expect(buttonsLink.exists()).toBe(true);
     await assertAccessible(fixture.root);
 
     await buttonsLink.trigger("click");
     await nextTick();
 
-    expect(window.location.hash).toBe("#/components/buttons");
+    await vi.waitFor(() => {
+      expect(window.location.hash).toBe("#/components/button");
+      expect(wrapper.find('[data-stage-pane="native"] .ae-btn').exists()).toBe(true);
+    });
     expect(wrapper.find('[data-stage-pane="native"] .ae-btn').exists()).toBe(true);
     expect(wrapper.find('[data-stage-pane="vue"] .ae-btn').exists()).toBe(true);
     await assertAccessible(fixture.root);

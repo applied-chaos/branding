@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { init, type AeInitHandle, type AeInitOptions } from "@applied-entropy/web";
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { computed, inject, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { copyText } from "../lib/clipboard.js";
+import { DOC_FOCUS_KEY, toAnchor } from "../registry/components.js";
 
 export interface DemoStageProps {
   title: string;
@@ -31,6 +32,10 @@ const nativeHost = ref<HTMLElement | null>(null);
 const activeCodeTab = ref<"html" | "vue">("html");
 const copyState = ref<"idle" | "copied" | "failed">("idle");
 const baseId = useId();
+const focus = inject(DOC_FOCUS_KEY, undefined);
+const visible = computed(
+  () => !focus?.value?.anchor || focus.value.anchor === toAnchor(props.title),
+);
 
 let nativeHandle: AeInitHandle | null = null;
 let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
@@ -91,7 +96,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="sc-stage" :aria-labelledby="`${baseId}-title`">
+  <section
+    v-if="visible"
+    :id="toAnchor(title)"
+    class="sc-stage"
+    :aria-labelledby="`${baseId}-title`"
+  >
     <div class="sc-stage__head">
       <div>
         <h2 :id="`${baseId}-title`" class="sc-stage__title">{{ title }}</h2>

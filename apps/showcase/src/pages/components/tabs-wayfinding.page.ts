@@ -10,5 +10,11 @@ export default defineComponentPage({
   category: "Navigation",
   icon: "list",
   order: 61,
+  components: [
+    { name: "Tabs", anchor: "tabs-panel-and-link-modes" },
+    { name: "Breadcrumb", anchor: "breadcrumb-collapsed-and-truncated" },
+    { name: "Pagination", anchor: "pagination-default-and-compact" },
+    { name: "Anchor nav", anchor: "anchor-nav-scroll-spy" },
+  ],
   component: TabsWayfindingDocPage,
 });

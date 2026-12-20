@@ -7,8 +7,13 @@ export default defineComponentPage({
   summary:
     "Normalised-size Stepper, bi-directional ColorInput, and Headless Core DatePicker in single, range, popover, and inline variants.",
   tier: 1,
-  category: "Forms",
+  category: "Forms and inputs",
   icon: "calendar",
   order: 43,
+  components: [
+    { name: "Number stepper", anchor: "stepper-and-colour-input" },
+    { name: "Colour input", anchor: "stepper-and-colour-input" },
+    { name: "Date picker", anchor: "date-picker-single-range-and-inline" },
+  ],
   component: FormPickersDocPage,
 });

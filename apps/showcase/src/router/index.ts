@@ -68,7 +68,7 @@ export function parseHashRoute(hash: string): ShowcaseRoute {
 
 export interface UseShowcaseRouteReturn {
   readonly route: Readonly<Ref<ShowcaseRoute>>;
-  navigate: (path: string, sectionAnchor?: string | null) => void;
+  navigate: (path: string, sectionAnchor?: string | null, replace?: boolean) => void;
 }
 
 export function useShowcaseRoute(): UseShowcaseRouteReturn {
@@ -82,13 +82,15 @@ export function useShowcaseRoute(): UseShowcaseRouteReturn {
     route.value = parseHashRoute(window.location.hash);
   };
 
-  const navigate = (path: string, sectionAnchor: string | null = null): void => {
+  const navigate = (path: string, sectionAnchor: string | null = null, replace = false): void => {
     const normalized = path.startsWith("/") ? path : `/${path}`;
     const query = sectionAnchor ? `?section=${encodeURIComponent(sectionAnchor)}` : "";
     const nextHash = `#${normalized}${query}`;
 
     if (typeof window !== "undefined") {
-      if (window.location.hash !== nextHash) {
+      if (replace) {
+        window.history.replaceState(window.history.state, "", nextHash);
+      } else if (window.location.hash !== nextHash) {
         window.location.hash = nextHash;
       }
       route.value = parseHashRoute(nextHash);

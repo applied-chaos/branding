@@ -7,7 +7,7 @@ export default defineComponentPage({
   summary:
     "Always-dark 1920 × 1080 scaled stage, safe area, drifting waves, D-pad remote focus, cross bar and media shells.",
   tier: "specialist",
-  category: "Specialist",
+  category: "TV (10-foot)",
   icon: "device-tv",
   order: 100,
   component: TvReferencePage,

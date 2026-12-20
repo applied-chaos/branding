@@ -1,10 +1,10 @@
 import "@applied-entropy/styles/all.css";
 import { createAppliedEntropy } from "@applied-entropy/vue";
 import { mount } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
-import App from "../src/App.vue";
+import App from "./familyHost.js";
 import "../src/styles/showcase.css";
 
 const cleanups: Array<() => void> = [];
@@ -67,13 +67,16 @@ describe("Showcase Tier 2 /planning page", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    const planningLink = wrapper.find('a[href="#/components/planning"]');
+    const planningLink = wrapper.find('a[href="#/components/calendar"]');
     expect(planningLink.exists()).toBe(true);
     expect(wrapper.text()).toContain("Tier 2 · /planning");
 
     await planningLink.trigger("click");
     await nextTick();
 
+    await vi.waitFor(() =>
+      expect(wrapper.find('[data-stage-pane="native"] .ae-calendar').exists()).toBe(true),
+    );
     const nativeCal = wrapper.find('[data-stage-pane="native"] .ae-calendar');
     expect(nativeCal.find(".ae-calendar__month").exists()).toBe(true);
     await nativeCal.find('input[value="week"]').setValue(true);
@@ -85,6 +88,9 @@ describe("Showcase Tier 2 /planning page", () => {
     await nextTick();
     expect(vueCal.find(".ae-calendar__week").exists()).toBe(true);
 
+    window.location.hash = "#/components/kanban-board";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    await nextTick();
     const vueKanban = wrapper.find('[data-stage-pane="vue"] .ae-kanban');
     const firstCard = vueKanban.find<HTMLElement>(".ae-kanban__card");
     firstCard.element.focus();
@@ -92,6 +98,9 @@ describe("Showcase Tier 2 /planning page", () => {
     await nextTick();
     expect(vueKanban.find(".ae-kanban__live").text()).toContain("Moved");
 
+    window.location.hash = "#/components/task-list";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    await nextTick();
     const vueTasks = wrapper.find('[data-stage-pane="vue"] .ae-tasks');
     const progressBefore = vueTasks.find(".ae-tasks__progress").text();
     const unchecked = vueTasks.find<HTMLInputElement>('input[type="checkbox"]:not(:checked)');

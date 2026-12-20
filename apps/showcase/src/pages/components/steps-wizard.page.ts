@@ -10,5 +10,10 @@ export default defineComponentPage({
   category: "Navigation",
   icon: "list-check",
   order: 62,
+  components: [
+    { name: "Steps", anchor: "steps" },
+    { name: "Wizard rail", anchor: "wizard-rail-groups-and-icon-markers" },
+    { name: "Wizard", anchor: "interactive-wizard" },
+  ],
   component: StepsWizardDocPage,
 });

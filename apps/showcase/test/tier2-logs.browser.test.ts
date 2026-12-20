@@ -1,10 +1,10 @@
 import "@applied-entropy/styles/all.css";
 import { createAppliedEntropy } from "@applied-entropy/vue";
 import { mount } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
-import App from "../src/App.vue";
+import App from "./familyHost.js";
 import "../src/styles/showcase.css";
 
 const cleanups: Array<() => void> = [];
@@ -67,13 +67,16 @@ describe("Showcase Tier 2 /logs page", () => {
     cleanups.push(() => wrapper.unmount());
     await nextTick();
 
-    const logsLink = wrapper.find('a[href="#/components/logs"]');
+    const logsLink = wrapper.find('a[href="#/components/log-viewer"]');
     expect(logsLink.exists()).toBe(true);
     expect(wrapper.text()).toContain("Tier 2 · /logs");
 
     await logsLink.trigger("click");
     await nextTick();
 
+    await vi.waitFor(() =>
+      expect(wrapper.find('[data-stage-pane="native"] .ae-log-viewer').exists()).toBe(true),
+    );
     const nativeViewer = wrapper.find('[data-stage-pane="native"] .ae-log-viewer');
     const nativeCountBefore = nativeViewer.find("[data-ae-log-count]").text();
     await nativeViewer.find('[data-ae-log-level="info"]').trigger("click");
@@ -85,6 +88,9 @@ describe("Showcase Tier 2 /logs page", () => {
     await nextTick();
     expect(vueViewer.find(".ae-log-viewer__count").text()).not.toBe(vueCountBefore);
 
+    window.location.hash = "#/components/build-output";
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    await nextTick();
     const failedStep = wrapper.find<HTMLDetailsElement>(
       '[data-stage-pane="vue"] .ae-build-log__step[data-status="failed"]',
     );

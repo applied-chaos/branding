@@ -155,10 +155,9 @@ describe("ComponentDocFrame & DemoStage", () => {
 
     await assertAccessible(fixture.root);
 
-    const themeToggle = wrapper.find("[data-doc-theme-toggle]");
-    await themeToggle.trigger("click");
+    expect(wrapper.find("[data-doc-theme-toggle]").exists()).toBe(false);
+    document.documentElement.dataset.theme = "dark";
     await nextTick();
-    expect(document.documentElement.dataset.theme).toBe("dark");
     await Promise.all(fixture.root.getAnimations({ subtree: true }).map((a) => a.finished));
     await assertAccessible(fixture.root);
 

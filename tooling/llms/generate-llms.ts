@@ -13,6 +13,7 @@ interface ComponentPageMeta {
   subpath?: string;
   category: string;
   order: number;
+  components: string[];
   vueFile: string;
 }
 
@@ -564,6 +565,9 @@ function parseComponentPages(repoRoot: string): ComponentPageMeta[] {
             subpath: typeof val.subpath === "string" ? val.subpath : undefined,
             category: String(val.category ?? ""),
             order: typeof val.order === "number" ? val.order : 999,
+            components: Array.isArray(val.components)
+              ? val.components.map((entry) => String((entry as { name?: unknown }).name ?? ""))
+              : [],
             vueFile,
           });
         }
@@ -1174,6 +1178,16 @@ export function generateLlmCorpus(
   const specialist = componentDocs.filter((c) => c.meta.tier === "specialist");
 
   const link = (relPath: string): string => `${siteUrl}${relPath}`;
+  // Mirrors toAnchor() in apps/showcase/src/registry/components.ts: one Showcase page per component.
+  const componentSlug = (name: string): string =>
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  const contains = (meta: ComponentPageMeta): string =>
+    meta.components.length > 0
+      ? ` Components: ${meta.components.map((name) => `${name} (\`#/components/${componentSlug(name)}\`)`).join(", ")}.`
+      : "";
 
   const llmsTxtLines: string[] = [
     "# Applied Entropy Design System",
@@ -1206,13 +1220,15 @@ export function generateLlmCorpus(
     "",
     "## Components (Tier 1 · Core App UI)",
     "",
-    ...tier1.map((c) => `- [${c.meta.title}](${link(c.relPath)}): ${c.meta.summary}`),
+    ...tier1.map(
+      (c) => `- [${c.meta.title}](${link(c.relPath)}): ${c.meta.summary}${contains(c.meta)}`,
+    ),
     "",
     "## Components (Tier 2 · Subpaths)",
     "",
     ...tier2.map(
       (c) =>
-        `- [${c.meta.title} (${c.meta.subpath ?? "Tier 2"})](${link(c.relPath)}): ${c.meta.summary}`,
+        `- [${c.meta.title} (${c.meta.subpath ?? "Tier 2"})](${link(c.relPath)}): ${c.meta.summary}${contains(c.meta)}`,
     ),
     "",
     "## Specialist",

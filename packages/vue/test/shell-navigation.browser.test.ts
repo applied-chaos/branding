@@ -275,4 +275,12 @@ describe("AeSkipLink, AeNavbar, AeSubnav, AeSidebar, and AeAppShell", () => {
 
     await assertAccessible(fixture.root);
   });
+
+  it("sets data-density only for compact AeAppShell density", async () => {
+    const wrapper = mount(AeAppShell, { props: { title: "Midgar" } });
+    cleanups.push(() => wrapper.unmount());
+    expect(wrapper.element.hasAttribute("data-density")).toBe(false);
+    await wrapper.setProps({ density: "compact" });
+    expect(wrapper.element.getAttribute("data-density")).toBe("compact");
+  });
 });
