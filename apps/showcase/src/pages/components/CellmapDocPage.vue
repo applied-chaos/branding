@@ -118,6 +118,35 @@ const blockCaption = `10.20.0.0/16 · ${used.length.toLocaleString("en-GB")} add
 const addressHtml = nativeHtml("cellmap-address-cap", addressCaption, addressCells, addressLegend);
 const blockHtml = nativeHtml("cellmap-block-cap", blockCaption, blockCells, blockLegend);
 
+const addressCode = `<figure class="ae-cellmap" data-ae-cellmap style="--ae-cellmap-cols: 16" aria-labelledby="cellmap-address-cap">
+  <figcaption id="cellmap-address-cap" class="ae-cellmap__caption">10.20.0.0/24 · 8 used, 231 free</figcaption>
+  <ul class="ae-cellmap__legend" role="list">
+    <li class="ae-cellmap__legend-item" data-tone="1"><span class="ae-cellmap__swatch" aria-hidden="true"></span>Gateway <span class="ae-cellmap__count">1</span></li>
+    <li class="ae-cellmap__legend-item" data-tone="2"><span class="ae-cellmap__swatch" aria-hidden="true"></span>VM <span class="ae-cellmap__count">6</span></li>
+    <li class="ae-cellmap__legend-item" data-tone="free"><span class="ae-cellmap__swatch" aria-hidden="true"></span>Free <span class="ae-cellmap__count">231</span></li>
+  </ul>
+  <ol class="ae-cellmap__grid" role="list">
+    <li class="ae-cellmap__cell" data-key="10.20.0.0" data-tone="reserved"><span class="ae-visually-hidden">10.20.0.0 · Network address</span></li>
+    <li class="ae-cellmap__cell" data-key="10.20.0.1" data-tone="1"><span class="ae-visually-hidden">10.20.0.1 · Gateway</span></li>
+    <li class="ae-cellmap__cell" data-key="10.20.0.2" data-tone="free"><span class="ae-visually-hidden">10.20.0.2 · Free</span></li>
+    <li class="ae-cellmap__cell" data-key="10.20.0.12" data-tone="2"><a class="ae-cellmap__link" href="#vm-web-1"><span class="ae-visually-hidden">10.20.0.12 · VM web-1</span></a></li>
+    <!-- one <li> per address, 256 in all -->
+  </ol>
+</figure>`;
+
+const blockCode = `<figure class="ae-cellmap" data-ae-cellmap style="--ae-cellmap-cols: 16" aria-labelledby="cellmap-block-cap">
+  <figcaption id="cellmap-block-cap" class="ae-cellmap__caption">10.20.0.0/16 · addresses used per /24</figcaption>
+  <ul class="ae-cellmap__legend" role="list">
+    <li class="ae-cellmap__legend-item" data-level="0"><span class="ae-cellmap__swatch" aria-hidden="true"></span>Empty <span class="ae-cellmap__count">246</span></li>
+    <li class="ae-cellmap__legend-item" data-level="4"><span class="ae-cellmap__swatch" aria-hidden="true"></span>Over 75% <span class="ae-cellmap__count">2</span></li>
+  </ul>
+  <ol class="ae-cellmap__grid" role="list">
+    <li class="ae-cellmap__cell" data-key="10.20.0.0/24" data-level="4"><a class="ae-cellmap__link" href="#net-0"><span class="ae-visually-hidden">10.20.0.0/24 · 214 of 256 used</span></a></li>
+    <li class="ae-cellmap__cell" data-key="10.20.5.0/24" data-level="0"><span class="ae-visually-hidden">10.20.5.0/24 · 0 of 256 used</span></li>
+    <!-- one <li> per /24, 256 in all -->
+  </ol>
+</figure>`;
+
 const addressVue = `<AeCellmap
   caption="10.20.0.0/24 · 8 used, 231 free"
   :cells="cells"
@@ -245,6 +274,7 @@ const classesApi: ApiClassRow[] = [
       title="Address map (/24)"
       description="256 addresses: Gateway .1, six VMs (linked), a Service endpoint at .200, and the network, broadcast and DHCP range (.240–.254) reserved."
       :native-html="addressHtml"
+      :html-code="addressCode"
       :vue-code="addressVue"
     >
       <template #vue>
@@ -255,6 +285,7 @@ const classesApi: ApiClassRow[] = [
       title="Block summary (/16)"
       description="Each cell is a /24 shaded by how full it is, from summariseCellmapBlocks(used, 65536, 256)."
       :native-html="blockHtml"
+      :html-code="blockCode"
       :vue-code="blockVue"
     >
       <template #vue>
