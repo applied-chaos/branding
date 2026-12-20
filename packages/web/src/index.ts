@@ -163,6 +163,7 @@ import {
   type AeSaveBarOptions,
 } from "./savebar.js";
 import { createSearch, initSearches, type AeSearchHandle, type AeSearchOptions } from "./search.js";
+import { createStackbarGroup, initStackbarGroups, type AeStackbarGroupHandle } from "./stackbar.js";
 import {
   createStepper,
   initSteppers,
@@ -243,6 +244,7 @@ const DEFAULT_WIDGETS: ReadonlyArray<readonly [string, AeWidgetInitializer]> = [
   ["toolbar", initToolbars],
   ["popover", initPopovers],
   ["tooltip", initTooltips],
+  ["stackbar-group", initStackbarGroups],
   ["modal", initModals],
   ["drawer", initDrawers],
   ["toast", initToasts],
@@ -340,6 +342,7 @@ export {
   createRating,
   createSaveBar,
   createSearch,
+  createStackbarGroup,
   createStepper,
   createTable,
   createTabs,
@@ -440,6 +443,7 @@ export {
   type AeSaveBarOptions,
   type AeSearchHandle,
   type AeSearchOptions,
+  type AeStackbarGroupHandle,
   type AeStepperHandle,
   type AeStepperOptions,
   type AeTableHandle,

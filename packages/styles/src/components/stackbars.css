@@ -23,17 +23,41 @@
   }
 
   .ae-stackbar {
+    --ae-stackbar-dim: 0.25;
+
+    /* 1 when segments share the bar by weight, 0 when sized against --ae-stackbar-total. */
+    --ae-stackbar-weighted: clamp(0, 1 - var(--ae-stackbar-total, 0) * 1000000, 1);
+    --ae-stackbar-track: calc((1 - var(--ae-stackbar-weighted)) * 100%);
+
+    position: relative;
     display: flex;
     gap: 2px;
     height: 12px;
     border-radius: 3px;
-    overflow: hidden;
+    background: color-mix(in srgb, var(--ae-panel-sunken) var(--ae-stackbar-track), transparent);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--ae-border) var(--ae-stackbar-track), transparent);
   }
 
-  .ae-stackbar > span {
-    flex: var(--ae-stackbar-w) 0 0;
+  .ae-stackbar > :not(.ae-tooltip) {
+    flex: calc(var(--ae-stackbar-w) * var(--ae-stackbar-weighted)) 1
+      calc(
+        var(--ae-stackbar-w) / max(var(--ae-stackbar-total, 1), 0.0001) * 100% *
+          (1 - var(--ae-stackbar-weighted))
+      );
     min-width: 2px;
     background: var(--ae-stackbar-s, var(--ae-chart-series));
+    transition: opacity var(--ae-duration-fast) var(--ae-ease);
+  }
+
+  .ae-stackbar > :first-child {
+    border-start-start-radius: 3px;
+    border-end-start-radius: 3px;
+  }
+
+  .ae-stackbar > :nth-last-child(1 of :not(.ae-tooltip)) {
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
   }
 
   .ae-stackbar > [data-s="1"] {
@@ -66,5 +90,53 @@
 
   .ae-stackbar > [data-s="8"] {
     --ae-stackbar-s: var(--ae-cat-8);
+  }
+
+  .ae-stackbar > [data-key]:focus-visible {
+    outline: 2px solid var(--ae-focus);
+    outline-offset: 2px;
+  }
+
+  .ae-stackbar[data-highlight] > [data-key]:not([data-highlighted]) {
+    opacity: var(--ae-stackbar-dim);
+  }
+
+  /* Over capacity: a tick where capacity ends, everything past it hatched. */
+  .ae-stackbar[data-over]::before,
+  .ae-stackbar[data-over]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .ae-stackbar[data-over]::before {
+    inset-block: -3px;
+    inset-inline-start: calc(var(--ae-stackbar-cap, 100%) - 1px);
+    width: 2px;
+    background: var(--ae-fg);
+  }
+
+  .ae-stackbar[data-over]::after {
+    inset-block: 0;
+    inset-inline: var(--ae-stackbar-cap, 100%) 0;
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
+    background: repeating-linear-gradient(135deg, var(--ae-danger) 0 2px, transparent 2px 5px);
+  }
+
+  .ae-stackbar__tooltip {
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ae-stackbar > :not(.ae-tooltip) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ae-stackbar > :not(.ae-tooltip) {
+      border: 1px solid canvasText;
+    }
   }
 }
