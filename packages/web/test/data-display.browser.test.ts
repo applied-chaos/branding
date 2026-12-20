@@ -503,3 +503,106 @@ describe("Native Helpers: Data display accessibility", () => {
     });
   }
 });
+
+describe("Native Helpers: Table range selection", () => {
+  const rowsHtml = ["alpha", "bravo", "charlie", "delta", "echo"]
+    .map(
+      (name) =>
+        `<tr><td class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select ${name}"></label></td><th scope="row"><a class="ae-table__link" href="#${name}">${name}</a></th><td><button class="ae-btn ae-btn--ghost ae-btn--sm" type="button">Edit ${name}</button></td></tr>`,
+    )
+    .join("");
+
+  function mountRangeTable() {
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-root">
+          <div class="ae-table-bulk" id="bulk-range" role="region" aria-label="Bulk actions" hidden>
+            <span class="ae-table-bulk__count" data-count aria-live="polite">0 selected</span>
+          </div>
+          <div class="ae-table-wrap" role="region" aria-label="Hosts" tabindex="0">
+            <table class="ae-table ae-table--hover ae-table--links" data-ae-bulk="bulk-range">
+              <caption class="ae-visually-hidden">Hosts</caption>
+              <thead><tr>
+                <th scope="col" class="ae-table__check"><label class="ae-check"><input type="checkbox" aria-label="Select all hosts"></label></th>
+                <th scope="col">Host</th><th scope="col"><span class="ae-visually-hidden">Actions</span></th>
+              </tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const handle = init(fixture.root);
+    cleanups.push(() => handle.destroy());
+    const table = fixture.root.querySelector<HTMLTableElement>("table")!;
+    const checks = Array.from(table.querySelectorAll<HTMLInputElement>("tbody input"));
+    const count = fixture.root.querySelector<HTMLElement>("[data-count]")!;
+    const events: number[] = [];
+    table.addEventListener("ae:selection-change", (ev) => {
+      events.push((ev as CustomEvent<{ selectedCount: number }>).detail.selectedCount);
+    });
+    const selected = () => checks.map((c) => c.checked);
+    return { fixture, table, checks, count, events, selected };
+  }
+
+  it("shift-clicks select and deselect ranges from the anchor with one event per gesture", async () => {
+    const { fixture, checks, count, events, selected } = mountRangeTable();
+
+    await userEvent.click(checks[1]!);
+    await userEvent.click(checks[3]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([false, true, true, true, false]);
+    expect(count.textContent).toBe("3 selected");
+    expect(events).toEqual([1, 3]);
+    expect(window.getSelection()?.toString()).toBe("");
+
+    await userEvent.click(checks[0]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([true, true, true, true, false]);
+
+    await userEvent.click(checks[2]!);
+    await userEvent.click(checks[3]!, { modifiers: ["Shift"] });
+    expect(selected()).toEqual([true, true, false, false, false]);
+    expect(count.textContent).toBe("2 selected");
+
+    checks[4]!.focus();
+    await userEvent.keyboard(" ");
+    expect(checks[4]!.checked).toBe(true);
+    checks[2]!.focus();
+    await userEvent.keyboard("{Shift>} {/Shift}");
+    expect(selected()).toEqual([true, true, true, true, true]);
+    expect(count.textContent).toBe("5 selected");
+
+    await assertAccessible(fixture.root);
+  });
+
+  it("cmd/ctrl-click toggles a row without following its link; anchor resets when its row goes", async () => {
+    const { table, checks, count, events, selected } = mountRangeTable();
+    const startHash = location.hash;
+    const link = table.querySelector<HTMLAnchorElement>('a[href="#bravo"]')!;
+    let edits = 0;
+    table.querySelector("tbody button")!.addEventListener("click", () => (edits += 1));
+
+    await userEvent.click(link, { modifiers: ["ControlOrMeta"] });
+    expect(location.hash).toBe(startHash);
+    expect(selected()).toEqual([false, true, false, false, false]);
+    expect(count.textContent).toBe("1 selected");
+    expect(events).toEqual([1]);
+
+    await userEvent.click(table.querySelector('a[href="#delta"]')!, { modifiers: ["Shift"] });
+    expect(location.hash).toBe(startHash);
+    expect(selected()).toEqual([false, true, true, true, false]);
+
+    await userEvent.click(link, { modifiers: ["ControlOrMeta"] });
+    expect(selected()).toEqual([false, false, true, true, false]);
+
+    await userEvent.click(table.querySelector("tbody button")!, { modifiers: ["ControlOrMeta"] });
+    expect(edits).toBe(1);
+    expect(checks[0]!.checked).toBe(false);
+
+    checks[1]!.closest("tr")!.remove();
+    await userEvent.click(checks[4]!, { modifiers: ["Shift"] });
+    expect(checks[4]!.checked).toBe(true);
+    expect(checks[0]!.checked).toBe(false);
+    expect(count.textContent).toBe("3 selected");
+  });
+});

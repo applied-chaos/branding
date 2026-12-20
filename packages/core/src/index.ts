@@ -32,6 +32,15 @@ export {
   type AeWeekStart,
 } from "./calendar.js";
 export {
+  bindCellmapTooltip,
+  cellmapLevel,
+  countCellmapTones,
+  summariseCellmapBlocks,
+  type AeCellmapBlock,
+  type AeCellmapLevel,
+  type AeCellmapTone,
+} from "./cellmap.js";
+export {
   DEFAULT_COPY_FEEDBACK_MS,
   copyToClipboard,
   resolveCopySource,
@@ -245,6 +254,16 @@ export {
   type AeRovingOrientation,
 } from "./rovingFocus.js";
 export {
+  applyStackbarCapacity,
+  bindStackbarGroup,
+  highlightStackbarKeys,
+  stackbarCapacity,
+  syncStackbarTabStops,
+  type AeStackbarCapacity,
+  type AeStackbarGroupOptions,
+  type AeStackbarHighlightDetail,
+} from "./stackbar.js";
+export {
   computeActiveSectionId,
   type AeScrollSpyOptions,
   type AeScrollSpySection,
@@ -264,6 +283,7 @@ export {
 } from "./steps.js";
 export {
   AE_SORT_DIRECTIONS,
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   compareSortValues,
   computeTableSelectionState,
   formatBulkSelectionCount,
@@ -273,15 +293,18 @@ export {
   getSortIconName,
   getTableDropEdge,
   getTableDropIndex,
+  getTableSelectionGesture,
   moveTableRow,
   parseSortableNumber,
   resolveTableReorderKey,
+  selectTableRowRange,
   sortTableRows,
   toggleAllTableSelection,
   toggleTableRowSelection,
   type AeSortDirection,
   type AeSortState,
   type AeTableReorderDetail,
+  type AeTableSelectionGesture,
   type AeTableSelectionState,
 } from "./table.js";
 export {

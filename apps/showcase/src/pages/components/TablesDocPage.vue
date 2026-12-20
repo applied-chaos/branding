@@ -330,7 +330,8 @@ const propsApi: ApiPropRow[] = [
     name: "selectable / selectedKeys",
     type: "boolean / string[]",
     default: "false / []",
-    description: "Adds row checkboxes, indeterminate select-all header, and bulk action bar.",
+    description:
+      "Adds row checkboxes, indeterminate select-all header, bulk action bar, Shift+click range and Cmd/Ctrl+click row toggle.",
   },
   {
     name: "sortColumn / sortDirection",
@@ -405,7 +406,7 @@ const attributesApi: ApiAttributeRow[] = [
     attribute: "data-ae-bulk",
     values: "<bulk-bar-id>",
     description:
-      "Links a checkbox table to its .ae-table-bulk region and syncs [data-count] and indeterminate state.",
+      "Links a checkbox table to its .ae-table-bulk region, syncs [data-count] and indeterminate state, and enables Shift+click range and Cmd/Ctrl+click row selection.",
   },
   {
     attribute: "data-ae-reorder",
@@ -488,7 +489,7 @@ const classesApi: ApiClassRow[] = [
 
     <DemoStage
       title="Row selection and bulk actions"
-      description="Header select-all reflects indeterminate partial selection and reveals the bulk action bar with a live count."
+      description="Header select-all reflects indeterminate partial selection and reveals the bulk action bar with a live count. Shift+click (or Shift+Space) selects or clears the range from the last clicked row; Cmd/Ctrl+click anywhere on a row toggles it without following its link."
       :native-html="bulkNative"
       :vue-code="bulkVue"
       stacked

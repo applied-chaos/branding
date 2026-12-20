@@ -10,9 +10,11 @@ import {
   getSortIconName,
   getTableDropEdge,
   getTableDropIndex,
+  getTableSelectionGesture,
   moveTableRow,
   parseSortableNumber,
   resolveTableReorderKey,
+  selectTableRowRange,
   sortTableRows,
   toggleAllTableSelection,
   toggleTableRowSelection,
@@ -142,5 +144,28 @@ describe("Headless Core: table helpers", () => {
     expect(getTableDropEdge(0, 2)).toBe("after");
 
     expect(formatTableReorderAnnouncement("Web", 1, 5)).toBe("Moved Web to position 2 of 5.");
+  });
+
+  it("selects and deselects anchor-to-target ranges and maps modifier gestures", () => {
+    const keys = ["a", "b", "c", "d", "e"];
+    const sorted = (set: Set<string>) => Array.from(set).sort();
+
+    expect(sorted(selectTableRowRange(new Set(["a"]), keys, "b", "d", true))).toEqual([
+      "a",
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "d", "b", true))).toEqual(["b", "c", "d"]);
+    expect(sorted(selectTableRowRange(new Set(keys), keys, "e", "c", false))).toEqual(["a", "b"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "gone", "c", true))).toEqual(["c"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, null, "c", true))).toEqual(["c"]);
+    expect(sorted(selectTableRowRange(new Set(), keys, "c", "c", true))).toEqual(["c"]);
+
+    const none = { shiftKey: false, metaKey: false, ctrlKey: false };
+    expect(getTableSelectionGesture(none)).toBeNull();
+    expect(getTableSelectionGesture({ ...none, shiftKey: true, metaKey: true })).toBe("range");
+    expect(getTableSelectionGesture({ ...none, metaKey: true })).toBe("toggle");
+    expect(getTableSelectionGesture({ ...none, ctrlKey: true })).toBe("toggle");
   });
 });

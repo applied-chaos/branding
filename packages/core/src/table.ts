@@ -211,3 +211,44 @@ export function getTableDropEdge(from: number, to: number): "before" | "after" |
 export function formatTableReorderAnnouncement(label: string, to: number, count: number): string {
   return `Moved ${label} to position ${to + 1} of ${count}.`;
 }
+
+export type AeTableSelectionGesture = "range" | "toggle";
+
+/** Row descendants that keep their own click behaviour; `.ae-table__link` stands for the row. */
+export const AE_TABLE_ROW_CONTROL_SELECTOR =
+  "a:not(.ae-table__link), button:not(.ae-table__link), input, select, textarea, label, summary, [contenteditable]";
+
+export function getTableSelectionGesture(event: {
+  shiftKey: boolean;
+  metaKey: boolean;
+  ctrlKey: boolean;
+}): AeTableSelectionGesture | null {
+  if (event.shiftKey) {
+    return "range";
+  }
+  return event.metaKey || event.ctrlKey ? "toggle" : null;
+}
+
+/** Sets every key between anchor and target (inclusive); with no anchor in `orderedKeys`, only the target. */
+export function selectTableRowRange(
+  selectedKeys: ReadonlySet<string>,
+  orderedKeys: readonly string[],
+  anchorKey: string | null | undefined,
+  targetKey: string,
+  selected: boolean,
+): Set<string> {
+  const next = new Set(selectedKeys);
+  const target = orderedKeys.indexOf(targetKey);
+  const anchor = anchorKey == null ? -1 : orderedKeys.indexOf(anchorKey);
+  const [from, to] =
+    anchor < 0 ? [target, target] : [Math.min(anchor, target), Math.max(anchor, target)];
+  const keys = target < 0 ? [targetKey] : orderedKeys.slice(from, to + 1);
+  for (const key of keys) {
+    if (selected) {
+      next.add(key);
+    } else {
+      next.delete(key);
+    }
+  }
+  return next;
+}

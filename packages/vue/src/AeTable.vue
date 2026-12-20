@@ -19,6 +19,7 @@ export interface AeTableColumn<T = Record<string, unknown>> {
   hideNarrow?: boolean;
   align?: "start" | "end";
   cellClass?: string;
+  width?: string;
 }
 
 export interface AeTableProps<T = Record<string, unknown>> {
@@ -31,6 +32,7 @@ export interface AeTableProps<T = Record<string, unknown>> {
   hover?: boolean;
   bordered?: boolean;
   alignTop?: boolean;
+  fixed?: boolean;
   links?: boolean;
   rowHref?: (row: T) => string | undefined;
   rowTo?: (row: T) => AeLinkLocation | undefined;
@@ -61,6 +63,7 @@ export type { AeSortDirection, AeSortState, AeTableReorderDetail };
 
 <script setup lang="ts" generic="T extends Record<string, unknown> = Record<string, unknown>">
 import {
+  AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
   formatBulkSelectionCount,
   formatTableReorderAnnouncement,
@@ -68,8 +71,10 @@ import {
   getSortIconName,
   getTableDropEdge,
   getTableDropIndex,
+  getTableSelectionGesture,
   moveTableRow,
   resolveTableReorderKey,
+  selectTableRowRange,
   sortTableRows,
 } from "@applied-entropy/core";
 import { computed, nextTick, ref, useSlots } from "vue";
@@ -129,6 +134,7 @@ const tableClasses = computed(() => ({
   "ae-table--hover": props.hover,
   "ae-table--bordered": props.bordered,
   "ae-table--top": props.alignTop,
+  "ae-table--fixed": props.fixed,
   "ae-table--links": props.links,
   "ae-table--stack": props.stack,
 }));
@@ -208,14 +214,54 @@ const formattedBulkCount = computed(() =>
   formatBulkSelectionCount(selectionState.value.selectedCount, props.locale),
 );
 
-function toggleRow(key: string, checked: boolean) {
-  const next = new Set(selectedKeys.value);
-  if (checked) {
-    next.add(key);
-  } else {
-    next.delete(key);
+let rangeAnchor: string | null = null;
+let pendingRangeKey: string | null = null;
+
+function selectRows(key: string, selected: boolean, extend: boolean) {
+  const keys = allRowKeys.value;
+  const anchor = extend && rangeAnchor !== null && keys.includes(rangeAnchor) ? rangeAnchor : null;
+  selectedKeys.value = Array.from(
+    selectTableRowRange(selectedSet.value, keys, anchor, key, selected),
+  );
+  if (anchor === null) {
+    rangeAnchor = key;
   }
-  selectedKeys.value = Array.from(next);
+}
+
+function onRowCheckClick(event: MouseEvent, key: string) {
+  const extend = event.shiftKey || pendingRangeKey === key;
+  pendingRangeKey = null;
+  selectRows(key, (event.target as HTMLInputElement).checked, extend);
+}
+
+function onRowCheckKeydown(event: KeyboardEvent, key: string) {
+  if (event.key === " " && event.shiftKey) {
+    pendingRangeKey = key;
+  }
+}
+
+function onRowMousedown(event: MouseEvent) {
+  if (!props.selectable || !event.shiftKey) {
+    return;
+  }
+  // Shift-click would otherwise extend the text selection across rows.
+  event.preventDefault();
+  const cell = (event.target as Element).closest(".ae-table__check");
+  cell?.querySelector<HTMLInputElement>('input[type="checkbox"]')?.focus({ preventScroll: true });
+}
+
+function onRowClickCapture(event: MouseEvent, key: string) {
+  const gesture = getTableSelectionGesture(event);
+  if (
+    !props.selectable ||
+    !gesture ||
+    (event.target as Element).closest(AE_TABLE_ROW_CONTROL_SELECTOR)
+  ) {
+    return;
+  }
+  event.preventDefault();
+  event.stopPropagation();
+  selectRows(key, !selectedSet.value.has(key), gesture === "range");
 }
 
 function toggleAll(checked: boolean) {
@@ -430,6 +476,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               scope="col"
               :class="getHeaderCellClass(column)"
               :aria-sort="getColumnAriaSort(column)"
+              :style="column.width ? { width: column.width } : undefined"
             >
               <button
                 v-if="column.sortable"
@@ -497,6 +544,8 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
             :data-key="reorderable ? getRowId(row, rowIndex) : undefined"
             :data-dragging="dragFrom === rowIndex ? '' : undefined"
             :data-drop="getDropEdge(rowIndex)"
+            @mousedown="onRowMousedown"
+            @click.capture="onRowClickCapture($event, getRowId(row, rowIndex))"
             @click="emit('row-click', row, rowIndex)"
           >
             <td v-if="reorderable" class="ae-table__handle" @click.stop>
@@ -517,9 +566,8 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                   type="checkbox"
                   :aria-label="getRowCheckLabel(row, rowIndex)"
                   :checked="selectedSet.has(getRowId(row, rowIndex))"
-                  @change="
-                    toggleRow(getRowId(row, rowIndex), ($event.target as HTMLInputElement).checked)
-                  "
+                  @click="onRowCheckClick($event, getRowId(row, rowIndex))"
+                  @keydown="onRowCheckKeydown($event, getRowId(row, rowIndex))"
                 />
               </label>
             </td>
