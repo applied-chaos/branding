@@ -387,6 +387,58 @@ describe("Native Helpers: rich form controls", () => {
     expect(input.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("Combobox tracks selection by value so duplicate labels across groups stay distinct, and submits the value via a named hidden input", () => {
+    const fixture = mountFixture(`
+      <main>
+        <form id="cbv-form">
+          <div class="ae-combobox" id="combo-val" data-ae-combobox data-name="network" data-value="acc2-home">
+            <div class="ae-input-group ae-search">
+              <input class="ae-input" id="cbv" role="combobox" aria-expanded="false" aria-controls="cbv-list" aria-autocomplete="list" autocomplete="off" aria-label="Network">
+            </div>
+            <ul class="ae-combobox__list" id="cbv-list" role="listbox" aria-label="Networks" popover="manual" hidden>
+              <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="cbv-h1">
+                <span class="ae-combobox__heading" id="cbv-h1" role="presentation">Account one</span>
+                <ul class="ae-combobox__group-list" role="presentation">
+                  <li class="ae-combobox__option" role="option" id="cbv-o1" data-value="acc1-home"><span class="ae-combobox__label">Home LAN</span></li>
+                </ul>
+              </div></li>
+              <li class="ae-combobox__group" role="presentation"><div role="group" aria-labelledby="cbv-h2">
+                <span class="ae-combobox__heading" id="cbv-h2" role="presentation">Account two</span>
+                <ul class="ae-combobox__group-list" role="presentation">
+                  <li class="ae-combobox__option" role="option" id="cbv-o2" data-value="acc2-home"><span class="ae-combobox__label">Home LAN</span></li>
+                </ul>
+              </div></li>
+            </ul>
+          </div>
+        </form>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const el = fixture.root.querySelector<HTMLElement>("#combo-val")!;
+    const form = fixture.root.querySelector<HTMLFormElement>("#cbv-form")!;
+    const handle = createCombobox(el, { forceFallback: true });
+    cleanups.push(() => handle.destroy());
+    const input = fixture.root.querySelector<HTMLInputElement>("#cbv")!;
+
+    expect(handle.getValue()).toBe("acc2-home");
+    expect(input.value).toBe("Home LAN");
+    expect(new FormData(form).get("network")).toBe("acc2-home");
+
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    expect(el.querySelectorAll("[role=option]:not([hidden])")).toHaveLength(2);
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbv-o2");
+    expect(el.querySelector("#cbv-o1")!.getAttribute("aria-selected")).toBe("false");
+    expect(el.querySelector("#cbv-o2")!.getAttribute("aria-selected")).toBe("true");
+
+    el.querySelector<HTMLElement>("#cbv-o1")!.click();
+    expect(handle.getValue()).toBe("acc1-home");
+    expect(new FormData(form).get("network")).toBe("acc1-home");
+
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    expect(input.getAttribute("aria-activedescendant")).toBe("cbv-o1");
+    expect(el.querySelector("#cbv-o2")!.getAttribute("aria-selected")).toBe("false");
+  });
+
   it("FilterSelect works via mountFilterSelect with groups, indeterminate state, search threshold, and clear", async () => {
     const fixture = mountFixture(`<main><div id="fs-host"></div></main>`);
     cleanups.push(fixture.cleanup);
