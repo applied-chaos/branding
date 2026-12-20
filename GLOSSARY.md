@@ -28,6 +28,10 @@ _Avoid_: Vue wrappers, AE Vue
 The live interactive documentation, component reference, and full-page examples demonstrating both **Native Helpers** and **Vue Components**.
 _Avoid_: Styleguide, demo app, playground
 
+**Density**:
+The app type, control and spacing scale an app renders at: standard (default) or compact, set with `data-density="compact"`.
+_Avoid_: Dense mode, size, scale (when meaning density)
+
 **Platform Kit**:
 A non-web starter theme for native desktop, mobile, or television platforms outside the web **Core Styles** packages.
 _Avoid_: Native kit, OS theme
