@@ -253,6 +253,7 @@ export {
   type AeRovingOptions,
   type AeRovingOrientation,
 } from "./rovingFocus.js";
+export { revealInScroller } from "./scrollReveal.js";
 export {
   applyStackbarCapacity,
   bindStackbarGroup,

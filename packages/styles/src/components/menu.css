@@ -59,6 +59,10 @@
     position-area: top span-left;
   }
 
+  .ae-menu > .ae-tooltip-host {
+    display: flex;
+  }
+
   .ae-menu__item {
     display: flex;
     align-items: center;

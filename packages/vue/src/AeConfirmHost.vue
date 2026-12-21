@@ -81,6 +81,7 @@ onBeforeUnmount(() => {
 <template>
   <dialog
     ref="dialogEl"
+    data-ae-vue
     class="ae-modal ae-modal--sm"
     role="alertdialog"
     :aria-labelledby="active ? `${uid}-t` : undefined"

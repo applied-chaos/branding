@@ -35,6 +35,11 @@ function isElementDisabled(el: HTMLElement): boolean {
   );
 }
 
+// An aria-disabled item with a description (disabled reason tooltip) stays reachable so keyboard users can read it
+function isElementSkipped(el: HTMLElement): boolean {
+  return isElementDisabled(el) && !el.hasAttribute("aria-describedby");
+}
+
 export function useMenuItems(options: UseMenuItemsOptions): UseMenuItemsReturn {
   const typeAhead = createTypeAheadMatcher();
 
@@ -64,7 +69,7 @@ export function useMenuItems(options: UseMenuItemsOptions): UseMenuItemsReturn {
       document.activeElement instanceof HTMLElement ? items.indexOf(document.activeElement) : -1;
 
     const nextIndex = findNextEnabledIndex(
-      items.map((el) => ({ disabled: isElementDisabled(el) })),
+      items.map((el) => ({ disabled: isElementSkipped(el) })),
       activeIndex,
       event.key,
     );

@@ -96,6 +96,10 @@ export function createTooltip(
     tooltip.setAttribute("role", "tooltip");
     tooltip.setAttribute("data-ae-generated", "");
     tooltip.textContent = current.content ?? trigger.dataset.aeTooltip ?? "";
+    // Manual popover: renders in the top layer, above open menus and dialogs
+    if (typeof tooltip.showPopover === "function") {
+      tooltip.setAttribute("popover", "manual");
+    }
     doc.body.append(tooltip);
     ownsTooltip = true;
   }
@@ -142,6 +146,9 @@ export function createTooltip(
     tooltip.setAttribute("data-open", "");
     tooltip.removeAttribute("data-ae-dismissed");
     host?.removeAttribute("data-ae-dismissed");
+    if (tooltip.hasAttribute("popover") && !tooltip.matches(":popover-open")) {
+      tooltip.showPopover();
+    }
     anchorHandle.update({
       placement,
       offset: current.offset,
@@ -152,6 +159,9 @@ export function createTooltip(
   const hide = (): void => {
     open = false;
     tooltip.removeAttribute("data-open");
+    if (ownsTooltip && tooltip.matches(":popover-open")) {
+      tooltip.hidePopover();
+    }
   };
 
   const dismiss = (): void => {
@@ -249,6 +259,9 @@ export function createTooltip(
       tooltip.removeAttribute("data-open");
       tooltip.removeAttribute("data-ae-dismissed");
       host?.removeAttribute("data-ae-dismissed");
+      if (ownsTooltip && tooltip.matches(":popover-open")) {
+        tooltip.hidePopover();
+      }
       if (ownsTooltip) {
         tooltip.remove();
       }

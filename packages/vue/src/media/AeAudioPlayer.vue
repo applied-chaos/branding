@@ -193,6 +193,7 @@ defineExpose({
 
 <template>
   <div
+    data-ae-vue
     class="ae-audio"
     role="group"
     :aria-label="label"

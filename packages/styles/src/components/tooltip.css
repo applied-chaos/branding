@@ -30,6 +30,15 @@
       visibility 0s linear var(--ae-duration-fast);
   }
 
+  /* Generated tooltips are manual popovers (top layer). Keep them rendered so the fade works. */
+  .ae-tooltip[popover] {
+    overflow: visible;
+  }
+
+  .ae-tooltip[popover]:not(:popover-open) {
+    display: block;
+  }
+
   /* Invisible hover bridge so pointer can move from trigger to tooltip without dismissing. */
   .ae-tooltip::before {
     content: "";
@@ -54,6 +63,14 @@
     visibility: hidden;
     pointer-events: none;
     transition: none;
+  }
+
+  /* Script-driven popover tips show only in the top layer, never on bare hover */
+  .ae-tooltip-host:hover > .ae-tooltip[popover]:not(:popover-open),
+  .ae-tooltip-host:focus-within > .ae-tooltip[popover]:not(:popover-open) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .ae-tooltip kbd {

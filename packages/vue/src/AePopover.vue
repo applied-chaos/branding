@@ -39,6 +39,7 @@ const popoverClasses = computed(() => [
 
 const triggerAttrs = computed(() => ({
   popovertarget: uid,
+  "data-ae-vue": "",
   "aria-haspopup": props.role === "dialog" ? "dialog" : undefined,
   "aria-expanded": String(open.value),
 }));

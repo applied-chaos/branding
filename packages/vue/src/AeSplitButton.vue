@@ -68,6 +68,7 @@ const emit = defineEmits<{
         aria-haspopup="menu"
         :aria-expanded="String(menuOpen)"
         :popovertarget="popoverTarget"
+        data-ae-vue
         @click="emit('toggle', $event)"
       />
     </slot>

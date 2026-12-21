@@ -227,7 +227,7 @@ const apiClasses: ApiClassRow[] = [
 <template>
   <ComponentDocFrame
     title="Tabs, breadcrumbs, pagination, and anchor nav"
-    description="Wayfinding controls sharing the 2px cyan current-item rule, headless roving focus, page-range calculation, and scroll spy."
+    description="Wayfinding controls sharing the 2px cyan current-item rule, headless roving focus, page-range calculation, and scroll spy. Overflowing tab lists scroll the selected tab into view."
     package-path="@applied-entropy/styles · @applied-entropy/core · @applied-entropy/web · @applied-entropy/vue"
     :props-api="apiProps"
     :events-api="apiEvents"

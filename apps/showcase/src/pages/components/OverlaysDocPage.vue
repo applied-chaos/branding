@@ -166,7 +166,7 @@ const attributesApi: ApiAttributeRow[] = [
     attribute: "data-ae-tooltip",
     values: "hint text",
     description:
-      "Progressively attaches an accessible role='tooltip' element linked via aria-describedby.",
+      "Progressively attaches an accessible role='tooltip' element linked via aria-describedby. The tooltip is a manual popover, so it renders above open menus and dialogs.",
   },
   {
     attribute: "data-ae-tooltip-placement",
