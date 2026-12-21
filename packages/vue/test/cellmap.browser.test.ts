@@ -1,5 +1,6 @@
 import "@applied-entropy/styles/all.css";
 import { mount } from "@vue/test-utils";
+import { userEvent } from "vitest/browser";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   assertAccessible,
@@ -10,8 +11,10 @@ import { AeCellmap, type AeCellmapCell } from "../src/index.js";
 
 const cleanups: Array<() => void> = [];
 
-beforeEach(() => {
+beforeEach(async () => {
   document.documentElement.dataset.theme = "light";
+  // The real pointer persists across test files; a stray hover over a legend item dims cells via :has()
+  await userEvent.unhover(document.body);
 });
 
 afterEach(() => {
