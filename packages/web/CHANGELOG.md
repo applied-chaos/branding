@@ -1,5 +1,18 @@
 # @applied-entropy/web
 
+## 1.7.0
+
+### Minor Changes
+
+- 8f12b3e: Scrolling tab lists now bring the selected tab into view, on init and on selection change (Native `createTabs` / `data-ae` tabs and Vue `AeTabs`, including link tabs). Only the list scrolls, never the page. Core adds `revealInScroller(scroller, target)`.
+- 8f12b3e: Tooltips now render in the top layer, so they show above open menus, popovers and dialogs. `createTooltip` / `[data-ae-tooltip]` tooltips and the Vue `AeTooltip` are manual popovers. `AeMenuItemEntry` gains `tooltip` (typically the reason an item is disabled). `aria-disabled` menu items that carry a description (`data-ae-tooltip`, or `tooltip` in Vue) stay reachable with the arrow keys so keyboard users can read the tooltip.
+
+### Patch Changes
+
+- 2d1a64b: Apps that use both packages no longer double-initialise Vue widgets. Vue components mark the elements they own with `data-ae-vue` (menus, popovers, notifications, split button, date picker, filter select, tabs, tooltips, modals, drawers, command, accordion, app shell, rating, stepper, colour input, dropzone, carousel, audio player), and the web auto-init (`queryAllMatching`) skips them. Fixes ArrowDown moving focus twice in a Vue `AeMenu`.
+- Updated dependencies [8f12b3e]
+  - @applied-entropy/core@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes
