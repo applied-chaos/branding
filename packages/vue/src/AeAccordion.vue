@@ -63,7 +63,7 @@ function handleKeydown(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <div ref="rootEl" :class="classes" @keydown="handleKeydown">
+  <div ref="rootEl" data-ae-vue :class="classes" @keydown="handleKeydown">
     <slot />
   </div>
 </template>

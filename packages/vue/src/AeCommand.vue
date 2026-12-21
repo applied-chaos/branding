@@ -274,6 +274,7 @@ defineExpose({
 <template>
   <dialog
     ref="dialogEl"
+    data-ae-vue
     class="ae-command"
     :aria-label="label"
     @click="handleBackdropClick"

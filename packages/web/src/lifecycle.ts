@@ -47,16 +47,21 @@ export function isInitialized(el: Element, key = DEFAULT_INIT_KEY): boolean {
   return initializedElements.get(el)?.has(key) ?? false;
 }
 
+/** Elements rendered by `@applied-entropy/vue` carry this attribute and manage their own behaviour. */
+export const VUE_OWNED_SELECTOR = "[data-ae-vue]";
+
 export function queryAllMatching<T extends Element = HTMLElement>(
   root: ParentNode,
   selector: string,
 ): T[] {
   const results: T[] = [];
-  if (root instanceof Element && root.matches(selector)) {
+  if (root instanceof Element && root.matches(selector) && !root.matches(VUE_OWNED_SELECTOR)) {
     results.push(root as T);
   }
   for (const el of root.querySelectorAll<T>(selector)) {
-    results.push(el);
+    if (!el.matches(VUE_OWNED_SELECTOR)) {
+      results.push(el);
+    }
   }
   return results;
 }

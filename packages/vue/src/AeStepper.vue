@@ -105,7 +105,7 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <div :class="rootClasses">
+  <div data-ae-vue :class="rootClasses">
     <button type="button" :disabled="atMin" :aria-label="decreaseLabel" @click="bump(-1)">
       <AeIcon name="minus" />
     </button>

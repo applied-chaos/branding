@@ -76,6 +76,7 @@ defineExpose({
 <template>
   <dialog
     ref="dialogEl"
+    data-ae-vue
     :class="classes"
     :role="alert ? 'alertdialog' : undefined"
     :aria-labelledby="title || $slots.header ? `${uid}-t` : undefined"

@@ -63,6 +63,7 @@ const bellAriaLabel = computed(() => formatNotificationsBellLabel(unreadCount.va
 
 const triggerAttrs = computed(() => ({
   popovertarget: uid,
+  "data-ae-vue": "",
   "aria-haspopup": "dialog" as const,
   "aria-expanded": open.value ? ("true" as const) : ("false" as const),
   "aria-label": bellAriaLabel.value,

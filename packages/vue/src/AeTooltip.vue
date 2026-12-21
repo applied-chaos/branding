@@ -185,6 +185,7 @@ onBeforeUnmount(() => {
 <template>
   <span
     ref="host"
+    data-ae-vue
     class="ae-tooltip-host"
     :data-ae-dismissed="dismissed ? '' : undefined"
     @pointerenter="handleEnter"

@@ -158,6 +158,7 @@ onBeforeUnmount(() => {
       class="ae-btn ae-btn--ghost ae-filter-select__trigger"
       type="button"
       :popovertarget="uid"
+      data-ae-vue
       aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
       :disabled="control.disabled.value || undefined"

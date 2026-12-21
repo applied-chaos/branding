@@ -180,6 +180,7 @@ defineExpose({
 
 <template>
   <div
+    data-ae-vue
     class="ae-carousel"
     :class="{ 'ae-carousel--multi': multi }"
     role="region"

@@ -87,6 +87,7 @@ const menuClasses = computed(() => [
 
 const triggerAttrs = computed(() => ({
   popovertarget: uid,
+  "data-ae-vue": "",
   "aria-haspopup": "menu" as const,
   "aria-expanded": open.value ? ("true" as const) : ("false" as const),
 }));
@@ -142,6 +143,7 @@ defineExpose({
     <div
       :id="uid"
       ref="menuEl"
+      data-ae-vue
       :class="menuClasses"
       :popover="popover"
       role="menu"

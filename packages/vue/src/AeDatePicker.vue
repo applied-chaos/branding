@@ -383,6 +383,7 @@ onBeforeUnmount(() => {
         class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm ae-date-picker__trigger"
         type="button"
         :popovertarget="popoverId"
+        data-ae-vue
         :aria-expanded="open ? 'true' : 'false'"
         :aria-label="resolvedTriggerLabel"
         :disabled="control.disabled.value || readonly || undefined"

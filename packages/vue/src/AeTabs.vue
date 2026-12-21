@@ -117,6 +117,7 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
     <div
       ref="list"
       class="ae-tabs__list"
+      data-ae-vue
       role="tablist"
       :aria-label="label"
       :aria-orientation="vertical ? 'vertical' : undefined"
