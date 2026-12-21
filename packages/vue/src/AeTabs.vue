@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { getNextRovingIndex, isRovingKey, type AeIconName } from "@applied-entropy/core";
-import { computed, nextTick, useId } from "vue";
+import {
+  getNextRovingIndex,
+  isRovingKey,
+  revealInScroller,
+  type AeIconName,
+} from "@applied-entropy/core";
+import { computed, nextTick, onMounted, useId, useTemplateRef, watch } from "vue";
 import AeIcon from "./AeIcon.vue";
 import {
   resolveLinkTarget,
@@ -47,6 +52,19 @@ function resolveTabLink(tab: AeTabItem) {
   );
 }
 
+const listRef = useTemplateRef<HTMLElement>("list");
+
+function revealActive(): void {
+  const list = listRef.value;
+  const current = list?.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="page"]');
+  if (list && current) {
+    revealInScroller(list, current);
+  }
+}
+
+onMounted(revealActive);
+watch(active, () => nextTick(revealActive));
+
 async function onKeydown(event: KeyboardEvent): Promise<void> {
   const orientation = props.vertical ? "vertical" : "horizontal";
   if (!isRovingKey(event.key, orientation)) {
@@ -80,7 +98,7 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
     :class="['ae-tabs', { 'ae-tabs--vertical': vertical }]"
     :aria-label="label"
   >
-    <div class="ae-tabs__list">
+    <div ref="list" class="ae-tabs__list">
       <component
         :is="resolveTabLink(tab).component"
         v-for="tab in tabs"
@@ -97,6 +115,7 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   </nav>
   <div v-else :class="['ae-tabs', { 'ae-tabs--vertical': vertical }]">
     <div
+      ref="list"
       class="ae-tabs__list"
       role="tablist"
       :aria-label="label"

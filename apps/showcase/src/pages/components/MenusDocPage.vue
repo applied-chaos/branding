@@ -29,7 +29,14 @@ const dropdownItems: AeMenuEntry[] = [
   { type: "item", id: "rename", label: "Rename", icon: "edit", shortcut: "Ctrl+R" },
   { type: "item", id: "duplicate", label: "Duplicate config", icon: "copy", shortcut: "Ctrl+D" },
   { type: "item", id: "warm", label: "Warm cache", icon: "cloud-download" },
-  { type: "item", id: "share", label: "Share read-only link", icon: "share", disabled: true },
+  {
+    type: "item",
+    id: "share",
+    label: "Share read-only link",
+    icon: "share",
+    disabled: true,
+    tooltip: "Needs the Admin role",
+  },
   { type: "divider" },
   { type: "item", id: "remove", label: "Remove node", icon: "trash", danger: true },
 ];
@@ -116,7 +123,7 @@ const dropdownNativeHtml = `<div class="ae-cluster">
     <button class="ae-menu__item" role="menuitem" type="button"><i class="ae-i ae-i-edit ae-menu__icon" aria-hidden="true"></i>Rename<kbd class="ae-menu__shortcut">Ctrl+R</kbd></button>
     <button class="ae-menu__item" role="menuitem" type="button"><i class="ae-i ae-i-copy ae-menu__icon" aria-hidden="true"></i>Duplicate config<kbd class="ae-menu__shortcut">Ctrl+D</kbd></button>
     <button class="ae-menu__item" role="menuitem" type="button"><i class="ae-i ae-i-cloud-download ae-menu__icon" aria-hidden="true"></i>Warm cache</button>
-    <button class="ae-menu__item" role="menuitem" type="button" aria-disabled="true"><i class="ae-i ae-i-share ae-menu__icon" aria-hidden="true"></i>Share read-only link</button>
+    <button class="ae-menu__item" role="menuitem" type="button" aria-disabled="true" data-ae-tooltip="Needs the Admin role" data-ae-tooltip-placement="end"><i class="ae-i ae-i-share ae-menu__icon" aria-hidden="true"></i>Share read-only link</button>
     <div class="ae-menu__divider" role="separator"></div>
     <button class="ae-menu__item ae-menu__item--danger" role="menuitem" type="button"><i class="ae-i ae-i-trash ae-menu__icon" aria-hidden="true"></i>Remove node</button>
   </div>
@@ -221,7 +228,7 @@ const propsApi: ApiPropRow[] = [
     type: "readonly AeMenuEntry[]",
     default: "[]",
     description:
-      "Declarative entries: headers, dividers, action items, danger items, disabled items, and checkable checkbox/radio items.",
+      "Declarative entries: headers, dividers, action items, danger items, disabled items, and checkable checkbox/radio items. An item `tooltip` (typically why it is disabled) shows on hover and keyboard focus above the open menu.",
   },
   {
     name: "label",
@@ -334,7 +341,7 @@ const classesApi: ApiClassRow[] = [
   >
     <DemoStage
       title="Dropdown and checkable menus"
-      description="ArrowUp/ArrowDown/Home/End and type-ahead skip aria-disabled items. Checkable menuitemcheckbox and menuitemradio rows stay open on click."
+      description="ArrowUp/ArrowDown/Home/End and type-ahead skip aria-disabled items, except those with a tooltip, which stay focusable so the reason can be read. Checkable menuitemcheckbox and menuitemradio rows stay open on click."
       :native-html="dropdownNativeHtml"
       :vue-code="dropdownVueCode"
     >
