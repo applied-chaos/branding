@@ -103,7 +103,7 @@ function onTextChange(): void {
 </script>
 
 <template>
-  <div :class="rootClasses">
+  <div data-ae-vue :class="rootClasses">
     <input
       class="ae-color-input__swatch"
       type="color"

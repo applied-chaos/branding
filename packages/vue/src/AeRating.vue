@@ -90,6 +90,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 <template>
   <div
+    data-ae-vue
     :class="rootClasses"
     role="radiogroup"
     :aria-labelledby="control.labelId.value"

@@ -267,6 +267,7 @@ provide(AE_APP_SHELL_KEY, {
 <template>
   <div
     ref="appRef"
+    data-ae-vue
     :class="[
       'ae-app',
       variant === 'frame' ? 'ae-app--frame' : undefined,

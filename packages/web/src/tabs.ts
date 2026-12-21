@@ -1,6 +1,7 @@
 import {
   getNextRovingIndex,
   isRovingKey,
+  revealInScroller,
   type AeHandle,
   type AeRovingOrientation,
 } from "@applied-entropy/core";
@@ -59,6 +60,8 @@ function applyTabSelection(tablist: HTMLElement, target: HTMLElement, emitEvent:
       }
     }
   });
+
+  revealInScroller(tablist, target);
 
   if (emitEvent && selectedIndex >= 0) {
     tablist.dispatchEvent(

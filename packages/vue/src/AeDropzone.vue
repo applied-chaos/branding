@@ -180,6 +180,7 @@ defineExpose({
 
 <template>
   <label
+    data-ae-vue
     class="ae-dropzone"
     :data-dragover="dragover ? '' : undefined"
     :aria-labelledby="control.labelId.value"

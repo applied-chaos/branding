@@ -129,6 +129,31 @@ function handleLeave(): void {
   });
 }
 
+const shown = computed(() => open.value && !props.disabled && !dismissed.value);
+
+// Manual popover keeps the tip in the top layer, above open menus and dialogs
+watch(
+  shown,
+  (visible) => {
+    const tip = tipRef.value;
+    if (!tip || typeof tip.showPopover !== "function") {
+      return;
+    }
+    const isOpen = tip.matches(":popover-open");
+    if (visible && !isOpen) {
+      tip.showPopover();
+      anchorHandle?.update({
+        placement: props.placement,
+        offset: props.offset,
+        margin: props.margin,
+      });
+    } else if (!visible && isOpen) {
+      tip.hidePopover();
+    }
+  },
+  { flush: "post" },
+);
+
 watch(open, (active) => {
   if (active) {
     document.addEventListener("keydown", handleDocumentKeyDown);
@@ -160,6 +185,7 @@ onBeforeUnmount(() => {
 <template>
   <span
     ref="host"
+    data-ae-vue
     class="ae-tooltip-host"
     :data-ae-dismissed="dismissed ? '' : undefined"
     @pointerenter="handleEnter"
@@ -173,7 +199,8 @@ onBeforeUnmount(() => {
       ref="tip"
       :class="tooltipClasses"
       role="tooltip"
-      :data-open="open && !disabled && !dismissed ? '' : undefined"
+      :data-open="shown ? '' : undefined"
+      popover="manual"
     >
       <slot name="content">{{ content }}</slot>
     </span>

@@ -15,6 +15,7 @@ export default defineConfig({
         test: {
           name: "browser",
           include: ["test/**/*.browser.test.ts"],
+          setupFiles: ["../../tooling/test-helpers/pointer-reset.ts"],
           browser: {
             enabled: true,
             provider: playwright(),
