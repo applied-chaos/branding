@@ -1,5 +1,11 @@
 # @applied-entropy/core
 
+## 1.7.0
+
+### Minor Changes
+
+- 8f12b3e: Scrolling tab lists now bring the selected tab into view, on init and on selection change (Native `createTabs` / `data-ae` tabs and Vue `AeTabs`, including link tabs). Only the list scrolls, never the page. Core adds `revealInScroller(scroller, target)`.
+
 ## 1.6.0
 
 No changes in this release.
