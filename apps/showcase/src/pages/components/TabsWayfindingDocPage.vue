@@ -249,7 +249,8 @@ const apiClasses: ApiClassRow[] = [
   },
   {
     className: ".ae-pagination / --compact",
-    description: "Numbered page bar or compact previous/status/next row.",
+    description:
+      "Numbered page bar or compact previous/status/next row. At the first or last page, make the edge a button with aria-disabled=true and tabindex=-1: a link without href cannot carry an aria-label.",
   },
   {
     className: ".ae-anchor-nav / --sticky / .ae-doc",
@@ -261,7 +262,7 @@ const apiClasses: ApiClassRow[] = [
 <template>
   <ComponentDocFrame
     title="Tabs, breadcrumbs, pagination, and anchor nav"
-    description="Wayfinding controls sharing the 2px cyan current-item rule, headless roving focus, page-range calculation, and scroll spy. Overflowing tab lists scroll the selected tab into view."
+    description="Wayfinding controls sharing the 2px cyan current-item rule, headless roving focus, page-range calculation, and scroll spy. Overflowing tab lists scroll the selected tab into view and fade the edge that has more tabs. Shortened breadcrumb names get their full text as a title."
     package-path="@applied-entropy/styles · @applied-entropy/core · @applied-entropy/web · @applied-entropy/vue"
     :props-api="apiProps"
     :events-api="apiEvents"

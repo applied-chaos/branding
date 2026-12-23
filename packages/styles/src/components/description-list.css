@@ -29,7 +29,7 @@
   }
 
   .ae-dl--cols > div {
-    grid-template-columns: var(--ae-dl-term, minmax(7rem, 12rem)) minmax(0, 1fr);
+    grid-template-columns: var(--ae-dl-term, minmax(7rem, min(12rem, 40%))) minmax(0, 1fr);
     gap: var(--ae-space-4);
     align-items: baseline;
     padding-block: 10px;

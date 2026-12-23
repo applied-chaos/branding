@@ -11,6 +11,7 @@ import {
   getTableDropEdge,
   getTableDropIndex,
   getTableSelectionGesture,
+  isTableShortened,
   moveTableRow,
   parseSortableNumber,
   resolveTableReorderKey,
@@ -167,5 +168,17 @@ describe("Headless Core: table helpers", () => {
     expect(getTableSelectionGesture({ ...none, shiftKey: true, metaKey: true })).toBe("range");
     expect(getTableSelectionGesture({ ...none, metaKey: true })).toBe("toggle");
     expect(getTableSelectionGesture({ ...none, ctrlKey: true })).toBe("toggle");
+  });
+});
+
+describe("shortened tables", () => {
+  it.each([
+    [10, 2, false],
+    [11, 2, true],
+    [11, 0, true],
+    [11, 11, false],
+    [0, 0, false],
+  ])("%i rows, %i needing attention: %s", (rows, attention, expected) => {
+    expect(isTableShortened(rows, attention)).toBe(expected);
   });
 });

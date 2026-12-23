@@ -252,3 +252,26 @@ export function selectTableRowRange(
   }
   return next;
 }
+
+const SHORT_TABLE_MAX_ROWS = 10;
+
+/** Whether a table that opts in is shortened on phones: it is long, and some rows can be hidden. */
+export function isTableShortened(rowCount: number, attentionCount: number): boolean {
+  return rowCount > SHORT_TABLE_MAX_ROWS && attentionCount < rowCount;
+}
+
+export function formatTableShowAllAnnouncement(count: number): string {
+  return `Showing all ${count} rows`;
+}
+
+/** Focuses the row's link, or the row itself when it has none. */
+export function focusTableRow(row: HTMLTableRowElement): void {
+  const link = row.querySelector<HTMLElement>("a[href]");
+  if (link) {
+    link.focus();
+    return;
+  }
+  row.tabIndex = -1;
+  row.addEventListener("blur", () => row.removeAttribute("tabindex"), { once: true });
+  row.focus();
+}

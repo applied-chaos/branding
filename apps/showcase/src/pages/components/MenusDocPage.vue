@@ -319,7 +319,8 @@ const classesApi: ApiClassRow[] = [
   },
   {
     className: ".ae-usermenu / --compact / __identity",
-    description: "Account menu trigger, avatar-only compact trigger, and menu identity block.",
+    description:
+      "Account menu trigger, avatar-only compact trigger, and menu identity block. The trigger is named by __name, so leave aria-label off.",
   },
   {
     className: ".ae-context-menu / .ae-context-area",

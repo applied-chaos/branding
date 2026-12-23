@@ -54,7 +54,7 @@
     color: var(--ae-muted);
   }
 
-  .ae-comment__actions .ae-btn--quiet:hover {
+  .ae-comment__actions .ae-btn--quiet:hover:where(:not([aria-disabled="true"])) {
     color: var(--ae-fg);
   }
 

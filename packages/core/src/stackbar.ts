@@ -63,6 +63,39 @@ export function applyStackbarCapacity(root: HTMLElement): void {
   }
 }
 
+export interface AeStackbarShares {
+  /** One per bar: the row's first cell, else the bar's aria-label. */
+  columns: string[];
+  /** One per segment key; `null` where a bar has no such segment. */
+  rows: Array<{ name: string; shares: Array<string | null> }>;
+}
+
+/** Reads the keyed segments of a `.ae-stackbars` list, whose labels start "name · share". */
+export function stackbarShares(list: HTMLElement): AeStackbarShares {
+  const found = bars(list);
+  const rows = new Map<string, AeStackbarShares["rows"][number]>();
+  found.forEach((bar, column) => {
+    for (const seg of keyedSegments(bar)) {
+      const key = seg.dataset.key ?? "";
+      const label = seg.getAttribute("aria-label") ?? key;
+      const split = label.indexOf(" · ");
+      const name = split < 0 ? key : label.slice(0, split);
+      let row = rows.get(key);
+      if (!row) {
+        row = { name, shares: found.map(() => null) };
+        rows.set(key, row);
+      }
+      row.shares[column] = split < 0 ? label : label.slice(split + 3);
+    }
+  });
+  const columns = found.map((bar) => {
+    const heading = bar.closest("li")?.firstElementChild;
+    const text = heading === bar ? null : heading?.textContent?.trim();
+    return text ?? bar.getAttribute("aria-label") ?? "";
+  });
+  return { columns, rows: [...rows.values()] };
+}
+
 /** Keeps segments whose `data-key` is in `keys` at full strength in every bar under `root`. */
 export function highlightStackbarKeys(root: HTMLElement, keys?: Iterable<string> | null): void {
   const wanted = new Set(keys ?? []);

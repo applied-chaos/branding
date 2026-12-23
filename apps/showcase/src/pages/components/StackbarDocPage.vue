@@ -96,7 +96,7 @@ ${cards
     ) => `  <article class="ae-card" data-ae-stackbar-group aria-labelledby="stackbar-${card.name}">
     <header class="ae-card__header"><h3 class="ae-card__title" id="stackbar-${card.name}">Cluster ${card.name}</h3></header>
     <div class="ae-card__body">
-      <ul class="ae-stackbars">
+      <ul class="ae-stackbars" data-ae-stackbar-table data-category-label="VM">
 ${card.bars
   .map(
     (bar) => `        <li>
@@ -244,6 +244,12 @@ const attributesApi: ApiAttributeRow[] = [
     values: "present",
     description:
       "On any non-list ancestor (in ae.iife.js): hover or focus highlights a key in every bar inside, one shared tooltip, arrow keys / Home / End rove within a bar, Escape clears. Fires ae:stackbar-highlight { key } (null on clear). createStackbarGroup(el) returns { highlight(keys), update, destroy }.",
+  },
+  {
+    attribute: "data-ae-stackbar-table / data-category-label",
+    values: "summary text (default View as table) / first column heading (default Name)",
+    description:
+      "On a .ae-stackbars list inside a group: adds a disclosure after it with every segment's share, for touch and for reading without hover. Label segments 'name · share'.",
   },
 ];
 

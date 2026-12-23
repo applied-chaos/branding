@@ -57,6 +57,9 @@ export interface AeTableProps<T = Record<string, unknown>> {
   reorderable?: boolean;
   reorderLabel?: string;
   rowReorderLabel?: (row: T, index: number) => string;
+  /** On phones, show only these rows of a long table until "Show all" is used. */
+  rowAttention?: (row: T) => boolean;
+  showAllLabel?: string;
 }
 
 export type { AeSortDirection, AeSortState, AeTableReorderDetail };
@@ -66,19 +69,22 @@ export type { AeSortDirection, AeSortState, AeTableReorderDetail };
 import {
   AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
+  focusTableRow,
   formatBulkSelectionCount,
   formatTableReorderAnnouncement,
+  formatTableShowAllAnnouncement,
   getNextSortDirection,
   getSortIconName,
   getTableDropEdge,
   getTableDropIndex,
   getTableSelectionGesture,
+  isTableShortened,
   moveTableRow,
   resolveTableReorderKey,
   selectTableRowRange,
   sortTableRows,
 } from "@applied-entropy/core";
-import { computed, nextTick, ref, useSlots } from "vue";
+import { computed, nextTick, ref, useId, useSlots } from "vue";
 import AeEmpty from "./AeEmpty.vue";
 import AeIcon from "./AeIcon.vue";
 import AeSkeleton from "./AeSkeleton.vue";
@@ -103,6 +109,8 @@ const props = withDefaults(defineProps<AeTableProps<T>>(), {
   locale: undefined,
   reorderLabel: "Reorder",
   rowReorderLabel: undefined,
+  rowAttention: undefined,
+  showAllLabel: undefined,
 });
 
 const sortColumn = defineModel<string>("sortColumn", { default: "" });
@@ -303,6 +311,32 @@ const reorderAnnouncement = ref("");
 const dragFrom = ref<number | null>(null);
 const dragTo = ref<number | null>(null);
 
+const tableId = useId();
+const allShown = ref(false);
+const showAllAnnouncement = ref("");
+
+const shortened = computed(() => {
+  const needsAttention = props.rowAttention;
+  return (
+    needsAttention !== undefined &&
+    !allShown.value &&
+    !props.reorderable &&
+    !props.loading &&
+    isTableShortened(props.rows.length, props.rows.filter((row) => needsAttention(row)).length)
+  );
+});
+
+async function showAll() {
+  const rows = Array.from(rootEl.value?.querySelectorAll<HTMLTableRowElement>("tbody tr") ?? []);
+  const firstRevealed = rows.find((row) => row.getClientRects().length === 0) ?? rows[0];
+  allShown.value = true;
+  showAllAnnouncement.value = formatTableShowAllAnnouncement(props.rows.length);
+  await nextTick();
+  if (firstRevealed) {
+    focusTableRow(firstRevealed);
+  }
+}
+
 function getDropEdge(index: number): "before" | "after" | undefined {
   if (dragFrom.value === null || dragTo.value !== index) {
     return undefined;
@@ -450,7 +484,13 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
       :aria-label="regionLabel"
       tabindex="0"
     >
-      <table class="ae-table" :class="tableClasses" :aria-busy="loading ? 'true' : undefined">
+      <table
+        :id="rowAttention ? tableId : undefined"
+        class="ae-table"
+        :class="tableClasses"
+        :data-short="shortened ? '' : undefined"
+        :aria-busy="loading ? 'true' : undefined"
+      >
         <caption v-if="caption" class="ae-visually-hidden">
           {{
             caption
@@ -543,6 +583,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
             v-for="(row, rowIndex) in displayRows"
             :key="getRowId(row, rowIndex)"
             :data-selected="selectedSet.has(getRowId(row, rowIndex)) ? '' : undefined"
+            :data-attention="rowAttention?.(row) ? '' : undefined"
             :data-key="reorderable ? getRowId(row, rowIndex) : undefined"
             :data-dragging="dragFrom === rowIndex ? '' : undefined"
             :data-drop="getDropEdge(rowIndex)"
@@ -617,8 +658,19 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
         </tbody>
       </table>
 
+      <button
+        v-if="shortened"
+        type="button"
+        class="ae-btn ae-btn--ghost ae-table__more"
+        :aria-controls="tableId"
+        @click="showAll"
+      >
+        {{ showAllLabel ?? `Show all ${rows.length} rows` }}
+      </button>
+
       <p v-if="loading" class="ae-visually-hidden" role="status">{{ loadingLabel }}</p>
       <p v-if="reorderable" class="ae-visually-hidden" role="status">{{ reorderAnnouncement }}</p>
+      <p v-if="rowAttention" class="ae-visually-hidden" role="status">{{ showAllAnnouncement }}</p>
     </div>
   </div>
 </template>

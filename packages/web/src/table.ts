@@ -1,13 +1,16 @@
 import {
   AE_TABLE_ROW_CONTROL_SELECTOR,
   computeTableSelectionState,
+  focusTableRow,
   formatBulkSelectionCount,
   formatTableReorderAnnouncement,
+  formatTableShowAllAnnouncement,
   getNextSortDirection,
   getSortIconName,
   getTableDropEdge,
   getTableDropIndex,
   getTableSelectionGesture,
+  isTableShortened,
   moveTableRow,
   resolveTableReorderKey,
   selectTableRowRange,
@@ -33,6 +36,7 @@ export interface AeTableHandle extends AeHandle<AeTableOptions> {
   sortBy: (columnIndex: number, direction?: "ascending" | "descending") => AeSortState | null;
   syncBulk: () => AeTableSelectionState;
   selectAll: (checked: boolean) => AeTableSelectionState;
+  showAll: () => void;
   getSortState: () => AeSortState | null;
   getSelectionState: () => AeTableSelectionState;
 }
@@ -418,6 +422,70 @@ function readSortState(table: HTMLTableElement): AeSortState | null {
   };
 }
 
+function getShowAllButton(table: HTMLTableElement): HTMLElement | null {
+  return table.id
+    ? table.ownerDocument.querySelector<HTMLElement>(
+        `[data-ae-show-all][aria-controls="${CSS.escape(table.id)}"]`,
+      )
+    : null;
+}
+
+function getAllBodyRows(table: HTMLTableElement): HTMLTableRowElement[] {
+  return Array.from(table.tBodies).flatMap((body) => Array.from(body.rows));
+}
+
+function setTableShortened(table: HTMLTableElement, shortened: boolean): void {
+  table.toggleAttribute("data-short", shortened);
+  const button = getShowAllButton(table);
+  if (button) {
+    button.hidden = !shortened;
+  }
+}
+
+function syncShortTable(table: HTMLTableElement): void {
+  const rows = getAllBodyRows(table);
+  setTableShortened(
+    table,
+    table.hasAttribute("data-ae-short") &&
+      !table.hasAttribute("data-ae-reorder") &&
+      getShowAllButton(table) !== null &&
+      isTableShortened(
+        rows.length,
+        rows.filter((row) => row.hasAttribute("data-attention")).length,
+      ),
+  );
+}
+
+function showAllRows(table: HTMLTableElement): void {
+  // Dropping the opt-in keeps a later init from shortening the table again.
+  table.removeAttribute("data-ae-short");
+  setTableShortened(table, false);
+}
+
+function bindShortTable(table: HTMLTableElement, signal: AbortSignal): void {
+  if (!table.hasAttribute("data-ae-short")) {
+    return;
+  }
+  syncShortTable(table);
+  getShowAllButton(table)?.addEventListener(
+    "click",
+    () => {
+      if (!table.hasAttribute("data-short")) {
+        return;
+      }
+      const rows = getAllBodyRows(table);
+      const firstRevealed = rows.find((row) => row.getClientRects().length === 0) ?? rows[0];
+      showAllRows(table);
+      if (firstRevealed) {
+        focusTableRow(firstRevealed);
+      }
+      announce(formatTableShowAllAnnouncement(rows.length), "polite");
+    },
+    { signal },
+  );
+  signal.addEventListener("abort", () => setTableShortened(table, false), { once: true });
+}
+
 export function createTable(table: HTMLTableElement, options: AeTableOptions = {}): AeTableHandle {
   let current: AeTableOptions = { ...options };
   const controller = new AbortController();
@@ -524,11 +592,13 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
   );
 
   syncBulk();
+  bindShortTable(table, controller.signal);
 
   return {
     sortBy,
     syncBulk,
     selectAll,
+    showAll: () => showAllRows(table),
     getSortState: () => readSortState(table),
     getSelectionState: () => computeSelectionFromDom(table).state,
     update(nextOptions?: Partial<AeTableOptions>) {
@@ -536,6 +606,9 @@ export function createTable(table: HTMLTableElement, options: AeTableOptions = {
         current = { ...current, ...nextOptions };
       }
       syncBulk();
+      if (table.hasAttribute("data-ae-short")) {
+        syncShortTable(table);
+      }
     },
     destroy() {
       controller.abort();
@@ -554,12 +627,18 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
   for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-reorder]")) {
     markInitialized(table, "table-reorder");
   }
+  const shortTables = new AbortController();
+  for (const table of queryAllMatching<HTMLTableElement>(root, "table[data-ae-short]")) {
+    markInitialized(table, "table-short");
+    bindShortTable(table, shortTables.signal);
+  }
 
   const target: EventTarget = root;
   const existing = boundTableRoots.get(target);
   if (existing) {
     existing.count += 1;
     return () => {
+      shortTables.abort();
       existing.count -= 1;
       if (existing.count <= 0) {
         existing.controller.abort();
@@ -654,6 +733,7 @@ export function initTables(root: ParentNode, _context: AeInitContext): () => voi
   );
 
   return () => {
+    shortTables.abort();
     entry.count -= 1;
     if (entry.count <= 0) {
       controller.abort();

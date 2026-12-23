@@ -312,6 +312,7 @@ describe("Native Helpers: disclosure toggles, AppShell rail, Tabs, AnchorNav, an
     expect(wz.next()).toBe(true);
     expect(wz.getIndex()).toBe(1);
     expect(form.querySelector("[data-ae-wizard-summary]")?.textContent).toContain("lancache-01");
+    expect(form.querySelector(".ae-wizard__group-head > :first-child")?.tagName).toBe("H3");
     expect(form.querySelector("[data-ae-wizard-next]")?.textContent).toBe("Create node");
 
     expect(wz.next()).toBe(true);

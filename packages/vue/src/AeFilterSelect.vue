@@ -102,8 +102,17 @@ function toggleGroup(groupOptions: readonly AeFilterOption<T>[], checked: boolea
   model.value = toggleFilterGroupSelection(props.options, model.value, groupOptions, checked);
 }
 
+function focusFirst(): void {
+  popoverRef.value
+    ?.querySelector<HTMLElement>(
+      ".ae-filter-select__search input, .ae-filter-select__list input:not(:disabled)",
+    )
+    ?.focus();
+}
+
 function clearSelection(): void {
   model.value = [];
+  focusFirst();
 }
 
 function attachAnchor(): void {
@@ -127,7 +136,7 @@ function onToggle(event: Event): void {
   open.value = nextOpen;
   if (nextOpen) {
     anchorHandle?.update({ placement: props.placement, offset: props.offset });
-    popoverRef.value?.querySelector<HTMLElement>("input")?.focus();
+    focusFirst();
   } else {
     query.value = "";
   }
