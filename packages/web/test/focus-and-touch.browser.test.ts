@@ -1,7 +1,7 @@
 import "@applied-entropy/styles/all.css";
 import "@applied-entropy/styles/diagram";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import { init } from "../src/index.js";
 
@@ -19,6 +19,16 @@ async function render(width: number, html: string, height = 800): Promise<HTMLEl
   const handle = init(fixture.root);
   cleanups.push(fixture.cleanup, () => handle.destroy());
   return fixture.root;
+}
+
+async function reduceMotion(): Promise<void> {
+  const setMotion = (value: string) =>
+    cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value }],
+    });
+  await setMotion("reduce");
+  cleanups.push(() => void setMotion(""));
+  await vi.waitFor(() => expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true));
 }
 
 const box = (el: Element | null) => el!.getBoundingClientRect();
@@ -51,6 +61,17 @@ describe("app shell navigation drawer", () => {
     }
     await assertAccessible(side);
 
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(main.inert).toBe(false));
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("takes and returns focus with reduced motion", async () => {
+    await reduceMotion();
+    const { side, main, toggle } = parts(await render(390, shell(4, 1)));
+    await userEvent.click(toggle);
+    await vi.waitFor(() => expect(main.inert).toBe(true));
+    await vi.waitFor(() => expect(side.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(main.inert).toBe(false));
     expect(document.activeElement).toBe(toggle);
