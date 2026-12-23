@@ -42,6 +42,27 @@ function isPeekable(app: HTMLElement): boolean {
   return !app.classList.contains("ae-app--rail-nopeek");
 }
 
+const FOCUSABLE_SELECTOR =
+  "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex]:not([tabindex='-1'])";
+
+function isDrawerOpen(app: HTMLElement): boolean {
+  const sidebar = getSidebarHost(app);
+  return !!sidebar?.hasAttribute("data-open") && getComputedStyle(sidebar).position === "absolute";
+}
+
+function revealCurrentLink(app: HTMLElement): void {
+  const body = getSidebarHost(app)?.querySelector<HTMLElement>(".ae-sidebar__body");
+  const link = body?.querySelector<HTMLElement>("[aria-current]");
+  if (!body || !link) {
+    return;
+  }
+  const area = body.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  if (box.height > 0 && (box.top < area.top || box.bottom > area.bottom)) {
+    body.scrollTop += box.top - area.top - (area.height - box.height) / 2;
+  }
+}
+
 function syncAppRailDom(app: HTMLElement): boolean {
   if (app.classList.contains("ae-app--rail-auto")) {
     const autoActive =
@@ -172,12 +193,31 @@ export function createAppShell(
     setCollapsed(!isRailCssActive(app));
   };
 
+  let drawerOpen = false;
+  const syncDrawer = () => {
+    const open = isDrawerOpen(app);
+    if (open === drawerOpen) {
+      return;
+    }
+    drawerOpen = open;
+    const main = app.querySelector<HTMLElement>(".ae-app__main");
+    if (main) {
+      main.inert = open;
+    }
+    if (open) {
+      getSidebarHost(app)?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
+    }
+  };
+
   syncAppRailDom(app);
+  revealCurrentLink(app);
+  syncDrawer();
 
   let resizeObserver: ResizeObserver | undefined;
   if (typeof ResizeObserver !== "undefined") {
     resizeObserver = new ResizeObserver(() => {
       syncAppRailDom(app);
+      syncDrawer();
     });
     resizeObserver.observe(app);
   }
@@ -186,6 +226,8 @@ export function createAppShell(
     syncAppRailDom(app);
   });
   mutationObserver.observe(app, { attributes: true, attributeFilter: ["class", "data-rail"] });
+
+  const drawerObserver = new MutationObserver(syncDrawer);
 
   window.addEventListener("resize", () => syncAppRailDom(app), { signal: controller.signal });
 
@@ -197,6 +239,14 @@ export function createAppShell(
       }
       const rawTarget = event.target;
       if (!(rawTarget instanceof Element)) {
+        return;
+      }
+      if (drawerOpen && rawTarget === app) {
+        const opener = app.querySelector<HTMLElement>(
+          '[data-ae-toggle][aria-expanded="true"].ae-app__toggle',
+        );
+        opener?.click();
+        opener?.focus();
         return;
       }
       const button = rawTarget.closest<HTMLElement>("[data-ae-rail-toggle]");
@@ -211,6 +261,7 @@ export function createAppShell(
 
   const sidebarHost = getSidebarHost(app);
   if (sidebarHost) {
+    drawerObserver.observe(sidebarHost, { attributes: true, attributeFilter: ["data-open"] });
     sidebarHost.addEventListener(
       "pointerover",
       (event) => {
@@ -336,6 +387,10 @@ export function createAppShell(
       cancelAnimationFrame(raf2);
       resizeObserver?.disconnect();
       mutationObserver.disconnect();
+      drawerObserver.disconnect();
+      if (drawerOpen) {
+        app.querySelector<HTMLElement>(".ae-app__main")?.removeAttribute("inert");
+      }
       if (activeShells.get(app) === handle) {
         activeShells.delete(app);
       }

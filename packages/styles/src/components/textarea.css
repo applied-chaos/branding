@@ -43,7 +43,7 @@
     resize: none;
   }
 
-  .ae-textarea[readonly] {
+  .ae-textarea[readonly]:where(:not(:focus-visible)) {
     background: var(--ae-panel-sunken);
     border-color: var(--ae-border);
     box-shadow: none;

@@ -158,6 +158,11 @@
     background: var(--ae-bg);
   }
 
+  .ae-drawer__footer .ae-btn {
+    padding-block: 6px;
+    overflow-wrap: anywhere;
+  }
+
   @media (width <= 599px) {
     .ae-drawer__footer .ae-btn {
       flex: 1 1 auto;

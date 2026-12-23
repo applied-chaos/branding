@@ -23,12 +23,6 @@
     transform: translateY(1px);
   }
 
-  .ae-btn:focus-visible {
-    outline: none;
-    border-color: var(--ae-accent);
-    box-shadow: var(--ae-ring);
-  }
-
   .ae-btn > .ae-i {
     width: 18px;
     height: 18px;
@@ -120,11 +114,6 @@
     background: color-mix(in srgb, var(--ae-danger) 88%, var(--ae-fg));
   }
 
-  .ae-btn--danger:focus-visible {
-    border-color: var(--ae-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 28%, transparent);
-  }
-
   .ae-btn--danger-ghost {
     background: var(--ae-panel);
     color: var(--ae-danger);
@@ -135,11 +124,6 @@
   .ae-btn--danger-ghost:hover:where(:not([aria-disabled="true"])) {
     background: var(--ae-danger-bg);
     border-color: var(--ae-danger);
-  }
-
-  .ae-btn--danger-ghost:focus-visible {
-    border-color: var(--ae-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ae-danger) 22%, transparent);
   }
 
   .ae-btn--sm {

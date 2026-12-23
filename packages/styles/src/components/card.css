@@ -20,6 +20,10 @@
     min-height: calc(var(--ae-control-sm) + 26px);
   }
 
+  .ae-card__header:has(> .ae-card__arrow):not(:has(> .ae-card__actions)) {
+    flex-wrap: nowrap;
+  }
+
   .ae-card__header > :not(.ae-card__actions, .ae-card__arrow) {
     flex: 1 1 10rem;
     min-width: 0;

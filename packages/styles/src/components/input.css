@@ -60,7 +60,7 @@
     font-weight: 500;
   }
 
-  .ae-input[readonly] {
+  .ae-input[readonly]:where(:not(:focus-visible)) {
     background: var(--ae-panel-sunken);
     border-color: var(--ae-border);
     box-shadow: none;
