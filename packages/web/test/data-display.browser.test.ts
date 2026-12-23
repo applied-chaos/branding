@@ -166,6 +166,48 @@ describe("Native Helpers: Table", () => {
       await page.viewport(prevW, prevH);
     }
   });
+
+  it("wraps an unbroken long name in a stacked row and keeps short words, numbers, and states whole", async () => {
+    const name = "homelabmonitoringgrafanadashboardsstagingcluster";
+    const fixture = mountFixture(`
+      <main>
+        <div class="ae-table-wrap" role="region" aria-label="Hosts" tabindex="0">
+          <table class="ae-table ae-table--stack">
+            <caption class="ae-visually-hidden">Hosts</caption>
+            <thead><tr><th scope="col">Host</th><th scope="col">State</th><th scope="col">Size</th><th scope="col">Address</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">${name}</th>
+                <td><span class="ae-status ae-status--warning">Unreachable</span></td>
+                <td class="ae-table__num" data-label="Size">1,048,576</td>
+                <td data-label="Address">${name}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    `);
+    cleanups.push(fixture.cleanup);
+    const prevW = window.innerWidth;
+    const prevH = window.innerHeight;
+    try {
+      await page.viewport(320, 800);
+      const wrap = fixture.root.querySelector<HTMLElement>(".ae-table-wrap")!;
+      expect(wrap.scrollWidth).toBeLessThanOrEqual(wrap.clientWidth);
+
+      const linesOf = (el: Element): number => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+      };
+      expect(linesOf(fixture.root.querySelector("tbody th")!)).toBeGreaterThan(1);
+      const [state, size] = fixture.root.querySelectorAll("tbody td");
+      expect(linesOf(state!)).toBe(1);
+      expect(linesOf(size!)).toBe(1);
+    } finally {
+      await page.viewport(prevW, prevH);
+    }
+  });
 });
 
 function reorderFixture(): string {
