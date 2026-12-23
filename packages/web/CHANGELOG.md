@@ -1,5 +1,28 @@
 # @applied-entropy/web
 
+## 1.9.0
+
+### Minor Changes
+
+- 379163d: Breadcrumb names that are cut short get their full text as a `title`, and the focus ring on header breadcrumb links is no longer clipped. Core adds `bindBreadcrumbTitles`.
+- 9451ddc: Line, area and bar charts redraw to the width they are shown at, so axis labels keep their 12px or larger size instead of scaling with the SVG, and small charts show fewer ticks. Core adds `fitChartSize`.
+- 9451ddc: Each chart is one tab stop. Arrow keys, Home and End move between points, bars, segments and heatmap cells; left and right move a week in a heatmap. Hand-written marks with `data-tip` and `tabindex` get the same through `attachChartTooltips` or `initCharts`. Core adds `syncChartTabStops`, `moveChartFocus` and `focusChartMark`.
+- 379163d: Add `data-ae-stackbar-table` for a `.ae-stackbars` list inside a stackbar group: a "View as table" disclosure with every segment's share, for touch screens. Core adds `stackbarShares`.
+- 1c9e6f5: Add an opt-in short view for long tables on phones: under 720px, `table[data-ae-short]` (Vue: `AeTable` `rowAttention`) shows only rows marked `data-attention`, or the first 5 when there are none, until its "Show all" button is used. Tables of 10 rows or fewer stay whole. The `createTable` handle gains `showAll()`.
+
+### Patch Changes
+
+- 379163d: The date picker popover has `role="dialog"`, so its `aria-label` is allowed.
+- 892aaa8: Buttons with `aria-disabled="true"` and `data-ae-tooltip` show their tooltip on hover, and no longer activate from the keyboard.
+- 892aaa8: Filter lists keep keyboard focus: on the option after choosing it, in the search box or first enabled option after Clear, and on the first enabled option when a list without a search box opens.
+- 892aaa8: Wizard review headings sit one level below the review step's title instead of always being `h4`.
+- Updated dependencies [379163d]
+- Updated dependencies [9451ddc]
+- Updated dependencies [9451ddc]
+- Updated dependencies [379163d]
+- Updated dependencies [1c9e6f5]
+  - @applied-entropy/core@1.9.0
+
 ## 1.8.1
 
 ### Patch Changes
