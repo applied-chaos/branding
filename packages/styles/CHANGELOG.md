@@ -1,5 +1,22 @@
 # @applied-entropy/styles
 
+## 1.9.0
+
+### Minor Changes
+
+- 379163d: Add `data-ae-stackbar-table` for a `.ae-stackbars` list inside a stackbar group: a "View as table" disclosure with every segment's share, for touch screens. Core adds `stackbarShares`.
+- 1c9e6f5: Add an opt-in short view for long tables on phones: under 720px, `table[data-ae-short]` (Vue: `AeTable` `rowAttention`) shows only rows marked `data-attention`, or the first 5 when there are none, until its "Show all" button is used. Tables of 10 rows or fewer stay whole. The `createTable` handle gains `showAll()`.
+- 379163d: Tables on small screens: `.ae-table--stack` wraps its cells before scrolling, so the row menu stays in view on tablets; text in `.ae-table--fixed` no longer runs into the next column; long unbroken names wrap at 24rem; stacked rows with a checkbox line up their fields, and selected ones have no gaps.
+
+### Patch Changes
+
+- 379163d: Breadcrumb names that are cut short get their full text as a `title`, and the focus ring on header breadcrumb links is no longer clipped. Core adds `bindBreadcrumbTitles`.
+- 892aaa8: Buttons with `aria-disabled="true"` and `data-ae-tooltip` show their tooltip on hover, and no longer activate from the keyboard.
+- 892aaa8: Fieldset legends keep the field label colour when the charts stylesheet is loaded.
+- 379163d: Phone fixes: wizard connectors no longer cross step markers, overflowing tab lists fade at the edge with more tabs, alert buttons sit clear of the text and are 44px high, build log lines wrap, and `.ae-dl--cols` leaves room for values in narrow cards.
+- 379163d: The user menu button in an app header keeps its accessible name while the visible name is hidden at narrow widths.
+- 892aaa8: Wizard review headings sit one level below the review step's title instead of always being `h4`.
+
 ## 1.8.1
 
 ### Patch Changes
