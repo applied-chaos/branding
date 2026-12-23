@@ -500,4 +500,92 @@ describe("AeTabs, AeBreadcrumb, AePagination, AeAnchorNav, AeSteps, AeWizardRail
 
     await assertAccessible(fixture.root);
   });
+
+  it("starts an app header breadcrumb with its context once the sidebar is hidden", () => {
+    const fixture = mountFixture(`
+      <div id="frame">
+        <div class="ae-app">
+          <aside class="ae-app__sidebar"></aside>
+          <header class="ae-app__header">
+            <div class="ae-navbar__crumbs">
+              <nav class="ae-breadcrumb" aria-label="Breadcrumb">
+                <ol class="ae-breadcrumb__list">
+                  <li class="ae-breadcrumb__item ae-breadcrumb__item--context"><a href="#account"><span class="ae-breadcrumb__text">severn-lan-party-2027-crew</span></a></li>
+                  <li class="ae-breadcrumb__item"><a href="#overview">Overview</a></li>
+                  <li class="ae-breadcrumb__item"><a href="#capacity">Capacity</a></li>
+                  <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page"><span class="ae-breadcrumb__text">Quota allocations</span></span></li>
+                </ol>
+              </nav>
+            </div>
+          </header>
+          <main class="ae-app__main"></main>
+        </div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+    const frame = fixture.root.querySelector<HTMLElement>("#frame")!;
+    const crumbs = fixture.root.querySelector<HTMLElement>(".ae-navbar__crumbs")!;
+
+    const trailAt = (width: number): string => {
+      frame.style.width = `${width}px`;
+      const shown = [...crumbs.querySelectorAll("li")].filter((li) => li.offsetWidth > 0);
+      expect(shown.at(-1)!.getBoundingClientRect().right).toBeLessThanOrEqual(
+        crumbs.getBoundingClientRect().right + 0.5,
+      );
+      return shown
+        .map((li) => {
+          const separator = getComputedStyle(li, "::before");
+          const hasSeparator = separator.content !== "none" && separator.display !== "none";
+          return `${hasSeparator ? "/" : ""}${li.textContent}`;
+        })
+        .join("");
+    };
+
+    expect(trailAt(1280)).toBe("Overview/Capacity/Quota allocations");
+    expect(trailAt(861)).toBe("Overview/Capacity/Quota allocations");
+    expect(trailAt(860)).toBe("severn-lan-party-2027-crew/Overview/Capacity/Quota allocations");
+    expect(trailAt(480)).toBe("severn-lan-party-2027-crew/Quota allocations");
+    expect(trailAt(320)).toBe("severn-lan-party-2027-crew/Quota allocations");
+  });
+
+  it("renders AeBreadcrumb context like the native markup, outside the maxItems count", async () => {
+    const fixture = mountFixture(`
+      <div style="width: 390px">
+        <div class="ae-app">
+          <div class="ae-app__header"><div class="ae-navbar__crumbs" id="native-context">
+            <nav class="ae-breadcrumb" aria-label="Native">
+              <ol class="ae-breadcrumb__list">
+                <li class="ae-breadcrumb__item ae-breadcrumb__item--context"><a href="#account"><span class="ae-breadcrumb__text" title="jess">jess</span></a></li>
+                <li class="ae-breadcrumb__item"><a href="#overview">Overview</a></li>
+                <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">VMs</span></li>
+              </ol>
+            </nav>
+          </div></div>
+        </div>
+        <div class="ae-app">
+          <div class="ae-app__header"><div class="ae-navbar__crumbs" id="vue-context"></div></div>
+        </div>
+      </div>
+    `);
+    cleanups.push(fixture.cleanup);
+    const bc = mount(AeBreadcrumb, {
+      props: {
+        label: "Vue",
+        context: "jess",
+        contextHref: "#account",
+        maxItems: 2,
+        items: [{ label: "Overview", href: "#overview" }, { label: "VMs" }],
+      },
+      attachTo: fixture.root.querySelector("#vue-context")!,
+    });
+    cleanups.push(() => bc.unmount());
+
+    expect(bc.findAll("li").map((li) => li.text())).toEqual(["jess", "Overview", "VMs"]);
+    expect(bc.find("li a").attributes("href")).toBe("#account");
+    assertVisualParity(fixture.root.querySelector("#native-context .ae-breadcrumb")!, bc.element);
+    await assertAccessible(fixture.root);
+
+    await bc.setProps({ context: undefined });
+    expect(bc.findAll("li").map((li) => li.text())).toEqual(["Overview", "VMs"]);
+  });
 });
