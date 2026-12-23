@@ -230,7 +230,9 @@
 
   .ae-wizard__footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: var(--ae-space-2);
     padding: var(--ae-space-3) var(--ae-wizard-pad);
     border-top: 1px solid var(--ae-border);

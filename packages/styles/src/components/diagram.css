@@ -24,6 +24,20 @@
     border-radius: var(--ae-radius-control);
   }
 
+  @supports (animation-timeline: scroll()) {
+    .ae-diagram__viewport {
+      animation: ae-scroll-fade linear both;
+      animation-timeline: scroll(self inline);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ae-fade-l),
+        #000 calc(100% - var(--ae-fade-r)),
+        transparent
+      );
+    }
+  }
+
   .ae-diagram__canvas {
     position: relative;
   }
