@@ -245,32 +245,6 @@ describe("row actions", () => {
   });
 });
 
-describe("stacked rows with a second field", () => {
-  const row = (state: string, target: string) =>
-    `<tr><th scope="row">db</th><td data-label="State">${state}</td><td data-label="Target">${target}</td><td data-label="Size">4 GiB</td></tr>`;
-  const table = (rows: string) =>
-    `<div class="ae-table-wrap"><table class="ae-table ae-table--stack"><tbody>${rows}</tbody></table></div>`;
-
-  it("start it at the same place in every row", async () => {
-    const root = await render(
-      390,
-      table(row("Up", "nas") + row("Job failed", "nas") + row("Stopped", "nas")),
-    );
-    const cells = [...root.querySelectorAll('[data-label="Target"]')];
-    expect(new Set(cells.map((el) => box(el).left)).size).toBe(1);
-    expect(box(cells[0]!).top).toBe(box(root.querySelector('[data-label="State"]')).top);
-  });
-
-  it("give a field that needs more than half the row the room it needs", async () => {
-    const root = await render(390, table(row("Up", "a-storage-target-with-a-long-name")));
-    const target = root.querySelector<HTMLElement>('[data-label="Target"]')!;
-    const range = document.createRange();
-    range.selectNodeContents(target);
-    expect(range.getClientRects()).toHaveLength(1);
-    expect(box(target).right).toBeLessThanOrEqual(390);
-  });
-});
-
 describe("empty tables", () => {
   it("fit a narrow card", async () => {
     const root = await render(

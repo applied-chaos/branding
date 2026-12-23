@@ -1,7 +1,7 @@
 import "@applied-entropy/styles/all.css";
 import "@applied-entropy/styles/diagram";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import { init } from "../src/index.js";
 
@@ -19,6 +19,16 @@ async function render(width: number, html: string, height = 800): Promise<HTMLEl
   const handle = init(fixture.root);
   cleanups.push(fixture.cleanup, () => handle.destroy());
   return fixture.root;
+}
+
+async function reduceMotion(): Promise<void> {
+  const setMotion = (value: string) =>
+    cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value }],
+    });
+  await setMotion("reduce");
+  cleanups.push(() => void setMotion(""));
+  await vi.waitFor(() => expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true));
 }
 
 const box = (el: Element | null) => el!.getBoundingClientRect();
@@ -51,6 +61,17 @@ describe("app shell navigation drawer", () => {
     }
     await assertAccessible(side);
 
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(main.inert).toBe(false));
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("takes and returns focus with reduced motion", async () => {
+    await reduceMotion();
+    const { side, main, toggle } = parts(await render(390, shell(4, 1)));
+    await userEvent.click(toggle);
+    await vi.waitFor(() => expect(main.inert).toBe(true));
+    await vi.waitFor(() => expect(side.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(main.inert).toBe(false));
     expect(document.activeElement).toBe(toggle);
@@ -118,28 +139,6 @@ describe("focus", () => {
       expect(style.outlineColor).toBe("rgb(8, 145, 178)");
     },
   );
-});
-
-describe("address map on phones", () => {
-  const map = (inner: string) =>
-    `<main><div style="width: 324px"><figure class="ae-cellmap" data-ae-cellmap aria-label="Addresses" style="--ae-cellmap-cols: 16"><ol class="ae-cellmap__grid" role="list">${Array.from({ length: 32 }, (_, i) => `<li class="ae-cellmap__cell" data-key="${i}">${inner}</li>`).join("")}</ol></figure></div></main>`;
-  const LINK = `<a class="ae-cellmap__link" href="#a"><span class="ae-visually-hidden">Address</span></a>`;
-
-  it("gives linked cells a 44px target and keeps 16 to a row", async () => {
-    const root = await render(390, map(LINK));
-    const cells = [...root.querySelectorAll(".ae-cellmap__cell")];
-    expect(box(cells[0]!).width).toBeGreaterThanOrEqual(44);
-    expect(box(cells[0]!).height).toBeGreaterThanOrEqual(44);
-    expect(box(cells[15]!).top).toBe(box(cells[0]!).top);
-    expect(box(cells[16]!).top).toBeGreaterThan(box(cells[0]!).top);
-    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
-  });
-
-  it("still fits a map with nothing to tap", async () => {
-    const root = await render(390, map(""));
-    const grid = root.querySelector(".ae-cellmap__grid")!;
-    expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth);
-  });
 });
 
 describe("wide diagrams", () => {

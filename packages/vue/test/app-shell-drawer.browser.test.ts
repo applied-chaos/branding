@@ -1,7 +1,7 @@
 import "@applied-entropy/styles/all.css";
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { h } from "vue";
 import { AeAppShell, AeSidebar } from "../src/index.js";
 
@@ -12,6 +12,16 @@ afterEach(() => {
     cleanups.pop()?.();
   }
 });
+
+async function reduceMotion(): Promise<void> {
+  const setMotion = (value: string) =>
+    cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value }],
+    });
+  await setMotion("reduce");
+  cleanups.push(() => void setMotion(""));
+  await vi.waitFor(() => expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true));
+}
 
 async function render(width: number, links: number, current: number) {
   await page.viewport(width, 600);
@@ -45,6 +55,17 @@ describe("AeAppShell drawer", () => {
       await userEvent.keyboard("{Tab}");
       expect(main.contains(document.activeElement)).toBe(false);
     }
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(main.inert).toBe(false));
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("takes and returns focus with reduced motion", async () => {
+    await reduceMotion();
+    const { side, main, toggle } = await render(390, 4, 1);
+    await userEvent.click(toggle);
+    await vi.waitFor(() => expect(main.inert).toBe(true));
+    await vi.waitFor(() => expect(side.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(main.inert).toBe(false));
     expect(document.activeElement).toBe(toggle);

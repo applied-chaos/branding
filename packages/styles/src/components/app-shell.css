@@ -210,6 +210,11 @@
         visibility 0s;
     }
 
+    /* Inherited visibility must not animate under a global duration override, or focus() finds hidden links. */
+    :where(.ae-app__sidebar *) {
+      transition-property: none;
+    }
+
     .ae-app:has(> .ae-app__sidebar[data-open])::after {
       content: "";
       position: absolute;
