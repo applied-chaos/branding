@@ -1,5 +1,15 @@
 # @applied-entropy/vue
 
+## 1.8.0
+
+### Minor Changes
+
+- 09ccd4a: Add `.ae-breadcrumb__item--context` (Vue: `AeBreadcrumb` `context`, `contextHref`, `contextTo`) to show the account or workspace first in an app header breadcrumb while the sidebar is hidden. Long header breadcrumbs now shorten with an ellipsis instead of being cut off.
+
+### Patch Changes
+
+- @applied-entropy/core@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes
