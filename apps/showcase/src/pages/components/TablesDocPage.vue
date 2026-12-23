@@ -114,6 +114,12 @@ const repoRows: RepoRow[] = [
   { id: "atemlib", name: "atemlib", language: "PHP", issues: 6 },
   { id: "musicparty", name: "musicparty", language: "TypeScript", issues: 14 },
   { id: "aperture", name: "aperture", language: "Go", issues: 3 },
+  {
+    id: "long-name",
+    name: "homelabmonitoringgrafanadashboardsstagingcluster",
+    language: "Go",
+    issues: 1,
+  },
 ];
 
 const repoColumns: AeTableColumn<RepoRow>[] = [
@@ -202,6 +208,7 @@ const variantsNative = `<div class="ae-stack">
         <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">atemlib</a></th><td data-label="Language">PHP</td><td class="ae-table__num" data-label="Open issues">6</td></tr>
         <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">musicparty</a></th><td data-label="Language">TypeScript</td><td class="ae-table__num" data-label="Open issues">14</td></tr>
         <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">aperture</a></th><td data-label="Language">Go</td><td class="ae-table__num" data-label="Open issues">3</td></tr>
+        <tr><th scope="row"><a class="ae-table__link" href="#/components/tables">homelabmonitoringgrafanadashboardsstagingcluster</a></th><td data-label="Language">Go</td><td class="ae-table__num" data-label="Open issues">1</td></tr>
       </tbody>
     </table>
   </div>
@@ -629,7 +636,7 @@ const classesApi: ApiClassRow[] = [
 
     <DemoStage
       title="Linked rows, compact bordered stack, and empty state"
-      description="Linked rows stretch a semibold text-colour link across the whole row. Empty tables preserve their column headers."
+      description="Linked rows stretch a semibold text-colour link across the whole row. Long names wrap when rows stack on phones. Empty tables preserve their column headers."
       :native-html="variantsNative"
       :vue-code="variantsVue"
       stacked
