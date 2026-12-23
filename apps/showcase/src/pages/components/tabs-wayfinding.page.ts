@@ -13,6 +13,7 @@ export default defineComponentPage({
   components: [
     { name: "Tabs", anchor: "tabs-panel-and-link-modes" },
     { name: "Breadcrumb", anchor: "breadcrumb-collapsed-and-truncated" },
+    { name: "Breadcrumb context", anchor: "breadcrumb-with-context" },
     { name: "Pagination", anchor: "pagination-default-and-compact" },
     { name: "Anchor nav", anchor: "anchor-nav-scroll-spy" },
   ],

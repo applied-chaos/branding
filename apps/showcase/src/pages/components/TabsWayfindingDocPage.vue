@@ -82,6 +82,28 @@ const breadcrumbNativeHtml = `<nav class="ae-breadcrumb" aria-label="Breadcrumb 
   </ol>
 </nav>`;
 
+const breadcrumbContextItems: AeBreadcrumbItem[] = [
+  { label: "Overview", href: "#overview" },
+  { label: "Capacity", href: "#capacity" },
+  { label: "Quota allocations" },
+];
+
+const breadcrumbContextNativeHtml = `<div class="ae-app ae-app--navbar">
+  <header class="ae-app__header">
+    <div class="ae-navbar__crumbs">
+      <nav class="ae-breadcrumb" aria-label="Breadcrumb with context (Native)">
+        <ol class="ae-breadcrumb__list">
+          <li class="ae-breadcrumb__item ae-breadcrumb__item--context"><a href="#account"><span class="ae-breadcrumb__text" title="severn-lan">severn-lan</span></a></li>
+          <li class="ae-breadcrumb__item"><a href="#overview">Overview</a></li>
+          <li class="ae-breadcrumb__item"><a href="#capacity">Capacity</a></li>
+          <li class="ae-breadcrumb__item"><span class="ae-breadcrumb__current" aria-current="page">Quota allocations</span></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+</div>`;
+const breadcrumbContextVueCode = `<AeBreadcrumb :items="breadcrumbItems" context="severn-lan" context-href="#account" />`;
+
 const breadcrumbVueCode = `<AeBreadcrumb :items="breadcrumbItems" :max-items="3" truncate />`;
 
 const paginationNativeHtml = `<nav class="ae-pagination" aria-label="Pagination (Native)">
@@ -143,6 +165,13 @@ const apiProps: ApiPropRow[] = [
     type: "AeBreadcrumbItem[] / number / boolean",
     default: "required / undefined / false",
     description: "Slash-separated hierarchy with optional middle collapse and 24ch truncation.",
+  },
+  {
+    name: "context / contextHref / contextTo (AeBreadcrumb)",
+    type: "string / string / AeLinkLocation",
+    default: "undefined",
+    description:
+      "Account or workspace shown first in an app header while the sidebar is hidden. Not counted by maxItems.",
   },
   {
     name: "totalPages / compact / totalItems / pageSize (AePagination)",
@@ -212,6 +241,11 @@ const apiClasses: ApiClassRow[] = [
   {
     className: ".ae-breadcrumb",
     description: "Slash-separated trail with no icons and bold current page.",
+  },
+  {
+    className: ".ae-breadcrumb__item--context",
+    description:
+      "First item, shown only in an app header 860px wide or less; hides the middle levels at 480px or less.",
   },
   {
     className: ".ae-pagination / --compact",
@@ -285,6 +319,28 @@ const apiClasses: ApiClassRow[] = [
     >
       <template #vue>
         <AeBreadcrumb :items="breadcrumbItems" :max-items="3" truncate label="Breadcrumb (Vue)" />
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Breadcrumb with context"
+      description="In an app header, the account or workspace comes first while the sidebar is hidden (860px or less). At 480px or less only the context and the current page show. Resize the window to see it."
+      :native-html="breadcrumbContextNativeHtml"
+      :vue-code="breadcrumbContextVueCode"
+    >
+      <template #vue>
+        <div class="ae-app ae-app--navbar">
+          <header class="ae-app__header">
+            <div class="ae-navbar__crumbs">
+              <AeBreadcrumb
+                :items="breadcrumbContextItems"
+                context="severn-lan"
+                context-href="#account"
+                label="Breadcrumb with context (Vue)"
+              />
+            </div>
+          </header>
+        </div>
       </template>
     </DemoStage>
 
