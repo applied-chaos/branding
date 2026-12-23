@@ -409,6 +409,38 @@
     }
   }
 
+  .ae-btn.ae-table__more {
+    display: none;
+  }
+
+  @media (width <= 719px) {
+    .ae-btn.ae-table__more:not([hidden]) {
+      display: flex;
+      width: calc(100% - 2 * var(--ae-space-3));
+      min-height: 44px;
+      margin: var(--ae-space-3);
+    }
+
+    /* data-short is set by the helper, so every row shows without JavaScript. */
+    .ae-table[data-short]:has(> tbody > tr[data-attention])
+      > tbody
+      > tr:not(
+        [data-attention],
+        [data-selected],
+        :has(.ae-table__check input:checked),
+        :focus-within
+      ),
+    .ae-table[data-short]:not(:has(> tbody > tr[data-attention]))
+      > tbody
+      > tr:nth-child(n + 6):not(
+        [data-selected],
+        :has(.ae-table__check input:checked),
+        :focus-within
+      ) {
+      display: none;
+    }
+  }
+
   /* Cells wrap before the table scrolls, so the row menu stays in view on tablets. */
   .ae-table--stack {
     min-width: 0;

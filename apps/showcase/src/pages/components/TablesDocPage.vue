@@ -352,6 +352,64 @@ const fixedVue = `<AeCard v-for="{ site, rows } in siteTables" :key="site" :titl
 // provisionerColumns: name: true takes --ae-table-name-width (30%)
 { key: "name", label: "Provisioner", rowHeader: true, name: true }`;
 
+interface HostRow extends Record<string, unknown> {
+  id: string;
+  name: string;
+  status: "online" | "degraded" | "down";
+  uptime: string;
+}
+
+const hostRows: HostRow[] = Array.from({ length: 14 }, (_, index) => {
+  const name = `edge-${String(index + 1).padStart(2, "0")}`;
+  const status = index === 4 ? "degraded" : index === 10 ? "down" : "online";
+  return {
+    id: name,
+    name,
+    status,
+    uptime: status === "down" ? "None" : `${index * 3 + 2} days`,
+  };
+});
+
+const hostColumns: AeTableColumn<HostRow>[] = [
+  { key: "name", label: "Host", rowHeader: true },
+  { key: "status", label: "State" },
+  { key: "uptime", label: "Uptime" },
+];
+
+const hostNeedsAttention = (row: HostRow): boolean => row.status !== "online";
+const hostStatusLabel = { online: "Online", degraded: "Degraded", down: "Down" };
+
+const shortNativeRows = hostRows
+  .map(
+    (row) =>
+      `      <tr${hostNeedsAttention(row) ? " data-attention" : ""}><th scope="row"><a class="ae-table__link" href="#/components/tables">${row.name}</a></th><td data-label="State"><span class="ae-status ae-status--${row.status}">${hostStatusLabel[row.status]}</span></td><td data-label="Uptime">${row.uptime}</td></tr>`,
+  )
+  .join("\n");
+
+const shortNative = `<div class="ae-table-wrap" role="region" aria-label="Edge hosts (Native)" tabindex="0">
+  <table class="ae-table ae-table--stack ae-table--links" id="edge-hosts" data-ae-short>
+    <caption class="ae-visually-hidden">Edge hosts</caption>
+    <thead><tr><th scope="col">Host</th><th scope="col">State</th><th scope="col">Uptime</th></tr></thead>
+    <tbody>
+${shortNativeRows}
+    </tbody>
+  </table>
+  <button class="ae-btn ae-btn--ghost ae-table__more" type="button" aria-controls="edge-hosts" data-ae-show-all hidden>Show all ${hostRows.length} hosts</button>
+</div>`;
+
+const shortVue = `<AeTable
+  :columns="hostColumns"
+  :rows="hostRows"
+  :row-attention="(row) => row.status !== 'online'"
+  show-all-label="Show all 14 hosts"
+  :row-href="(row) => \`/hosts/\${row.id}\`"
+  caption="Edge hosts"
+  links
+  stack
+>
+  <template #cell-status="{ row }"><AeStatus :status="row.status" /></template>
+</AeTable>`;
+
 const emptyColumns: AeTableColumn[] = [
   { key: "host", label: "Host", rowHeader: true },
   { key: "address", label: "Address" },
@@ -416,6 +474,13 @@ const propsApi: ApiPropRow[] = [
     default: "false / 'Reorder' / 'Move <first column>'",
     description:
       "Adds a leading grip column; drag a row or press Alt+Arrow Up/Down (Home/End) on its grip. Emits reorder; the parent reorders rows. Not combined with column sorting.",
+  },
+  {
+    name: "rowAttention / showAllLabel",
+    type: "(row: T) => boolean / string",
+    default: "undefined / 'Show all <n> rows'",
+    description:
+      "Under 720px, shows only these rows of a table with more than 10 rows (the first 5 when none match), then a Show all button. Selected rows stay visible. Leave rowAttention undefined while a search or filter is active. Ignored when reorderable.",
   },
   {
     name: "rowHref / rowTo",
@@ -486,6 +551,23 @@ const attributesApi: ApiAttributeRow[] = [
       "Enables row reordering by the .ae-table__grip in each row: pointer drag or Alt+Arrow Up/Down (Home/End), announced politely. Fires ae:reorder { from, to, order }.",
   },
   {
+    attribute: "data-ae-short",
+    values: "table",
+    description:
+      "Under 720px, shortens a table with more than 10 rows to its data-attention rows (the first 5 when there are none) until Show all is used. Needs an id on the table and a [data-ae-show-all] button. Leave it out while a search or filter is active, or call showAll() on the createTable handle; call update() after changing rows. Ignored with data-ae-reorder.",
+  },
+  {
+    attribute: "data-attention",
+    values: "tr",
+    description: "Marks a row that needs attention, so a shortened table keeps it visible.",
+  },
+  {
+    attribute: "data-ae-show-all",
+    values: "button",
+    description:
+      "The Show all button, linked to its table by aria-controls. Author it hidden: the helper shows it only while the table is shortened.",
+  },
+  {
     attribute: "data-key",
     values: "string",
     description: "Row identity used in the ae:reorder order (falls back to the row's index).",
@@ -525,6 +607,10 @@ const classesApi: ApiClassRow[] = [
     className: ".ae-table__handle / __grip",
     description:
       "Reorder cell and its grip button (ae-i-grip-vertical); the dragged row takes the selected tint and the drop point a 2px accent line.",
+  },
+  {
+    className: ".ae-table__more",
+    description: "Full-width Show all button under a shortened table; never shown from 720px.",
   },
   {
     className: ".ae-table-bulk / __count",
@@ -632,6 +718,32 @@ const classesApi: ApiClassRow[] = [
             />
           </AeCard>
         </div>
+      </template>
+    </DemoStage>
+
+    <DemoStage
+      title="Long tables on phones"
+      description="Under 720px a long table shows only the rows that need attention, or its first 5 rows when none do. Show all brings back every row in its normal order. Use it for lists people check for problems, never for logs or anything read in time order."
+      :native-html="shortNative"
+      :vue-code="shortVue"
+      stacked
+    >
+      <template #vue>
+        <AeTable
+          :columns="hostColumns"
+          :rows="hostRows"
+          :row-attention="hostNeedsAttention"
+          show-all-label="Show all 14 hosts"
+          :row-href="() => '#/components/tables'"
+          caption="Edge hosts"
+          label="Edge hosts (Vue)"
+          links
+          stack
+        >
+          <template #cell-status="{ row }">
+            <AeStatus :status="row.status" />
+          </template>
+        </AeTable>
       </template>
     </DemoStage>
 
