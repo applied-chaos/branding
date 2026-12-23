@@ -125,7 +125,7 @@
     opacity: 0.35;
   }
 
-  .ae-lightbox .ae-btn:hover:not(:disabled) {
+  .ae-lightbox .ae-btn:hover:not(:disabled):where(:not([aria-disabled="true"])) {
     background: rgb(255 255 255 / 22%);
   }
 

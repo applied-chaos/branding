@@ -38,7 +38,7 @@
     box-shadow: none;
   }
 
-  .ae-savebar .ae-btn--ghost:hover {
+  .ae-savebar .ae-btn--ghost:hover:where(:not([aria-disabled="true"])) {
     background: rgb(255 255 255 / 8%);
   }
 

@@ -19,6 +19,14 @@ export type AeCartesianChartType =
   "line" | "area" | "bar" | "grouped-bar" | "stacked-bar" | "sparkline";
 
 export const AE_CHART_MAX_SERIES = 8;
+export {
+  fitChartSize,
+  focusChartMark,
+  moveChartFocus,
+  syncChartTabStops,
+  type AeChartSize,
+} from "./chartMarks.js";
+
 export const AE_CHART_DEFAULT_MAX_POINTS = 300;
 export const AE_CHART_DEFAULT_WIDTH = 640;
 export const AE_CHART_DEFAULT_HEIGHT = 240;
@@ -666,6 +674,13 @@ export function buildRectPath(x: number, topY: number, width: number, bottomY: n
   return `M${formatOneDecimal(x)} ${formatOneDecimal(topY)}H${formatOneDecimal(x + width)}V${formatOneDecimal(bottomY)}H${formatOneDecimal(x)}Z`;
 }
 
+const AE_CHART_MIN_Y_TICK_GAP = 28;
+
+/** Room one axis label needs, from its longest text at about 7px a character plus a gap. */
+function axisLabelWidth(labels: readonly string[]): number {
+  return Math.max(...labels.map((label) => label.length)) * 7 + 12;
+}
+
 export function computeCartesianChart(
   options: AeCartesianChartOptions,
 ): AeCartesianChartLayout | null {
@@ -756,7 +771,8 @@ export function computeCartesianChart(
     }
   }
 
-  const yAxis = computeYAxis(maxV, { tickCount: 4, integerOnly: Boolean(options.intY) });
+  const tickCount = clamp(Math.floor(plotH / AE_CHART_MIN_Y_TICK_GAP), 1, 4);
+  const yAxis = computeYAxis(maxV, { tickCount, integerOnly: Boolean(options.intY) });
   const y = (val: number): number => bottom - (clamp(val, 0, yAxis.max) / yAxis.max) * plotH;
 
   const xTime = (t: number): number =>
@@ -798,7 +814,11 @@ export function computeCartesianChart(
   if (!isSpark) {
     if (isCategorical) {
       const cats = options.categories!;
-      const stride = cats.length > 10 ? Math.ceil(cats.length / 7) : 1;
+      const columnWidth = plotW / cats.length;
+      const stride = Math.max(
+        cats.length > 10 ? Math.ceil(cats.length / 7) : 1,
+        Math.ceil(axisLabelWidth(cats) / columnWidth),
+      );
       xTicks = cats
         .map((label, idx) => ({ label, idx }))
         .filter(({ idx }) => idx % stride === 0)
@@ -808,14 +828,15 @@ export function computeCartesianChart(
           anchor: "middle" as const,
         }));
     } else {
-      xTicks = [0, 1, 2, 3, 4].map((i) => {
-        const t = from + (i / 4) * span;
+      const label = (t: number): string =>
+        formatChartDate(t, longSpan ? "day" : "clock", { locale, timeZone });
+      const steps = clamp(Math.floor(plotW / axisLabelWidth([label(from), label(to)])) - 1, 1, 4);
+      xTicks = Array.from({ length: steps + 1 }, (_, i) => {
+        const t = from + (i / steps) * span;
         return {
           pos: formatOneDecimal(xTime(t)),
-          label: longSpan
-            ? formatChartDate(t, "day", { locale, timeZone })
-            : formatChartDate(t, "clock", { locale, timeZone }),
-          anchor: i === 0 ? "start" : i === 4 ? "end" : "middle",
+          label: label(t),
+          anchor: i === 0 ? "start" : i === steps ? "end" : "middle",
         };
       });
     }

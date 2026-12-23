@@ -15,6 +15,21 @@
     scrollbar-color: var(--ae-border-strong) transparent;
   }
 
+  @supports (animation-timeline: scroll()) {
+    .ae-tabs__list:not(.ae-tabs--vertical > *),
+    .ae-tabs[role="tablist"]:not(.ae-tabs--vertical) {
+      animation: ae-scroll-fade linear both;
+      animation-timeline: scroll(self inline);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--ae-fade-l),
+        #000 calc(100% - var(--ae-fade-r)),
+        transparent
+      );
+    }
+  }
+
   .ae-tabs__tab {
     position: relative;
     display: inline-flex;

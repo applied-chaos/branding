@@ -207,6 +207,18 @@ export function createTooltip(
     }
   };
 
+  // A disabled button takes the pointer to show its tooltip, so its clicks are stopped here.
+  const blockDisabledClick = (event: Event): void => {
+    if (trigger.matches('.ae-btn[aria-disabled="true"]')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  };
+
+  trigger.addEventListener("click", blockDisabledClick, {
+    capture: true,
+    signal: controller.signal,
+  });
   trigger.addEventListener("pointerenter", onEnter, { signal: controller.signal });
   trigger.addEventListener("focusin", onEnter, { signal: controller.signal });
   trigger.addEventListener("pointerleave", onLeave, { signal: controller.signal });

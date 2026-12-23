@@ -139,6 +139,7 @@ export function mountFilterSelect(
   let current: AeFilterSelectOptions = { ...options };
   let selected: string[] = [...(options.value ?? [])];
   let query = "";
+  let syncBoxes: Array<(chosen: ReadonlySet<string>) => void> = [];
 
   const wrapper = container.classList.contains("ae-filter-select")
     ? container
@@ -216,7 +217,7 @@ export function mountFilterSelect(
 
   const emitChange = (next: string[]): void => {
     selected = next;
-    render();
+    syncSelection();
     current.onChange?.([...selected]);
     wrapper.dispatchEvent(
       new CustomEvent("ae:filter-select-change", {
@@ -227,14 +228,8 @@ export function mountFilterSelect(
     wrapper.dispatchEvent(new Event("change", { bubbles: true }));
   };
 
-  const render = (): void => {
-    applyPlacementClasses();
+  const syncSelection = (): void => {
     const summary = formatFilterSelectSummary(current.options, selected, current.anyLabel ?? "Any");
-    labelSpan.textContent = current.label;
-    trigger.disabled = Boolean(current.disabled);
-    popover.setAttribute("aria-label", `Filter by ${current.label.toLowerCase()}`);
-    searchInput.setAttribute("aria-label", `Search ${current.label.toLowerCase()}`);
-
     if (summary.showBadge) {
       valueSpan.hidden = true;
       valueSpan.textContent = "";
@@ -251,17 +246,34 @@ export function mountFilterSelect(
       countSr.textContent = "";
     }
 
-    const showSearch = shouldShowFilterSearch(
+    const chosen = new Set(selected);
+    for (const sync of syncBoxes) {
+      sync(chosen);
+    }
+    footerCount.textContent = `${selected.length} selected`;
+    clearBtn.disabled = selected.length === 0;
+  };
+
+  const renderLabels = (): void => {
+    applyPlacementClasses();
+    labelSpan.textContent = current.label;
+    trigger.disabled = Boolean(current.disabled);
+    popover.setAttribute("aria-label", `Filter by ${current.label.toLowerCase()}`);
+    searchInput.setAttribute("aria-label", `Search ${current.label.toLowerCase()}`);
+    clearBtn.textContent = current.clearLabel ?? "Clear";
+    searchWrap.hidden = !shouldShowFilterSearch(
       current.options.length,
       current.searchable,
       current.searchThreshold,
     );
-    searchWrap.hidden = !showSearch;
+  };
 
-    const chosenSet = new Set(selected);
+  // Rebuilding the list drops keyboard focus, so selection changes only call syncSelection.
+  const renderList = (): void => {
     const filtered = filterSelectableOptions(current.options, query);
     const groups = groupSelectableOptions(filtered);
 
+    syncBoxes = [];
     listEl.replaceChildren();
     if (groups.length === 0) {
       const empty = document.createElement("p");
@@ -282,9 +294,11 @@ export function mountFilterSelect(
             allBox.className = "ae-filter-select__all";
             allBox.type = "checkbox";
             allBox.setAttribute("aria-label", `All ${group.name}`);
-            const state = computeGroupSelectionState(group.options, chosenSet);
-            allBox.checked = state.checked;
-            allBox.indeterminate = state.indeterminate;
+            syncBoxes.push((chosen) => {
+              const state = computeGroupSelectionState(group.options, chosen);
+              allBox.checked = state.checked;
+              allBox.indeterminate = state.indeterminate;
+            });
             allBox.addEventListener("change", () => {
               emitChange(
                 toggleFilterGroupSelection(
@@ -311,7 +325,9 @@ export function mountFilterSelect(
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.value = opt.value;
-          checkbox.checked = chosenSet.has(opt.value);
+          syncBoxes.push((chosen) => {
+            checkbox.checked = chosen.has(opt.value);
+          });
           checkbox.disabled = Boolean(opt.disabled);
           checkbox.addEventListener("change", () => {
             emitChange(
@@ -335,17 +351,26 @@ export function mountFilterSelect(
         listEl.append(groupEl);
       }
     }
+    syncSelection();
+  };
 
-    footerCount.textContent = `${selected.length} selected`;
-    clearBtn.textContent = current.clearLabel ?? "Clear";
-    clearBtn.disabled = selected.length === 0;
+  const render = (): void => {
+    renderLabels();
+    renderList();
+  };
+
+  const focusFirst = (): void => {
+    const target = searchWrap.hidden
+      ? listEl.querySelector<HTMLElement>("input:not(:disabled)")
+      : searchInput;
+    target?.focus();
   };
 
   searchInput.addEventListener(
     "input",
     () => {
       query = searchInput.value;
-      render();
+      renderList();
     },
     { signal: controller.signal },
   );
@@ -355,6 +380,7 @@ export function mountFilterSelect(
     () => {
       if (selected.length > 0) {
         emitChange([]);
+        focusFirst();
       }
     },
     { signal: controller.signal },
@@ -373,15 +399,12 @@ export function mountFilterSelect(
           placement: current.placement ?? "bottom-start",
           offset: current.offset ?? 6,
         });
-        const firstFocus = !searchWrap.hidden
-          ? searchInput
-          : popover.querySelector<HTMLElement>("input");
-        firstFocus?.focus();
+        focusFirst();
       } else {
         if (query) {
           query = "";
           searchInput.value = "";
-          render();
+          renderList();
         }
       }
     },
@@ -398,7 +421,7 @@ export function mountFilterSelect(
     },
     setValue(next: readonly string[]) {
       selected = [...next];
-      render();
+      syncSelection();
     },
     open() {
       if (!isOpen() && typeof popover.showPopover === "function") {
@@ -431,7 +454,12 @@ export function mountFilterSelect(
           forceFallback: current.forceFallback,
         });
       }
-      render();
+      renderLabels();
+      if (nextOptions.options !== undefined || nextOptions.emptyText !== undefined) {
+        renderList();
+      } else {
+        syncSelection();
+      }
     },
     destroy() {
       controller.abort();

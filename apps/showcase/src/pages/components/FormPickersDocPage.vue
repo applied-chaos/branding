@@ -65,7 +65,7 @@ const datePickerNativeHtml = `<div class="ae-form-grid ae-form-grid--2">
         <input class="ae-input" id="sc-dp-single" type="text" value="18 Dec 2026" autocomplete="off">
         <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm ae-date-picker__trigger" type="button" popovertarget="sc-dp-single-pop" aria-label="Choose date"><i class="ae-i ae-i-calendar" aria-hidden="true"></i></button>
       </div>
-      <div class="ae-popover ae-date-picker__popover" id="sc-dp-single-pop" popover aria-label="Choose date">
+      <div class="ae-popover ae-date-picker__popover" id="sc-dp-single-pop" popover role="dialog" aria-label="Choose date">
         <div class="ae-date-picker__panel"></div>
       </div>
     </div>
@@ -78,7 +78,7 @@ const datePickerNativeHtml = `<div class="ae-form-grid ae-form-grid--2">
         <input class="ae-input" id="sc-dp-range" type="text" value="18 Dec 2026 to 20 Dec 2026" autocomplete="off">
         <button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm ae-date-picker__trigger" type="button" popovertarget="sc-dp-range-pop" aria-label="Choose dates"><i class="ae-i ae-i-calendar" aria-hidden="true"></i></button>
       </div>
-      <div class="ae-popover ae-date-picker__popover" id="sc-dp-range-pop" popover aria-label="Choose dates">
+      <div class="ae-popover ae-date-picker__popover" id="sc-dp-range-pop" popover role="dialog" aria-label="Choose dates">
         <div class="ae-date-picker__panel"></div>
       </div>
     </div>

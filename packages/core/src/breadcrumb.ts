@@ -26,3 +26,35 @@ export function collapseBreadcrumbs<T>(
     trailing: items.slice(splitEnd),
   };
 }
+
+const NAMES = ".ae-breadcrumb a, .ae-breadcrumb__current, .ae-breadcrumb__text";
+
+/** Gives breadcrumb names a `title` while they are cut short; an authored `title` is left alone. */
+export function bindBreadcrumbTitles(root: HTMLElement): () => void {
+  const added = new Set<HTMLElement>();
+
+  const sync = (): void => {
+    for (const el of root.querySelectorAll<HTMLElement>(NAMES)) {
+      const cut = el.scrollWidth > el.clientWidth && el.clientWidth > 0;
+      if (cut && (added.has(el) || !el.closest("[title]"))) {
+        el.title = el.textContent?.trim() ?? "";
+        added.add(el);
+      } else if (!cut && added.delete(el)) {
+        el.removeAttribute("title");
+      }
+    }
+  };
+
+  const observer = new ResizeObserver(sync);
+  observer.observe(root);
+  for (const el of root.querySelectorAll(NAMES)) {
+    observer.observe(el);
+  }
+
+  return () => {
+    observer.disconnect();
+    for (const el of added) {
+      el.removeAttribute("title");
+    }
+  };
+}

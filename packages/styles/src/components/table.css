@@ -100,10 +100,14 @@
     border-bottom-color: var(--ae-border);
   }
 
+  /* A long unbroken name wraps instead of widening the table. */
   .ae-table tbody th {
     background: transparent;
     color: var(--ae-fg);
     font-weight: 600;
+    max-width: 24rem;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .ae-table tbody tr:last-child > * {
@@ -254,6 +258,11 @@
     table-layout: fixed;
   }
 
+  .ae-table--fixed :is(th, td) {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
   .ae-table--fixed .ae-table__check {
     width: 52px;
   }
@@ -400,9 +409,73 @@
     }
   }
 
+  .ae-btn.ae-table__more {
+    display: none;
+  }
+
   @media (width <= 719px) {
-    .ae-table--stack {
-      min-width: 0;
+    .ae-btn.ae-table__more:not([hidden]) {
+      display: flex;
+      width: calc(100% - 2 * var(--ae-space-3));
+      min-height: 44px;
+      margin: var(--ae-space-3);
+    }
+
+    /* data-short is set by the helper, so every row shows without JavaScript. */
+    .ae-table[data-short]:has(> tbody > tr[data-attention])
+      > tbody
+      > tr:not(
+        [data-attention],
+        [data-selected],
+        :has(.ae-table__check input:checked),
+        :focus-within
+      ),
+    .ae-table[data-short]:not(:has(> tbody > tr[data-attention]))
+      > tbody
+      > tr:nth-child(n + 6):not(
+        [data-selected],
+        :has(.ae-table__check input:checked),
+        :focus-within
+      ) {
+      display: none;
+    }
+  }
+
+  /* Cells wrap before the table scrolls, so the row menu stays in view on tablets. */
+  .ae-table--stack {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .ae-table--stack .ae-status {
+    white-space: nowrap;
+  }
+
+  @media (720px <= width <= 1100px) {
+    .ae-table--stack.ae-table--fixed {
+      table-layout: auto;
+    }
+
+    .ae-table--stack :is(th, td) {
+      padding-inline: 8px;
+    }
+
+    .ae-table--stack :is(th, td):first-child {
+      padding-inline-start: 12px;
+    }
+
+    .ae-table--stack .ae-wrap {
+      min-width: 10rem;
+      overflow-wrap: anywhere;
+    }
+
+    .ae-table--stack .ae-table__check {
+      padding-inline-end: 0;
+    }
+  }
+
+  @media (width <= 719px) {
+    .ae-table--stack .ae-status {
       white-space: normal;
     }
 
@@ -429,6 +502,10 @@
       border-bottom: 0;
     }
 
+    .ae-table--stack.ae-table--compact :is(th, td) {
+      height: auto;
+    }
+
     .ae-table--stack tr > :first-child,
     .ae-table--stack tr > .ae-table__actions {
       flex: 1 0 100%;
@@ -439,8 +516,13 @@
       text-align: start;
     }
 
-    /* A 44px grip cell shares the first line with the row name. */
-    .ae-table--stack tr > .ae-table__handle {
+    .ae-table--stack tbody th {
+      max-width: none;
+      overflow-wrap: anywhere;
+    }
+
+    /* A 44px checkbox or grip cell shares the first line with the row name. */
+    .ae-table--stack tr > :is(.ae-table__handle, .ae-table__check) {
       flex: 0 0 44px;
       box-sizing: border-box;
       align-self: flex-start;
@@ -448,9 +530,24 @@
       padding: 0;
     }
 
-    .ae-table--stack tr > .ae-table__handle + * {
+    .ae-table--stack tr > .ae-table__check {
+      align-self: baseline;
+      min-height: 0;
+      padding: 4px 0 4px 16px;
+    }
+
+    .ae-table--stack tr > :is(.ae-table__handle, .ae-table__check) + * {
       flex: 1 0 calc(100% - 44px);
       box-sizing: border-box;
+    }
+
+    /* The row paints its own state, so there are no gaps between wrapped cells. */
+    .ae-table--stack tbody tr:is([data-selected], :has(.ae-table__check input:checked)) {
+      background: var(--ae-selected);
+    }
+
+    .ae-table--stack tbody tr:is([data-selected], :has(.ae-table__check input:checked)) > * {
+      background: transparent;
     }
 
     .ae-table--stack td[data-label]::before {

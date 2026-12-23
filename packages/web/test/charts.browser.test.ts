@@ -288,3 +288,23 @@ describe("@applied-entropy/web/charts mountChart", () => {
     expect(document.querySelector(".ae-chart-tip")).toBeNull();
   });
 });
+
+describe("form group legends beside charts", () => {
+  it("match field labels, and leave chart legends muted", () => {
+    const fixture = mountFixture(
+      `<main><fieldset class="ae-fieldset"><legend class="ae-legend">Protocol</legend></fieldset><label class="ae-label">Name</label><ul class="ae-legend"><li data-s="1">Reads</li></ul></main>`,
+    );
+    cleanups.push(fixture.cleanup);
+    const style = (selector: string) => getComputedStyle(fixture.root.querySelector(selector)!);
+    const label = style(".ae-label");
+    const legend = style("legend");
+    expect([legend.color, legend.fontSize, legend.fontWeight]).toEqual([
+      label.color,
+      label.fontSize,
+      label.fontWeight,
+    ]);
+    expect(legend.display).toBe("block");
+    expect(style("ul").display).toBe("flex");
+    expect(style("ul").color).not.toBe(label.color);
+  });
+});

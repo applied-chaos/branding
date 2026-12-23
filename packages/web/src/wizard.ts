@@ -206,6 +206,13 @@ export function createWizard(form: HTMLFormElement, options: AeWizardOptions = {
       return;
     }
     host.replaceChildren();
+    const titleLevel = Number(
+      host
+        .closest(".ae-wizard__panel")
+        ?.querySelector(".ae-wizard__title")
+        ?.tagName.match(/^H([1-6])$/)?.[1] ?? 3,
+    );
+    const headingTag = `h${Math.min(titleLevel + 1, 6)}`;
     panels.forEach((panel, index) => {
       if (panel.matches("[data-ae-wizard-review]")) {
         return;
@@ -217,7 +224,7 @@ export function createWizard(form: HTMLFormElement, options: AeWizardOptions = {
       section.className = "ae-wizard__group";
       const head = document.createElement("div");
       head.className = "ae-wizard__group-head";
-      const heading = document.createElement("h4");
+      const heading = document.createElement(headingTag);
       heading.textContent = title;
       const editBtn = document.createElement("button");
       editBtn.type = "button";

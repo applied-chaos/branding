@@ -6,6 +6,7 @@ import {
   type AeAccordionOptions,
   type AeAccordionToggleDetail,
 } from "./accordion.js";
+import { initBreadcrumbs } from "./breadcrumb.js";
 import { createCodeBlock, type AeCodeBlockHandle, type AeCodeBlockOptions } from "./codeBlock.js";
 import {
   createAnchorNav,
@@ -245,6 +246,7 @@ const DEFAULT_WIDGETS: ReadonlyArray<readonly [string, AeWidgetInitializer]> = [
   ["popover", initPopovers],
   ["tooltip", initTooltips],
   ["stackbar-group", initStackbarGroups],
+  ["breadcrumb", initBreadcrumbs],
   ["modal", initModals],
   ["drawer", initDrawers],
   ["toast", initToasts],

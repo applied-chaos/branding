@@ -230,6 +230,15 @@
     color: var(--ae-success);
   }
 
+  @media (width <= 719px) {
+    .ae-build-log__line {
+      min-width: 0;
+      padding-inline-start: 16px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
   @keyframes ae-build-spin {
     to {
       transform: rotate(360deg);

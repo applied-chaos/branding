@@ -3,15 +3,22 @@ import {
   AE_CHART_DEFAULT_EMPTY_TEXT,
   AE_CHART_DEFAULT_EMPTY_TITLE,
   AE_CHART_DEFAULT_GAP_LABEL,
+  AE_CHART_DEFAULT_HEIGHT,
+  AE_CHART_DEFAULT_WIDTH,
   AE_CHART_SKELETON_HEIGHTS,
   computeBarListChart,
   computeCartesianChart,
   computeChartTipPosition,
   computeDonutChart,
   computeHeatmapChart,
+  fitChartSize,
+  focusChartMark,
+  moveChartFocus,
   parseTipString,
   resolveChartType,
+  syncChartTabStops,
   type AeBarListLayout,
+  type AeCartesianChartType,
   type AeCartesianChartLayout,
   type AeChartOptions,
   type AeChartTableData,
@@ -149,6 +156,10 @@ export function attachChartTooltips(root: ParentNode = document): () => void {
   };
 
   const eventRoot: EventTarget = root instanceof Node ? root : document;
+  syncChartTabStops(root);
+  eventRoot.addEventListener("keydown", (event) => moveChartFocus(event as KeyboardEvent), {
+    signal,
+  });
 
   eventRoot.addEventListener(
     "pointermove",
@@ -299,6 +310,17 @@ function buildCartesianFigure(
   }
 
   const plot = htmlEl("div", options.fit ? "ae-chart__plot ae-chart__plot--fit" : "ae-chart__plot");
+  plot.append(buildCartesianSvg(layout, options));
+  figure.append(plot);
+
+  if (options.table) {
+    figure.append(buildTableDisclosure(layout.table, options.title, options.tableLabel));
+  }
+
+  return figure;
+}
+
+function buildCartesianSvg(layout: AeCartesianChartLayout, options: AeChartOptions): SVGSVGElement {
   const svg = svgEl("svg", {
     viewBox: layout.viewBox,
     role: "graphics-document",
@@ -449,14 +471,7 @@ function buildCartesianFigure(
     svg.append(peakText);
   }
 
-  plot.append(svg);
-  figure.append(plot);
-
-  if (options.table) {
-    figure.append(buildTableDisclosure(layout.table, options.title, options.tableLabel));
-  }
-
-  return figure;
+  return svg;
 }
 
 function buildBarListFigure(layout: AeBarListLayout, options: AeChartOptions): HTMLElement {
@@ -618,6 +633,34 @@ function buildSkeletonFigure(options: AeChartOptions): HTMLElement {
   return figure;
 }
 
+function cartesianLayout(
+  options: AeChartOptions,
+  width = options.width ?? options.w,
+  height = options.height ?? options.h,
+): AeCartesianChartLayout | null {
+  return computeCartesianChart({
+    type: resolveChartType(options) as AeCartesianChartType,
+    series: options.series ?? [],
+    categories: options.categories,
+    from: options.from,
+    to: options.to,
+    gaps: options.gaps,
+    gapLabel: options.gapLabel,
+    intY: options.intY,
+    width,
+    height,
+    maxPoints: options.maxPoints,
+    smooth: options.smooth,
+    unit: options.unit,
+    locale: options.locale,
+    timeZone: options.timeZone,
+    showEndDots: options.showEndDots,
+    showEndLabels: options.showEndLabels,
+    peakLabel: options.peakLabel,
+    categoryLabel: options.categoryLabel,
+  });
+}
+
 function renderChartNode(options: AeChartOptions): Element {
   const chartType = resolveChartType(options);
   const width = options.width ?? options.w;
@@ -666,27 +709,7 @@ function renderChartNode(options: AeChartOptions): Element {
     return layout ? buildHeatmapFigure(layout, options) : buildEmptyFigure(options);
   }
 
-  const layout = computeCartesianChart({
-    type: chartType,
-    series: options.series ?? [],
-    categories: options.categories,
-    from: options.from,
-    to: options.to,
-    gaps: options.gaps,
-    gapLabel: options.gapLabel,
-    intY: options.intY,
-    width,
-    height,
-    maxPoints: options.maxPoints,
-    smooth: options.smooth,
-    unit: options.unit,
-    locale: options.locale,
-    timeZone: options.timeZone,
-    showEndDots: options.showEndDots,
-    showEndLabels: options.showEndLabels,
-    peakLabel: options.peakLabel,
-    categoryLabel: options.categoryLabel,
-  });
+  const layout = cartesianLayout(options);
 
   if (chartType === "sparkline") {
     return buildSparkline(layout, width ?? 240, height ?? 40);
@@ -700,6 +723,38 @@ export function mountChart(el: HTMLElement, options: AeChartOptions): AeChartHan
   let currentOptions = options;
   let detachTooltips: (() => void) | null = null;
 
+  const redrawToFit = (): void => {
+    const plot = el.querySelector<HTMLElement>(":scope > figure > .ae-chart__plot");
+    const svg = plot?.querySelector("svg");
+    const available = svg?.getBoundingClientRect().width ?? 0;
+    if (!plot || !svg || available === 0) {
+      return;
+    }
+    const { width, height } = fitChartSize(available, {
+      width: currentOptions.width ?? currentOptions.w ?? AE_CHART_DEFAULT_WIDTH,
+      height: currentOptions.height ?? currentOptions.h ?? AE_CHART_DEFAULT_HEIGHT,
+    });
+    if (svg.getAttribute("viewBox") === `0 0 ${width} ${height}`) {
+      return;
+    }
+    const layout = cartesianLayout(currentOptions, width, height);
+    if (!layout) {
+      return;
+    }
+    const marks = [...svg.querySelectorAll("[data-tip][tabindex]")];
+    const focused = marks.findIndex((mark) => mark === document.activeElement);
+    const next = buildCartesianSvg(layout, currentOptions);
+    plot.replaceChildren(next);
+    syncChartTabStops(plot);
+    const target = next.querySelectorAll<SVGElement>("[data-tip][tabindex]")[focused];
+    if (target) {
+      focusChartMark(target);
+    }
+  };
+
+  const observer = new ResizeObserver(redrawToFit);
+  observer.observe(el);
+
   const render = (opts: AeChartOptions): void => {
     detachTooltips?.();
     detachTooltips = null;
@@ -707,6 +762,7 @@ export function mountChart(el: HTMLElement, options: AeChartOptions): AeChartHan
     el.replaceChildren(node);
     if (resolveChartType(opts) !== "sparkline") {
       detachTooltips = attachChartTooltips(el);
+      redrawToFit();
     }
   };
 
@@ -727,6 +783,7 @@ export function mountChart(el: HTMLElement, options: AeChartOptions): AeChartHan
         return;
       }
       destroyed = true;
+      observer.disconnect();
       detachTooltips?.();
       detachTooltips = null;
       el.replaceChildren();
