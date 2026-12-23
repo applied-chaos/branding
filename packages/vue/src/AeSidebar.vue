@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AeIconName } from "@applied-entropy/core";
-import { computed, inject } from "vue";
+import { computed, inject, onMounted, ref, watch } from "vue";
 import AeIcon from "./AeIcon.vue";
 import { AE_APP_SHELL_KEY } from "./composables/appShellContext.js";
 import {
@@ -60,6 +60,29 @@ const emit = defineEmits<{
 const shellContext = inject(AE_APP_SHELL_KEY, null);
 const linkComponent = useLinkComponent();
 
+const bodyRef = ref<HTMLElement | null>(null);
+const currentIndex = computed(() =>
+  [...props.sections.flatMap((section) => section.items), ...props.items]
+    .flatMap((item) => [item, ...(item.children ?? [])])
+    .findIndex((item) => item.current),
+);
+
+function revealCurrentLink(): void {
+  const body = bodyRef.value;
+  const link = body?.querySelector<HTMLElement>("[aria-current]");
+  if (!body || !link) {
+    return;
+  }
+  const area = body.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  if (box.height > 0 && (box.top < area.top || box.bottom > area.bottom)) {
+    body.scrollTop += box.top - area.top - (area.height - box.height) / 2;
+  }
+}
+
+onMounted(revealCurrentLink);
+watch(currentIndex, revealCurrentLink, { flush: "post" });
+
 const isRailCollapsed = computed(() => props.rail || (shellContext?.railCollapsed.value ?? false));
 const needsTooltips = computed(
   () => props.rail || (isRailCollapsed.value && (shellContext?.noPeek.value ?? false)),
@@ -97,7 +120,7 @@ function handleToggleRail(): void {
       <slot name="top" />
     </div>
 
-    <div class="ae-sidebar__body">
+    <div ref="bodyRef" class="ae-sidebar__body">
       <slot name="body">
         <template v-for="(section, sIdx) in sections" :key="section.id ?? section.heading ?? sIdx">
           <details

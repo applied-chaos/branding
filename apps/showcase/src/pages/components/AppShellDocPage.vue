@@ -322,7 +322,7 @@ const apiAttributes: ApiAttributeRow[] = [
     attribute: "data-ae-toggle",
     values: "element-id",
     description:
-      "Toggles [data-open] on the referenced ID (mobile drawer or navbar panel) and closes on Escape.",
+      "Toggles [data-open] on the referenced ID (mobile drawer or navbar panel) and closes on Escape. An open mobile drawer takes focus and makes .ae-app__main inert.",
   },
   {
     attribute: 'aria-current="page"',

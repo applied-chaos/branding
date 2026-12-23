@@ -6,7 +6,7 @@ import {
   type AeRailMode,
   type AeRailPreference,
 } from "@applied-entropy/core";
-import { computed, onBeforeUnmount, onMounted, provide, ref, useId, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, useId, watch } from "vue";
 import AeIcon from "./AeIcon.vue";
 import { AE_APP_SHELL_KEY } from "./composables/appShellContext.js";
 
@@ -121,6 +121,31 @@ function toggleDrawer(): void {
   drawerOpen.value = !drawerOpen.value;
 }
 
+const FOCUSABLE_SELECTOR =
+  "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex]:not([tabindex='-1'])";
+const drawerCoversPage = ref(false);
+
+function syncDrawer(): void {
+  const side = sidebarHostRef.value;
+  const covers = drawerOpen.value && !!side && getComputedStyle(side).position === "absolute";
+  if (covers === drawerCoversPage.value) {
+    return;
+  }
+  drawerCoversPage.value = covers;
+  if (covers) {
+    side.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
+  }
+}
+
+watch(drawerOpen, () => nextTick(syncDrawer));
+
+function handleShellClick(event: MouseEvent): void {
+  if (drawerCoversPage.value && event.target === appRef.value) {
+    drawerOpen.value = false;
+    toggleBtnRef.value?.focus();
+  }
+}
+
 function schedulePeek(ms: number, fn: () => void): void {
   clearTimeout(peekTimer);
   peekTimer = setTimeout(fn, ms);
@@ -192,6 +217,7 @@ function handleFocusOut(event: FocusEvent): void {
 
 function handleResize(): void {
   viewportWidth.value = window.innerWidth;
+  syncDrawer();
 }
 
 function handleDocumentKeydown(event: KeyboardEvent): void {
@@ -237,6 +263,7 @@ function handleDocumentKeydown(event: KeyboardEvent): void {
 
 onMounted(() => {
   viewportWidth.value = window.innerWidth;
+  syncDrawer();
   window.addEventListener("resize", handleResize);
   document.addEventListener("keydown", handleDocumentKeydown);
   raf1 = requestAnimationFrame(() => {
@@ -281,6 +308,7 @@ provide(AE_APP_SHELL_KEY, {
     :data-rail-auto="dataRailAutoAttr"
     :data-peek="peekBy ?? undefined"
     :data-rail-animate="railAnimate ? '' : undefined"
+    @click="handleShellClick"
   >
     <hr v-if="spectrum" class="ae-spectrum-rule" />
 
@@ -321,7 +349,13 @@ provide(AE_APP_SHELL_KEY, {
       </slot>
     </header>
 
-    <component :is="mainAs" :id="mainId" class="ae-app__main" tabindex="-1">
+    <component
+      :is="mainAs"
+      :id="mainId"
+      class="ae-app__main"
+      tabindex="-1"
+      :inert="drawerCoversPage || undefined"
+    >
       <slot />
       <div v-if="$slots.footer" class="ae-app__footer">
         <slot name="footer" />
