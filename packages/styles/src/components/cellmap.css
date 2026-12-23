@@ -171,31 +171,6 @@
     opacity: var(--ae-cellmap-dim);
   }
 
-  /* Linked cells grow to a touch target; the map scrolls so each row keeps its meaning. */
-  @media (width <= 719px) {
-    .ae-cellmap__grid:has(.ae-cellmap__link) {
-      grid-template-columns: repeat(var(--ae-cellmap-cols), minmax(44px, 1fr));
-      margin-block: -6px;
-      padding: 6px 4px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-    }
-
-    @supports (animation-timeline: scroll()) {
-      .ae-cellmap__grid:has(.ae-cellmap__link) {
-        animation: ae-scroll-fade linear both;
-        animation-timeline: scroll(self inline);
-        mask-image: linear-gradient(
-          to right,
-          transparent,
-          #000 var(--ae-fade-l),
-          #000 calc(100% - var(--ae-fade-r)),
-          transparent
-        );
-      }
-    }
-  }
-
   .ae-cellmap__tooltip {
     white-space: nowrap;
   }

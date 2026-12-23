@@ -141,28 +141,6 @@ describe("focus", () => {
   );
 });
 
-describe("address map on phones", () => {
-  const map = (inner: string) =>
-    `<main><div style="width: 324px"><figure class="ae-cellmap" data-ae-cellmap aria-label="Addresses" style="--ae-cellmap-cols: 16"><ol class="ae-cellmap__grid" role="list">${Array.from({ length: 32 }, (_, i) => `<li class="ae-cellmap__cell" data-key="${i}">${inner}</li>`).join("")}</ol></figure></div></main>`;
-  const LINK = `<a class="ae-cellmap__link" href="#a"><span class="ae-visually-hidden">Address</span></a>`;
-
-  it("gives linked cells a 44px target and keeps 16 to a row", async () => {
-    const root = await render(390, map(LINK));
-    const cells = [...root.querySelectorAll(".ae-cellmap__cell")];
-    expect(box(cells[0]!).width).toBeGreaterThanOrEqual(44);
-    expect(box(cells[0]!).height).toBeGreaterThanOrEqual(44);
-    expect(box(cells[15]!).top).toBe(box(cells[0]!).top);
-    expect(box(cells[16]!).top).toBeGreaterThan(box(cells[0]!).top);
-    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
-  });
-
-  it("still fits a map with nothing to tap", async () => {
-    const root = await render(390, map(""));
-    const grid = root.querySelector(".ae-cellmap__grid")!;
-    expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth);
-  });
-});
-
 describe("wide diagrams", () => {
   it("fade the edge that has more to see", async () => {
     const root = await render(
