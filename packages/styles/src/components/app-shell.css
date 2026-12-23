@@ -250,6 +250,14 @@
       display: none;
     }
 
+    .ae-app__header .ae-breadcrumb__item--context {
+      display: inline-flex;
+    }
+
+    .ae-app__header .ae-breadcrumb__item--context + .ae-breadcrumb__item::before {
+      display: block;
+    }
+
     .ae-app__main {
       --ae-app-pad: var(--ae-space-4);
     }
@@ -412,7 +420,8 @@
       flex: none;
     }
 
-    .ae-app__header .ae-breadcrumb__item:nth-last-child(n + 3) {
+    .ae-app__header .ae-breadcrumb__item:nth-last-child(n + 3):not(.ae-breadcrumb__item--context),
+    .ae-app__header .ae-breadcrumb__item--context ~ .ae-breadcrumb__item:not(:last-child) {
       display: none;
     }
 

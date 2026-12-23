@@ -35,6 +35,15 @@
     line-height: 1;
   }
 
+  .ae-breadcrumb__item--context,
+  .ae-breadcrumb__item--context + .ae-breadcrumb__item::before {
+    display: none;
+  }
+
+  .ae-navbar__crumbs > .ae-breadcrumb {
+    min-width: 0;
+  }
+
   .ae-breadcrumb a,
   .ae-breadcrumb__current,
   .ae-breadcrumb__more {

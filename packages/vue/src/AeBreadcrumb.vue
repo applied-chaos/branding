@@ -21,6 +21,10 @@ export interface AeBreadcrumbProps {
   maxItems?: number;
   truncate?: boolean;
   expandLabel?: string;
+  /** Account or workspace shown first in an app header while the sidebar is hidden. */
+  context?: string;
+  contextHref?: string;
+  contextTo?: AeLinkLocation;
 }
 
 const props = withDefaults(defineProps<AeBreadcrumbProps>(), {
@@ -28,6 +32,9 @@ const props = withDefaults(defineProps<AeBreadcrumbProps>(), {
   maxItems: undefined,
   truncate: false,
   expandLabel: undefined,
+  context: undefined,
+  contextHref: undefined,
+  contextTo: undefined,
 });
 
 const emit = defineEmits<{
@@ -52,6 +59,10 @@ const partition = computed(() =>
         trailing: [] as AeBreadcrumbItem[],
       }
     : collapseBreadcrumbs(props.items, props.maxItems),
+);
+
+const contextLink = computed(() =>
+  resolveItem({ label: props.context ?? "", href: props.contextHref, to: props.contextTo }),
 );
 
 const moreAriaLabel = computed(() => {
@@ -82,6 +93,11 @@ function handleExpand(): void {
 <template>
   <nav class="ae-breadcrumb" :aria-label="label">
     <ol class="ae-breadcrumb__list">
+      <li v-if="context" class="ae-breadcrumb__item ae-breadcrumb__item--context">
+        <component :is="contextLink.component" v-bind="contextLink.attrs" :title="context">
+          <span class="ae-breadcrumb__text">{{ context }}</span>
+        </component>
+      </li>
       <li
         v-for="(item, idx) in partition.leading"
         :key="`l-${idx}-${item.label}`"
