@@ -1,5 +1,6 @@
 import "@applied-entropy/styles/all.css";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import {
   createColorInput,
@@ -699,5 +700,66 @@ describe("Native Helpers: rich form controls", () => {
     );
 
     await assertAccessible(fixture.root);
+  });
+});
+
+describe("filter list keyboard focus", () => {
+  const OPTIONS = [
+    { value: "off", label: "Offline", disabled: true },
+    { value: "ready", label: "Ready", group: "Healthy" },
+    { value: "busy", label: "Busy", group: "Healthy" },
+    { value: "failed", label: "Failed" },
+  ];
+
+  async function openFilter(options: { searchable?: boolean; value?: string[] } = {}) {
+    const fixture = mountFixture(`<main><div id="filter"></div></main>`);
+    const handle = mountFilterSelect(fixture.root.querySelector<HTMLElement>("#filter")!, {
+      label: "State",
+      options: OPTIONS,
+      ...options,
+    });
+    cleanups.push(fixture.cleanup, () => handle.destroy());
+    const find = <T extends HTMLElement>(selector: string) =>
+      fixture.root.querySelector<T>(selector)!;
+    handle.open();
+    await vi.waitFor(() =>
+      expect(find(".ae-filter-select__trigger").getAttribute("aria-expanded")).toBe("true"),
+    );
+    return { handle, find };
+  }
+
+  it("moves to the first enabled option on opening without a search box", async () => {
+    const { find } = await openFilter();
+    expect(document.activeElement).toBe(find(".ae-filter-select__list input:not(:disabled)"));
+  });
+
+  it("stays on an option chosen with Space, and updates its group", async () => {
+    const { handle, find } = await openFilter();
+    const ready = find<HTMLInputElement>('input[value="ready"]');
+    ready.focus();
+    await userEvent.keyboard(" ");
+    expect(document.activeElement).toBe(ready);
+    expect(ready.checked).toBe(true);
+    expect(handle.getValue()).toEqual(["ready"]);
+    const all = find<HTMLInputElement>(".ae-filter-select__all");
+    expect(all.indeterminate).toBe(true);
+
+    all.focus();
+    await userEvent.keyboard(" ");
+    expect(document.activeElement).toBe(all);
+    expect(handle.getValue()).toEqual(["ready", "busy"]);
+    expect(find<HTMLInputElement>('input[value="busy"]').checked).toBe(true);
+  });
+
+  it.each([
+    [false, ".ae-filter-select__list input:not(:disabled)"],
+    [true, 'input[type="search"]'],
+  ])("moves back into the list after Clear (search box: %s)", async (searchable, target) => {
+    const { handle, find } = await openFilter({ searchable, value: ["failed"] });
+    find(".ae-filter-select__clear").focus();
+    await userEvent.keyboard("{Enter}");
+    expect(handle.getValue()).toEqual([]);
+    expect(find<HTMLInputElement>('input[value="failed"]').checked).toBe(false);
+    expect(document.activeElement).toBe(find(target));
   });
 });

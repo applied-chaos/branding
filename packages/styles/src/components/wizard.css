@@ -279,7 +279,7 @@
     border-bottom: 1px solid var(--ae-border);
   }
 
-  .ae-wizard__group-head h4 {
+  .ae-wizard__group-head :is(h3, h4, h5, h6) {
     margin: 0;
     font: 600 var(--ae-text-caption) / 1.4 var(--ae-font-text);
   }

@@ -1,6 +1,7 @@
 import "@applied-entropy/styles/all.css";
 import { supportsAnchorPositioning } from "@applied-entropy/core";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import { assertAccessible, mountFixture } from "../../../tooling/test-helpers/index.js";
 import { createPopover, createTooltip, init } from "../src/index.js";
 
@@ -165,5 +166,52 @@ describe("@applied-entropy/web Tooltip", () => {
     await assertAccessible(fixture.root);
     tipHandle.hide();
     expect(tipHandle.isVisible()).toBe(false);
+  });
+});
+
+describe("tooltips on disabled buttons", () => {
+  async function renderDisabled(tag: string) {
+    const fixture = mountFixture(
+      `<main style="padding: 80px">${tag}<button id="other" class="ae-btn ae-btn--primary" type="button">Other</button></main>`,
+    );
+    const handle = init(fixture.root);
+    cleanups.push(fixture.cleanup, () => handle.destroy());
+    const button = fixture.root.querySelector<HTMLElement>("main > :first-child")!;
+    const clicks = vi.fn();
+    button.addEventListener("click", clicks);
+    fixture.root.addEventListener("click", clicks);
+    return { fixture, button, clicks };
+  }
+
+  const BUTTON = `<button class="ae-btn ae-btn--primary" type="button" aria-disabled="true" data-ae-tooltip="Needs the Admin role">Delete</button>`;
+  const LINK = `<a class="ae-btn ae-btn--primary" href="#deleted" aria-disabled="true" data-ae-tooltip="Needs the Admin role">Delete</a>`;
+
+  it("show on hover without the hover colour", async () => {
+    const { button } = await renderDisabled(BUTTON);
+    const resting = getComputedStyle(button).backgroundColor;
+    await userEvent.hover(button);
+    const tip = document.getElementById(button.getAttribute("aria-describedby")!)!;
+    await vi.waitFor(() => expect(tip.matches(":popover-open")).toBe(true));
+    await Promise.all(button.getAnimations().map((animation) => animation.finished));
+    expect(getComputedStyle(button).backgroundColor).toBe(resting);
+  });
+
+  it.each([
+    ["button", BUTTON],
+    ["link", LINK],
+  ])("never activate the %s by mouse or keyboard", async (_, tag) => {
+    const { button, clicks } = await renderDisabled(tag);
+    // Playwright refuses to click a disabled control unless forced.
+    await userEvent.click(button, { force: true });
+    button.focus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.keyboard(" ");
+    expect(clicks).not.toHaveBeenCalled();
+    expect(location.hash).not.toBe("#deleted");
+
+    button.removeAttribute("aria-disabled");
+    button.removeAttribute("href");
+    button.click();
+    expect(clicks).toHaveBeenCalled();
   });
 });

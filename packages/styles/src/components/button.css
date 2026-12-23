@@ -46,7 +46,7 @@
       0 1px 2px rgb(11 13 23 / 12%);
   }
 
-  .ae-btn--primary:hover {
+  .ae-btn--primary:hover:where(:not([aria-disabled="true"])) {
     background: var(--ae-accent-hover);
   }
 
@@ -58,7 +58,7 @@
     border-color: var(--ae-border);
   }
 
-  .ae-btn--secondary:hover {
+  .ae-btn--secondary:hover:where(:not([aria-disabled="true"])) {
     background: color-mix(in srgb, var(--ae-panel-sunken) 70%, var(--ae-border-strong));
     border-color: var(--ae-border-strong);
   }
@@ -73,7 +73,7 @@
       transform var(--ae-duration-fast) var(--ae-ease);
   }
 
-  .ae-btn--ghost:hover {
+  .ae-btn--ghost:hover:where(:not([aria-disabled="true"])) {
     background-image: linear-gradient(var(--ae-hover), var(--ae-hover));
   }
 
@@ -83,11 +83,11 @@
     padding-inline: 10px;
   }
 
-  .ae-btn--quiet:hover {
+  .ae-btn--quiet:hover:where(:not([aria-disabled="true"])) {
     background: var(--ae-hover);
   }
 
-  .ae-btn--quiet:active {
+  .ae-btn--quiet:active:where(:not([aria-disabled="true"])) {
     background: var(--ae-border);
   }
 
@@ -101,7 +101,7 @@
     text-underline-offset: 3px;
   }
 
-  .ae-btn--link:hover {
+  .ae-btn--link:hover:where(:not([aria-disabled="true"])) {
     text-decoration-color: currentcolor;
   }
 
@@ -116,7 +116,7 @@
       0 1px 2px rgb(11 13 23 / 12%);
   }
 
-  .ae-btn--danger:hover {
+  .ae-btn--danger:hover:where(:not([aria-disabled="true"])) {
     background: color-mix(in srgb, var(--ae-danger) 88%, var(--ae-fg));
   }
 
@@ -132,7 +132,7 @@
     box-shadow: var(--ae-shadow-control);
   }
 
-  .ae-btn--danger-ghost:hover {
+  .ae-btn--danger-ghost:hover:where(:not([aria-disabled="true"])) {
     background: var(--ae-danger-bg);
     border-color: var(--ae-danger);
   }
@@ -202,7 +202,7 @@
     color: var(--ae-muted);
   }
 
-  .ae-btn--icon.ae-btn--quiet:hover {
+  .ae-btn--icon.ae-btn--quiet:hover:where(:not([aria-disabled="true"])) {
     color: var(--ae-fg);
   }
 
@@ -211,6 +211,11 @@
     cursor: not-allowed;
     pointer-events: none;
     transform: none;
+  }
+
+  /* Once the tooltip helper describes the button it also stops clicks, so hover can show the reason. */
+  .ae-btn[aria-disabled="true"][data-ae-tooltip][aria-describedby] {
+    pointer-events: auto;
   }
 
   .ae-btn[aria-busy="true"] {

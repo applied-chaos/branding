@@ -2,6 +2,7 @@ import "@applied-entropy/styles/all.css";
 import { mountFilterSelect } from "@applied-entropy/web";
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
 import { defineComponent, h, nextTick, ref } from "vue";
 import {
   assertAccessible,
@@ -656,5 +657,57 @@ describe("Vue rich form controls", () => {
     expect(picked.value).toBe("one");
     await nextTick();
     expect(new FormData(form).get("network")).toBe("one");
+  });
+});
+
+describe("AeFilterSelect keyboard focus", () => {
+  it.each([
+    [false, ".ae-filter-select__list input:not(:disabled)"],
+    [true, 'input[type="search"]'],
+  ])("moves back into the list after Clear (search box: %s)", async (searchable, target) => {
+    const wrapper = mount(AeFilterSelect, {
+      props: {
+        label: "State",
+        searchable,
+        modelValue: ["failed"],
+        options: [
+          { value: "off", label: "Offline", disabled: true },
+          { value: "ready", label: "Ready" },
+          { value: "failed", label: "Failed" },
+        ],
+      },
+      attachTo: document.body,
+    });
+    cleanups.push(() => wrapper.unmount());
+    wrapper.find<HTMLElement>("[popover]").element.showPopover();
+    await expect.poll(() => document.activeElement?.tagName).toBe("INPUT");
+    const option = wrapper.find<HTMLInputElement>('input[value="ready"]').element;
+    option.focus();
+    await userEvent.keyboard(" ");
+    expect(document.activeElement).toBe(option);
+
+    wrapper.find<HTMLElement>(".ae-filter-select__clear").element.focus();
+    await userEvent.keyboard("{Enter}");
+    await nextTick();
+    expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual([[]]);
+    expect(document.activeElement).toBe(wrapper.find(target).element);
+  });
+
+  it("skips a disabled first option on opening", async () => {
+    const wrapper = mount(AeFilterSelect, {
+      props: {
+        label: "State",
+        options: [
+          { value: "off", label: "Offline", disabled: true },
+          { value: "ready", label: "Ready" },
+        ],
+      },
+      attachTo: document.body,
+    });
+    cleanups.push(() => wrapper.unmount());
+    wrapper.find<HTMLElement>("[popover]").element.showPopover();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(wrapper.find('input[value="ready"]').element);
   });
 });

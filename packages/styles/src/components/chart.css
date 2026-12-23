@@ -229,7 +229,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .ae-legend {
+  .ae-legend:where(:not(legend)) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ae-space-1) var(--ae-space-4);
