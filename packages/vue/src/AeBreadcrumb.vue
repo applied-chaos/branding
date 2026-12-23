@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { collapseBreadcrumbs } from "@applied-entropy/core";
-import { computed, ref, watch } from "vue";
+import { bindBreadcrumbTitles, collapseBreadcrumbs } from "@applied-entropy/core";
+import { computed, onBeforeUnmount, onMounted, onUpdated, ref, watch } from "vue";
 import AeIcon from "./AeIcon.vue";
 import {
   resolveLinkTarget,
@@ -40,6 +40,18 @@ const props = withDefaults(defineProps<AeBreadcrumbProps>(), {
 const emit = defineEmits<{
   expand: [];
 }>();
+
+const root = ref<HTMLElement | null>(null);
+let unbindTitles: (() => void) | undefined;
+
+function bindTitles(): void {
+  unbindTitles?.();
+  unbindTitles = root.value ? bindBreadcrumbTitles(root.value) : undefined;
+}
+
+onMounted(bindTitles);
+onUpdated(bindTitles);
+onBeforeUnmount(() => unbindTitles?.());
 
 const expanded = ref(false);
 const linkComponent = useLinkComponent();
@@ -91,7 +103,7 @@ function handleExpand(): void {
 </script>
 
 <template>
-  <nav class="ae-breadcrumb" :aria-label="label">
+  <nav ref="root" class="ae-breadcrumb" :aria-label="label">
     <ol class="ae-breadcrumb__list">
       <li v-if="context" class="ae-breadcrumb__item ae-breadcrumb__item--context">
         <component :is="contextLink.component" v-bind="contextLink.attrs" :title="context">

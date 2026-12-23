@@ -75,6 +75,9 @@ export function createDatePicker(
   const input = root.querySelector<HTMLInputElement>("input");
   const trigger = root.querySelector<HTMLElement>("[popovertarget], .ae-date-picker__trigger");
   const popover = root.querySelector<HTMLElement>("[popover]");
+  if (popover && !popover.hasAttribute("role")) {
+    popover.setAttribute("role", "dialog");
+  }
   const panelHost = root.querySelector<HTMLElement>(".ae-date-picker__panel, .ae-dp");
   const controller = new AbortController();
 

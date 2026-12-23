@@ -438,8 +438,18 @@
       flex: 1 1 auto;
     }
 
-    .ae-wizard__step[data-state="current"]::after {
+    .ae-wizard__step:not([data-state="current"]) {
+      min-width: max-content;
+    }
+
+    .ae-wizard__step:not([data-state="current"]) .ae-wizard__tab {
+      flex: none;
+      padding-inline-end: 0;
+    }
+
+    .ae-wizard__step::after {
       min-width: 8px;
+      margin-inline: var(--ae-space-1);
     }
 
     .ae-wizard--page {

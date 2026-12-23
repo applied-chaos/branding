@@ -1,4 +1,8 @@
-export { collapseBreadcrumbs, type AeCollapsedBreadcrumbs } from "./breadcrumb.js";
+export {
+  bindBreadcrumbTitles,
+  collapseBreadcrumbs,
+  type AeCollapsedBreadcrumbs,
+} from "./breadcrumb.js";
 export {
   addDays,
   addMonths,
@@ -259,10 +263,12 @@ export {
   bindStackbarGroup,
   highlightStackbarKeys,
   stackbarCapacity,
+  stackbarShares,
   syncStackbarTabStops,
   type AeStackbarCapacity,
   type AeStackbarGroupOptions,
   type AeStackbarHighlightDetail,
+  type AeStackbarShares,
 } from "./stackbar.js";
 export {
   computeActiveSectionId,

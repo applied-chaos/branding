@@ -460,6 +460,7 @@ onBeforeUnmount(() => {
       ref="popoverEl"
       :class="popoverClasses"
       popover="auto"
+      role="dialog"
       :aria-label="resolvedTriggerLabel"
       @toggle="onToggle"
     >

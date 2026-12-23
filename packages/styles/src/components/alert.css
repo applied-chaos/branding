@@ -178,5 +178,13 @@
       grid-row: 2;
       justify-self: start;
     }
+
+    .ae-alert:has(> .ae-alert__icon) > .ae-alert__actions {
+      margin-block: var(--ae-space-2) 0;
+    }
+
+    .ae-alert__actions > .ae-btn {
+      min-height: var(--ae-control-lg);
+    }
   }
 }

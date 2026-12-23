@@ -504,7 +504,8 @@ const classesApi: ApiClassRow[] = [
   },
   {
     className: ".ae-table / --compact / --hover / --bordered / --fixed / --links / --stack / --top",
-    description: "Flat table variants with Panel Sunken 13px semibold headers.",
+    description:
+      "Flat table variants with Panel Sunken 13px semibold headers. Long unbroken names wrap at 24rem. --stack wraps its cells before scrolling, uses tighter padding from 720 to 1100px (where --fixed also sizes columns by content), and stacks under 720px.",
   },
   {
     className: ".ae-table__link",
