@@ -447,7 +447,8 @@ const attributesApi: ApiAttributeRow[] = [
   {
     attribute: "data-tip",
     values: '"Title;Name|Value|series"',
-    description: "Tooltip payload attached to interactive SVG marks and heat-map cells.",
+    description:
+      "Tooltip payload attached to interactive SVG marks and heat-map cells. Marks that also have tabindex share one tab stop per chart: arrow keys, Home and End move between them, and left / right move a week in a heatmap.",
   },
   {
     attribute: "data-x",
@@ -460,7 +461,8 @@ const classesApi: ApiClassRow[] = [
   { className: ".ae-chart", description: "Grid wrapper for legend, plot, and table disclosure." },
   {
     className: ".ae-chart__plot / --fit",
-    description: "Scrollable SVG container (min-width 460px unless --fit is applied).",
+    description:
+      "Scrollable SVG container (min-width 460px unless --fit is applied). Mounted charts redraw to its width, so axis text keeps its size and small charts show fewer ticks.",
   },
   {
     className: ".ae-chart__spark",

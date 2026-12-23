@@ -3,25 +3,31 @@ import {
   AE_CHART_DEFAULT_EMPTY_TEXT,
   AE_CHART_DEFAULT_EMPTY_TITLE,
   AE_CHART_DEFAULT_GAP_LABEL,
+  AE_CHART_DEFAULT_HEIGHT,
+  AE_CHART_DEFAULT_WIDTH,
   AE_CHART_SKELETON_HEIGHTS,
   computeBarListChart,
   computeCartesianChart,
   computeChartTipPosition,
   computeDonutChart,
   computeHeatmapChart,
+  fitChartSize,
+  moveChartFocus,
   parseTipString,
   resolveChartType,
+  syncChartTabStops,
   type AeBarListItemInput,
   type AeChartGap,
   type AeChartOptions,
   type AeChartSeries,
+  type AeChartSize,
   type AeChartTableData,
   type AeChartTooltipData,
   type AeChartType,
   type AeDonutSegmentInput,
   type AeHeatmapCellInput,
 } from "@applied-entropy/core/charts";
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch } from "vue";
 import AeChartLegend from "./AeChartLegend.vue";
 
 export interface AeChartProps {
@@ -129,6 +135,9 @@ const chartType = computed<AeChartType>(() =>
 const resolvedWidth = computed(() => props.width ?? props.w);
 const resolvedHeight = computed(() => props.height ?? props.h);
 
+/** Measured once mounted, so chart text keeps its size however wide the chart is. */
+const fitted = ref<AeChartSize | null>(null);
+
 const cartesianLayout = computed(() => {
   const t = chartType.value;
   if (t === "barlist" || t === "donut" || t === "heatmap") {
@@ -143,8 +152,8 @@ const cartesianLayout = computed(() => {
     gaps: props.gaps,
     gapLabel: props.gapLabel,
     intY: props.intY,
-    width: resolvedWidth.value,
-    height: resolvedHeight.value,
+    width: fitted.value?.width ?? resolvedWidth.value,
+    height: fitted.value?.height ?? resolvedHeight.value,
     maxPoints: props.maxPoints,
     smooth: props.smooth,
     unit: props.unit,
@@ -307,11 +316,52 @@ function onKeyDown(event: KeyboardEvent): void {
   }
 }
 
+function measure(): void {
+  const svg = figureRef.value?.querySelector(":scope > .ae-chart__plot > svg");
+  if (!svg) {
+    fitted.value = null;
+    return;
+  }
+  const available = svg.getBoundingClientRect().width;
+  if (available === 0) return;
+  const next = fitChartSize(available, {
+    width: resolvedWidth.value ?? AE_CHART_DEFAULT_WIDTH,
+    height: resolvedHeight.value ?? AE_CHART_DEFAULT_HEIGHT,
+  });
+  if (next.width !== fitted.value?.width || next.height !== fitted.value.height) {
+    fitted.value = next;
+  }
+}
+
+let observer: ResizeObserver | null = null;
+
+watch(
+  figureRef,
+  (el, previous) => {
+    if (previous) observer?.unobserve(previous);
+    if (el) observer?.observe(el);
+  },
+  { flush: "post" },
+);
+
+watch([resolvedWidth, resolvedHeight, chartType, cartesianLayout], measure, { flush: "post" });
+
 onMounted(() => {
   document.addEventListener("keydown", onKeyDown);
+  observer = new ResizeObserver(measure);
+  if (figureRef.value) {
+    observer.observe(figureRef.value);
+    syncChartTabStops(figureRef.value);
+  }
+  measure();
+});
+
+onUpdated(() => {
+  if (figureRef.value) syncChartTabStops(figureRef.value);
 });
 
 onBeforeUnmount(() => {
+  observer?.disconnect();
   document.removeEventListener("keydown", onKeyDown);
   hideTip();
 });
@@ -346,6 +396,7 @@ export type { AeChartOptions };
     @pointermove="onPointerMove"
     @pointerleave="hideTip"
     @focusin="onFocusIn"
+    @keydown="moveChartFocus"
     @focusout="onFocusOut"
   >
     <div v-if="loading" class="ae-chart-skeleton" role="status" :aria-label="loadingLabel">
