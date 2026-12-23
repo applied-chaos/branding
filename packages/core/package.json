@@ -1,6 +1,6 @@
 {
   "name": "@applied-entropy/core",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Framework-agnostic Headless Core logic and types for Applied Entropy.",
   "license": "MIT",
   "type": "module",

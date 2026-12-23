@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.8.1
+
+### Patch Changes
+
+- f4c6fbc: Long unbroken names wrap in `.ae-table--stack` rows on phones instead of making the table scroll sideways.
+
 ## 1.8.0
 
 ### Minor Changes
