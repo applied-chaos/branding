@@ -1,5 +1,18 @@
 # @applied-entropy/web
 
+## 1.10.0
+
+### Minor Changes
+
+- aeec4d8: The app shell's navigation drawer takes focus when it opens and makes the page behind it inert, under the standard backdrop. A press on the backdrop closes it, as Escape and the menu button do.
+
+  **Vue apps with client-side routing:** bind `v-model:drawer-open` on `AeAppShell` and set it to `false` after each navigation. Otherwise the drawer stays open and the new page can't be used until it's closed.
+
+### Patch Changes
+
+- aeec4d8: A sidebar longer than the screen opens scrolled to its current page. `AeSidebar` also follows a change of current page.
+- @applied-entropy/core@1.10.0
+
 ## 1.9.0
 
 ### Minor Changes
