@@ -232,3 +232,50 @@ describe("stackbar shares table", () => {
     expect(fixture.root.querySelector("details")).toBeNull();
   });
 });
+
+describe("row actions", () => {
+  it.each([768, 1280])("stay on one line at %ipx", async (width) => {
+    const button = `<button class="ae-btn ae-btn--quiet ae-btn--icon ae-btn--sm" type="button" aria-label="Open"><i class="ae-i ae-i-dots" aria-hidden="true"></i></button>`;
+    const root = await render(
+      width,
+      `<div class="ae-table-wrap"><table class="ae-table ae-table--stack"><tbody><tr><th scope="row">db</th><td>A long description that takes up the rest of the row and more besides, so every column is squeezed as far as it will go</td><td class="ae-table__actions">${button} ${button}</td></tr></tbody></table></div>`,
+    );
+    const [first, second] = root.querySelectorAll(".ae-table__actions .ae-btn");
+    expect(box(first!).top).toBe(box(second!).top);
+  });
+});
+
+describe("empty tables", () => {
+  it("fit a narrow card", async () => {
+    const root = await render(
+      768,
+      `<div style="width: 350px"><div class="ae-table-wrap"><table class="ae-table"><thead><tr><th scope="col">Address</th><th scope="col">Used by</th></tr></thead><tbody><tr><td class="ae-table__empty" colspan="2"><div class="ae-empty ae-empty--sm"><p class="ae-empty__title">No addresses</p><p class="ae-empty__text">Only the owner of this network can add addresses to it from here.</p></div></td></tr></tbody></table></div></div>`,
+    );
+    const wrap = root.querySelector(".ae-table-wrap")!;
+    expect(wrap.scrollWidth).toBeLessThanOrEqual(wrap.clientWidth);
+  });
+});
+
+describe("linked cards", () => {
+  it("keep the arrow on the title's line", async () => {
+    const root = await render(
+      1280,
+      `<a class="ae-card" href="#a" style="width: 228px"><header class="ae-card__header"><h3 class="ae-card__title">Databases</h3><i class="ae-i ae-i-chevron-right ae-card__arrow" aria-hidden="true"></i></header></a>`,
+    );
+    const arrow = box(root.querySelector(".ae-card__arrow"));
+    expect(arrow.top).toBeLessThan(box(root.querySelector(".ae-card__title")).bottom);
+  });
+});
+
+describe("wizard footer", () => {
+  it("keeps every button on a 320px screen", async () => {
+    const root = await render(
+      320,
+      `<div class="ae-wizard"><footer class="ae-wizard__footer"><span class="ae-wizard__count">Step 3 of 3</span><button class="ae-btn ae-btn--ghost" type="button">Cancel</button><button class="ae-btn ae-btn--ghost" type="button">Back</button><button class="ae-btn ae-btn--primary ae-nowrap" type="button">Add provisioners</button></footer></div>`,
+    );
+    const footer = box(root.querySelector("footer"));
+    for (const button of root.querySelectorAll("button")) {
+      expect(box(button).right).toBeLessThanOrEqual(footer.right);
+    }
+  });
+});

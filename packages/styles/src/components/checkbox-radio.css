@@ -8,6 +8,7 @@
     padding-block: 6px;
     font-size: var(--ae-text-ui);
     line-height: 1.4;
+    overflow-wrap: anywhere;
     cursor: pointer;
   }
 

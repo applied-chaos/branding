@@ -210,6 +210,20 @@
         visibility 0s;
     }
 
+    /* Inherited visibility must not animate under a global duration override, or focus() finds hidden links. */
+    :where(.ae-app__sidebar *) {
+      transition-property: none;
+    }
+
+    .ae-app:has(> .ae-app__sidebar[data-open])::after {
+      content: "";
+      position: absolute;
+      grid-area: main;
+      inset: 0;
+      z-index: 19;
+      background: var(--ae-backdrop);
+    }
+
     .ae-app:has(> .ae-app__strip) > .ae-app__sidebar {
       grid-area: main;
       inset: 0 auto 0 0;

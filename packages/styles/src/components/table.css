@@ -311,10 +311,14 @@
     white-space: normal;
   }
 
+  .ae-table:has(> tbody > tr > .ae-table__empty) {
+    min-width: 0;
+  }
+
   .ae-table__empty > .ae-empty {
     position: sticky;
     left: 0;
-    width: min(24rem, calc(100vw - 4rem));
+    max-width: min(24rem, calc(100vw - 4rem));
     margin-inline: auto;
   }
 
@@ -451,7 +455,17 @@
     white-space: nowrap;
   }
 
+  @media (width >= 720px) {
+    .ae-table--stack:not(.ae-table--fixed) .ae-table__actions {
+      white-space: nowrap;
+    }
+  }
+
   @media (720px <= width <= 1100px) {
+    .ae-table--stack .ae-table__actions {
+      white-space: nowrap;
+    }
+
     .ae-table--stack.ae-table--fixed {
       table-layout: auto;
     }
