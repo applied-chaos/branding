@@ -1,5 +1,17 @@
 # @applied-entropy/styles
 
+## 1.10.0
+
+### Patch Changes
+
+- aeec4d8: The app shell's navigation drawer takes focus when it opens and makes the page behind it inert, under the standard backdrop. A press on the backdrop closes it, as Escape and the menu button do.
+
+  **Vue apps with client-side routing:** bind `v-model:drawer-open` on `AeAppShell` and set it to `false` after each navigation. Otherwise the drawer stays open and the new page can't be used until it's closed.
+
+- c005358: Buttons show keyboard focus with the solid 3px `--ae-focus` outline used elsewhere, instead of a faint ring, and read-only fields show the same focus as editable ones.
+- c9ab1dc: Fixes for narrow spaces: empty table states fit their card, wide diagrams fade at the edge that has more, linked card arrows stay beside the title, wizard footers wrap instead of cutting off buttons, and long names wrap in checkbox and radio labels and in modal and drawer footer buttons.
+- c9ab1dc: Row action buttons in `.ae-table--stack` stay on one line above phone width, instead of stacking and making rows taller.
+
 ## 1.9.0
 
 ### Minor Changes

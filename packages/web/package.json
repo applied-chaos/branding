@@ -1,6 +1,6 @@
 {
   "name": "@applied-entropy/web",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "HTML-first Native Helpers progressive enhancement and programmatic runtime for Applied Entropy.",
   "license": "MIT",
   "type": "module",
