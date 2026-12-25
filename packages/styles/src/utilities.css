@@ -20,7 +20,7 @@
     max-width: none;
   }
 
-  .ae-stack > :not(:first-child) {
+  .ae-stack > :not(:first-child, dialog) {
     margin-top: var(--ae-space-4);
   }
 
