@@ -114,3 +114,24 @@ describe("Showcase Tier 1 overlay pages", () => {
     expect(wrapper.find("[data-sc-vue-confirm-out]").text()).toBe("Confirmed (true)");
   });
 });
+
+describe("Dialogs inside an ae-stack", () => {
+  for (const kind of ["ae-modal", "ae-drawer"]) {
+    it(`places ${kind} as it would outside the stack`, () => {
+      const dialog = `<dialog class="${kind}"><p>Body</p></dialog>`;
+      const box = (html: string) => {
+        const fixture = mountFixture(html);
+        const el = fixture.root.querySelector("dialog")!;
+        el.showModal();
+        el.getAnimations({ subtree: true }).forEach((a) => a.finish());
+        const { top, bottom, left } = el.getBoundingClientRect();
+        el.close();
+        fixture.cleanup();
+        return { top, bottom, left };
+      };
+
+      const outside = box(dialog);
+      expect(box(`<div class="ae-stack"><p>First</p>${dialog}</div>`)).toEqual(outside);
+    });
+  }
+});
