@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.10.1
+
+### Patch Changes
+
+- 9ce3e70: Dialogs inside `.ae-stack` keep their own margin, so modals are centred again and a drawer's footer is no longer cut off.
+
 ## 1.10.0
 
 ### Patch Changes
