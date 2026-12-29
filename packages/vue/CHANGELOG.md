@@ -1,5 +1,13 @@
 # @applied-entropy/vue
 
+## 1.10.2
+
+### Patch Changes
+
+- f079b54: `AeAlert` and `AeBanner` no longer warn "Invalid prop" when `icon` is an icon name.
+- f079b54: Opening or closing `AeMenu`, `AePopover` and `AeNotifications` from their trigger, Escape or a press outside no longer raises a page error, and `aria-expanded` stays in step with the panel.
+- @applied-entropy/core@1.10.2
+
 ## 1.10.1
 
 ### Patch Changes
