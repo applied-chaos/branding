@@ -12,7 +12,7 @@ import { useLinkComponent } from "./composables/useLinkComponent.js";
 export interface AeAlertProps {
   tone?: AeAlertTone;
   title?: string;
-  icon?: AeIconName | false;
+  icon?: (AeIconName & string) | false;
   dismissible?: boolean;
   dismissLabel?: string;
   assertive?: boolean;

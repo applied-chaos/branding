@@ -12,7 +12,7 @@ import { useLinkComponent } from "./composables/useLinkComponent.js";
 export interface AeBannerProps {
   tone?: AeBannerTone;
   title?: string;
-  icon?: AeIconName | false;
+  icon?: (AeIconName & string) | false;
   label?: string;
   inline?: boolean;
   dismissible?: boolean;
