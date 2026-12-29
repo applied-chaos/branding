@@ -44,6 +44,7 @@ export function useAnchoredPopover(options: UseAnchoredPopoverOptions): UseAncho
   const mode = ref<"native" | "fallback">("native");
   let anchorHandle: AeAnchorHandle | null = null;
   let lastTrigger: HTMLElement | null = null;
+  let browserTarget: boolean | null = null;
 
   function resolveTrigger(): HTMLElement | null {
     const host = options.hostRef.value;
@@ -89,7 +90,7 @@ export function useAnchoredPopover(options: UseAnchoredPopoverOptions): UseAncho
 
   function syncPopoverState(nextOpen: boolean): void {
     const pop = options.popoverRef.value;
-    if (!pop || typeof pop.showPopover !== "function") {
+    if (!pop || typeof pop.showPopover !== "function" || browserTarget === nextOpen) {
       return;
     }
     const currentlyOpen = pop.matches(":popover-open");
@@ -126,9 +127,13 @@ export function useAnchoredPopover(options: UseAnchoredPopoverOptions): UseAncho
           lastTrigger = resolveTrigger();
         }
       }
-      if (options.open.value !== nextOpen) {
-        options.open.value = nextOpen;
-      }
+      // The model's watcher runs before the browser has finished, when show/hidePopover() would throw.
+      browserTarget = nextOpen;
+      // Always assign: a parent-bound model reads stale until re-render, and ignores repeats itself.
+      options.open.value = nextOpen;
+      queueMicrotask(() => {
+        browserTarget = null;
+      });
     }
   }
 
