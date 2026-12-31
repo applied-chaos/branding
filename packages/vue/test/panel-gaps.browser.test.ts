@@ -363,6 +363,27 @@ describe("components the Panel wrote by hand", () => {
     expect(root.querySelector("h3.ae-label")!.id).toBe("quota-label");
   });
 
+  it("AeMenu names the items under a header by it, up to the next divider", () => {
+    const wrapper = mount(AeMenu, {
+      props: {
+        label: "Switch account",
+        items: [
+          { type: "header", label: "Your accounts" },
+          { type: "item", id: "jess", label: "jess" },
+          { type: "divider" },
+          { type: "item", id: "out", label: "Sign out" },
+        ],
+      },
+      attachTo: document.body,
+    });
+    const groups = wrapper.findAll('[role="group"]');
+    expect(groups).toHaveLength(1);
+    const heading = document.getElementById(groups[0]!.attributes("aria-labelledby")!);
+    expect(heading?.textContent?.trim()).toBe("Your accounts");
+    expect(groups[0]!.findAll('[role="menuitem"]').map((item) => item.text())).toEqual(["jess"]);
+    wrapper.unmount();
+  });
+
   it("AeMenu closes when a radio item that goes somewhere is chosen", async () => {
     const open = ref(false);
     const root = render(
