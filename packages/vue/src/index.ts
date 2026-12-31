@@ -28,6 +28,7 @@ export {
 export { default as AeButton, type AeButtonProps } from "./AeButton.vue";
 export { default as AeButtonGroup, type AeButtonGroupProps } from "./AeButtonGroup.vue";
 export { default as AeCard, type AeCardProps } from "./AeCard.vue";
+export { default as AeCheckGroup } from "./AeCheckGroup.vue";
 export {
   default as AeCheckbox,
   type AeCheckboxModel,
@@ -208,3 +209,11 @@ export {
 export { useTheme, type UseThemeOptions, type UseThemeReturn } from "./composables/useTheme.js";
 export { useToast, type UseToastReturn } from "./composables/useToast.js";
 export { AE_OPTIONS_KEY, createAppliedEntropy, type AppliedEntropyOptions } from "./plugin.js";
+export { default as AeLinearGauge, type AeLinearGaugeProps } from "./AeLinearGauge.vue";
+export { default as AeSidebarSwitcher, type AeSidebarSwitcherProps } from "./AeSidebarSwitcher.vue";
+export { default as AeTableLink, type AeTableLinkProps } from "./AeTableLink.vue";
+export {
+  default as AeWizardSummary,
+  type AeWizardSummaryGroup,
+  type AeWizardSummaryProps,
+} from "./AeWizardSummary.vue";

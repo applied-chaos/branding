@@ -165,6 +165,12 @@ const propsApi: ApiPropRow[] = [
     description:
       "Native range slider with live track fill, tabular output value, and optional scale.",
   },
+  {
+    name: "AeCheckGroup",
+    type: "component",
+    default: "-",
+    description: "Wraps a set of AeCheckbox or AeRadio in ae-check-group.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

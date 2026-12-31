@@ -150,6 +150,12 @@ const propsRows: ApiPropRow[] = [
     default: "weekStartsOn: 1",
     description: "Optional bounds and weekday start (Monday default for en-GB).",
   },
+  {
+    name: "AeStepper.allowEmpty",
+    type: "boolean",
+    default: "false",
+    description: "Lets the field be blank, with a null model value.",
+  },
 ];
 
 const eventsRows: ApiEventRow[] = [

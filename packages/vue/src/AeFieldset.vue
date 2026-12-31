@@ -4,6 +4,7 @@ import AeIcon from "./AeIcon.vue";
 
 export interface AeFieldsetProps {
   legend?: string;
+  hideLegend?: boolean;
   boxed?: boolean;
   disabled?: boolean;
   help?: string;
@@ -13,6 +14,7 @@ export interface AeFieldsetProps {
 const props = withDefaults(defineProps<AeFieldsetProps>(), {
   legend: undefined,
   boxed: false,
+  hideLegend: false,
   disabled: false,
   help: undefined,
   error: undefined,
@@ -32,7 +34,7 @@ const classes = computed(() => ["ae-fieldset", props.boxed ? "ae-fieldset--boxed
 
 <template>
   <fieldset :class="classes" :disabled="disabled || undefined">
-    <legend v-if="hasLegend" class="ae-legend">
+    <legend v-if="hasLegend" class="ae-legend" :class="{ 'ae-visually-hidden': hideLegend }">
       <slot name="legend">{{ legend }}</slot>
     </legend>
     <p v-if="hasHelp" :id="helpId" class="ae-help">

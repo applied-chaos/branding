@@ -6,14 +6,17 @@ import { useLinkComponent } from "./composables/useLinkComponent.js";
 
 export interface AeCardProps {
   title?: string;
-  subtitle?: string;
+  /** Each string of an array is its own line. */
+  subtitle?: string | readonly string[];
   headingTag?: "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
   tone?: AeTone;
   flush?: boolean;
   href?: string;
   to?: string | Record<string, unknown>;
   as?: string | Component;
+  actionsLabel?: string;
   moreLabel?: string;
+  moreAriaLabel?: string;
   moreHref?: string;
   moreTo?: string | Record<string, unknown>;
   footerHref?: string;
@@ -30,7 +33,9 @@ const props = withDefaults(defineProps<AeCardProps>(), {
   href: undefined,
   to: undefined,
   as: undefined,
+  actionsLabel: undefined,
   moreLabel: undefined,
+  moreAriaLabel: undefined,
   moreHref: undefined,
   moreTo: undefined,
   footerHref: undefined,
@@ -129,11 +134,19 @@ const shouldShowArrow = computed(() =>
   props.showArrow !== undefined ? props.showArrow : isLinkCard.value && Boolean(props.title),
 );
 
+const subtitles = computed<readonly string[]>(() =>
+  [props.subtitle ?? []].flat().filter((line) => line !== ""),
+);
+const hasTitle = computed(() => Boolean(props.title || slots.title));
+const wrapsHeading = computed(
+  () => subtitles.value.length > 1 || (hasTitle.value && subtitles.value.length === 1),
+);
+
 const hasHeader = computed(() =>
   Boolean(
     slots.header ||
-    props.title ||
-    props.subtitle ||
+    hasTitle.value ||
+    subtitles.value.length ||
     slots.actions ||
     hasMoreLink.value ||
     shouldShowArrow.value,
@@ -145,20 +158,32 @@ const hasHeader = computed(() =>
   <component :is="rootTag" :class="classes" v-bind="rootBindings">
     <header v-if="hasHeader" class="ae-card__header">
       <slot name="header">
-        <div v-if="title && subtitle">
-          <component :is="headingTag" class="ae-card__title">{{ title }}</component>
-          <p class="ae-card__subtitle">{{ subtitle }}</p>
+        <div v-if="wrapsHeading">
+          <component :is="headingTag" v-if="hasTitle" class="ae-card__title">
+            <slot name="title">{{ title }}</slot>
+          </component>
+          <p v-for="line in subtitles" :key="line" class="ae-card__subtitle">{{ line }}</p>
         </div>
-        <component :is="headingTag" v-else-if="title" class="ae-card__title">
-          {{ title }}
+        <component :is="headingTag" v-else-if="hasTitle" class="ae-card__title">
+          <slot name="title">{{ title }}</slot>
         </component>
-        <p v-else-if="subtitle" class="ae-card__subtitle">{{ subtitle }}</p>
-        <div v-if="slots.actions || hasMoreLink" class="ae-card__actions">
-          <slot name="actions">
-            <component :is="moreTag" v-if="hasMoreLink" class="ae-card__more" v-bind="moreBindings">
-              {{ moreLabel }}<AeIcon name="chevron-right" size="sm" />
-            </component>
-          </slot>
+        <p v-else-if="subtitles.length" class="ae-card__subtitle">{{ subtitles[0] }}</p>
+        <div
+          v-if="slots.actions || hasMoreLink"
+          class="ae-card__actions"
+          :role="actionsLabel ? 'group' : undefined"
+          :aria-label="actionsLabel"
+        >
+          <component
+            :is="moreTag"
+            v-if="hasMoreLink"
+            class="ae-card__more"
+            :aria-label="moreAriaLabel"
+            v-bind="moreBindings"
+          >
+            {{ moreLabel }}<AeIcon name="chevron-right" size="sm" />
+          </component>
+          <slot name="actions" />
         </div>
         <AeIcon v-if="shouldShowArrow" name="arrow-up-right" class="ae-card__arrow" />
       </slot>

@@ -181,6 +181,13 @@ const propsApi: ApiPropRow[] = [
     type: "boolean | string | AeIconName",
     description: "Reactive open state, summary heading, and optional leading icon.",
   },
+  {
+    name: "subtitle / actionsLabel / moreAriaLabel (AeCard)",
+    type: "string | string[] / string / string",
+    default: "-",
+    description:
+      "Each subtitle string is a line; actionsLabel names the actions as a group. The title slot puts content such as a badge in the heading.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [
