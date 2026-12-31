@@ -104,6 +104,9 @@ function handleClick(event: MouseEvent) {
           <span v-if="meta || $slots.meta" class="ae-list__meta">
             <slot name="meta">{{ meta }}</slot>
           </span>
+          <span v-if="$slots.note" class="ae-list__meta">
+            <slot name="note" />
+          </span>
         </slot>
       </span>
       <span v-if="hasTrail" class="ae-list__trail">

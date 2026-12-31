@@ -564,6 +564,11 @@
       background: transparent;
     }
 
+    /* :empty allows comments but not whitespace, so write an empty cell as <td></td>. */
+    .ae-table--stack tbody td:empty {
+      display: none;
+    }
+
     .ae-table--stack td[data-label]::before {
       content: attr(data-label);
       color: var(--ae-muted);

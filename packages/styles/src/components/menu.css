@@ -59,7 +59,7 @@
     position-area: top span-left;
   }
 
-  .ae-menu > .ae-tooltip-host {
+  :is(.ae-menu, .ae-menu > [role="group"]) > .ae-tooltip-host {
     display: flex;
   }
 

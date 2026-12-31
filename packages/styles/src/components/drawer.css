@@ -1,5 +1,10 @@
 @layer ae.components {
   .ae-drawer {
+    /* A dialog can sit anywhere, such as a table's actions cell: don't inherit its text layout. */
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: break-word;
+    cursor: auto;
     width: min(var(--ae-drawer-width, 440px), 100%);
     max-width: 100%;
     height: 100dvh;

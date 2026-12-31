@@ -5,6 +5,11 @@
   }
 
   .ae-modal {
+    /* A dialog can sit anywhere, such as a table's actions cell: don't inherit its text layout. */
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: break-word;
+    cursor: auto;
     width: min(var(--ae-modal-width, 520px), calc(100vw - 32px));
     max-height: calc(100dvh - 32px);
     padding: 0;

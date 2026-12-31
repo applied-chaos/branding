@@ -340,4 +340,8 @@
   .ae-tabular {
     font-variant-numeric: tabular-nums;
   }
+
+  .ae-tall {
+    height: 75vh;
+  }
 }

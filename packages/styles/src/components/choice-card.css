@@ -112,6 +112,12 @@
     font-size: var(--ae-text-caption);
   }
 
+  .ae-choice-card__body {
+    display: grid;
+    gap: var(--ae-space-4);
+    margin-top: calc(var(--ae-space-4) - 2px);
+  }
+
   .ae-choice-card__meta {
     margin-top: var(--ae-space-2);
     font-size: var(--ae-text-caption);

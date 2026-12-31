@@ -492,6 +492,26 @@ const propsApi: ApiPropRow[] = [
     type: "boolean / string",
     description: "Skeleton loading rows and empty-state copy inside a full-width cell.",
   },
+  {
+    name: "columns[].labelHidden / cellClass",
+    type: "boolean / string | (row) => string",
+    default: "false / -",
+    description:
+      "Hides a column's header text visually (no phone label either); a function classes each body cell by row.",
+  },
+  {
+    name: "rowSelectable / hideBulk",
+    type: "(row) => boolean / boolean",
+    default: "- / false",
+    description:
+      "Disables a row's checkbox and leaves it out of select all; drops the bulk bar when the page has its own.",
+  },
+  {
+    name: "AeTableLink: to / href",
+    type: "string | object / string",
+    default: "-",
+    description: "A table link for a custom cell. Without a destination it is a button.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

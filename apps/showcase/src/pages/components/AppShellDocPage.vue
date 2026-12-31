@@ -272,6 +272,13 @@ const apiProps: ApiPropRow[] = [
     default: "false",
     description: "Standalone 72px rail mode or collapsible rail button row.",
   },
+  {
+    name: "product / context / logo / actionLabel (AeSidebarSwitcher)",
+    type: "string",
+    default: "-",
+    description:
+      "The button that opens a sidebar's account or product menu; bind AeMenu's trigger attrs to it.",
+  },
 ];
 
 const apiEvents: ApiEventRow[] = [

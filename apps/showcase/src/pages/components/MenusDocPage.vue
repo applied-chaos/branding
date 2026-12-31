@@ -257,6 +257,12 @@ const propsApi: ApiPropRow[] = [
     description:
       "Applies dashed .ae-context-area styling and accessible label to the focusable target.",
   },
+  {
+    name: "items[].checkIcon",
+    type: "AeIconName",
+    default: "-",
+    description: "Replaces the tick of a checkbox or radio item.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

@@ -7,7 +7,7 @@ import { AE_FIELD_KEY } from "./composables/useFieldContext.js";
 export interface AeFieldProps {
   label?: string;
   for?: string;
-  labelTag?: "label" | "span";
+  labelTag?: "label" | "span" | "h3" | "h4";
   labelHidden?: boolean;
   hint?: string;
   error?: string;

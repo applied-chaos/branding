@@ -110,6 +110,9 @@ export function useMenuItems(options: UseMenuItemsOptions): UseMenuItemsReturn {
       return;
     }
     if (role === "menuitemradio") {
+      if (item.to || item.href) {
+        options.onClose();
+      }
       options.onToggleItem(item.id, true);
       options.onSelect(item.id);
       return;

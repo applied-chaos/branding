@@ -134,6 +134,12 @@ const propsApi: ApiPropRow[] = [
     type: "string / AeIconName / AeTimelineTone",
     description: "Vertical activity entry with 28px outlined marker and 1px connecting rail.",
   },
+  {
+    name: "AeListItem: note slot",
+    type: "slot",
+    default: "-",
+    description: "A second meta line.",
+  },
 ];
 
 const slotsApi: ApiSlotRow[] = [

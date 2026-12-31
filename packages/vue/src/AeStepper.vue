@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="M extends number | null = number">
 import {
   clampStepperValue,
   getStepperKeyValue,
@@ -18,6 +18,8 @@ export interface AeStepperProps {
   label?: string;
   decreaseLabel?: string;
   increaseLabel?: string;
+  /** Lets the field be blank, with a null value. */
+  allowEmpty?: boolean;
   name?: string;
   disabled?: boolean;
   required?: boolean;
@@ -34,6 +36,7 @@ const props = withDefaults(defineProps<AeStepperProps>(), {
   label: undefined,
   decreaseLabel: "Decrease",
   increaseLabel: "Increase",
+  allowEmpty: false,
   name: undefined,
   disabled: undefined,
   required: undefined,
@@ -41,7 +44,9 @@ const props = withDefaults(defineProps<AeStepperProps>(), {
   ariaDescribedby: undefined,
 });
 
-const model = defineModel<number>({ default: 0 });
+const model = defineModel<M>({ default: 0 as never });
+const current = computed(() => model.value as number | null);
+const setModel = (value: number | null) => (model.value = value as M);
 const attrs = useAttrs();
 
 const control = useFieldControl({
@@ -59,10 +64,15 @@ const bounds = computed(() => ({
 }));
 
 const atMin = computed(
-  () => control.disabled.value || (props.min !== undefined && model.value <= props.min),
+  () =>
+    control.disabled.value ||
+    current.value === null ||
+    (props.min !== undefined && current.value <= props.min),
 );
 const atMax = computed(
-  () => control.disabled.value || (props.max !== undefined && model.value >= props.max),
+  () =>
+    control.disabled.value ||
+    (current.value !== null && props.max !== undefined && current.value >= props.max),
 );
 
 const rootClasses = computed(() => [
@@ -74,21 +84,27 @@ function bump(direction: 1 | -1): void {
   if (control.disabled.value) {
     return;
   }
-  model.value = stepValue(model.value, direction, bounds.value);
+  setModel(stepValue(current.value ?? 0, direction, bounds.value));
 }
 
 function onInput(event: Event): void {
   const n = (event.target as HTMLInputElement).valueAsNumber;
   if (!Number.isNaN(n)) {
-    model.value = n;
+    setModel(n);
+  } else if (props.allowEmpty) {
+    setModel(null);
   }
 }
 
 function onChange(event: Event): void {
   const input = event.target as HTMLInputElement;
   const n = input.valueAsNumber;
+  if (Number.isNaN(n) && props.allowEmpty) {
+    setModel(null);
+    return;
+  }
   const clamped = clampStepperValue(Number.isNaN(n) ? (props.min ?? 0) : n, bounds.value);
-  model.value = clamped;
+  setModel(clamped);
   input.value = String(clamped);
 }
 
@@ -96,10 +112,10 @@ function onKeydown(event: KeyboardEvent): void {
   if (control.disabled.value) {
     return;
   }
-  const next = getStepperKeyValue(model.value, event.key, bounds.value);
+  const next = getStepperKeyValue(current.value ?? 0, event.key, bounds.value);
   if (next !== null) {
     event.preventDefault();
-    model.value = next;
+    setModel(next);
   }
 }
 </script>
@@ -116,7 +132,7 @@ function onKeydown(event: KeyboardEvent): void {
       :min="min"
       :max="max"
       :step="step"
-      :value="model"
+      :value="current ?? ''"
       :disabled="control.disabled.value || undefined"
       :required="control.required.value || undefined"
       :aria-label="control.field ? undefined : label"

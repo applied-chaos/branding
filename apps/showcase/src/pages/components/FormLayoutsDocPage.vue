@@ -168,6 +168,18 @@ const propsApi: ApiPropRow[] = [
     type: "boolean / number / string",
     description: "Always-ink unsaved changes bar paired with useDirtyForm.",
   },
+  {
+    name: "AeFieldset: hideLegend",
+    type: "boolean",
+    default: "false",
+    description: "Keeps the legend for screen readers only.",
+  },
+  {
+    name: "AeFieldset: plain",
+    type: "boolean",
+    default: "-",
+    description: "No fieldset styling, for a layout that styles its own.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

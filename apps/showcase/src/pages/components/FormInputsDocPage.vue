@@ -234,6 +234,18 @@ const propsApi: ApiPropRow[] = [
     default: "false",
     description: "Toggles password visibility with accessible aria-pressed and label swap.",
   },
+  {
+    name: "AeField: labelTag",
+    type: "label | span | h3 | h4",
+    default: "label",
+    description: "The element of the label. With for set, its id is that value followed by -label.",
+  },
+  {
+    name: "AeInputGroup: append slot",
+    type: "slot",
+    default: "-",
+    description: "Content after the suffix addon, such as a remove button.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

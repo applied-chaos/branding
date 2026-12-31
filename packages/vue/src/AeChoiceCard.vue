@@ -109,6 +109,9 @@ function onChange(event: Event): void {
     <span v-if="hasMeta" class="ae-choice-card__meta">
       <slot name="meta">{{ meta }}</slot>
     </span>
+    <div v-if="slots.body" class="ae-choice-card__body">
+      <slot name="body" />
+    </div>
     <slot />
   </label>
 </template>

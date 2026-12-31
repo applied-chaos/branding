@@ -52,5 +52,6 @@ const hasSuffix = computed(() => Boolean(props.suffix) || Boolean(slots.suffix))
     <span v-if="hasSuffix" class="ae-input-group__addon">
       <slot name="suffix">{{ suffix }}</slot>
     </span>
+    <slot name="append" />
   </div>
 </template>
