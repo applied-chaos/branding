@@ -1,5 +1,9 @@
 # @applied-entropy/core
 
+## 1.11.0
+
+No changes in this release.
+
 ## 1.10.2
 
 No changes in this release.

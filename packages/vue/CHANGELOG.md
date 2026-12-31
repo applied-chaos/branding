@@ -1,5 +1,15 @@
 # @applied-entropy/vue
 
+## 1.11.0
+
+### Minor Changes
+
+- ebfe61a: `AeDrawer` takes `stacked` to space the blocks in its body, with no extra gap above a first heading.
+
+### Patch Changes
+
+- @applied-entropy/core@1.11.0
+
 ## 1.10.2
 
 ### Patch Changes
