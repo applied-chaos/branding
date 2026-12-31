@@ -27,6 +27,7 @@ const alertOpen = ref(false);
 const drawerSide = ref<AeDrawerSide>("right");
 const drawerSize = ref<AeDrawerSize>("md");
 const drawerOpen = ref(false);
+const drawerStacked = ref(false);
 const vueConfirmResult = ref("No choice yet");
 const nativeConfirmResult = ref("No choice yet");
 
@@ -118,8 +119,11 @@ const drawerNativeHtml = computed(
       <i class="ae-i ae-i-x" aria-hidden="true"></i>
     </button>
   </div>
-  <div class="ae-drawer__body">
-    <p>Inspect or edit node details without leaving the current screen.</p>
+  <div class="ae-drawer__body${drawerStacked.value ? " ae-stack" : ""}">
+    <h3>Cache</h3>
+    <p>640 GB of 1.2 TB is warmed.</p>
+    <h3>Network</h3>
+    <p>Both links are up.</p>
   </div>
   <div class="ae-drawer__footer">
     <button class="ae-btn ae-btn--ghost" type="button" command="close" commandfor="sc-dlg-drawer">Cancel</button>
@@ -138,9 +142,12 @@ const drawerVueCode = computed(
   side="${drawerSide.value}"
   size="${drawerSize.value}"
   title="lan-cache-02 settings"
-  description="Applies to this node only."
+  description="Applies to this node only."${drawerStacked.value ? "\n  stacked" : ""}
 >
-  <p>Inspect or edit node details without leaving the current screen.</p>
+  <h3>Cache</h3>
+  <p>640 GB of 1.2 TB is warmed.</p>
+  <h3>Network</h3>
+  <p>Both links are up.</p>
   <template #footer="{ close }">
     <AeButton variant="ghost" @click="close()">Cancel</AeButton>
     <AeButton variant="primary" @click="close('save')">Save changes</AeButton>
@@ -270,6 +277,12 @@ const propsApi: ApiPropRow[] = [
     type: "'right' | 'left'",
     default: "'right'",
     description: "Viewport edge to dock the drawer against.",
+  },
+  {
+    name: "stacked (AeDrawer)",
+    type: "boolean",
+    default: "false",
+    description: "Spaces the blocks in the body evenly, as .ae-stack does.",
   },
   {
     name: "icon / tone / alert / persistent (AeModal)",
@@ -454,6 +467,8 @@ const classesApi: ApiClassRow[] = [
           <option value="md">md (440px)</option>
           <option value="lg">lg (640px)</option>
         </select>
+
+        <label class="ae-check"><input v-model="drawerStacked" type="checkbox" /> Stacked</label>
       </template>
 
       <template #vue>
@@ -467,8 +482,12 @@ const classesApi: ApiClassRow[] = [
           :size="drawerSize"
           title="lan-cache-02 settings"
           description="Applies to this node only."
+          :stacked="drawerStacked"
         >
-          <p>Inspect or edit node details without leaving the current screen.</p>
+          <h3>Cache</h3>
+          <p>640 GB of 1.2 TB is warmed.</p>
+          <h3>Network</h3>
+          <p>Both links are up.</p>
           <template #footer="{ close }">
             <AeButton variant="ghost" @click="close()">Cancel</AeButton>
             <AeButton variant="primary" @click="close('save')">Save changes</AeButton>
