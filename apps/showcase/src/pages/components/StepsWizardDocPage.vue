@@ -170,6 +170,13 @@ const apiProps: ApiPropRow[] = [
     description:
       "Interactive multi-step form with live status count announcements and step validation.",
   },
+  {
+    name: "groups / emptyText (AeWizardSummary)",
+    type: "{ id, title, items }[] / string",
+    default: "- / Not set",
+    description:
+      "A wizard's review step. The actions slot receives each group, for its Edit button.",
+  },
 ];
 
 const apiEvents: ApiEventRow[] = [

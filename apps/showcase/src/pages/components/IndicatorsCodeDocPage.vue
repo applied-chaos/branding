@@ -168,6 +168,13 @@ const propsApi: ApiPropRow[] = [
     description:
       "Red Hat Mono code container with keyboard-scrollable pre and integrated copy button.",
   },
+  {
+    name: "label / valueText / hideLabel (AeLinearGauge)",
+    type: "string / string / boolean",
+    default: "- / - / false",
+    description:
+      "The linear gauge's head. The default slot takes a meter or progress bar and receives labelId; the value slot replaces valueText.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

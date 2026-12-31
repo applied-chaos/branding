@@ -335,7 +335,7 @@ describe("Vue rich form controls", () => {
         render() {
           return h("div", [
             h(AeField, { label: "Seats" }, () =>
-              h(AeStepper, {
+              h(AeStepper<number>, {
                 modelValue: seats.value,
                 "onUpdate:modelValue": (v: number) => (seats.value = v),
                 min: 0,

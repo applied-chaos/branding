@@ -23,6 +23,8 @@ export interface AeMenuItemEntry {
   id: string;
   label: string;
   icon?: AeIconName;
+  /** Replaces the tick of a checkbox or radio item. */
+  checkIcon?: AeIconName;
   shortcut?: string;
   danger?: boolean;
   disabled?: boolean;
@@ -71,6 +73,20 @@ const hostRef = useTemplateRef<HTMLElement>("host");
 const menuRef = useTemplateRef<HTMLElement>("menuEl");
 const uid = useId();
 const linkComponent = useLinkComponent();
+
+/** A header names the items below it, up to the next header or divider. */
+const sections = computed(() => {
+  const result: { labelled: boolean; entries: AeMenuEntry[] }[] = [];
+  for (const entry of props.items) {
+    const last = result.at(-1);
+    if (!last || entry.type === "header" || (entry.type === "divider" && last.labelled)) {
+      result.push({ labelled: entry.type === "header", entries: [entry] });
+    } else {
+      last.entries.push(entry);
+    }
+  }
+  return result;
+});
 
 const resolvedPlacement = computed<AePlacement>(() => {
   if (props.placement) {
@@ -154,38 +170,62 @@ defineExpose({
     >
       <slot name="identity" />
       <slot :close="hide">
-        <template v-for="(entry, index) in items" :key="entry.id ?? index">
-          <div v-if="entry.type === 'header'" class="ae-menu__header">{{ entry.label }}</div>
-          <div v-else-if="entry.type === 'divider'" class="ae-menu__divider" role="separator"></div>
-          <component
-            :is="entry.tooltip ? AeTooltip : Passthrough"
-            v-else
-            v-bind="entry.tooltip ? { content: entry.tooltip, placement: 'end' } : {}"
-          >
-            <component
-              :is="entry.to ? linkComponent : entry.href ? 'a' : 'button'"
-              :class="['ae-menu__item', { 'ae-menu__item--danger': entry.danger }]"
-              :type="!entry.to && !entry.href ? 'button' : undefined"
-              :href="!entry.to && entry.href ? entry.href : undefined"
-              :to="entry.to"
-              :role="resolveItemRole(entry)"
-              :aria-checked="
-                resolveItemRole(entry) !== 'menuitem' ? String(Boolean(entry.checked)) : undefined
-              "
-              :aria-disabled="entry.disabled ? 'true' : undefined"
-              @click="handleItemClick(entry, $event)"
+        <component
+          :is="section.labelled ? 'div' : Passthrough"
+          v-for="(section, sectionIndex) in sections"
+          :key="sectionIndex"
+          v-bind="
+            section.labelled
+              ? { role: 'group', 'aria-labelledby': `${uid}-header-${sectionIndex}` }
+              : {}
+          "
+        >
+          <template v-for="(entry, index) in section.entries" :key="entry.id ?? index">
+            <div
+              v-if="entry.type === 'header'"
+              :id="`${uid}-header-${sectionIndex}`"
+              class="ae-menu__header"
             >
-              <AeIcon
-                v-if="resolveItemRole(entry) !== 'menuitem'"
-                :name="resolveItemRole(entry) === 'menuitemradio' ? 'circle-dot' : 'check'"
-                class="ae-menu__check"
-              />
-              <AeIcon v-if="entry.icon" :name="entry.icon" class="ae-menu__icon" />
               {{ entry.label }}
-              <kbd v-if="entry.shortcut" class="ae-menu__shortcut">{{ entry.shortcut }}</kbd>
+            </div>
+            <div
+              v-else-if="entry.type === 'divider'"
+              class="ae-menu__divider"
+              role="separator"
+            ></div>
+            <component
+              :is="entry.tooltip ? AeTooltip : Passthrough"
+              v-else
+              v-bind="entry.tooltip ? { content: entry.tooltip, placement: 'end' } : {}"
+            >
+              <component
+                :is="entry.to ? linkComponent : entry.href ? 'a' : 'button'"
+                :class="['ae-menu__item', { 'ae-menu__item--danger': entry.danger }]"
+                :type="!entry.to && !entry.href ? 'button' : undefined"
+                :href="!entry.to && entry.href ? entry.href : undefined"
+                :to="entry.to"
+                :role="resolveItemRole(entry)"
+                :aria-checked="
+                  resolveItemRole(entry) !== 'menuitem' ? String(Boolean(entry.checked)) : undefined
+                "
+                :aria-disabled="entry.disabled ? 'true' : undefined"
+                @click="handleItemClick(entry, $event)"
+              >
+                <AeIcon
+                  v-if="resolveItemRole(entry) !== 'menuitem'"
+                  :name="
+                    entry.checkIcon ??
+                    (resolveItemRole(entry) === 'menuitemradio' ? 'circle-dot' : 'check')
+                  "
+                  class="ae-menu__check"
+                />
+                <AeIcon v-if="entry.icon" :name="entry.icon" class="ae-menu__icon" />
+                {{ entry.label }}
+                <kbd v-if="entry.shortcut" class="ae-menu__shortcut">{{ entry.shortcut }}</kbd>
+              </component>
             </component>
-          </component>
-        </template>
+          </template>
+        </component>
       </slot>
     </div>
   </span>

@@ -18,7 +18,9 @@ export interface AeTableColumn<T = Record<string, unknown>> {
   truncate?: boolean;
   hideNarrow?: boolean;
   align?: "start" | "end";
-  cellClass?: string;
+  /** A function sets the class of each body cell; the header cell takes only a string. */
+  cellClass?: string | ((row: T) => string | undefined);
+  labelHidden?: boolean;
   width?: string;
   name?: boolean;
 }
@@ -43,6 +45,8 @@ export interface AeTableProps<T = Record<string, unknown>> {
   stack?: boolean;
   selectable?: boolean;
   selectAllLabel?: string;
+  rowSelectable?: (row: T) => boolean;
+  hideBulk?: boolean;
   rowSelectLabel?: (row: T, index: number) => string;
   bulkLabel?: string;
   loading?: boolean;
@@ -99,6 +103,7 @@ const props = withDefaults(defineProps<AeTableProps<T>>(), {
   stickyHeight: undefined,
   selectAllLabel: "Select all rows",
   rowSelectLabel: undefined,
+  rowSelectable: undefined,
   bulkLabel: "Bulk actions",
   loadingRows: 3,
   loadingLabel: "Loading",
@@ -211,8 +216,16 @@ const allRowKeys = computed(() => displayRows.value.map((row, index) => getRowId
 
 const selectedSet = computed(() => new Set(selectedKeys.value));
 
+function isSelectable(row: T): boolean {
+  return props.rowSelectable?.(row) ?? true;
+}
+
+const selectableKeys = computed(() =>
+  allRowKeys.value.filter((_key, index) => isSelectable(displayRows.value[index]!)),
+);
+
 const selectionState = computed(() =>
-  computeTableSelectionState(selectedSet.value, allRowKeys.value),
+  computeTableSelectionState(selectedSet.value, selectableKeys.value),
 );
 
 const selectedRows = computed(() =>
@@ -227,7 +240,7 @@ let rangeAnchor: string | null = null;
 let pendingRangeKey: string | null = null;
 
 function selectRows(key: string, selected: boolean, extend: boolean) {
-  const keys = allRowKeys.value;
+  const keys = selectableKeys.value;
   const anchor = extend && rangeAnchor !== null && keys.includes(rangeAnchor) ? rangeAnchor : null;
   selectedKeys.value = Array.from(
     selectTableRowRange(selectedSet.value, keys, anchor, key, selected),
@@ -264,6 +277,7 @@ function onRowClickCapture(event: MouseEvent, key: string) {
   if (
     !props.selectable ||
     !gesture ||
+    !selectableKeys.value.includes(key) ||
     (event.target as Element).closest(AE_TABLE_ROW_CONTROL_SELECTOR)
   ) {
     return;
@@ -274,14 +288,9 @@ function onRowClickCapture(event: MouseEvent, key: string) {
 }
 
 function toggleAll(checked: boolean) {
-  if (checked) {
-    const pageSet = new Set(allRowKeys.value);
-    const preserved = selectedKeys.value.filter((k) => !pageSet.has(k));
-    selectedKeys.value = [...preserved, ...allRowKeys.value];
-  } else {
-    const pageSet = new Set(allRowKeys.value);
-    selectedKeys.value = selectedKeys.value.filter((k) => !pageSet.has(k));
-  }
+  const pageSet = new Set(selectableKeys.value);
+  const preserved = selectedKeys.value.filter((k) => !pageSet.has(k));
+  selectedKeys.value = checked ? [...preserved, ...selectableKeys.value] : preserved;
 }
 
 function clearSelection() {
@@ -415,17 +424,17 @@ function getHeaderCellClass(column: AeTableColumn<T>) {
     column.hideNarrow ? "ae-hide-narrow" : undefined,
     column.truncate ? "ae-truncate" : undefined,
     column.name ? "ae-table__name" : undefined,
-    column.cellClass,
+    typeof column.cellClass === "string" ? column.cellClass : undefined,
   ];
 }
 
-function getBodyCellClass(column: AeTableColumn<T>) {
+function getBodyCellClass(column: AeTableColumn<T>, row?: T) {
   return [
     column.numeric || column.align === "end" ? "ae-table__num" : undefined,
     column.wrap ? "ae-wrap" : undefined,
     column.truncate ? "ae-truncate" : undefined,
     column.hideNarrow ? "ae-hide-narrow" : undefined,
-    column.cellClass,
+    typeof column.cellClass === "function" ? row && column.cellClass(row) : column.cellClass,
   ];
 }
 
@@ -460,7 +469,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
 <template>
   <div ref="rootEl" class="ae-table-root">
     <div
-      v-if="selectable"
+      v-if="selectable && !hideBulk"
       class="ae-table-bulk"
       role="region"
       :aria-label="bulkLabel"
@@ -508,6 +517,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                   :aria-label="selectAllLabel"
                   :checked="selectionState.allSelected"
                   :indeterminate.prop="selectionState.indeterminate"
+                  :disabled="rows.length > 0 && selectableKeys.length === 0"
                   @change="toggleAll(($event.target as HTMLInputElement).checked)"
                 />
               </label>
@@ -529,6 +539,9 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                 {{ column.label }}
                 <AeIcon :name="getColumnSortIcon(column)" size="sm" />
               </button>
+              <span v-else-if="column.labelHidden" class="ae-visually-hidden">{{
+                column.label
+              }}</span>
               <template v-else>{{ column.label }}</template>
             </th>
             <th v-if="hasActions" scope="col" class="ae-table__actions">
@@ -609,6 +622,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                   type="checkbox"
                   :aria-label="getRowCheckLabel(row, rowIndex)"
                   :checked="selectedSet.has(getRowId(row, rowIndex))"
+                  :disabled="!isSelectable(row)"
                   @click="onRowCheckClick($event, getRowId(row, rowIndex))"
                   @keydown="onRowCheckKeydown($event, getRowId(row, rowIndex))"
                 />
@@ -620,8 +634,12 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               v-for="(column, colIndex) in columns"
               :key="column.key"
               :scope="isRowHeaderCell(column, colIndex) ? 'row' : undefined"
-              :class="getBodyCellClass(column)"
-              :data-label="stack && !isRowHeaderCell(column, colIndex) ? column.label : undefined"
+              :class="getBodyCellClass(column, row)"
+              :data-label="
+                stack && !isRowHeaderCell(column, colIndex) && !column.labelHidden
+                  ? column.label
+                  : undefined
+              "
             >
               <slot
                 v-if="$slots[`cell-${column.key}`]"
