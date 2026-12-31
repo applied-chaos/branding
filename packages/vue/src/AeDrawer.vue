@@ -13,6 +13,7 @@ export interface AeDrawerProps {
   persistent?: boolean;
   closeLabel?: string;
   hideClose?: boolean;
+  stacked?: boolean;
 }
 
 const props = withDefaults(defineProps<AeDrawerProps>(), {
@@ -24,6 +25,7 @@ const props = withDefaults(defineProps<AeDrawerProps>(), {
   persistent: false,
   closeLabel: "Close",
   hideClose: false,
+  stacked: false,
 });
 
 const open = defineModel<boolean>("open", { default: false });
@@ -87,7 +89,7 @@ defineExpose({
       </slot>
     </div>
 
-    <div v-if="$slots.default" class="ae-drawer__body">
+    <div v-if="$slots.default" class="ae-drawer__body" :class="{ 'ae-stack': stacked }">
       <slot :close="hide" />
     </div>
 
