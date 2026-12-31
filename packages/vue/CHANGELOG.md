@@ -1,5 +1,31 @@
 # @applied-entropy/vue
 
+## 1.12.0
+
+### Minor Changes
+
+- 74f4335: `AeCard` takes a `title` slot, several subtitle lines, `actionsLabel` and `moreAriaLabel`; the more link now shows beside `actions`.
+- 653fb91: `AeChoiceCard` takes a `body` slot, spaced from its description, for content such as gauges.
+- 74f4335: `AeField` `labelTag` can be `h3` or `h4`.
+- 74f4335: `AeFieldset` takes `hideLegend`, and `AeCheckGroup` wraps a set of checkboxes or radios.
+- f8753aa: `AeFieldset` takes `plain`, leaving its styling to the layout around it.
+- 74f4335: `AeInputGroup` takes an `append` slot for content after the suffix.
+- 74f4335: Add `AeLinearGauge`: the gauge's label and value above a meter, progress bar or nothing.
+- 74f4335: `AeListItem` takes a `note` slot for a second meta line.
+- f8753aa: An `AeMenu` checkbox or radio item takes `checkIcon`.
+- 74f4335: Add `AeSidebarSwitcher`, the button that opens a sidebar's account or product menu.
+- f8753aa: Add `AeStackbars` and `AeStackbarsRow`, the labelled list of stack bars.
+- 74f4335: `AeStepper` takes `allowEmpty`, so the field can be blank (`null`). The component is now generic over its value: in a render function write `h(AeStepper<number>, …)`.
+- 74f4335: `AeTable` columns take `labelHidden` and a per-row `cellClass`; `rowSelectable` disables rows and `hideBulk` drops the bulk bar.
+- 74f4335: Add `AeTableLink` for a table's link or link-like button in a custom cell.
+- 74f4335: Add `AeWizardSummary` for a wizard's review step.
+
+### Patch Changes
+
+- e214c62: `AeMenu` groups the items under a header, so screen readers read its name with them.
+- 74f4335: `AeMenu` closes when a radio item that links somewhere is chosen.
+- @applied-entropy/core@1.12.0
+
 ## 1.11.0
 
 ### Minor Changes
