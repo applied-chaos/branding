@@ -194,6 +194,12 @@ const propsApi: ApiPropRow[] = [
     description:
       "v-model. Keys at full strength; the rest dim. Bind one ref to several bars to link them.",
   },
+  {
+    name: "stacked (AeStackbars) / label (AeStackbarsRow)",
+    type: "boolean / string",
+    default: "-",
+    description: "The list of rows: a label, the bar in the default slot and the value slot.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [

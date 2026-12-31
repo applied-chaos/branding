@@ -217,3 +217,5 @@ export {
   type AeWizardSummaryGroup,
   type AeWizardSummaryProps,
 } from "./AeWizardSummary.vue";
+export { default as AeStackbars, type AeStackbarsProps } from "./AeStackbars.vue";
+export { default as AeStackbarsRow, type AeStackbarsRowProps } from "./AeStackbarsRow.vue";

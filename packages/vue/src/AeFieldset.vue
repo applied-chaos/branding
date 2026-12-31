@@ -5,6 +5,8 @@ import AeIcon from "./AeIcon.vue";
 export interface AeFieldsetProps {
   legend?: string;
   hideLegend?: boolean;
+  /** No fieldset styling, for a layout such as a wizard's that styles its own. */
+  plain?: boolean;
   boxed?: boolean;
   disabled?: boolean;
   help?: string;
@@ -15,6 +17,7 @@ const props = withDefaults(defineProps<AeFieldsetProps>(), {
   legend: undefined,
   boxed: false,
   hideLegend: false,
+  plain: false,
   disabled: false,
   help: undefined,
   error: undefined,
@@ -29,12 +32,17 @@ const hasLegend = computed(() => Boolean(props.legend) || Boolean(slots.legend))
 const hasHelp = computed(() => Boolean(props.help) || Boolean(slots.help));
 const hasError = computed(() => Boolean(props.error) || Boolean(slots.error));
 
-const classes = computed(() => ["ae-fieldset", props.boxed ? "ae-fieldset--boxed" : undefined]);
+const classes = computed(() =>
+  props.plain ? undefined : ["ae-fieldset", props.boxed ? "ae-fieldset--boxed" : undefined],
+);
 </script>
 
 <template>
   <fieldset :class="classes" :disabled="disabled || undefined">
-    <legend v-if="hasLegend" class="ae-legend" :class="{ 'ae-visually-hidden': hideLegend }">
+    <legend
+      v-if="hasLegend"
+      :class="[plain ? undefined : 'ae-legend', { 'ae-visually-hidden': hideLegend }]"
+    >
       <slot name="legend">{{ legend }}</slot>
     </legend>
     <p v-if="hasHelp" :id="helpId" class="ae-help">

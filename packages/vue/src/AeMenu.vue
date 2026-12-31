@@ -23,6 +23,8 @@ export interface AeMenuItemEntry {
   id: string;
   label: string;
   icon?: AeIconName;
+  /** Replaces the tick of a checkbox or radio item. */
+  checkIcon?: AeIconName;
   shortcut?: string;
   danger?: boolean;
   disabled?: boolean;
@@ -177,7 +179,10 @@ defineExpose({
             >
               <AeIcon
                 v-if="resolveItemRole(entry) !== 'menuitem'"
-                :name="resolveItemRole(entry) === 'menuitemradio' ? 'circle-dot' : 'check'"
+                :name="
+                  entry.checkIcon ??
+                  (resolveItemRole(entry) === 'menuitemradio' ? 'circle-dot' : 'check')
+                "
                 class="ae-menu__check"
               />
               <AeIcon v-if="entry.icon" :name="entry.icon" class="ae-menu__icon" />

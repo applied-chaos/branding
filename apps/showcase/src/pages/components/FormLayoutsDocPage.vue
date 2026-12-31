@@ -174,6 +174,12 @@ const propsApi: ApiPropRow[] = [
     default: "false",
     description: "Keeps the legend for screen readers only.",
   },
+  {
+    name: "AeFieldset: plain",
+    type: "boolean",
+    default: "-",
+    description: "No fieldset styling, for a layout that styles its own.",
+  },
 ];
 
 const eventsApi: ApiEventRow[] = [
