@@ -1,5 +1,18 @@
 # @applied-entropy/styles
 
+## 1.12.0
+
+### Minor Changes
+
+- 653fb91: `AeChoiceCard` takes a `body` slot, spaced from its description, for content such as gauges.
+- f8753aa: Add the `ae-tall` utility, three quarters of the screen's height, for a box such as a console.
+
+### Patch Changes
+
+- 74f4335: Drawers and modals no longer inherit text alignment, wrapping or the cursor from where they sit, such as a table's actions cell.
+- f8753aa: An `AeTable` in a flush card gets the same borders and corners as a bare table.
+- 74f4335: Stacked tables hide empty cells on phones, so no label shows on its own.
+
 ## 1.11.0
 
 No changes in this release.
