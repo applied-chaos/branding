@@ -192,7 +192,7 @@ const slotsApi: ApiSlotRow[] = [
     description: "Custom label and secondary help text.",
   },
   {
-    name: "AeChoiceCard: title / description / meta / default",
+    name: "AeChoiceCard: title / description / body / meta / default",
     description: "Structured card copy and custom content.",
   },
 ];

@@ -7,6 +7,7 @@ import { mountFixture } from "../../../tooling/test-helpers/index.js";
 import {
   AeCard,
   AeCheckGroup,
+  AeChoiceCard,
   AeDrawer,
   AeField,
   AeFieldset,
@@ -361,6 +362,17 @@ describe("components the Panel wrote by hand", () => {
       }),
     );
     expect(root.querySelector("h3.ae-label")!.id).toBe("quota-label");
+  });
+
+  it("AeChoiceCard spaces its body from the description as a stack does", () => {
+    const wrapper = mount(AeChoiceCard, {
+      props: { value: "a", title: "homelab", description: "3 hosts" },
+      slots: { body: '<div id="load">Load</div>' },
+      attachTo: document.body,
+    });
+    const box = (selector: string) => wrapper.find(selector).element.getBoundingClientRect();
+    expect(box("#load").top - box(".ae-choice-card__desc").bottom).toBeCloseTo(16, 0);
+    wrapper.unmount();
   });
 
   it("AeMenu names the items under a header by it, up to the next divider", () => {
