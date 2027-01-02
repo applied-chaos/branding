@@ -7,6 +7,7 @@ export type AeEmptyVariant = "default" | "boxed" | "sm" | "card";
 
 export interface AeEmptyProps {
   title?: string;
+  titleTag?: "p" | "h2" | "h3" | "h4";
   description?: string;
   icon?: AeIconName;
   variant?: AeEmptyVariant;
@@ -15,6 +16,7 @@ export interface AeEmptyProps {
 
 const props = withDefaults(defineProps<AeEmptyProps>(), {
   title: undefined,
+  titleTag: "p",
   description: undefined,
   icon: undefined,
   variant: "default",
@@ -39,12 +41,13 @@ const classes = computed(() => [
         </slot>
       </span>
     </slot>
-    <p v-if="title" class="ae-empty__title">{{ title }}</p>
+    <component :is="titleTag" v-if="title" class="ae-empty__title">{{ title }}</component>
     <p v-if="description || slots.default" class="ae-empty__text">
       <slot>{{ description }}</slot>
     </p>
     <div v-if="slots.actions" class="ae-empty__actions">
       <slot name="actions" />
     </div>
+    <slot name="note" />
   </div>
 </template>

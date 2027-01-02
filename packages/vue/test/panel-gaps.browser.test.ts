@@ -9,6 +9,7 @@ import {
   AeCheckGroup,
   AeChoiceCard,
   AeDrawer,
+  AeEmpty,
   AeField,
   AeFieldset,
   AeInput,
@@ -313,6 +314,67 @@ describe("components the Panel wrote by hand", () => {
       "Pick one.",
       "Pick one.",
     ]);
+  });
+
+  it("AeTable can leave the column labels off stacked rows", () => {
+    const columns: AeTableColumn[] = [
+      { key: "name", label: "Name", rowHeader: true },
+      { key: "role", label: "Role" },
+    ];
+    const rows = [{ name: "Jess", role: "Owner" }];
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(AeTable, { stack: true, columns, rows }),
+            h(AeTable, { stack: true, stackLabels: false, columns, rows }),
+          ]),
+      }),
+    );
+    expect(all(root, "td").map((el) => el.getAttribute("data-label"))).toEqual(["Role", null]);
+  });
+
+  it("AeTable shows an actions column given after it is mounted", async () => {
+    const on = ref(false);
+    const columns: AeTableColumn[] = [{ key: "name", label: "Name" }];
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(
+              AeTable,
+              { columns, rows: [{ name: "Jess" }] },
+              on.value ? { actions: () => "Edit" } : {},
+            ),
+            h(AeTable, { columns, rows: [] }, on.value ? { actions: () => "Edit" } : {}),
+          ]),
+      }),
+    );
+    expect(all(root, ".ae-table__actions")).toHaveLength(0);
+    on.value = true;
+    await nextTick();
+    expect(all(root, "td.ae-table__actions").map((el) => el.textContent)).toEqual(["Edit"]);
+    expect(root.querySelector(".ae-table__empty")?.getAttribute("colspan")).toBe("2");
+  });
+
+  it("AeEmpty takes a heading and a note under its actions", () => {
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(
+            AeEmpty,
+            { title: "No devices yet", titleTag: "h2" },
+            {
+              actions: () => "Add",
+              note: () => h("p", { class: "ae-help" }, "Your plan is full."),
+            },
+          ),
+      }),
+    );
+    expect(root.querySelector("h2.ae-empty__title")?.textContent).toBe("No devices yet");
+    expect(root.querySelector(".ae-empty__actions + .ae-help")?.textContent).toBe(
+      "Your plan is full.",
+    );
   });
 
   it("AeStepper with allowEmpty can be blank and steps up from nothing", async () => {
