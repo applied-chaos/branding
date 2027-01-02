@@ -20,6 +20,8 @@ export interface AeStepperProps {
   increaseLabel?: string;
   /** Lets the field be blank, with a null value. */
   allowEmpty?: boolean;
+  /** Moves a typed value into range. Turn it off to keep it and show an error instead. */
+  clamp?: boolean;
   name?: string;
   disabled?: boolean;
   required?: boolean;
@@ -37,6 +39,7 @@ const props = withDefaults(defineProps<AeStepperProps>(), {
   decreaseLabel: "Decrease",
   increaseLabel: "Increase",
   allowEmpty: false,
+  clamp: true,
   name: undefined,
   disabled: undefined,
   required: undefined,
@@ -75,6 +78,10 @@ const atMax = computed(
     (current.value !== null && props.max !== undefined && current.value >= props.max),
 );
 
+const wholeNumbers = computed(
+  () => props.min !== undefined && props.min >= 0 && Number.isInteger(props.step),
+);
+
 const rootClasses = computed(() => [
   "ae-stepper",
   props.size !== "md" ? `ae-stepper--${props.size}` : undefined,
@@ -103,6 +110,9 @@ function onChange(event: Event): void {
     setModel(null);
     return;
   }
+  if (!props.clamp && !Number.isNaN(n)) {
+    return;
+  }
   const clamped = clampStepperValue(Number.isNaN(n) ? (props.min ?? 0) : n, bounds.value);
   setModel(clamped);
   input.value = String(clamped);
@@ -128,6 +138,7 @@ function onKeydown(event: KeyboardEvent): void {
     <input
       :id="control.id.value"
       type="number"
+      :inputmode="wholeNumbers ? 'numeric' : undefined"
       :name="name"
       :min="min"
       :max="max"

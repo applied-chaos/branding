@@ -18,6 +18,8 @@ import {
   AeListItem,
   AeMenu,
   AeModal,
+  AeSearch,
+  AeSegmented,
   AeSidebarSwitcher,
   AeStepper,
   AeTable,
@@ -375,6 +377,91 @@ describe("components the Panel wrote by hand", () => {
     expect(root.querySelector(".ae-empty__actions + .ae-help")?.textContent).toBe(
       "Your plan is full.",
     );
+  });
+
+  it("AeSegmented takes a slot for what an option shows", async () => {
+    const period = ref("monthly");
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(
+            AeSegmented,
+            {
+              label: "Billing period",
+              modelValue: period.value,
+              "onUpdate:modelValue": (value: string) => (period.value = value),
+              options: [
+                { value: "monthly", label: "Monthly" },
+                { value: "annual", label: "Annual" },
+              ],
+            },
+            {
+              option: ({ option }: { option: { value: string; label: string } }) => [
+                option.label,
+                option.value === "annual"
+                  ? h("span", { class: "ae-badge" }, "2 months free")
+                  : null,
+              ],
+            },
+          ),
+      }),
+    );
+    expect(all(root, "label").map((el) => el.textContent?.trim())).toEqual([
+      "Monthly",
+      "Annual2 months free",
+    ]);
+    await userEvent.click(all(root, "input")[1]!);
+    expect(period.value).toBe("annual");
+  });
+
+  it("AeStepper with clamp off keeps what was typed, so the field can say what is wrong", async () => {
+    const count = ref(3);
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(AeStepper<number>, {
+            clamp: false,
+            min: 0,
+            max: 10,
+            modelValue: count.value,
+            "onUpdate:modelValue": (value: number) => (count.value = value),
+          }),
+      }),
+    );
+    const input = root.querySelector("input")!;
+    expect(input.inputMode).toBe("numeric");
+    await userEvent.fill(input, "50");
+    await userEvent.tab();
+    expect(count.value).toBe(50);
+    expect(input.value).toBe("50");
+    await userEvent.click(root.querySelector("button")!);
+    expect(count.value).toBe(10);
+  });
+
+  it("AeSearch can size to its content, use the mono font and take focus", () => {
+    const search = ref<{ focus: () => void }>();
+    const root = render(
+      defineComponent({
+        setup: () => () => h(AeSearch, { ref: search, autoWidth: true, mono: true }),
+      }),
+    );
+    expect(root.querySelector(".ae-search")?.classList).toContain("ae-input-group--auto");
+    expect(root.querySelector("input")?.classList).toContain("ae-input--mono");
+    search.value?.focus();
+    expect(document.activeElement).toBe(root.querySelector("input"));
+  });
+
+  it("AeField greys its label for a disabled control, not for a stepper at its limit", () => {
+    const field = (disabled: boolean) =>
+      h(AeField, { label: "Number", disabled }, () =>
+        h(AeStepper<number>, { min: 0, modelValue: 0 }),
+      );
+    const root = render(
+      defineComponent({ setup: () => () => h("div", [field(false), field(true)]) }),
+    );
+    const [on, off] = all(root, ".ae-label").map((el) => getComputedStyle(el).color);
+    expect(on).toBe(getComputedStyle(root).color);
+    expect(off).not.toBe(on);
   });
 
   it("AeStepper with allowEmpty can be blank and steps up from nothing", async () => {
