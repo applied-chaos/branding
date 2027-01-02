@@ -9,6 +9,7 @@ import {
   AeCheckGroup,
   AeChoiceCard,
   AeDrawer,
+  AeEmpty,
   AeField,
   AeFieldset,
   AeInput,
@@ -17,6 +18,8 @@ import {
   AeListItem,
   AeMenu,
   AeModal,
+  AeSearch,
+  AeSegmented,
   AeSidebarSwitcher,
   AeStepper,
   AeTable,
@@ -267,6 +270,198 @@ describe("components the Panel wrote by hand", () => {
       }),
     );
     expect(all(root, ".ae-list__meta").map((el) => el.textContent)).toEqual(["8 vCPU", "Full"]);
+  });
+
+  it("AeListItem shows and hides a lead and trail given after it is mounted", async () => {
+    const on = ref(false);
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("ul", [
+            h(
+              AeListItem,
+              { title: "pve" },
+              on.value ? { lead: () => "1", trail: () => "Remove" } : {},
+            ),
+          ]),
+      }),
+    );
+    expect(all(root, ".ae-list__lead, .ae-list__trail")).toHaveLength(0);
+    on.value = true;
+    await nextTick();
+    expect(all(root, ".ae-list__lead, .ae-list__trail").map((el) => el.textContent)).toEqual([
+      "1",
+      "Remove",
+    ]);
+    on.value = false;
+    await nextTick();
+    expect(all(root, ".ae-list__lead, .ae-list__trail")).toHaveLength(0);
+  });
+
+  it("AeField and AeFieldset announce an error that appears", async () => {
+    const error = ref<string>();
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(AeField, { label: "Name", error: error.value }, () => h(AeInput)),
+            h(AeFieldset, { legend: "Mode", error: error.value }),
+          ]),
+      }),
+    );
+    expect(all(root, '[role="alert"]')).toHaveLength(0);
+    error.value = "Pick one.";
+    await nextTick();
+    expect(all(root, '.ae-error[role="alert"]').map((el) => el.textContent?.trim())).toEqual([
+      "Pick one.",
+      "Pick one.",
+    ]);
+  });
+
+  it("AeTable can leave the column labels off stacked rows", () => {
+    const columns: AeTableColumn[] = [
+      { key: "name", label: "Name", rowHeader: true },
+      { key: "role", label: "Role" },
+    ];
+    const rows = [{ name: "Jess", role: "Owner" }];
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(AeTable, { stack: true, columns, rows }),
+            h(AeTable, { stack: true, stackLabels: false, columns, rows }),
+          ]),
+      }),
+    );
+    expect(all(root, "td").map((el) => el.getAttribute("data-label"))).toEqual(["Role", null]);
+  });
+
+  it("AeTable shows an actions column given after it is mounted", async () => {
+    const on = ref(false);
+    const columns: AeTableColumn[] = [{ key: "name", label: "Name" }];
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(
+              AeTable,
+              { columns, rows: [{ name: "Jess" }] },
+              on.value ? { actions: () => "Edit" } : {},
+            ),
+            h(AeTable, { columns, rows: [] }, on.value ? { actions: () => "Edit" } : {}),
+          ]),
+      }),
+    );
+    expect(all(root, ".ae-table__actions")).toHaveLength(0);
+    on.value = true;
+    await nextTick();
+    expect(all(root, "td.ae-table__actions").map((el) => el.textContent)).toEqual(["Edit"]);
+    expect(root.querySelector(".ae-table__empty")?.getAttribute("colspan")).toBe("2");
+  });
+
+  it("AeEmpty takes a heading and a note under its actions", () => {
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(
+            AeEmpty,
+            { title: "No devices yet", titleTag: "h2" },
+            {
+              actions: () => "Add",
+              note: () => h("p", { class: "ae-help" }, "Your plan is full."),
+            },
+          ),
+      }),
+    );
+    expect(root.querySelector("h2.ae-empty__title")?.textContent).toBe("No devices yet");
+    expect(root.querySelector(".ae-empty__actions + .ae-help")?.textContent).toBe(
+      "Your plan is full.",
+    );
+  });
+
+  it("AeSegmented takes a slot for what an option shows", async () => {
+    const period = ref("monthly");
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(
+            AeSegmented,
+            {
+              label: "Billing period",
+              modelValue: period.value,
+              "onUpdate:modelValue": (value: string) => (period.value = value),
+              options: [
+                { value: "monthly", label: "Monthly" },
+                { value: "annual", label: "Annual" },
+              ],
+            },
+            {
+              option: ({ option }: { option: { value: string; label: string } }) => [
+                option.label,
+                option.value === "annual"
+                  ? h("span", { class: "ae-badge" }, "2 months free")
+                  : null,
+              ],
+            },
+          ),
+      }),
+    );
+    expect(all(root, "label").map((el) => el.textContent?.trim())).toEqual([
+      "Monthly",
+      "Annual2 months free",
+    ]);
+    await userEvent.click(all(root, "input")[1]!);
+    expect(period.value).toBe("annual");
+  });
+
+  it("AeStepper with clamp off keeps what was typed, so the field can say what is wrong", async () => {
+    const count = ref(3);
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h(AeStepper<number>, {
+            clamp: false,
+            min: 0,
+            max: 10,
+            modelValue: count.value,
+            "onUpdate:modelValue": (value: number) => (count.value = value),
+          }),
+      }),
+    );
+    const input = root.querySelector("input")!;
+    expect(input.inputMode).toBe("numeric");
+    await userEvent.fill(input, "50");
+    await userEvent.tab();
+    expect(count.value).toBe(50);
+    expect(input.value).toBe("50");
+    await userEvent.click(root.querySelector("button")!);
+    expect(count.value).toBe(10);
+  });
+
+  it("AeSearch can size to its content, use the mono font and take focus", () => {
+    const search = ref<{ focus: () => void }>();
+    const root = render(
+      defineComponent({
+        setup: () => () => h(AeSearch, { ref: search, autoWidth: true, mono: true }),
+      }),
+    );
+    expect(root.querySelector(".ae-search")?.classList).toContain("ae-input-group--auto");
+    expect(root.querySelector("input")?.classList).toContain("ae-input--mono");
+    search.value?.focus();
+    expect(document.activeElement).toBe(root.querySelector("input"));
+  });
+
+  it("AeField greys its label for a disabled control, not for a stepper at its limit", () => {
+    const field = (disabled: boolean) =>
+      h(AeField, { label: "Number", disabled }, () =>
+        h(AeStepper<number>, { min: 0, modelValue: 0 }),
+      );
+    const root = render(
+      defineComponent({ setup: () => () => h("div", [field(false), field(true)]) }),
+    );
+    const [on, off] = all(root, ".ae-label").map((el) => getComputedStyle(el).color);
+    expect(on).toBe(getComputedStyle(root).color);
+    expect(off).not.toBe(on);
   });
 
   it("AeStepper with allowEmpty can be blank and steps up from nothing", async () => {

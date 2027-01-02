@@ -69,7 +69,7 @@ function onSelect(value: string): void {
         @change="onSelect(option.value)"
       />
       <AeIcon v-if="option.icon" :name="option.icon" size="sm" />
-      {{ option.label }}
+      <slot name="option" :option="option">{{ option.label }}</slot>
     </label>
   </div>
 </template>

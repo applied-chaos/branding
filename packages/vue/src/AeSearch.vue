@@ -9,6 +9,8 @@ defineOptions({ inheritAttrs: false });
 export interface AeSearchProps {
   id?: string;
   size?: AeSize;
+  mono?: boolean;
+  autoWidth?: boolean;
   shortcut?: string;
   clearable?: boolean;
   clearLabel?: string;
@@ -24,6 +26,8 @@ export interface AeSearchProps {
 const props = withDefaults(defineProps<AeSearchProps>(), {
   id: undefined,
   size: "md",
+  mono: false,
+  autoWidth: false,
   shortcut: undefined,
   clearable: true,
   clearLabel: "Clear search",
@@ -70,6 +74,7 @@ const inputAttrs = computed(() => {
 const inputClasses = computed(() => [
   "ae-input",
   props.size !== "md" ? `ae-input--${props.size}` : undefined,
+  props.mono ? "ae-input--mono" : undefined,
 ]);
 
 const showClear = computed(
@@ -85,10 +90,20 @@ function handleClear(): void {
   emit("clear");
   inputRef.value?.focus();
 }
+
+defineExpose({ focus: () => inputRef.value?.focus() });
 </script>
 
 <template>
-  <div :class="['ae-input-group', 'ae-search', attrs.class]" :style="rootStyle">
+  <div
+    :class="[
+      'ae-input-group',
+      'ae-search',
+      autoWidth ? 'ae-input-group--auto' : undefined,
+      attrs.class,
+    ]"
+    :style="rootStyle"
+  >
     <AeIcon name="search" class="ae-input-group__icon" />
     <input
       :id="control.id.value"

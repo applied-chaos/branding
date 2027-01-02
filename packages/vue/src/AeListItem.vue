@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AeIconName } from "@applied-entropy/core";
-import { computed, useSlots } from "vue";
+import { computed } from "vue";
 import AeIcon from "./AeIcon.vue";
 import {
   resolveLinkTarget,
@@ -29,7 +29,6 @@ const emit = defineEmits<{
   click: [event: MouseEvent];
 }>();
 
-const slots = useSlots();
 const linkComponent = useLinkComponent();
 
 const resolved = computed(() => {
@@ -69,9 +68,6 @@ const ariaCurrent = computed(() => {
   return undefined;
 });
 
-const hasLead = computed(() => Boolean(slots.lead || props.icon));
-const hasTrail = computed(() => Boolean(slots.trail || props.chevron));
-
 function handleClick(event: MouseEvent) {
   if (props.disabled) {
     event.preventDefault();
@@ -91,7 +87,7 @@ function handleClick(event: MouseEvent) {
       v-bind="resolved.attrs"
       @click="handleClick"
     >
-      <span v-if="hasLead" class="ae-list__lead">
+      <span v-if="icon || $slots.lead" class="ae-list__lead">
         <slot name="lead">
           <AeIcon v-if="icon" :name="icon" />
         </slot>
@@ -109,7 +105,7 @@ function handleClick(event: MouseEvent) {
           </span>
         </slot>
       </span>
-      <span v-if="hasTrail" class="ae-list__trail">
+      <span v-if="chevron || $slots.trail" class="ae-list__trail">
         <slot name="trail">
           <AeIcon v-if="chevron" name="chevron-right" />
         </slot>

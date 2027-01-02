@@ -43,6 +43,8 @@ export interface AeTableProps<T = Record<string, unknown>> {
   sticky?: boolean;
   stickyHeight?: string;
   stack?: boolean;
+  /** Stacked rows name each value after its column. Turn it off where the values speak for themselves. */
+  stackLabels?: boolean;
   selectable?: boolean;
   selectAllLabel?: string;
   rowSelectable?: (row: T) => boolean;
@@ -88,13 +90,14 @@ import {
   selectTableRowRange,
   sortTableRows,
 } from "@applied-entropy/core";
-import { computed, nextTick, ref, useId, useSlots } from "vue";
+import { computed, nextTick, ref, useId } from "vue";
 import AeEmpty from "./AeEmpty.vue";
 import AeIcon from "./AeIcon.vue";
 import AeSkeleton from "./AeSkeleton.vue";
 import { resolveLinkTarget, useLinkComponent } from "./composables/useLinkComponent.js";
 
 const props = withDefaults(defineProps<AeTableProps<T>>(), {
+  stackLabels: true,
   rowKey: undefined,
   caption: undefined,
   label: undefined,
@@ -128,17 +131,10 @@ const emit = defineEmits<{
   reorder: [detail: AeTableReorderDetail];
 }>();
 
-const slots = useSlots();
 const linkComponent = useLinkComponent();
 
-const hasActions = computed(() => Boolean(slots.actions));
-
-const totalColumns = computed(
-  () =>
-    props.columns.length +
-    (props.reorderable ? 1 : 0) +
-    (props.selectable ? 1 : 0) +
-    (hasActions.value ? 1 : 0),
+const dataColumns = computed(
+  () => props.columns.length + (props.reorderable ? 1 : 0) + (props.selectable ? 1 : 0),
 );
 
 const regionLabel = computed(() => props.label ?? props.caption);
@@ -544,7 +540,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               }}</span>
               <template v-else>{{ column.label }}</template>
             </th>
-            <th v-if="hasActions" scope="col" class="ae-table__actions">
+            <th v-if="$slots.actions" scope="col" class="ae-table__actions">
               <span class="ae-visually-hidden">{{ actionsLabel }}</span>
             </th>
           </tr>
@@ -570,7 +566,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
                 }"
               />
             </component>
-            <td v-if="hasActions" class="ae-table__actions">
+            <td v-if="$slots.actions" class="ae-table__actions">
               <AeSkeleton style="width: 24px; margin-left: auto" />
             </td>
           </tr>
@@ -578,7 +574,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
 
         <tbody v-else-if="displayRows.length === 0">
           <tr>
-            <td class="ae-table__empty" :colspan="totalColumns">
+            <td class="ae-table__empty" :colspan="dataColumns + ($slots.actions ? 1 : 0)">
               <slot name="empty">
                 <AeEmpty
                   variant="sm"
@@ -636,7 +632,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               :scope="isRowHeaderCell(column, colIndex) ? 'row' : undefined"
               :class="getBodyCellClass(column, row)"
               :data-label="
-                stack && !isRowHeaderCell(column, colIndex) && !column.labelHidden
+                stack && stackLabels && !isRowHeaderCell(column, colIndex) && !column.labelHidden
                   ? column.label
                   : undefined
               "
@@ -669,7 +665,7 @@ function isLinkColumn(column: AeTableColumn<T>, colIndex: number): boolean {
               <template v-else>{{ row[column.key] }}</template>
             </component>
 
-            <td v-if="hasActions" class="ae-table__actions" @click.stop>
+            <td v-if="$slots.actions" class="ae-table__actions" @click.stop>
               <slot name="actions" :row="row" :index="rowIndex" />
             </td>
           </tr>
