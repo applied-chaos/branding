@@ -1,5 +1,11 @@
 # @applied-entropy/styles
 
+## 1.13.0
+
+### Patch Changes
+
+- c31fc2b: A field's label no longer turns grey when its stepper is at a limit, only when the control is disabled.
+
 ## 1.12.0
 
 ### Minor Changes

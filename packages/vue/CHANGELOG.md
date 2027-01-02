@@ -1,5 +1,18 @@
 # @applied-entropy/vue
 
+## 1.13.0
+
+### Minor Changes
+
+- c31fc2b: `AeSegmented` takes an `option` slot for what each option shows, such as a badge. `AeStepper` takes `clamp`; set it to `false` to keep a typed value that is out of range and show an error, and it asks phones for a number pad when only whole numbers fit. `AeSearch` takes `mono` and `autoWidth`, and exposes `focus()`.
+- 54f46b5: `AeTable` takes `stackLabels`; set it to `false` to leave column names off stacked rows. Its actions column now shows when the slot is given after it is mounted. `AeEmpty` takes `titleTag` for a heading and a `note` slot under its actions.
+
+### Patch Changes
+
+- f3cc498: `AeField` and `AeFieldset` give their error `role="alert"`, so screen readers announce one that appears.
+- f3cc498: `AeListItem` shows and hides its `lead` and `trail` when those slots appear or go after it is mounted.
+- @applied-entropy/core@1.13.0
+
 ## 1.12.0
 
 ### Minor Changes
