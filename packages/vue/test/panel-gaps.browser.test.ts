@@ -269,6 +269,52 @@ describe("components the Panel wrote by hand", () => {
     expect(all(root, ".ae-list__meta").map((el) => el.textContent)).toEqual(["8 vCPU", "Full"]);
   });
 
+  it("AeListItem shows and hides a lead and trail given after it is mounted", async () => {
+    const on = ref(false);
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("ul", [
+            h(
+              AeListItem,
+              { title: "pve" },
+              on.value ? { lead: () => "1", trail: () => "Remove" } : {},
+            ),
+          ]),
+      }),
+    );
+    expect(all(root, ".ae-list__lead, .ae-list__trail")).toHaveLength(0);
+    on.value = true;
+    await nextTick();
+    expect(all(root, ".ae-list__lead, .ae-list__trail").map((el) => el.textContent)).toEqual([
+      "1",
+      "Remove",
+    ]);
+    on.value = false;
+    await nextTick();
+    expect(all(root, ".ae-list__lead, .ae-list__trail")).toHaveLength(0);
+  });
+
+  it("AeField and AeFieldset announce an error that appears", async () => {
+    const error = ref<string>();
+    const root = render(
+      defineComponent({
+        setup: () => () =>
+          h("div", [
+            h(AeField, { label: "Name", error: error.value }, () => h(AeInput)),
+            h(AeFieldset, { legend: "Mode", error: error.value }),
+          ]),
+      }),
+    );
+    expect(all(root, '[role="alert"]')).toHaveLength(0);
+    error.value = "Pick one.";
+    await nextTick();
+    expect(all(root, '.ae-error[role="alert"]').map((el) => el.textContent?.trim())).toEqual([
+      "Pick one.",
+      "Pick one.",
+    ]);
+  });
+
   it("AeStepper with allowEmpty can be blank and steps up from nothing", async () => {
     const count = ref<number | null>(3);
     const root = render(

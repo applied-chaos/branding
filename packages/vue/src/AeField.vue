@@ -152,7 +152,7 @@ provide(AE_FIELD_KEY, {
 
     <slot />
 
-    <p v-if="hasError" :id="errorId" class="ae-error">
+    <p v-if="hasError" :id="errorId" class="ae-error" role="alert">
       <AeIcon v-if="errorIcon" name="alert-circle" />
       <slot name="error">{{ error }}</slot>
     </p>
